@@ -1,0 +1,973 @@
+c2|Trois larmes à chaque tir
+c3|Tes larmes cherchent seules les ennemis
+c5|Les larmes partent et reviennent comme un boomerang
+c8|Un frère qui te suit et tire avec toi (3.5 de dégâts)
+c9|Les mouches ne sont plus tes ennemies
+c10|Deux mouches tournent autour de toi et arrêtent les tirs
+c11|Une vie de plus : si tu meurs, tu reviens en pleine santé
+c12|Tu grandis
+c13|Tu empoisonnes qui tu touches, en plus de 48 de dégâts par seconde
+c21|Indique sur la carte où sont les salles spéciales, mais ne dessine pas l'étage
+c29|3 à 6 mouches bleues apparaissent
+c30|Toucher les ennemis les blesse : 24 de dégâts par seconde
+c31|Laisse un cœur au hasard
+c33|Tu voles dans cette salle#Tue sur le coup le Pied et le Cœur de Maman#Face à Satan, c'est toi qui meurs !
+c34|À l'usage, dans cette salle : [D+2]#Rien qu'en le portant : [dev+12.5]
+c35|Inflige 40 de dégâts à tous les ennemis de la salle
+c36|Pose un caca qui repousse les ennemis#Près d'un trou, et avec une bombe, il devient un pont
+c37|Lâche une énorme bombe à tes pieds (185 de dégâts)
+c38|Dix larmes en cercle, comme les tiennes avec 25 de dégâts en plus
+c39|Change tous les ennemis en pierre pendant 4 secondes
+c40|Tu exploses : 185 de dégâts autour de toi, et tu es blessé aussi
+c41|Les ennemis fuient de peur pendant 4 secondes#Une mouche bleue apparaît
+c42|Utilise-la et tire pour lancer la tête : elle explose et laisse un nuage de poison#Inflige tes dégâts plus 185
+c44|T'emmène dans n'importe quelle salle de l'étage, sauf la salle d'erreur
+c46|Plus de chance au jeu et plus de récompenses en nettoyant les salles#Les mauvaises pilules deviennent bonnes
+c47|Place une cible et, une seconde et demie après, un missile tombe avec 20 fois tes dégâts
+c48|Les larmes traversent les ennemis
+c49|Ton prochain tir est un rayon de presque une seconde : 24 fois tes dégâts en tout
+c52|Tu tires des bombes à 10 fois tes dégâts#Au-delà de 60, elles infligent 5 fois tes dégâts plus 30#Elles peuvent te blesser !
+c53|Pièces, cœurs et le reste viennent à toi#Les coffres s'ouvrent à distance, ceux à pointes sans piquer
+c54|Dessine la carte de l'étage, sans dire quelle salle spéciale est laquelle
+c55|Une fois sur deux, une autre larme part derrière toi#Avec 5 de chance, toujours
+c56|Verse une flaque qui brûle qui marche dedans (24 de dégâts par seconde)
+c57|Une mouche tourne à mi-distance : 75 de dégâts par seconde à ce qu'elle touche
+c58|Rien ne peut te blesser pendant 10 secondes
+c59|À l'usage, dans cette salle : [D+2]#Rien qu'en le portant : [dev+12.5]
+c60|Tu peux franchir les trous d'une case
+c62|Tu récupères un demi-cœur tous les 13 ennemis tués
+c63|Ton objet actif peut garder deux charges complètes
+c64|Tout à moitié prix dans la boutique
+c65|Lâche six bombes troll vers le milieu de la salle
+c66|Les ennemis bougent au ralenti pendant 8 secondes
+c67|Une sœur qui te suit et tire (6 de dégâts)
+c68|Remplace tes larmes par des lasers
+c69|Garde le tir enfoncé pour le charger : à fond, 4 fois tes dégâts
+c71|Tu rapetisses
+c72|La Bible peut apparaître n'importe où
+c73|Un bout de viande qui tourne autour de toi#Ramasses-en d'autres : le deuxième tire, le troisième est Meat Boy et le quatrième, Super Meat Boy
+c75|Laisse une pilule, et aucune ne te fera de mal#Donner ton sang rapporte plus de pièces
+c76|Les salles secrètes sont ouvertes, sans bombes
+c77|Pendant 6 secondes tu es invincible et ne peux pas tirer : touche les ennemis pour 40 par seconde#[S+0.28]
+c78|Le boss de l'étage devient un cavalier#Rien qu'en le portant : [dev+17.5]
+c81|Neuf vies, chacune avec un seul réceptacle de cœur#En le prenant, il ne t'en reste qu'un aussi
+c83|À l'usage : un demi-cœur noir et, dans cette salle, [D+2 S-0.18]#Tu casses les rochers en marchant et toucher les ennemis inflige 40 par seconde
+c84|Ouvre une trappe vers l'étage suivant#Sur un décor du sol, ouvre un passage caché
+c85|Te donne une carte
+c86|Monstro s'écrase sur un ennemi : 120 de dégâts#Sans ennemis dans la salle, c'est sur toi
+c87|Un tir sur quatre part dans les quatre directions#Avec 15 de chance, tous
+c88|Fonce là où tu tires : environ 52 de dégâts par seconde
+c89|Une larme sur quatre ralentit sa cible#Avec 15 de chance, toutes
+c91|La carte montre des salles plus éloignées, parfois aussi les secrètes#Ce qui tombe d'en haut ne te blesse pas
+c93|Pendant 6,5 secondes tu es invincible, tu effraies tout le monde et tu mords : 40 par seconde#Tous les 2 ennemis mangés, un demi-cœur
+c94|Te laisse une pièce toutes les 2 salles
+c95|Un robot qui tire des lasers (3.5 de dégâts)
+c96|Te laisse un demi-cœur rouge toutes les 3 salles
+c97|Te donne quelque chose au hasard : une pièce, bombe, clé, un cœur, une carte...
+c98|Te laisse un cœur d'âme toutes les 7 ou 8 salles
+c99|Te suit et tire des larmes qui ralentissent (3.5 de dégâts)
+c100|Te suit et tire des larmes à tête chercheuse (3.5 de dégâts)
+c102|Te donne une pilule
+c103|Une larme sur quatre empoisonne#Avec 12 de chance, toutes
+c104|À l'impact, chaque larme se divise en deux, avec la moitié des dégâts
+c105|Change les objets sur les piédestaux de la salle
+c106|Tes bombes infligent 1.85 fois les dégâts
+c107|Dans cette salle, tu voles sans ta tête : le corps va de son côté, à 23.5 de dégâts par seconde
+c108|Presque chaque coup n'enlève qu'un demi-cœur
+c109|Plus tu es riche, plus tu es fort : +0.04 de dégâts par pièce
+c110|Une larme sur cinq pétrifie#Avec 20 de chance, la moitié
+c111|Un pet qui inflige 5 de dégâts et empoisonne tout près : 6 coups de tes dégâts
+c112|Un ange tourne autour de toi, arrête les tirs et inflige 105 par seconde à ce qu'il touche#Tout ce qui tourne autour de toi accélère
+c113|Tire tout seul sur qui s'approche (3 de dégâts)
+c114|Tes larmes deviennent un couteau : 2 fois tes dégâts en main#Charge et relâche pour le lancer : dès un tiers de charge, il inflige 6 fois tes dégâts ; plus de charge, plus de distance
+c115|Les larmes traversent rochers et obstacles
+c116|Ton objet actif ne descend jamais sous une charge#En le prenant, il se recharge à fond
+c117|Quand tu es blessé, un oiseau part picorer les ennemis (4.3 par seconde)
+c118|Charge et relâche un rayon de sang qui traverse tout : 9 fois tes dégâts en 0,63 seconde
+c122|Avec un demi-cœur rouge ou moins : [D+1.5 S+0.3]
+c123|Un compagnon au hasard jusqu'à la fin de l'étage
+c124|Fait ce que ferait un autre objet actif, au hasard
+c125|Tes bombes poursuivent les ennemis
+c126|Tu te coupes pour gagner en force dans cette salle : [D+1.2]#La première fois coûte un cœur et les autres un demi, les rouges d'abord
+c127|Tout l'étage recommence, différent
+c128|Une mouche tourne loin de toi : 30 de dégâts par seconde
+c130|Tant que tu l'as, ta vitesse est d'au moins 1.5#À l'usage, tu charges dans ta direction
+c131|Te laisse une bombe toutes les 3 salles
+c132|Les larmes frappent plus fort plus elles vont loin
+c133|Échange un réceptacle de cœur contre 3 cœurs d'âme
+c134|Une salle nettoyée sur trois donne un coffre en récompense#Un peu plus d'une sur cinq ne donne rien
+c135|Un demi-cœur contre 1 ou 2 pièces#Les rouges d'abord
+c136|Laisse un mannequin qui attire les ennemis et explose après 5 secondes
+c137|Tes bombes n'explosent plus seules : toutes d'un coup quand tu l'utilises
+c139|Laisse une babiole, et tu peux en porter deux
+c140|Tes bombes laissent un nuage de poison, et le poison ne te fait rien
+c141|Lâche 7 pièces de toutes sortes
+c142|S'il te reste un demi-cœur, tu gagnes un cœur d'âme#Une fois à chaque entrée dans une salle, et donner ton sang ne compte pas
+c144|Garde les pièces qu'il trouve et, toutes les 3 ou 4, te rapporte quelque chose
+c145|2 à 4 mouches bleues sortent
+c147|Utilise-la pour tenir la pioche : elle casse les rochers, ouvre les salles secrètes et frappe les ennemis#Chaque coup use la charge, toute rendue à l'étage suivant
+c148|Quand tu es blessé, 2 à 6 mouches bleues sortent
+c149|Les larmes volent en cloche, explosent en tombant et empoisonnent#L'explosion te blesse aussi !
+c150|Un tir sur dix est une dent à 3.2 fois tes dégâts#Avec 9 de chance, tous
+c151|Une larme sur six qui touche fait sortir une mouche bleue
+c152|Ton œil droit émet un laser continu : 2 fois tes dégâts par seconde
+c153|Quatre larmes à chaque tir
+c154|Ton œil gauche frappe plus fort : [D+2]
+c155|Ton œil gauche frappe 1.35 fois plus fort#Un œil perdu flotte dans la salle : 17 de dégâts par seconde à ce qu'il touche
+c156|Chaque coup reçu ajoute une charge à ton objet actif
+c157|Chaque coup reçu augmente tes dégâts jusqu'à la fin de l'étage, jusqu'à 6 fois
+c158|Montre toute la carte sauf les salles super et ultra secrètes, et laisse un cœur d'âme, une carte ou une rune#En la portant : [pl+15], et bien plus si tu as sauté une salle au trésor
+c159|Les larmes traversent rochers et obstacles
+c160|5 rayons de lumière tombent près des ennemis#Chacun inflige 8 fois tes dégâts plus 160
+c161|Si tu meurs, tu continues en ???
+c162|Un coup reçu sur cinq te rend invincible un moment#Avec 27 de chance, tous
+c163|Un fantôme qui te suit et tire à travers les rochers (3.5 de dégâts)
+c164|Lance une flamme bleue qui brûle et arrête les tirs pendant 2 secondes
+c166|Change tout ce qui traîne dans la salle (pièces, cœurs, coffres...) en autre chose
+c167|Te suit, et ses larmes sortent par deux, en V (4 de dégâts chacune)
+c168|Au lieu de pleurer, tu vises une cible : une seconde et demie après, un missile tombe avec 20 fois tes dégâts#Ne reste pas dessous !
+c169|Une larme continue s'il lui reste des dégâts après avoir tué
+c170|Une jambe géante écrase un ennemi toutes les 4 secondes : 40 de dégâts par seconde
+c171|Ralentit tout le monde 4 secondes et inflige 10 de dégâts#Ceux qui en meurent laissent des araignées bleues
+c172|Une dague tourne autour de toi : elle arrête les tirs et inflige environ 112 de dégâts par seconde
+c173|Un cœur rouge sur trois sort en cœur d'âme
+c174|Te suit et tire des larmes de toutes sortes (3 à 5 de dégâts)
+c175|Ouvre toutes les portes de la salle : secrètes, de défi et même celle de Mega Satan
+c177|Joue une pièce pour voir si tu gagnes quelque chose
+c178|Vole là où tu tires et se brise sur l'ennemi (7 de dégâts)#Laisse une flaque qui pétrifie et brûle
+c180|Quand tu es blessé, tu lâches plusieurs pets qui empoisonnent et renvoient les tirs
+c181|Tant que tu l'as, ta vitesse est d'au moins 1.5#À l'usage, tu charges en laissant des rayons de lumière
+c182|Tes larmes cherchent seules les ennemis
+c185|Les larmes traversent rochers et obstacles
+c186|Inflige 40 de dégâts à tous, mais tu payes en sang#La première fois coûte un cœur et les autres un demi, les rouges d'abord
+c187|Une boule de poils qui se balance derrière toi#Elle grossit et frappe plus fort à chaque ennemi qu'elle tue
+c188|Bouge à l'opposé de toi et tire vers toi (3.5 de dégâts)
+c191|Tes larmes changent d'effet toutes les 2 ou 3 secondes
+c192|Dans cette salle, tes larmes poursuivent les ennemis : [R+3]
+c194|Laisse une carte
+c195|Laisse 4 pilules
+c196|Laisse 2 cœurs d'âme
+c198|Laisse un de chaque : pièce, bombe, clé, cœur, carte, pilule et babiole
+c199|Les coffres contiennent plus
+c200|Une larme sur dix charme : l'ennemi attaque les siens#Avec 27 de chance, toutes
+c201|Une larme sur dix étourdit#Avec 27 de chance, toutes
+c202|Ce que tu touches devient de l'or, et plus tu as de pièces, plus ça fait mal#Les ennemis dorés lâchent des pièces, et tes cacas sont souvent en or
+c203|Une fois sur deux, ce qui apparaît vient en double
+c204|La moitié des coups reçus font tomber quelque chose
+c205|Utilise ton objet actif sans charge : chaque charge manquante coûte un demi-cœur, les rouges d'abord
+c206|Ta tête tourne autour de ton corps, tire de là et ne subit rien : 56 par seconde à ce qu'elle touche
+c207|Une boule de bandages qui tourne autour de toi#Ramasses-en d'autres : la deuxième tire des larmes qui charment, la troisième est Bandage Girl et la quatrième, Super Bandage Girl
+c208|Plus d'ennemis champions (15 % de plus) ; les boss restent pareils
+c209|Tes explosions étourdissent et blessent toute la salle
+c210|Reste une seconde sans bouger ni tirer et rien ne peut te blesser
+c211|Quand tu es blessé, 3 à 5 araignées bleues sortent
+c212|Si tu meurs, une fois sur deux tu te relèves avec un demi-cœur
+c213|Tes larmes effacent les tirs ennemis
+c214|Quand tu es blessé, tu laisses une traînée de sang dans cette salle : 20 de dégâts par seconde
+c215|La salle du Diable ou de l'Ange s'ouvre toujours
+c217|Un tir sur vingt fait sortir une araignée bleue#Avec 10 de chance, tous
+c218|Chaque minute, tu peux récupérer un demi-cœur (une fois sur deux)
+c219|Un réceptacle de cœur, vide#Un coup reçu sur cinq fait tomber un cœur
+c220|En explosant, tes bombes lancent 10 larmes en cercle
+c221|Les larmes rebondissent sur les ennemis et les murs
+c222|Tant que tu tires, les larmes restent en l'air ; relâche et elles partent toutes
+c223|Ni le feu ni les explosions ne te blessent : elles te soignent un demi-cœur
+c224|Chaque larme se divise en 4 à l'impact, avec la moitié des dégâts
+c225|Un coup reçu peut laisser un cœur d'âme (8 %, plus avec de la chance)#Les ennemis lâchent parfois un demi-cœur rouge
+c227|Quand tu es blessé, 1 ou 2 pièces tombent
+c228|Une larme sur sept effraie#Cette hausse peut dépasser la limite habituelle des larmes
+c229|Charge et relâche une rafale de larmes, comme un fusil de chasse
+c230|Tes réceptacles de cœur deviennent des cœurs noirs#Une larme sur sept effraie
+c231|Une larme sur dix ralentit ; avec 18 de chance, toutes#Tu laisses une traînée collante
+c232|Les ennemis sont toujours 20 % plus lents
+c233|Les larmes tournent autour de toi et ne heurtent pas les rochers
+c234|Une araignée bleue sort de chaque ennemi tué
+c236|Qui te touche devient un caca
+c237|Des faux deux fois plus grandes qui traversent les ennemis
+c238|Une moitié de clé. Les deux ouvrent la porte de Mega Satan#Plus de salles de l'Ange (+25 %) et quelques cœurs éternels en plus
+c239|Une moitié de clé. Les deux ouvrent la porte de Mega Satan#Plus de salles de l'Ange (+25 %) et quelques cœurs éternels en plus
+c240|Une expérience : 4 statistiques au hasard montent et 2 baissent
+c241|Les récompenses des salles nettoyées sont doublées#Une fois sur trois, il n'y en a pas
+c242|La moitié des tirs ennemis rebondissent sur toi sans mal
+c243|Un bouclier arrête les tirs venant d'où tu vises
+c244|De temps en temps, un laser sort avec tes larmes
+c245|Deux larmes à chaque tir
+c246|Les salles secrètes apparaissent sur la carte
+c247|Tes compagnons infligent le double de dégâts
+c248|Tes mouches et araignées, bleues ou compagnes, infligent le double de dégâts
+c249|Après chaque boss, tu choisis entre deux objets
+c250|Toutes les bombes à ramasser viennent par deux
+c251|Laisse une carte, et tu peux en porter deux#Les pilules deviennent des cartes
+c252|Laisse une pilule, et tu peux en porter deux#Les cartes deviennent des pilules
+c254|Ton œil gauche tire mieux : [D+1 R+2.75]
+c256|Tes bombes brûlent au contact et laissent du feu en explosant#Le feu ne te blesse pas
+c257|Tes larmes enflamment les ennemis#Une sur dix explose ; avec 13 de chance, toutes#L'explosion te blesse aussi !
+c258|Tous tes objets et statistiques changent au hasard, maintenant et à chaque nouvel étage
+c259|Une larme sur trois effraie#Avec 20 de chance, toutes
+c260|Plus de malédictions
+c261|De près tu frappes trois fois plus fort, mais la larme s'éteint en 0,8 seconde
+c262|Si un coup te laisse à un cœur, toute la salle est blessée#Les cœurs noirs et effets semblables infligent le double de dégâts
+c263|Laisse une rune#À l'usage, fait ce que fait ta rune sans la dépenser
+c264|Une mouche tourne autour de toi et attaque quand tu es blessé (6.5 par seconde)
+c265|Quand un tir le touche, une fois sur quatre il blesse toute la salle#Il lui faut 2,5 secondes avant de recommencer
+c266|Laisse une traînée collante et, quand une salle est nettoyée, pond 1 ou 2 araignées amies
+c267|Va là où tu tires et lance des lasers (3.5 de dégâts)
+c268|Lâche des mouches bleues tant que tu tires
+c269|Laisse une traînée de sang : 6 de dégâts par seconde
+c270|Poursuit et mord (3.2 par seconde)#S'il tue quelqu'un, il te soigne un demi-cœur
+c271|T'apporte quelque chose au hasard toutes les 5 ou 6 salles
+c272|Une mouche amie qui explose au contact (100 de dégâts)#Éloigne-toi, elle te blesse aussi !
+c273|Fonce là où tu tires, explose (100 de dégâts) et empoisonne#L'explosion te blesse aussi !
+c274|Quand tu es blessé, une mouche blanche tourne autour de toi dans cette salle : 150 par seconde
+c275|Se charge tant que tu tires et lâche un rayon de sang (24 de dégâts)
+c276|Tu es invincible, mais ton cœur te suit hors de ton corps : s'il est touché, tu es blessé#Il se charge quand tu tires et, quand tu arrêtes, éclate en larmes
+c277|Poursuit les ennemis et les effraie (4 par seconde)
+c278|Mange les cœurs rouges#Pour un cœur et demi, il rapporte un cœur noir, une carte, une rune, une pilule ou une araignée
+c279|Une énorme mouche tourne autour de toi : 30 de dégâts par seconde
+c280|Dans les salles avec des ennemis, elle lâche des araignées bleues et charme qui elle touche
+c281|Les ennemis s'en prennent à lui plutôt qu'à toi
+c282|Saute par-dessus trous et rochers
+c283|Change tout : tes objets et statistiques, et les piédestaux, objets et rochers de la salle#Double aussi un objet à ramasser et relance la salle, avec des ennemis plus faibles
+c284|Change tous tes objets passifs
+c285|Change les ennemis de la salle en leur version plus faible
+c286|Fait ce que fait ta carte sans la dépenser
+c287|Signale les rochers marqués et ceux qui cachent un passage#Jusqu'à la fin de l'étage, l'un de ceux-ci : carte, boussole ou salles secrètes visibles
+c288|4 à 8 araignées bleues sortent
+c289|Lance une flamme rouge qui brûle et arrête les tirs#Dure 10 secondes ou 4 coups
+c290|En pleine santé, garde jusqu'à 4 cœurs rouges#Utilise-le pour les sortir
+c291|Les ennemis ordinaires deviennent des cacas, et ceux qui en étaient déjà meurent, boss compris#Éteint les feux et refroidit la lave
+c292|Utilise-la avant un boss et la récompense est un pacte avec le Diable, avec tout ce que ça implique#Ne fait rien dans le Néant
+c293|Des rayons de sang dans les quatre directions, 200 de dégâts chacun
+c294|Un pet qui repousse ennemis et tirs#Ceux qui heurtent quelque chose subissent 10 de dégâts
+c295|Pour une pièce, inflige à tous 2 fois tes dégâts plus 10
+c296|Échange un cœur d'âme ou noir contre un réceptacle rouge
+c297|Garde-la : ce qu'elle contient dépend de l'étage où tu l'ouvres#Plus bas, c'est souvent mieux : 20 pièces aux Profondeurs II, 2 objets de boss à l'Utérus I, la Bible à l'Utérus II#Dans ??? et le Néant, elle est vide
+c298|Pendant 6 secondes tu es invincible, mais sans tirer ni blesser : [S+0.28]
+c299|Avec des ennemis autour, tu vas de plus en plus vite#À 2 de vitesse, tu charges, invincible, et ça recommence
+c300|À bonne vitesse (plus de 0.85), tu renverses les ennemis : 25 de dégâts, et les heurter ne te blesse pas
+c301|Après le premier coup dans une salle, les autres n'enlèvent qu'un demi-cœur
+c302|Tu grandis et casses les rochers en marchant
+c303|Un coup reçu sur quatre te rend invincible un moment ; avec 10 de chance, tous#Les mauvaises pilules deviennent bonnes
+c304|Équilibre tes statistiques, et ce qui monte ou baisse ensuite se partage entre toutes
+c305|Tes larmes empoisonnent
+c306|Les larmes traversent les ennemis
+c308|Tu laisses une traînée d'eau avec les effets de tes larmes : 6.7 fois tes dégâts par seconde
+c309|Des larmes un peu plus grandes qui poussent plus fort
+c311|Si tu meurs, tu continues en Judas Sombre et frappes deux fois plus fort
+c312|Les cœurs rouges soignent le double
+c313|Le premier coup dans chaque salle ne te fait rien
+c314|Tu casses les rochers en marchant
+c315|Tes larmes sont des aimants : elles entraînent ennemis, objets et babioles, surtout là où elles tombent
+c316|Charge et relâche une vague de 5 larmes#Si tu es blessé en chargeant, tu finis dans une autre salle
+c317|Les larmes laissent des flaques vertes : 30 de dégâts par seconde
+c318|Un jumeau attaché à toi qui attaque de près (6 par seconde)
+c319|Un œil qui rebondit dans la salle et tire partout, avec tes effets et 75 % de tes dégâts
+c320|Une mouche que tu diriges en tirant : 15 de dégâts par seconde
+c321|Tu traînes un boulet qui casse les rochers et inflige environ 11 de dégâts par seconde
+c322|Copie tes autres bébés. Sans eux, il tire des larmes simples (3.5 de dégâts)
+c323|Huit larmes dans toutes les directions, comme les tiennes avec 5 de dégâts en plus#Se recharge en tirant
+c324|T'emmène à la salle au trésor, secrète, super secrète ou d'erreur
+c325|Dans cette salle, ta tête se détache : elle reste sur place et tire#Le corps te suit et crache du sang là où tu tires
+c326|Garde le bouton : quand la barre se vide, tu es invincible un instant#Pare un coup juste à temps : une croix de rayons et un court bouclier#Trop longtemps et tu te blesses !
+c327|Si tu es blessé avec un demi-cœur rouge ou moins, tu es invincible 5 secondes
+c328|Si tu es blessé avec un demi-cœur rouge ou moins, toute la salle souffre
+c329|Une seule larme géante que tu diriges avec les boutons de tir
+c330|Un flot de minuscules larmes qui poussent à peine
+c331|Des larmes à tête chercheuse, avec un halo qui inflige 60 de dégâts par seconde
+c332|Si tu meurs, tu reviens en Lazare Ressuscité
+c333|Tu sais ce qu'il y a dans tout l'étage
+c335|Une aura éloigne de toi ennemis et tirs
+c336|Des larmes plus grandes qui traversent ennemis et rochers
+c337|Une salle sur quatre est au ralenti#Quelques-unes (13 %) sont au contraire accélérées
+c338|Lance-le et il revient : il pétrifie et inflige 2 fois tes dégâts#Il rapporte aussi des choses
+c340|Tu rapetisses#Laisse une pilule
+c343|Laisse 2 clés
+c344|Laisse 3 bombes et la babiole Allumette
+c347|Double les objets et tout ce qui traîne dans la salle#Puis il disparaît
+c348|Fait ce que fait ta pilule sans la dépenser
+c349|Un peu plus d'une fois sur deux, elle te donne une pièce
+c350|Quand tu entres dans une salle, tout le monde est empoisonné#Ceux qui meurent laissent une flaque : 30 de dégâts par seconde
+c351|Pétrifie toute la salle, et empoisonne et inflige 5 de dégâts tout près#L'onde va dans ta direction : elle casse les rochers et ouvre les salles secrètes
+c352|Une énorme larme qui traverse tout : 10 fois tes dégâts plus 10#C'est du verre : si tu es blessé en le tenant, tu perds 2 cœurs de plus (jamais le dernier) et il reste cassé quelques salles#Cassé : [R+1.5] et tu laisses du sang derrière toi
+c353|Tes bombes explosent en croix, avec les trois quarts des dégâts
+c354|Laisse une babiole
+c356|Les objets actifs agissent deux fois
+c357|Dans cette salle, tu as deux fois plus de compagnons#Sans aucun, elle te prête un Bébé Démon
+c358|Deux larmes en diagonale qui traversent les rochers
+c359|Tes larmes poussent plus fort
+c360|Te suit et tire comme toi, avec 75 % de tes dégâts
+c361|Te suit et tire comme toi, avec tous tes dégâts mais deux fois moins souvent que les autres
+c362|Une salle sur trois, il te donne quelque chose
+c363|Un ange tourne autour de toi, attire les tirs et les arrête ; inflige 105 par seconde#Arrêtes-en 10 dans une salle et tu gagnes un cœur éternel
+c364|Une mouche tourne à mi-distance : 45 de dégâts par seconde
+c365|Une mouche court le long des murs (30 par seconde) et distrait les ennemis
+c366|Chaque bombe se sépare en 4 ou 5 petites
+c367|Tes bombes collent aux ennemis et laissent une toile#Ceux qu'elles tuent laissent des araignées bleues
+c368|Continue de tirer du même côté : jusqu'à deux fois plus vite, mais moins précis
+c369|Les larmes traversent les rochers et, en sortant d'un côté de l'écran, reviennent de l'autre
+c370|Laisse 3 cœurs au hasard
+c371|Quand tu es blessé, 6 bombes troll pleuvent, avec les effets de tes bombes
+c372|Un bébé électrique qui, toutes les 30 secondes avec des ennemis, peut laisser une pile, te donner une charge ou tous les pétrifier#Deux piles et deux charges par salle au plus
+c373|Touche plusieurs fois de suite et chaque larme frappe 25 % plus fort, jusqu'au double#Un tir raté peut te ramener au début
+c374|Une larme sur dix appelle un rayon de lumière : 3 fois tes dégâts#Avec 9 de chance, la moitié
+c375|Ni les explosions ni ce qui tombe ne te blessent#Un tir sur cinq rebondit sur toi
+c376|Ce que tu achètes en boutique est aussitôt remplacé, plus cher à chaque fois
+c377|Les araignées t'ignorent et ne te blessent pas au contact
+c378|Tire 2,35 secondes sans pause et une bombe allumée te sort du derrière
+c379|Des larmes deux fois plus grandes qui traversent les rochers
+c380|Portes, coffres et blocs s'ouvrent avec des pièces au lieu de clés
+c381|Ta prochaine partie commencera avec un objet gratuit
+c382|Lance-la pour attraper un ennemi ; réutilise-la et il se bat pour toi#Marche sur la balle après la capture et elle se recharge aussitôt
+c383|Chaque larme en l'air éclate en un cercle de 6
+c384|Se charge tant que tu tires et part rebondir dans la salle : 5 à 20 de dégâts par coup
+c385|Mange des pièces et grandit à 6, 12 et 24#D'abord il laisse parfois des récompenses, puis tire des larmes qui donnent des pièces, et enfin poursuit les ennemis et lâche des bombes
+c386|Change rochers et obstacles#Avec de la chance, tu obtiens un bouton, un passage ou une trappe
+c387|T'accompagne dans une grande lumière qui ralentit ennemis et tirs
+c388|Garde les clés qu'il trouve et te donne des coffres en échange
+c389|Te laisse une rune ou une pierre d'âme toutes les 7 ou 8 salles
+c390|Un ange qui tire des larmes de Sacré-Cœur : elles poursuivent et infligent 10 de dégâts
+c391|Les ennemis se blessent entre eux avec leurs tirs, et finissent par se battre
+c392|À chaque étage, le pouvoir d'un signe du zodiaque au hasard
+c393|Une larme sur sept empoisonne, et te toucher aussi#Qui meurt en te touchant peut laisser un cœur noir
+c394|Tu tires seul, sans arrêt, sur une cible rouge que tu déplaces avec les boutons de tir#Appuie sur lâcher pour arrêter et rappeler la cible
+c395|Charge et relâche un anneau laser : plus de charge, plus grand et plus fort
+c396|Ouvre un portail, puis un autre : passe de l'un à l'autre, même entre salles
+c397|Un rayon de lumière guide tes larmes : elles vont où tu regardes
+c398|Une larme sur dix rapetisse sa cible, et une fois petite tu l'écrases du pied
+c399|Tire 2,35 secondes et relâche : un anneau noir t'entoure 2 secondes et inflige 30 fois tes dégâts
+c400|Une lance devant toi : deux fois tes dégâts au contact, et elle peut effrayer
+c401|Une larme sur quatre colle, gonfle et explose : tes dégâts plus 60
+c402|N'importe quel objet peut apparaître n'importe où#Laisse 1 à 6 choses au hasard
+c403|Tu vois la vie des ennemis et les dégâts que tu infliges#Une araignée te suit, leur donne toutes sortes de maux et laisse parfois des piles ou des araignées bleues
+c404|Arrête les tirs. Parfois il répond par un pet qui charme, empoisonne ou repousse (5 ou 6 de dégâts)
+c405|Appuie deux fois sur un bouton de tir pour le lancer#Les ennemis et objets qu'il touche se changent en d'autres
+c406|Multiplie tes dégâts, larmes, portée et vitesse, chacun par un nombre de 0.5 à 2#Chaque usage relance
+c407|Une aura t'améliore selon sa couleur : rouge [D+4], bleue [T+2], jaune [S+0.5], orange [R+3]#Blessé, elle s'en va ; la salle suivante en apporte une autre
+c408|Un ennemi tué sur quatre laisse un anneau noir : 30 fois tes dégâts en 2 secondes#Plus souvent avec de la chance
+c409|Sans cœurs rouges, tu voles et, toutes les 40 secondes avec des ennemis, un bouclier te couvre pendant 10
+c410|Parfois tu lances un œil qui avance et tire comme toi (3 % ; avec 20 de chance, 10 %)
+c411|Chaque ennemi tué dans la salle t'enrage : [D+0.5], jusqu'à [D+5]
+c412|Tous les 15 coups reçus naît un compagnon démon ; dès le troisième, tous les 30#Quatre au plus
+c413|Tous les 15 cœurs ramassés naît un compagnon ange, avec un cœur d'âme#Cinq au plus
+c414|Dans les salles au trésor, tu choisis entre deux objets
+c415|Avec tous tes cœurs rouges pleins : [Dx2 V-0.3]#Un coup et tu le perds dans cette salle
+c416|Les salles sans récompense donnent 1 à 3 pièces#Tu peux en porter jusqu'à 999
+c417|Elle rebondit dans la salle avec une aura qui blesse : 7.5 à 10 par seconde#Dans l'aura : [Dx1.5]
+c418|Chaque larme porte un effet différent
+c419|T'emmène dans une salle non nettoyée, d'abord les ordinaires et en dernier les plus spéciales
+c420|Marche en cercle pour tracer un pentagramme : 130 de dégâts en 4 secondes
+c421|Un pet qui charme tout près
+c422|Tu reviens à la salle précédente comme si celle-ci n'avait pas existé : 3 fois par étage#Ensuite, il ne fait que ralentir les ennemis 8 secondes
+c423|Un grand halo t'entoure et inflige tes dégâts chaque seconde#Parfois il renvoie les tirs
+c424|Laisse un sac, et ce qui apparaît peut venir dans un autre
+c425|Une lumière devant toi ralentit ennemis et tirs#Lève la Malédiction des Ténèbres de cet étage
+c426|Une mouche répète tes pas un instant après : 30 de dégâts par seconde
+c427|Pose un baril de TNT que tu peux pousser#Réutilise-le pour le faire sauter de loin
+c429|Une larme sur vingt qui touche fait sortir une pièce
+c430|Une mouche répète tes pas et tire tout près avec tes dégâts
+c431|Un bébé répète tes pas#Les larmes qui le traversent ressortent doublées, plus rapides et plus loin
+c432|Tes bombes laissent souvent quelque chose en explosant (63 %, moins à chaque étage)#Certaines charment les ennemis
+c433|Les ennemis qui marchent sur ton ombre font sortir un chargeur noir ami (8.7 par coup)
+c434|Chaque ennemi tué met une mouche dans le bocal, jusqu'à 20#Utilise-le pour les lâcher
+c435|Tire en croix (3.5 de dégâts par larme)
+c436|Quand tu es blessé, tu tires plus vite dans cette salle
+c437|La salle recommence avec ses ennemis, et la nettoyer donne une autre récompense
+c438|Tu rapetisses
+c439|Laisse une babiole#Tant que tu l'as : [L+1], et les babioles font le double
+c440|Parfois tu cesses de tirer, tu forces et lâches une rafale de larmes et un caillou
+c441|Un rayon de sang gigantesque pendant 15 secondes, même en changeant de salle ou d'étage
+c442|Avec exactement un cœur rouge plein : [T+2 R+1.5 V+0.2]
+c443|Un tir sur quinze est une lame de rasoir à 4 fois tes dégâts#Avec 14 de chance, tous
+c444|Toutes les 15 larmes, une grappe entière sort
+c445|Un loup hurle si une salle secrète est à côté#Un chien aboie si un rocher cache un passage
+c446|Tant que tu tires, ton haleine verte empoisonne tout près
+c447|Tire 7,5 secondes sans pause et un nuage puant sort : 5 fois tes dégâts par seconde pendant 15#Pousse-le avec tes larmes
+c448|Un coup peut laisser un cœur rouge ou te faire saigner#En saignant, tu craches des larmes là où tu tires et perds un demi-cœur toutes les 20 secondes, sans jamais en mourir#Soigne un cœur rouge pour l'arrêter
+c449|Un tir ennemi sur quatre rebondit sur toi et les étourdit
+c450|Toutes les 20 larmes, tu lances une de tes pièces : 1.5 fois tes dégâts plus 10#Qui est touché devient de l'or et en lâche 1 à 3 en mourant
+c451|Laisse une carte, et les cartes de tarot font le double ou mieux
+c452|Quand tu es blessé, 10 larmes partent en cercle avec tes dégâts plus 25#Parfois tu laisses aussi une traînée de sang
+c453|Les larmes d'os se brisent en 1 à 3 morceaux à l'impact
+c454|Laisse une carte, rune ou pilule, et tu peux en porter deux
+c455|Laisse un sou porte-bonheur
+c457|Un coup reçu sur cinq ne te coûte rien
+c458|Laisse une babiole, et tu peux en porter deux
+c459|Un tir sur cinq est une crotte de nez qui colle 10 secondes et inflige tes dégâts chaque seconde
+c460|Une larme sur vingt étourdit#Ta vue s'assombrit un peu
+c461|Une larme sur sept est un sac d'œufs : il ralentit et lâche des araignées ou mouches bleues#Avec 5 de chance, la moitié
+c462|Les larmes traversent les ennemis et, après le premier, en poursuivent d'autres avec le double de dégâts
+c463|Une larme sur quatre casse les rochers et ouvre les portes secrètes
+c464|Les récompenses des salles et des champions sont ce dont tu as le plus besoin
+c465|Tu tires dans toutes les directions, pas seulement quatre
+c466|Le premier que tu tues dans chaque salle explose et empoisonne ses voisins, qui explosent à leur tour
+c467|Un doigt te suit et blesse sans arrêt qui il montre, avec un dixième de tes dégâts
+c468|Une ombre répète tes pas : 75 de dégâts par seconde#Après 666 infligés, elle s'unit à toi : ton contact fait plus mal et des chargeurs noirs amis apparaissent
+c469|Un nuage triste qui laisse une flaque (6 de dégâts par seconde)#Qui le touche peut être frappé par un rayon de lumière
+c470|Rebondit dans la salle (30 par seconde). Quand tu tires, il s'arrête et te protège des tirs
+c471|Un petit Monstro qui charge avec toi et crache une rafale (3.5 par larme)
+c472|Tes compagnons le suivent et visent seuls#Quand tu tires il reste sur place ; quand tu arrêtes il revient
+c473|Va très lentement là où tu tires, arrête les tirs et inflige environ 40 par seconde
+c474|Ton canon cassé. Utilise-le et il redevient le Canon de Verre
+c475|Tout meurt dans la salle#Trois secondes après, toi aussi
+c476|Double une des choses à ramasser de la salle, mais la copie peut varier
+c477|Avale les objets sur les piédestaux de la salle#Les actifs agiront tous avec lui ; chaque passif monte deux statistiques au hasard
+c478|Tout s'arrête jusqu'à ce que tu tires, ou 30 secondes#Attention : toucher un ennemi figé fait toujours mal
+c479|Tu avales tes babioles et leur effet reste pour de bon#Plus de babioles apparaissent
+c480|Change ce qui traîne dans la salle en mouches et araignées bleues, et double celles que tu as#Sans rien à changer, t'en donne une
+c481|Une statistique monte, une autre baisse et tes larmes changent dans cette salle#Images et musique se détraquent
+c482|Tu deviens un autre personnage au hasard#Tu perds le dernier objet ramassé
+c483|Une explosion dans tout l'étage : 200 de dégâts à chaque ennemi, et adieu tous les rochers#Ouvre les salles secrètes, et le Boss Rush et Hush même s'il est tard
+c484|Un pet qui repousse les ennemis et soulève des rochers autour de toi#Casse les rochers et ouvre les salles
+c485|Face : tout dans la salle est doublé, objets compris#Pile : tout disparaît et il te reste une pièce
+c486|Fait comme si tu étais blessé, sans rien coûter : tout ce qu'un coup déclenche se produit
+c487|Pèle un réceptacle de cœur contre un bout de viande et [D+0.2] pour de bon#Dans cette salle, aussi [R+1.5] et une traînée de sang
+c488|Dans cette salle, l'effet d'un objet au hasard
+c489|Choisis avec le bouton lâcher quel dé il doit être (sauf le Spindown)#Il met autant à se charger que le dernier utilisé
+c490|Laisse 2 objets, du type de la salle où tu es#Elle arrive sans charge
+c491|Te laisse une pilule toutes les 7 salles#Quand tu en prends une, toute la salle est empoisonnée
+c492|Une fée te signale salles secrètes, rochers marqués et passages
+c493|Plus tu as de réceptacles vides, plus tu frappes fort, chacun plus que le précédent
+c494|Les larmes font des étincelles : elles sautent sur 4 autres ennemis avec la moitié de tes dégâts
+c495|Parfois (8 %) tu craches une flamme bleue qui brûle et arrête les tirs 2 secondes#Avec 10 de chance, une fois sur deux
+c496|De loin en loin (3 %) une aiguille tue net et fait éclater l'ennemi en 10 larmes#Avec 13 de chance, une sur quatre ; les boss subissent 3 fois tes dégâts
+c497|Tu entres camouflé dans les salles : personne ne te voit avant que tu tires, et tu as [S+0.5]#En te montrant, tu blesses tout près et frappes mieux un instant
+c498|Si une salle du Diable ou de l'Ange s'ouvre, les deux s'ouvrent#Entre dans l'une et l'autre disparaît
+c499|Les salles du Diable deviennent des salles de l'Ange, et elles s'ouvrent toujours
+c500|Te laisse un sac toutes les 7 ou 8 salles
+c501|Ton argent est ta santé : 25 pièces font un réceptacle de cœur
+c502|Parfois sort une larme de pus : double dégâts, et elle ralentit#Aussi quand tu es blessé
+c503|Une larme sur vingt appelle la main de Big Horn : mort immédiate, ou 36 de dégâts à un boss#Avec 15 de chance, une sur cinq. Toucher les ennemis les blesse (7 par seconde)
+c504|Laisse une mouche qui reste sur place et tire (3.5 de dégâts)
+c505|Dans une salle avec ennemis sur cinq, il y en a un de ton côté
+c506|Par derrière tu frappes deux fois plus fort, et l'ennemi saigne en bougeant
+c507|Boit un peu de chacun : tes dégâts plus un dixième de leur vie#Parfois un demi-cœur sort
+c508|Un rasoir tourne autour de toi : 1.5 fois tes dégâts par seconde, et qui il touche saigne en bougeant
+c509|Un œil tourne autour de toi et tire tout près (3.5 de dégâts), 3 fois par seconde#Au contact : 20 par seconde
+c510|Dans cette salle, un boss de Delirium se bat avec toi
+c511|Une mouche tourne autour d'un ennemi jusqu'à sa mort, et blesse les autres (30 par seconde)
+c512|Lance un trou noir qui aspire tout pendant 6 secondes : 6 de dégâts par seconde, rochers compris
+c513|Charme ou effraie parfois les ennemis#Un coup peut faire sortir un caca arc-en-ciel
+c514|Le jeu rame : ennemis et tirs se figent parfois, et ces tirs disparaissent#Une récompense sur quatre est doublée
+c515|Un objet surprise, du type de la salle où tu l'ouvres#Ou un bout de charbon, ou un caca
+c516|Pose un arroseur qui baigne la salle avec tes propres larmes
+c517|Pose des bombes aussi vite que tu appuies, sans qu'elles se poussent
+c518|Un bébé différent à chaque étage, avec d'autres larmes
+c519|Un compagnon qui change toutes les 10 secondes
+c520|15 ennemis tués ajoutent une charge à ton objet actif
+c521|Utilise-le et une chose de la boutique, ou de la salle du Diable, ne te coûte rien#Tant que tu l'as, il y a toujours une promotion en boutique
+c522|Pendant 3 secondes tu retiens les tirs en l'air, puis les renvoies#Il repousse aussi les ennemis
+c523|Emballe jusqu'à 10 choses de la salle, objets compris, et déballe-les où tu veux
+c524|Un arc électrique relie tes larmes : 4.5 fois tes dégâts par seconde
+c525|Quand tu es blessé, un morceau de toi tombe, tourne autour de toi et arrête les tirs (30 par seconde)#Trois au plus, et ils se cassent
+c526|Un petit cavalier qui lâche des sauterelles ; il change toutes les 10 secondes
+c527|Montre quelque chose et un fantôme s'en charge : ouvre portes et coffres, rapporte un objet, attaque, fait sauter des rochers ou appuie sur le bouton#En boutique ou chez le Diable, il peut voler (une fois sur deux)
+c528|Un prisme tourne autour de toi : les larmes qui le traversent se divisent en 4
+c529|Tes larmes sont des billes qui se cognent et durent jusqu'à l'arrêt
+c530|Tue les ennemis dans l'ordre que marque le crâne et tu gagnes une récompense ou une amélioration
+c531|Les larmes volent en cloche et éclatent en petites là où elles tombent
+c532|Les larmes ralentissent jusqu'à l'arrêt et éclatent en 5 à 8 petites#Si elles se rencontrent, elles gonflent
+c533|Tu tires des traits de lumière qui traversent tout : un tiers de tes dégâts, mais ils frappent souvent
+c534|Porte deux objets actifs et change avec le bouton lâcher
+c535|Dans les salles de boss, un bouclier prend le premier coup
+c536|Offre jusqu'à 2 compagnons : pour chacun, un objet du Diable#Mouches et araignées bleues deviennent des pièces
+c537|Laisse une pilule#Un bébé qui crache une flaque ; chaque pilule prise en change le type
+c538|Laisse 3 babioles#Un coup reçu sur dix te fait avaler la tienne, et son effet reste pour de bon
+c539|Quand tu es blessé, l'œuf éclot en un ennemi ami#Plus tu passes de salles sans coup, plus il est fort
+c540|Les larmes rebondissent au sol et éclaboussent à chaque bond
+c541|Un cœur en os, et laisse 3 cœurs rouges
+c542|Une côte tourne autour de toi et renvoie les tirs
+c543|Quand tu es blessé, un caca blanc pousse#À côté : [Tx2.5 Dx1.2], des larmes à tête chercheuse et la moitié des coups bloqués
+c544|Une côte tranchante flotte devant toi : 6 fois tes dégâts par seconde
+c545|Les morts de cette salle reviennent t'aider, 8 au plus : certains en os qui tournent autour de toi, d'autres en squelettes
+c546|Un anneau de lumière t'entoure et pétrifie qui il touche
+c547|Un cœur en os, et laisse la babiole Papier Mystérieux
+c548|Une mâchoire que tu lances en tirant : elle va et revient (7 de dégâts) et ramasse des choses
+c549|Échange tes réceptacles rouges contre 6 cœurs en os vides#Chacun qui casse lance 10 os et te donne [T+0.4]
+c550|Le pied de Maman cherche sans cesse à t'écraser ; utilise-la pour l'arrêter dans cette salle#Bats le Boss Rush avec elle pour avoir l'autre moitié de la pelle
+c551|L'autre moitié de la pelle de Maman#Avec la pelle entière, va creuser dans la Chambre Noire : un tas de terre t'y attend
+c552|Creuse un trou vers l'étage suivant, ou vers un passage sur un décor du sol#Dans la Chambre Noire, un tas de terre mérite d'être creusé
+c553|Une larme sur quatre colle une spore qui éclate après 2,5 secondes, empoisonne et en lâche d'autres
+c554|Tu effraies les ennemis qui t'approchent
+c555|Paye 5 pièces pour [D+1.2] dans cette salle
+c556|Dans cette salle, tu as Brimstone#Réutilise-le et le rayon grossit
+c557|L'un de ceux-ci : un message, un cœur d'âme, une carte, une rune ou une babiole
+c558|Parfois 1 à 3 larmes de plus partent n'importe où
+c559|Tu électrocutes tout près, et ça saute sur 4 autres : jusqu'à 3.75 fois tes dégâts par seconde
+c560|Chaque coup reçu dans la salle t'accélère : [T+1.2] le premier et [T+0.4] les autres#Et 10 larmes partent en cercle
+c561|Un flot de minuscules larmes qui changent sans cesse d'effet et de mouvement
+c562|Désormais tes statistiques ne peuvent plus baisser
+c563|Chaque bombe explose avec un effet différent
+c565|Un chiot qui mord. À 15 victimes il devient dangereux, pour toi aussi, et lâche parfois un demi-cœur#À 40, c'est une bête qui casse les rochers. Blesse-le assez et il redevient petit
+c566|Un demi-cœur d'âme à chaque nouvel étage#Dans le rêve entre les étages, tu vois le prochain boss et l'objet de la salle au trésor
+c567|Chaque salle nettoyée sans une égratignure te donne [T+0.4], jusqu'à [T+2]#Un coup et elle s'éteint
+c568|Appuie deux fois sur un bouton de tir : un bouclier d'une seconde renvoie tirs et lasers
+c569|À chaque nouvel étage, elle vide tes cœurs rouges et te donne vitesse et dégâts pour chacun
+c570|Chaque larme a sa couleur et son effet
+c571|Les flaques et les pointes du sol ne te blessent pas
+c572|Tu diriges tes larmes une fois en l'air
+c573|Un tir sur cinq ajoute une larme qui tourne autour de toi
+c574|Un nuage d'encens t'entoure et blesse : plus on est près, pire c'est
+c575|Une araignée vit dans ta tête et ajoute 4 larmes qui ralentissent (1.5 de dégâts)#Un coup peut l'envoyer chasser
+c576|Les cacas vivants sont avec toi, et casser un caca en fait sortir 1 à 4#Plus de cacas à la place des rochers
+c577|Tous les objets de piédestal viennent par deux (sauf ceux qui ont un prix)#Après le premier coup reçu, l'épée peut tomber et te tuer à tout moment
+c578|Une grande flaque jaune : 24 de dégâts par seconde
+c579|Une épée au lieu de larmes : 3 fois tes dégâts plus 3.5, aussi vite que tu appuies#Charge-la pour tournoyer. En pleine santé, chaque coup lance un tir
+c580|Ouvre une nouvelle salle rouge là où un cadre de porte est dessiné ; elle peut être spéciale#Sors de la carte et tu finis dans la salle d'erreur
+c581|Une mouche qui chasse les tirs ennemis (15 de dégâts par seconde au contact)
+c582|Chaque bouchée trouble plus l'écran et met plus longtemps à se recharger#Ça passe en changeant de salle ou en les nettoyant
+c583|Pose une bombe en tirant et elle part de ce côté
+c584|Un feu follet tourne autour de toi et tire à travers les rochers, mais on peut le détruire#Avec un second objet actif, des feux follets spéciaux apparaissent#La première salle du Diable sera de l'Ange, et faire des pactes ne ferme pas les autres
+c585|Se charge avec des cœurs d'âme#Plein, il donne 3 cœurs d'âme et 2 objets d'ange ; si tu as fait un pacte avec le Diable, 2 et 1
+c586|Dans la première salle de chaque étage, une échelle monte à une boutique d'anges
+c588|Tu vois où est le boss#Une fois battu, le reste de l'étage avec [D+3 L+1], la carte du Soleil, l'objet actif chargé et sans malédictions
+c589|Une salle secrète et une super secrète de plus par étage, l'une d'elles marquée#Dedans, un rayon de lune donne un demi-cœur d'âme et [T+0.5] pour l'étage ; le premier, le double
+c590|Presque toutes les portes restent ouvertes
+c591|Tu charmes les ennemis qui t'approchent
+c592|Tu lances des pierres : leurs dégâts varient, elles poussent plus fort et cassent les rochers
+c593|Appuie deux fois sur une direction pour charger, invincible : 4 fois tes dégâts plus 8#Toutes les 3 secondes
+c594|Deux réceptacles de cœur vides, et un demi-cœur de soin#Rester immobile accumule de la vitesse (jusqu'à [S+0.5]) ; marcher la libère en nuages de poison, qui ne te font rien
+c595|Dans chaque salle, 7 larmes tournent autour de toi 13 secondes : 1.5 fois tes dégâts plus 5#Les tirs ennemis s'y joignent parfois
+c596|Tes larmes gèlent qui elles tuent#Pousse la statue de glace et elle éclate en 10 éclats
+c597|Retiens-toi 3 secondes et un torrent sort, qui faiblit à mesure que tu tires
+c598|Tu es minuscule : tu passes entre les rochers et beaucoup de tirs te passent au-dessus
+c599|Une salle maudite de plus par étage, toutes meilleures et avec une pièce
+c600|Ton œil gauche tire 1.4 fois plus vite
+c601|Pactiser avec le Diable ne te ferme pas les salles de l'Ange#Un coup à tes cœurs rouges réduit moins leurs chances de s'ouvrir
+c602|Chaque boutique a une trappe vers une autre, souterraine, avec babioles, cartes, runes, cœurs rares et objets de tout genre
+c603|Recharge ton objet actif et laisse 2 à 4 piles
+c604|Soulève rochers, cacas, barils et même quelques ennemis, et lance-les#Tu peux les porter dans une autre salle
+c605|Un de tes yeux sort dans cette salle : 36 de dégâts par seconde et une traînée de sang#Pendant ce temps, ton œil droit frappe 1.35 fois plus fort
+c606|Une larme sur vingt ouvre une faille qui aspire ce qui est près : 3 fois tes dégâts par seconde#Avec 15 de chance, une sur cinq
+c607|Un bébé qui pleure n'importe comment dans tous les sens (3.5 à 5.25 de dégâts)
+c608|Tire des larmes glacées (3.5 de dégâts) : elles pétrifient, et gèlent qui elles tuent
+c609|Change les objets des piédestaux, mais un sur quatre disparaît
+c610|Un oiseau qui bondit sur le premier qui te blesse dans chaque salle : 45 de dégâts et une vague de rochers#Puis il continue d'attaquer (6.5 par seconde)
+c611|Un cri qui blesse et repousse : plus de charges, plus il est fort
+c612|Une âme qui meurt d'un seul coup et revient à l'étage suivant#Amène-la vivante et elle te donne cœurs d'âme, cœurs éternels ou un objet
+c614|Sans bombes, tu peux en payer une d'un demi-cœur#Elles laissent des flaques de sang
+c615|Il chasse d'un pet ce qui allait te blesser et s'envole#Touche-le pour le préparer à nouveau
+c616|Parfois (8 %) tu craches une flamme rouge qui brûle et arrête les tirs#Avec 10 de chance, une fois sur deux
+c617|Une larme sur six aimante : l'ennemi attire objets, tirs et autres ennemis#Avec 5 de chance, toutes
+c618|Une larme sur six marque sa cible, et les autres la visent#Avec 5 de chance, toutes
+c619|Une amélioration propre à ton personnage
+c621|Un énorme bonus, [D+21.6], qui s'éteint en 3 minutes#Tuer le fait durer
+c622|Tu laisses tout derrière toi et vas dans une chambre avec des cadeaux#Pour chaque objet que tu avais, choisis-en un parmi 3 du même type ; la sortie mène à l'étage suivant
+c623|Lance une de tes clés : elle blesse, casse les rochers et ouvre les portes#Qui en meurt peut lâcher ce que contiendrait un coffre
+c624|Laisse 5 cartes
+c625|Géant et invincible 30 secondes, tu écrases tout, même d'une salle à l'autre : [Dx4 R+2 T-1.9]
+c626|Une moitié de couteau. Avec l'autre, tu peux le lancer (25 de dégâts) et il ouvre la porte de chair
+c627|Une moitié de couteau. Avec l'autre, tu peux le lancer (25 de dégâts) et il ouvre la porte de chair
+c628|T'emmène dans un lieu où sont tous les objets du jeu#Choisis-en un et tu reviens avec
+c629|Un robot qui abat les tirs ennemis en vol (3 par seconde au contact)
+c631|Coupe chaque ennemi en deux, chaque moitié avec 40 % de sa vie#Ceux qu'on ne peut couper subissent 25 de dégâts
+c632|Feu, poison, peur et confusion ne te font rien
+c633|Un bouclier qui arrête un coup, une seule fois#Si tu arrives affaibli, il te remonte à 6 cœurs
+c634|Des fissures rouges s'ouvrent dans les salles avec ennemis#Marche dessus et des fantômes en sortent, poursuivent et explosent
+c635|Une poupée va là où tu tires#Utilise-la pour échanger vos places, invincible un instant ; tomber sur quelque chose le casse
+c636|Retour au début de la partie avec tout ce que tu as#Le temps continue
+c637|Une fois sur dix tu lances un poing qui étourdit et fait voler#Avec 9 de chance, toujours. Heurter quelque chose blesse
+c638|Lance la gomme et efface un ennemi : il ne reviendra pas de toute la partie#Les boss subissent 15 de dégâts. Un usage par étage
+c639|Un cœur pourri de plus
+c640|Ouvre-la et elle crache des flammes tant qu'elle a de la charge#Chaque ennemi tué la remplit un peu
+c641|Dans les salles avec ennemis, une chaîne de larmes te suit (3.5 de dégâts)
+c642|Un objet du type de la salle contre un cœur brisé, qui ne se remplit plus#Chaque usage rend plus probable que les prochains objets soient encore celui-ci, si tu ne l'as plus
+c643|En plus de tes larmes, charge et relâche un grand rayon sacré
+c644|Monte ta pire statistique#Et te donne 3 pièces, une bombe ou une clé : ce dont tu manques le plus
+c645|Une tumeur tourne autour de toi et arrête les tirs (3.5 par seconde)#Elle se divise en plus petites, puis en araignées bleues, et revient en 5 secondes
+c646|Tes bombes lâchent une croix de rayons de sang, qui ne te blessent pas
+c647|Ton objet actif ne se charge plus en nettoyant les salles, mais en blessant les ennemis#Chaque étage demande plus de dégâts
+c649|Elle rebondit en diagonale en tirant (3 de dégâts ; 6 par seconde au contact)
+c650|Baby Plum se bat à tes côtés pendant 10 secondes
+c651|Une étoile va lentement du début de l'étage au boss#Dans sa lumière : [Tx2.5 Dx1.8], larmes à tête chercheuse et la moitié des coups bloqués
+c652|Pousse-le comme un glaçon : il ralentit, inflige jusqu'à 17.5 de dégâts et gèle qui il tue
+c653|Tant que tu l'as, des fantômes rouges sortent des morts ; utilise-le pour les faire exploser#Tue aussi les ennemis fantômes, boss compris, sous la moitié de leur vie
+c654|Tu connais toutes les pilules, et toutes sont mauvaises#Mais elles te vont bien : celles qui baissent une statistique donnent [D+0.6], et les autres un cœur noir
+c655|Une toupie tourne autour de toi et arrête les tirs (10.5 par seconde)#Utilise-la : [S+0.5], et tout ce qui tourne autour de toi va plus vite et frappe plus fort
+c656|Tous les objets de piédestal viennent par deux (sauf ceux qui ont un prix)#Après le premier coup reçu, l'épée peut tomber et te tuer à tout moment
+c657|Les ennemis morts éclatent en larmes avec tes effets
+c658|Quand tu es blessé, un petit Isaac sort, poursuit et tire
+c659|Des larmes plus grandes
+c660|Dans la première salle de chaque étage, deux portails : rouge vers le boss, jaune vers le trésor, bleu vers la salle secrète#Quitte la salle et ils disparaissent
+c661|Là où tu tues quelqu'un, un bébé pousse et reste à tirer. Cinq au plus
+c663|Toutes les 6 secondes, tu es invincible pendant une#Tu clignotes juste avant
+c664|Chaque piédestal alterne entre son objet et de la nourriture#La nourriture soigne 2 cœurs, monte deux statistiques et donne un [D+3.6] qui s'éteint, au prix de [S-0.03]
+c665|Tu vois ce qu'il y a dans les coffres, sacs, feux et marchands avant d'y toucher
+c667|Keeper joue avec toi en second personnage, et le Diable fait payer en pièces#S'il meurt, c'est fini : il laisse des araignées bleues et emporte ce qu'il avait pris
+c668|La remontée vers la maison commence#Les babioles laissées dans les salles au trésor et de boss sont maintenant des clés fendues
+c670|En nettoyant une salle, tu choisis entre deux récompenses
+c671|Laisse un cœur rouge#Désormais, te soigner avec des cœurs rouges monte peu à peu tes statistiques
+c672|Le Diable fait payer en pièces, et la boutique en cœurs#Le reste de la boutique est entouré de pointes
+c673|Entre dans une salle du Diable sans rien prendre et, à l'étage suivant : un cœur d'âme et [D+1]
+c674|Un coup mortel ne te tue pas : tu continues en fantôme enchaîné à ton corps, avec un demi-cœur#Tiens 10 secondes et tu revis. Se recharge avec un cœur d'âme
+c675|Quand tu es blessé, les portes fermées s'ouvrent, les rochers marqués cassent et une salle apparaît sur la carte
+c676|Commence un étage avec un cœur rouge ou moins et tu gagnes un réceptacle vide
+c677|Le premier coup d'un combat te jette hors de ton corps : le temps s'arrête 2 secondes et tu files comme l'éclair#Jusque-là tu voles, tires à travers les rochers et le prochain coup ne fait rien
+c678|Charge et relâche des fœtus qui poursuivent les ennemis : environ 2.8 fois tes dégâts par seconde
+c679|Se charge tant que tu tires et s'entoure d'un anneau noir : 52.5 de dégâts en une seconde
+c680|En tirant, ton ventre gargouille : relâche et un jet court et brutal te sort dans le dos
+c681|Fonce là où tu tires et avale ce qui traîne : il grandit, frappe plus fort et te donne une mouche bleue à chaque fois#Après quatre, il ouvre un portail vers une salle inexplorée
+c682|Parfois il sort du sol et attrape un ennemi : 8 de dégâts par seconde, et il ne peut plus bouger
+c683|Les ennemis morts laissent des éclats d'os qui blessent et arrêtent les tirs
+c684|D'un mort sur trois sort un fantôme qui poursuit les ennemis et explose après 5 secondes, sans te blesser
+c685|Un feu follet au hasard qui tourne autour de toi#Chaque usage en donne un de plus, jusqu'à 12
+c686|Laisse un cœur d'âme#Désormais, ramasser des cœurs d'âme monte peu à peu tes statistiques
+c687|Un monstre ami au hasard qui bouge et attaque avec toi
+c688|Une vie de plus : tu reviens dans la même salle, minuscule, avec un demi-cœur et [S+0.2]
+c689|Les piédestaux passent très vite entre 5 objets : attrape-le au bon moment
+c690|Tu rebondis : la moitié des chocs ne te blessent pas et la moitié des tirs sont renvoyés
+c691|Les objets de qualité 0 ou 1 n'apparaissent plus#Ceux de qualité 2 sont parfois remplacés (un sur trois)
+c692|Des pointes dans la salle du Diable : chaque piqûre est un pari#Tu peux gagner [D+0.5], 6 pièces, des cœurs noirs, un objet ou devenir Léviathan. Ou rien (35 %)
+c693|Huit mouches tournent autour de toi. Quand l'une arrête un tir, elle part en mouche bleue#Chaque salle nettoyée en apporte une autre
+c694|Trois cœurs brisés, qui ne se remplissent plus : chacun donne [D+0.25]#Un coup mortel en brise 2 de plus au lieu de te tuer ; à 12, c'est fini
+c695|Chaque coup reçu t'accélère jusqu'à la fin de l'étage : jusqu'à [S+1.02 T+3]
+c696|Un halo t'entoure : qui s'y attarde reçoit une croix de lumière#Chaque coup reçu l'agrandit à cet étage
+c697|Les boss ont un double, plus lent et avec les trois quarts de la vie#Bats-le pour un objet de plus
+c698|Des jumeaux qui tirent comme toi, chacun avec 37.5 % de tes dégâts
+c699|Après 4 salles nettoyées, tu entres dans la suivante avec un énorme rayon de sang
+c700|Chaque carte, rune ou pilule utilisée répète aussi les 3 précédentes
+c701|Chaque étage commence avec un vieux coffre fermé à clé#Il contient cœurs d'âme, babioles ou objets de Maman, de Papa ou des anges
+c702|Chaque coup reçu fait sortir un feu follet qui tourne autour de toi et tire jusqu'à la fin de l'étage. Six au plus
+c703|Tu échanges ta place avec un Esaü qui a sa santé et ses objets, autant que toi la première fois#Il vole, avec 3 cœurs noirs et [D+2]. Si l'un des deux meurt, c'est fini
+c704|Cinq secondes de fureur à mains nues : [D+3 T+2 S+0.4]#Tes coups renvoient les tirs, et chaque mort ajoute une seconde. Se charge en infligeant des dégâts
+c705|Une seconde en ombre : tu traverses ennemis et tirs, et les cloues sur place#À la fin, tous encaissent d'un coup, plus fort plus tu en as touché
+c706|Avale les objets des piédestaux de la salle et de chacun sort une sauterelle qui attaque avec toi#Certains objets en donnent des spéciales
+c708|Tu ne tires que de l'œil droit
+c709|Tu charges, attrapes un ennemi, boss compris, et l'écrases au sol#Invincible tout du long
+c710|Mets 8 choses dans le sac et utilise-le pour fabriquer un objet#Meilleur est ce qui entre, meilleur est ce qui sort
+c711|Chaque piédestal a un second objet, fantôme ; utilise ceci pour les retourner#Prends-en un, retourne et prends l'autre. Les fantômes seuls disparaissent quand tu sors
+c712|Un feu follet qui tourne autour de toi et te donne l'effet d'un objet au hasard tant qu'il vit
+c713|Un demi-cœur devient un caillot qui tire avec toi#Chaque sorte de cœur en donne un différent
+c714|Rappelle ton corps de n'importe où#Pendant son retour, l'âme est invincible
+c715|Garde ton prochain caca pour plus tard ; réutilise-le pour le sortir
+c716|Toutes les 3 pièces dépensées, tu t'améliores : [S+0.03], [D+0.5] ou [R+0.25]
+c717|De chaque rocher cassé sortent 2 araignées bleues#Elles sortent parfois seules dans les salles avec ennemis
+c719|Laisse une chose de la boutique, avec son prix
+c720|Un bocal qui donne selon sa charge : un peu pour un peu#À 12, un énorme effet au hasard
+c721|Désormais tous les objets sortent corrompus, avec des effets inventés au hasard
+c722|Enchaîne l'ennemi le plus proche 5 secondes : il ne bouge ni n'attaque
+c723|Change chaque objet de la salle par celui qui le précède dans la liste du jeu
+c724|Quand tu es blessé, ce que tu perds s'échappe en cœurs rouges#Ramasse-les en moins d'une seconde et demie
+c725|Inflige assez de dégâts et tu rougis. Cesse alors de tirer et quelque chose sort : un caca, une flaque utile, un pet de poison ou 5 bombes allumées
+c726|Appuie deux fois sur un bouton de tir pour éternuer du sang : 1.5 fois tes dégâts#Qui est éclaboussé souffre plus des rayons de sang
+c727|De tes bombes sort un fantôme qui poursuit les ennemis (2 fois tes dégâts par seconde) et explose après 10 secondes
+c728|Dans cette salle, un démon attaché à toi vise l'ennemi le plus proche et tire comme toi, avec 75 % de tes dégâts
+c729|Lance ta tête : elle blesse où elle tombe et tire de là#Marche dessus ou réutilise ceci pour la reprendre
+c731|Ton œil droit frappe 1.28 fois plus fort : [R+6.5 V-0.3]
+c732|Laisse une rune ou une pierre d'âme
+t1|Quand tu es blessé, une pièce tombe
+t2|La moitié des cacas cachent quelque chose
+t3|Ton objet actif demande une charge de moins
+t4|Chaque fois que tu utilises ton objet actif, tu finis dans une autre salle
+t5|Deux fois plus d'ennemis champions
+t6|Les pièces viennent à toi
+t7|Plus de salles de l'Ange (moitié plus), et la Bible sort plus en boutique et en bibliothèque
+t8|Un coup reçu sur vingt te change en glouton 6,5 secondes : invincible, tu mords à 40 par seconde
+t9|Tes larmes gonflent et rapetissent en vol
+t10|Les larmes ondulent et traversent les rochers
+t11|Les larmes vont en spirale et traversent les rochers
+t12|Des larmes 50 % plus larges, qui poussent plus fort
+t13|Prends une chose de la boutique gratuitement
+t14|Les flaques et les pointes du sol ne te blessent pas
+t15|Un rocher cassé sur trois donne une pièce
+t16|Toutes les 20 secondes, le pied de Maman écrase un coin de la salle
+t17|Quelques cœurs d'âme sortent noirs (10 % de plus)
+t18|Les cœurs éternels sont un peu plus faciles à trouver (+3 %)
+t19|Les coffres dorés s'ouvrent sans clé
+t20|Réduit à un demi-cœur, elle t'en donne un noir#S'épuise après trois fois
+t21|Change sans cesse entre quatre papiers : le Polaroid, le Négatif, une page perdue et l'avis de recherche
+t22|Très peu de cœurs, mais tous noirs#En échange, plus de clés
+t23|Si tu meurs, tu reviens en The Lost
+t24|Plus de pièces dans les cacas (+20 %)#En ramasser une te fait péter, ce qui empoisonne et repousse
+t25|Toutes les 30 secondes, tu pètes ou fais caca
+t26|Les larmes zigzaguent et traversent les rochers
+t28|Si tu meurs, une fois sur cinq tu reviens en ???
+t29|Quand tu es blessé, 1 ou 2 mouches bleues sortent
+t30|Une larme sur dix empoisonne#Avec 18 de chance, toutes
+t31|Une larme sur dix traverse tout, rochers compris#Avec 18 de chance, toutes
+t32|Dans une salle sur quatre, l'effet d'un champignon au hasard
+t33|Avec un demi-cœur rouge ou moins, le petit Steven te rejoint#Si tu es blessé, un jumeau peut sortir se battre dans cette salle
+t34|Plus de cœurs : parfois en récompense de salle (10 %) ou en bonus dans coffres, rochers marqués et machines (33 %)
+t36|Plus de clés : parfois en récompense de salle (10 %) ou en bonus dans coffres, rochers marqués et machines (33 %)
+t38|Un cœur sur dix est d'âme, noir ou en os
+t40|Un coup reçu sur cinq te met en colère : [D+1.8] dans cette salle#Avec 8 de chance, tous
+t41|Plus de bombes : parfois en récompense de salle (10 %) ou en bonus dans coffres, rochers marqués et machines (33 %)#Te débarrasse de la Tique
+t42|Plus de récompenses en nettoyant les salles (+8 %) et de bonus dans coffres, rochers marqués et machines (33 %)
+t43|Réduit à un demi-cœur ou moins, tu t'échappes vers une autre salle
+t44|Plus de pilules : parfois en récompense de salle (10 %) ou en bonus dans coffres, rochers marqués et machines (33 %)
+t45|Plus de cartes : parfois en récompense de salle (10 %) ou en bonus dans coffres, rochers marqués et machines (33 %)
+t46|Une salle nettoyée sur dix te soigne un demi-cœur#Avec 18 de chance, toutes
+t48|Un coup reçu sur vingt inflige 80 de dégâts à toute la salle#Les cœurs noirs et effets semblables font le double
+t49|Une pièce ramassée sur quatre donne aussi un demi-cœur rouge#Plus probable avec celles de 5 et de 10
+t50|Une pièce ramassée sur quatre donne aussi une bombe#Plus probable avec celles de 5 et de 10
+t51|Une pièce ramassée sur quatre donne aussi une clé#Plus probable avec celles de 5 et de 10
+t52|La moitié des pièces ramassées comptent pour une de plus
+t53|Te soigne un cœur en entrant chez un boss, et les boss ont 15 % de vie en moins#Elle ne te lâche pas : seules l'Allumette ou l'avaler l'enlèvent
+t54|Une tête qui te suit et tire des larmes perçantes (3.5 de dégâts)
+t55|Un cœur éternel à chaque nouvel étage
+t56|Les pactes avec le Diable coûtent un seul réceptacle#Ceux à 3 cœurs d'âme restent pareils
+t57|Une âme qui flotte dans la salle et tire comme toi (3.5 de dégâts)
+t58|Tuer peut te donner [D+0.5] dans cette salle (une fois sur 15)#Avec 10 de chance, toujours
+t59|Un étage sur quatre commence avec les salles spéciales sur la carte#Avec 3 de chance, tous
+t60|Un ennemi tué sur vingt appelle un oiseau qui attaque pour toi#Avec 8 de chance, tous
+t61|Tous les coffres sont rouges
+t62|Les rochers marqués et ceux qui cachent un passage brillent toutes les 10 secondes
+t63|Les bombes troll deviennent des bombes ordinaires à ramasser
+t64|Toutes les 3 secondes, l'effet d'un autre ver
+t67|La moitié des coups reçus lancent un dé : D6, D8, D10, D12 ou D20
+t68|Tu es un aimant : tu attires objets et ennemis
+t69|Parfois tu te fonds dans le décor et troubles les ennemis#Ouvre l'étrange porte des Profondeurs II
+t70|Dans les salles avec ennemis, une araignée bleue sort parfois de toi
+t71|Tes bombes laissent une flaque qui blesse
+t72|Plus de piles, et quelques salles nettoyées (5 %) donnent une charge de plus
+t73|Une bombe sur dix qui explose en laisse une autre
+t74|Quelques rochers cassés (0.5 %) cachent un passage
+t75|Dans chaque salle, l'effet d'une babiole au hasard
+t76|Coffres à pile ou face : plus dedans, ou juste une mouche
+t77|Tes larmes poussent plus fort
+t78|Poison, peur, gel et le reste durent deux fois plus sur les ennemis
+t79|Une carte, rune ou pilule sur quatre t'en laisse une autre pareille
+t80|[D+0.5] par objet maléfique que tu portes
+t81|Après un coup, deux fois plus de temps avant d'être blessé à nouveau
+t82|Plus de salles au trésor avec deux objets au choix (+15 %)
+t83|Les boutiques s'ouvrent sans clé
+t84|Un peu plus de pièces et moins de cœurs en récompense (5 %)#Greed n'apparaît plus dans les boutiques ni les salles secrètes
+t85|Donner à la machine à dons est remercié une fois sur trois : elle te soigne, rend une pièce, donne [L+1] ou appelle un mendiant
+t86|Une mouche bleue sort de chaque caca cassé
+t87|Chaque clé utilisée soigne un demi-cœur#Les demi-cœurs deviennent entiers
+t88|Les objets actifs n'apparaissent plus
+t89|Tes compagnons restent plus près de toi
+t90|Les cacas explosent quand on les casse (100 de dégâts)#Recule !
+t91|Un caca sur trois est noir, et quelques-uns (5 %) cachent un cœur noir
+t92|Tes bonnes statistiques s'améliorent encore : 20 % de plus à celles au-dessus du départ d'Isaac
+t93|Dans une salle sur sept, les mouches sont avec toi
+t94|Deux fois plus de mouches bleues et de sauterelles chaque fois qu'il en sort
+t95|De loin en loin (3 %) tu lances une dent noire qui empoisonne : 2 fois tes dégâts
+t96|Les larmes tourbillonnent et traversent les rochers#Une sur dix poursuit ; avec 9 de chance, toutes
+t97|Après 12 à 20 coups, un compagnon sort et arrête les tirs#Elle en donne deux et disparaît
+t98|Un tir sur dix est une crotte de nez qui colle 10 secondes et inflige tes dégâts chaque seconde#La moitié poursuivent
+t99|Une larme sur dix rebondit
+t100|Avec ton objet actif chargé : [T+0.2 D+0.5 S+0.25 R+0.75 V+0.1 L+1]
+t101|Avec ton objet actif tout à fait vide : [T+0.5 D+1.5 S+0.5 R+1.5 V+0.3 L+2]
+t102|Tant que tu la portes, une salle secrète de plus par étage
+t103|Porte autant de pièces que de bombes et de clés, et tout vient en double
+t104|Un coup peut le briser (2 %), et il laisse alors un objet
+t105|Un coup peut la casser (2 %), et elle laisse alors le Déjeuner
+t106|Tes flaques sont plus grandes
+t107|Les coups prennent d'abord tes cœurs rouges#Les perdre réduit les chances de salle du Diable ou de l'Ange
+t108|Une explosion sur trois qui t'atteint la fend : il en sort un cœur, une pièce, une clé et une autre babiole
+t109|Tes compagnons ne quittent jamais leur place à tes côtés
+t110|Il y a aussi des boutiques dans l'Utérus et le Cadavre
+t111|Il y a aussi des salles au trésor dans l'Utérus et le Cadavre
+t112|Chaque salle au trésor a une machine pour changer l'objet
+t113|Dans chaque salle avec ennemis, une sauterelle qui explose : 2 fois tes dégâts plus l'explosion
+t114|Dans chaque salle avec ennemis, une sauterelle qui empoisonne : 2 fois tes dégâts
+t115|Dans chaque salle avec ennemis, une sauterelle qui ralentit : 2 fois tes dégâts
+t116|Dans chaque salle avec ennemis, une sauterelle qui frappe fort : 4 fois tes dégâts
+t117|Dans chaque salle avec ennemis, 1 à 4 sauterelles : 2 fois tes dégâts chacune
+t118|Un ennemi tué sur vingt te donne des ailes dans cette salle
+t119|Chaque nouvel étage soigne la moitié de ce qui te manque, ou un demi-cœur au moins
+t120|Tu entres chez le boss avec ton objet actif chargé
+t121|Le premier coup à chaque étage ne te fait rien
+t122|Tu lâches tout ! L'objet actif à chaque usage ; un passif, à certains coups (2 %)
+t123|Les anges donnent un objet d'ange au lieu d'une moitié de clé
+t124|La dernière porte franchie reste ouverte
+t125|Des rayons électriques relient tes compagnons et blessent qui les traverse (6 de dégâts)
+t126|Chaque pièce ramassée fait sortir une mouche bleue
+t127|Les tirs de tes compagnons poursuivent les ennemis
+t128|Quelques coups reçus (4 %) te donnent un cœur en os
+t129|Un tir sur dix est une dent à 3.2 fois tes dégâts#Avec 9 de chance, tous
+t130|Une larme sur dix ralentit#Avec 18 de chance, toutes
+t131|Une pièce ramassée sur six donne aussi un demi-cœur d'âme#Plus probable avec celles de 5 et de 10
+t132|Dans une salle sur quatre, l'effet d'une seringue au hasard
+t133|Tes bombes explosent plus tôt
+t134|Tes pets portent plus loin
+t135|Dans une salle sur cinq, quelques ennemis commencent en feu
+t136|Les explosions ouvrent portes, blocs et coffres fermés#Aussi l'étrange porte des Profondeurs II
+t137|Ce que tu as laissé à un étage (jusqu'à 4 choses) t'attend au début du suivant
+t138|Chaque fois que tu utilises ton objet actif, il en devient un autre
+t139|Pour les effets de tes larmes, tu comptes 4 de chance en plus
+t140|La moitié des cœurs rouges ramassés deviennent des araignées bleues#Même ceux dont tu as besoin !
+t141|Tes compagnons tirent deux fois plus vite
+t142|Chaque nouvel étage commence avec 4 feux follets
+t143|Ton objet actif ne se charge plus en nettoyant les salles#À la place, une sur cinq laisse une pile ; avec 5 de chance, une sur trois
+t144|Si une larme va rater, elle vire d'un coup vers l'ennemi
+t145|Se casse au premier coup reçu
+t146|Les salles au trésor offrent des pactes avec le Diable
+t147|Une pièce ramassée sur six donne une charge#Plus probable avec celles de 5 et de 10
+t148|Tous tes compagnons tournent autour de toi
+t149|Si tu vas être blessé et que ton objet actif est chargé, il part tout seul juste avant
+t150|Les portes fermées s'ouvrent gratis, mais avant d'entrer tu passes par une salle de Hush pleine d'ennemis
+t151|Presque toutes les pointes se rentrent, même celles des salles maudites et des coffres-pièges
+t152|15 % de plus si tu n'en as pas encore visité#Ils peuvent aussi apparaître dans l'Utérus et le Cadavre
+t153|Dans une salle sur quatre, l'effet d'un objet de Maman
+t154|Dans la moitié des salles nouvelles, il te prête un dé à usage unique, jusqu'à ta sortie#Il ne prend pas la place de ta carte
+t155|La Cathédrale a une salle au trésor et une boutique
+t156|Un réceptacle de cœur de plus tant que tu la portes
+t157|Tous les 15 tirs, l'un d'eux explose et revient comme un boomerang#Attention à son retour !
+t158|Quand tu es blessé, tu perds 2 pièces, bombes ou clés#Avec de la chance, elles deviennent meilleures au sol
+t159|Presque tous les coffres sont dorés, avec parfois une carte, pilule ou babiole en plus
+t160|Un sac à chaque nouvel étage
+t161|Le Shéol a une salle au trésor et une boutique
+t162|Une salle nettoyée sur trois te change en Azazel#Dure jusqu'à ce que tu en nettoies une autre et sortes
+t163|Les cacas vivants sont avec toi, et chaque salle nettoyée en apporte un autre
+t164|Chaque bombe posée compte pour deux
+t165|Dès l'Utérus, plus de pièces ni de clés mais autre chose : bombes, cœurs, pilules, cartes, babioles, piles... ou une mouche
+t166|Dans la moitié des salles, l'effet d'un objet passif au hasard
+t167|Une salle nettoyée sur quatre apporte un squelette ami
+t168|Un cœur en os à chaque nouvel étage
+t169|Compte comme un objet de Guppy tant que tu la portes
+t170|Une salle nettoyée sur trois ouvre une salle rouge à côté#Moins souvent dans les salles rouges
+t171|La moitié des pactes avec le Diable se payent en pièces
+t172|Chaque pièce ramassée t'envoie dans une autre salle, parfois secrète
+t173|Prends un pacte avec le Diable gratuitement#Il compte quand même comme pacte pour les salles de l'Ange
+t174|Plus de salles du Diable (+10 %), et plus riches : plus de pactes et de cœurs noirs, et plus d'ennemis aussi#Krampus ne vient pas
+t175|Ouvre le chemin de Hush même s'il est tard#Avec la Boîte de Pandore, elle se dépense et 6 objets sortent
+t176|Un caillot qui bouge avec toi et tire comme toi, avec 35 % de tes dégâts#S'il meurt, il revient dans la salle suivante
+t177|Réussir une salle de défi donne un coffre ; une salle de défi de boss, un objet
+t178|La moitié des coups reçus te font exploser#Les machines à sang donnent leur prix sans casser
+t179|Tes compagnons bougent exactement comme toi#Garde le bouton lâcher pour les laisser où ils sont
+t180|Une âme qui bouge avec toi et tire comme toi, à la moitié de tes dégâts ; elle utilise aussi presque tous tes objets actifs#Meurt d'un seul coup et revient à l'étage suivant
+t181|Avec ton objet actif, un autre part aussi, petit et au hasard
+t182|Les salles de l'Ange te donnent 5 feux follets#Donner aux mendiants, parfois un
+t183|Dans la moitié des salles, un de tes compagnons vient en double#Sans aucun, elle te prête un frère
+t184|Les boutiques vendent des compagnons à 10 pièces
+t185|Un ennemi tué sur six laisse une sauterelle au hasard
+t186|Une sauterelle qui attaque avec toi
+t187|La moitié des salles au trésor ajoutent un objet mystère#Aux étages alternatifs, tu peux voir celui qui était caché
+t188|Dans une salle sur cinq, quelques ennemis commencent pétrifiés ; tue-les ainsi et ils gèlent
+t189|Tuer te rend invincible une seconde, en s'ajoutant jusqu'à 5
+k1|T'emmène au début de l'étage
+k2|Dans cette salle, tes larmes poursuivent les ennemis
+k3|Le pied de Maman écrase un ennemi#Sans ennemis, c'est toi qu'il écrase
+k4|Dans cette salle : [D+1.5 S+0.3]
+k5|T'emmène à la salle du boss
+k6|Laisse 2 cœurs d'âme
+k7|Laisse 2 cœurs rouges
+k8|Pendant 6 secondes tu es invincible et renverses les ennemis : 40 par seconde au contact, sans tirer#[S+0.28]
+k9|Un peu de tout : pièce, bombe, clé et cœur
+k10|T'emmène à la boutique
+k11|Laisse une machine à sous, ou parfois un voyant
+k12|Dans cette salle, un réceptacle de cœur de plus et [D+0.3 Dx1.5 S+0.3 R+5.25]
+k13|Tu voles dans cette salle
+k14|Inflige 40 de dégâts à tous les ennemis de la salle
+k15|Laisse une machine à don de sang
+k16|Dans cette salle : [D+2]
+k17|Lâche 6 bombes troll
+k18|T'emmène à la salle au trésor
+k19|T'emmène à la salle secrète
+k20|Te soigne à fond, inflige 100 de dégâts à tous et montre la carte (sauf la salle super secrète)
+k21|Laisse un mendiant ; un sur trois est celui du Diable
+k22|Montre toute la carte de l'étage, sauf la salle super secrète
+k23|Tu as deux fois plus de bombes
+k24|Tu as deux fois plus de pièces
+k25|Tu as deux fois plus de clés
+k26|Tu as deux fois plus de cœurs rouges, jusqu'à ton maximum
+k27|Tout ce qui traîne dans la salle devient des bombes
+k28|Tout ce qui traîne dans la salle devient des pièces
+k29|Tout ce qui traîne dans la salle devient des clés
+k30|Tout ce qui traîne dans la salle devient des cœurs
+k31|T'emmène à la salle du Diable ou de l'Ange
+k32|Casse tous les rochers de la salle
+k33|Double tout ce qui traîne dans la salle
+k34|Ouvre une trappe vers l'étage suivant, ou parfois un passage caché
+k35|Lève les malédictions de cet étage
+k36|Montre toute la carte de l'étage
+k37|Change les objets sur les piédestaux de la salle
+k38|3 mouches bleues et 3 araignées bleues sortent
+k39|Rien ne peut te blesser pendant 30 secondes
+k40|Fait ce que fait une rune au hasard#Une fois sur quatre, elle ne se dépense pas
+k41|Inflige 40 de dégâts à tous#Les objets de la salle deviennent des améliorations au hasard, et ce qui traîne des mouches bleues
+k42|Vole dans ta direction et tue qui elle touche, boss compris#Mais pas Delirium
+k43|Tout est gratuit dans cette boutique ou salle du Diable
+k44|Te donne un conseil, plus ou moins utile
+k45|Remplit la salle de cacas
+k46|Tu meurs ! En échange, elle laisse 10 choses au sol, objets compris#Ne vaut la peine qu'avec une vie de réserve
+k47|Ouvre toutes les portes de la salle
+k48|Utilise ton objet actif sans dépenser de charge
+k49|Change les objets et tout ce qui traîne dans la salle en autre chose
+k50|Deux mains de Maman descendent, et chacune emporte un ennemi
+k51|Le prochain coup dans cette salle ne te fait rien#Une fois sur quatre, elle en laisse une autre pareille
+k52|Dans cette salle tu es énorme et casses les rochers en marchant : [D+7 R+30]
+k53|Laisse 3 cartes
+k54|Dans cette salle, tout le monde au ralenti sauf toi : [S+0.5 V-1]
+k55|Fait ce que fait une rune au hasard, en plus faible
+k56|Tu lâches tout au sol sauf un cœur#Pièces et bombes sortent réunies en un objet s'il y en a assez
+k57|Pendant une minute, une aura éloigne ennemis et tirs
+k58|Pendant une minute, le pied de Maman cherche à t'écraser
+k59|Pendant une minute, deux réceptacles de cœur de plus et [T+1.5 S-0.1]
+k60|T'emmène chez un boss de deux étages plus bas#Bats-le et un objet est à toi
+k61|Laisse 2 cœurs en os
+k62|Un objet du type de cette salle, contre un cœur brisé qui ne se remplit plus
+k63|Pendant 10 secondes tu es une statue : ni bouger ni être blessé, et tu tires 4 fois plus vite
+k64|Laisse 2 à 4 coffres dorés
+k65|Vend tout ce qu'il y a dans la salle, objets compris, au prix de la boutique#S'il n'y a rien, une pièce
+k66|L'effet d'une salle des dés au hasard
+k67|Pendant 30 secondes, les ennemis sont lents et subissent double dégâts
+k68|Pendant 30 secondes tu tires par trois et les morts lâchent des pièces#[S-0.1]
+k69|Les ennemis tués dans cette salle reviennent en squelettes de ton côté
+k70|Tu avales 5 pilules au hasard, que ça te plaise ou non
+k71|Pendant 30 secondes tu voles et un ange tire avec toi#Tue le Pied et le Cœur de Maman. Face à Satan, tu meurs !
+k72|7 tas de rochers surgissent, souvent avec un marqué parmi eux
+k73|Tu perds ton objet passif le plus ancien (pas ceux de départ) et 2 du type de cette salle apparaissent
+k74|T'emmène à la salle ultra secrète ; on en revient par un chemin de salles rouges
+k75|Jusqu'à la fin de l'étage, dans le noir : [D+1.5], tu voles et tires à travers les rochers#Pendant ce temps, tes cœurs sont en os
+k76|Laisse une machine pour changer les objets de la salle
+k77|Ouvre une trappe vers un passage caché
+k78|Ouvre une salle rouge là où un cadre de porte est dessiné#Se casse à l'usage
+k79|Laisse 1 à 20 cœurs rouges
+k80|Répète la dernière chose utilisée : carte, rune, pilule ou objet actif
+k81|Chaque piédestal de la salle alterne entre deux objets : choisis
+k82|Dans cette salle, les morts lâchent un demi-cœur rouge#Ramasse-le en moins de 2 secondes
+k83|Ouvre toutes les portes de la salle et une salle rouge à chaque mur libre
+k84|Trois secondes en ombre : tu traverses ennemis et tirs, et en sors avec plus de dégâts pour chacun
+k85|Huit pets de poison et un chapelet de 7 bombes#Sur la flaque qu'ils laissent : [T+1.5 D+1]
+k86|Dans cette salle, 14 oiseaux attaquent pour toi
+k87|Dix secondes de fureur à mains nues, et une de plus par mort
+k88|Un rayon de sang gigantesque pendant 7,5 secondes
+k89|Tu meurs et te relèves aussitôt avec un demi-cœur#Si tu la portes en mourant, elle s'utilise seule : c'est une vie de plus
+k90|Change les objets et tout ce qui traîne dans la salle : n'importe quoi du jeu peut sortir
+k91|Dans cette salle tu es The Lost : un pacte avec le Diable est gratuit#Tu entres aussi gratis au Mausolée ou à la Géhenne
+k92|Un compagnon au hasard, pour de bon
+k93|Laisse 1 à 25 pièces
+k94|15 sauterelles de toutes sortes sortent
+k95|Dans cette salle, The Forgotten se bat avec toi en second personnage
+k96|6 feux follets au hasard sortent
+k97|Dans cette salle, Esaü se bat avec toi, avec autant d'objets que tu en portes
+p0|Un pet qui empoisonne tout près
+p1|T'enlève un cœur#S'il ne t'en reste qu'un, le contraire : te soigne à fond
+p3|Échange tes bombes contre tes clés, et tes clés contre tes bombes
+p4|Tu lâches 5 bombes allumées à la suite : cours !
+p6|Tu perds un réceptacle de cœur#Si tu en as un ou aucun, tu le gagnes
+p7|Un réceptacle de cœur, vide
+p8|Rien : tu fais juste une drôle de tête
+p9|Rien... mais la troisième fait de toi un adulte, avec un réceptacle de cœur de plus
+p10|Une mouche qui tourne autour de toi et arrête les tirs
+p19|T'emmène dans n'importe quelle salle, et très rarement dans celle d'erreur
+p20|Recharge ton objet actif et laisse 1 ou 2 piles
+p21|Il te reste un seul cœur plein#En échange, 1 à 4 cœurs rouges au sol
+p22|Deux secondes sans pouvoir bouger ni tirer
+p23|Toutes les salles secrètes de l'étage s'ouvrent
+p24|Charme tous les ennemis de la salle
+p25|Tu oublies la carte jusqu'à la fin de l'étage
+p26|Une grande flaque qui blesse les ennemis
+p27|Pendant 30 secondes, tu tires en diagonale
+p28|Dans cette salle, aucun coup n'enlève plus d'un demi-cœur
+p29|Dans cette salle, chaque coup enlève un cœur entier
+p30|Deux secondes à laisser des cacas derrière toi
+p31|Le labyrinthe te perd jusqu'à la fin de l'étage : parfois tu ressors dans une autre salle
+p32|Tu grandis, sans être plus facile à toucher
+p33|Tu rapetisses, et es plus difficile à toucher
+p34|Les cacas de la salle éclosent : une araignée bleue chacun
+p35|Les ennemis de la salle éclosent : une araignée bleue chacun ; s'il n'y en a pas, 1 à 3
+p36|Un glouton pendant 6,5 secondes : invincible, tu effraies tout le monde et mords, 40 par seconde#Tous les 2 ennemis mangés, un demi-cœur
+p37|Pendant 30 secondes, l'écran se remplit de gros pixels par moments
+p38|3 mouches bleues sortent
+p39|Une flaque glissante
+p40|Une flaque collante qui ralentit
+p41|Les ennemis de la salle bougent au ralenti
+p42|Les ennemis de la salle accélèrent
+p43|Tu avales ta babiole et son effet reste pour de bon
+p44|Tu craches une larme qui explose et empoisonne#L'explosion te blesse aussi !
+p45|Six secondes invincible, mais sans tirer ni blesser personne
+p46|Te rend la dernière pilule prise
+p49|Une statistique au hasard monte et une autre baisse

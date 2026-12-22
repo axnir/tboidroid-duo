@@ -1,0 +1,367 @@
+1|T+0.7||
+2|Tx0.51|Tres lágrimas en cada disparo|Three tears in every shot
+3||Tus lágrimas buscan solas a los enemigos|Your tears seek out enemies by themselves
+4|D+0.5 Dx1.5||
+5|D+1.5 R+1.5 Rx2 Vx1.6 L-1|Las lágrimas van y vuelven como un bumerán|Tears fly out and come back like a boomerang
+6|T+1.5 R-1.5 Rx0.8||
+7|D+1||
+8||Un hermano que te sigue y dispara contigo (3,5 de daño)|A brother who follows you and shoots along (3.5 damage)
+9||Las moscas dejan de ser tus enemigas|Flies are no longer your enemies
+10||Dos moscas giran a tu alrededor y paran los disparos|Two flies circle you and stop shots
+11||Una vida extra: si mueres, vuelves con toda la salud|One extra life: if you die, you come back at full health
+12|H+1 hF D+0.3 Dx1.5 S+0.3 R+2.5|Te haces más grande|You grow bigger
+13|S+0.2|Envenenas a quien tocas, además de 48 de daño por segundo|Whoever you touch is poisoned, on top of 48 damage per second
+14|S+0.3 R+2.5||
+15|H+1 hF||
+16|H+2 hF||
+17|k+99||
+18|c+100||
+19|o+10||
+20|F||
+21||Marca en el mapa qué hay en las salas especiales, pero no dibuja el piso|Marks on the map where the special rooms are, but does not draw the floor
+22|H+1 h1||
+23|H+1 h1||
+24|H+1 h1||
+25|H+1 h1||
+26|H+1 h1||
+27|S+0.3||
+28|S+0.3||
+29|R+2.5|Aparecen entre 3 y 6 moscas azules|3 to 6 blue flies appear
+30|R+2.5|Tocar a los enemigos les hace 24 de daño por segundo|Touching enemies hurts them for 24 damage per second
+31|R+3.75|Deja un corazón al azar|Leaves a random heart
+32|T+0.7||
+33||Vuelas durante esta sala#Mata al momento al Pie y al Corazón de Mamá#¡Con Satán delante, quien muere eres tú!|You fly for this room#Kills Mom's Foot and Mom's Heart on the spot#In front of Satan, the one who dies is you!
+34||Al usarlo, en esta sala: [D+2]#Solo con llevarlo: [dev+12.5]|On use, for this room: [D+2]#Just by carrying it: [dev+12.5]
+35||Golpea a todos los enemigos de la sala con 40 de daño|Hits every enemy in the room for 40 damage
+36||Planta una caca que empuja a los enemigos#Junto a un foso y con una bomba, hace de puente|Plants a poop that shoves enemies away#Next to a pit, and with a bomb, it becomes a bridge
+37||Deja a tus pies una bomba enorme (185 de daño)|Drops a huge bomb at your feet (185 damage)
+38||Diez lágrimas en círculo, iguales a las tuyas y con 25 de daño más|Ten tears in a ring, like your own with 25 more damage
+39||Deja de piedra a todos los enemigos 4 segundos|Turns every enemy to stone for 4 seconds
+40||Explotas: 185 de daño a tu alrededor, y a ti también te duele|You explode: 185 damage around you, and it hurts you too
+41||Los enemigos huyen asustados 4 segundos#Aparece una mosca azul|Enemies run scared for 4 seconds#A blue fly appears
+42||Úsalo y dispara para lanzar la cabeza: explota y deja una nube de veneno#Hace tu daño más 185|Use it and shoot to throw the head: it explodes and leaves a cloud of poison#Deals your damage plus 185
+44||Te lleva a una sala cualquiera del piso, salvo la de error|Takes you to any room on the floor, except the error room
+45|h1||
+46|L+1|Más suerte en los juegos de azar y más premios al limpiar salas#Las píldoras malas salen buenas|Better odds when gambling and more rewards for clearing rooms#Bad pills turn out good
+47||Coloca una mira y, al segundo y medio, cae un misil con 20 veces tu daño|Place a target and, a second and a half later, a missile lands with 20 times your damage
+48||Las lágrimas atraviesan a los enemigos|Tears go through enemies
+49||Tu próximo disparo será un rayo de casi un segundo: 24 veces tu daño en total|Your next shot is a beam lasting almost a second: 24 times your damage in all
+50|D+1||
+51|D+1 dev+10||
+52|Tx0.4|Disparas bombas con 10 veces tu daño#Si eso pasa de 60, hacen 5 veces tu daño más 30#¡Te pueden herir!|You shoot bombs with 10 times your damage#If that goes over 60, they deal 5 times your damage plus 30#They can hurt you!
+53||Monedas, corazones y demás vienen hacia ti#Abres los cofres a distancia, sin pincharte con los de púas|Coins, hearts and the rest come to you#Chests open from a distance, spiked ones without the sting
+54||Dibuja el mapa del piso, sin decir qué es cada sala especial|Draws the floor's map, without telling which special room is which
+55||La mitad de las veces sale otra lágrima por detrás#Con 5 de suerte, siempre|Half the time another tear comes out behind you#With 5 luck, always
+56||Derrama un charco que quema a quien lo pisa (24 de daño por segundo)|Spills a puddle that burns whoever steps in it (24 damage per second)
+57||Una mosca da vueltas a media distancia: 75 de daño por segundo a lo que toca|A fly circles you halfway out: 75 damage per second to what it touches
+58||Nada te hace daño durante 10 segundos|Nothing can hurt you for 10 seconds
+59||Al usarlo, en esta sala: [D+2]#Solo con llevarlo: [dev+12.5]|On use, for this room: [D+2]#Just by carrying it: [dev+12.5]
+60||Cruzas huecos de una casilla|You can cross gaps one tile wide
+62|D+0.3|Recuperas medio corazón cada 13 enemigos muertos|You get half a heart back every 13 enemies killed
+63||Tu objeto activo puede guardar dos cargas completas|Your active item can hold two full charges
+64||Todo en la tienda a mitad de precio|Everything in the shop at half price
+65||Suelta seis bombas trol cerca del centro de la sala|Drops six troll bombs near the middle of the room
+66||Los enemigos van a cámara lenta 8 segundos|Enemies move in slow motion for 8 seconds
+67||Una hermana que te sigue y dispara (6 de daño)|A sister who follows you and shoots (6 damage)
+68||Cambia tus lágrimas por rayos láser|Swaps your tears for lasers
+69||Mantén el disparo para cargarlo: a tope hace 4 veces tu daño|Hold the shot to charge it: when full it deals 4 times your damage
+70|S+0.2 D+1||
+71|S+0.3 R+2.5|Encoges|You shrink
+72|T+0.5 s+3|La Biblia puede salir en cualquier sitio|The Bible can turn up anywhere
+73||Un trozo de carne que gira a tu alrededor#Reúne más: el segundo dispara, el tercero es Meat Boy y el cuarto, Super Meat Boy|A piece of meat that circles you#Collect more: the second one shoots, the third is Meat Boy and the fourth, Super Meat Boy
+74|c+25||
+75|h2|Deja una píldora, y ninguna te sentará mal#Donar sangre da más monedas|Leaves a pill, and none will do you harm#Donating blood pays more coins
+76||Las salas secretas están abiertas sin poner bombas|Secret rooms are open, no bombs needed
+77||Durante 6 segundos eres invencible y no disparas: tocas a los enemigos y les haces 40 por segundo#[S+0.28]|For 6 seconds you are invincible and cannot shoot: touch enemies to deal 40 per second#[S+0.28]
+78|s+1|El jefe del piso pasa a ser un jinete#Solo con llevarlo: [dev+17.5]|The floor's boss becomes a horseman#Just by carrying it: [dev+17.5]
+79|D+1 S+0.2 b+1||
+80|T+0.7 D+0.5 b+2||
+81||Nueve vidas, cada una con un solo contenedor de corazón#Al cogerlo, tú también te quedas con uno|Nine lives, each with a single heart container#Picking it up leaves you with just one too
+82|S+0.3 F||
+83||Al usarlo: medio corazón negro y, en esta sala, [D+2 S-0.18]#Rompes rocas al andar y tocar a los enemigos les hace 40 por segundo|On use: half a black heart and, for this room, [D+2 S-0.18]#You break rocks by walking and touching enemies deals 40 per second
+84||Abre una trampilla al piso siguiente#Sobre un adorno del suelo, abre un sótano oculto|Opens a trapdoor to the next floor#On top of a floor decoration, opens a crawlspace
+85||Te da una carta|Gives you a card
+86||Monstro cae sobre un enemigo: 120 de daño#Sin enemigos en la sala, cae sobre ti|Monstro lands on an enemy: 120 damage#With no enemies in the room, he lands on you
+87||Uno de cada cuatro disparos sale en las cuatro direcciones#Con 15 de suerte, todos|One shot in four goes out in all four directions#With 15 luck, every one
+88||Se lanza hacia donde disparas: unos 52 de daño por segundo|Rushes where you shoot: some 52 damage per second
+89||Una de cada cuatro lágrimas frena al enemigo#Con 15 de suerte, todas|One tear in four slows its target#With 15 luck, all of them
+90|T+0.2 D+1 S-0.2||
+91||El mapa enseña salas más lejanas, a veces también las secretas#Lo que cae del cielo no te hace daño|The map shows rooms further away, sometimes secret ones too#What falls from above does not hurt you
+92|H+1 h1 s+2||
+93||Durante 6,5 segundos eres invencible, asustas a todos y muerdes: 40 por segundo#Cada 2 enemigos comidos, medio corazón|For 6.5 seconds you are invincible, scare everyone and bite: 40 per second#Every 2 enemies eaten, half a heart
+94||Te deja una moneda cada 2 salas|Leaves you a coin every 2 rooms
+95||Un robot que dispara láseres (3,5 de daño)|A robot that shoots lasers (3.5 damage)
+96||Te deja medio corazón rojo cada 3 salas|Leaves you half a red heart every 3 rooms
+97||Te da algo al azar: moneda, bomba, llave, corazón, carta...|Gives you something at random: a coin, bomb, key, heart, card...
+98||Te deja un corazón de alma cada 7 u 8 salas|Leaves you a soul heart every 7 or 8 rooms
+99||Te sigue y dispara lágrimas que frenan (3,5 de daño)|Follows you and shoots tears that slow (3.5 damage)
+100||Te sigue y dispara lágrimas que persiguen (3,5 de daño)|Follows you and shoots tears that home in (3.5 damage)
+101|H+1 h1 S+0.3 T+0.2 D+0.3 R+1.5||
+102||Te da una píldora|Gives you a pill
+103||Una de cada cuatro lágrimas envenena#Con 12 de suerte, todas|One tear in four poisons#With 12 luck, all of them
+104||Al chocar, cada lágrima se parte en dos con la mitad de daño|On impact each tear splits in two, with half the damage
+105||Cambia los objetos de los pedestales de la sala por otros|Changes the items on the room's pedestals for others
+106|o+5|Tus bombas hacen 1,85 veces más daño|Your bombs deal 1.85 times the damage
+107||En esta sala vuelas sin la cabeza: el cuerpo va por su cuenta y hace 23,5 de daño por segundo|For this room you fly without your head: the body goes its own way, dealing 23.5 damage per second
+108||Casi todos los golpes te quitan solo medio corazón|Almost every hit takes only half a heart
+109||Cuanto más rico, más fuerte: +0,04 de daño por moneda|The richer, the stronger: +0.04 damage per coin
+110|R+1.5|Una de cada cinco lágrimas petrifica#Con 20 de suerte, la mitad|One tear in five petrifies#With 20 luck, half of them
+111||Un pedo que hace 5 de daño y envenena a los de cerca: 6 golpes con tu daño|A fart that deals 5 damage and poisons those nearby: 6 hits of your damage
+112||Un ángel gira a tu alrededor, para disparos y hace 105 por segundo a lo que toca#Lo demás que gira contigo va más rápido|An angel circles you, stops shots and deals 105 per second to what it touches#Whatever else circles you speeds up
+113||Dispara solo a quien se le acerca (3 de daño)|Shoots on his own at whoever comes close (3 damage)
+114||Cambias las lágrimas por un cuchillo: 2 veces tu daño en la mano#Cárgalo y suéltalo para lanzarlo: desde un tercio de la carga ya hace 6 veces tu daño; más carga, más lejos|Your tears become a knife: 2 times your damage in hand#Charge and release to throw it: from a third of the charge on it deals 6 times your damage; more charge, more distance
+115|T+0.5|Las lágrimas pasan a través de rocas y obstáculos|Tears pass through rocks and obstacles
+116||Tu objeto activo nunca baja de una carga#Al cogerlo, lo recarga entero|Your active item never drops below one charge#Picking it up recharges it fully
+117||Cuando te hieren, sale un pájaro a picar a los enemigos (4,3 por segundo)|When you are hurt, a bird flies out to peck at enemies (4.3 per second)
+118|Tx0.33|Carga y suelta un rayo de sangre que lo atraviesa todo: 9 veces tu daño en 0,63 segundos|Charge and release a beam of blood that goes through everything: 9 times your damage in 0.63 seconds
+119|H+1 h4 S+0.3||
+120|T+1.7 S+0.3 D-0.4 Dx0.9||
+121|H+1 D+1 R+1.5 S-0.2||
+122||Con medio corazón rojo o menos: [D+1.5 S+0.3]|With half a red heart or less: [D+1.5 S+0.3]
+123||Un compañero al azar hasta el final del piso|A random companion until the end of the floor
+124||Hace lo que haría otro objeto activo, elegido al azar|Does what some other active item would, picked at random
+125|o+5|Tus bombas persiguen a los enemigos|Your bombs chase enemies
+126||Te cortas a cambio de fuerza en esta sala: [D+1.2]#La primera vez cuesta un corazón y las demás medio, primero de los rojos|You cut yourself for strength in this room: [D+1.2]#The first time costs a heart and the rest half of one, red ones first
+127||El piso entero vuelve a empezar, distinto|The whole floor starts over, different
+128||Una mosca da vueltas muy lejos de ti: 30 de daño por segundo|A fly circles a long way from you: 30 damage per second
+129|H+2 S-0.2||
+130|F|Con él, tu velocidad es como mínimo 1,5#Al usarlo, embistes hacia donde te mueves|While you have it, your speed is at least 1.5#On use, you charge the way you are moving
+131||Te deja una bomba cada 3 salas|Leaves you a bomb every 3 rooms
+132||Las lágrimas pegan más cuanto más lejos llegan|Tears hit harder the further they go
+133||Cambia un contenedor de corazón por 3 corazones de alma|Trades a heart container for 3 soul hearts
+134||Una de cada tres salas limpias da un cofre como premio#Algo más de una de cada cinco no da nada|One cleared room in three gives a chest as its reward#A bit more than one in five gives nothing
+135||Medio corazón a cambio de 1 o 2 monedas#Gasta primero los rojos|Half a heart for 1 or 2 coins#Red ones go first
+136||Deja un muñeco que atrae a los enemigos y explota a los 5 segundos|Leaves a dummy that draws enemies and blows up after 5 seconds
+137|o+5|Tus bombas ya no explotan solas: lo hacen todas a la vez cuando lo usas|Your bombs no longer go off by themselves: they all do at once when you use it
+138|H+1 h1 D+0.3||
+139||Deja una baratija, y puedes llevar dos|Leaves a trinket, and you can carry two
+140|o+5|Tus bombas dejan una nube de veneno, y a ti el veneno no te afecta|Your bombs leave a cloud of poison, and poison does nothing to you
+141||Suelta 7 monedas de las que sean|Drops 7 coins of any kind
+142||Si te dejan con medio corazón, ganas uno de alma#Una vez cada vez que entras en una sala, y no vale donando sangre|If you are left with half a heart, you gain a soul heart#Once each time you enter a room, and donating blood does not count
+143|S+0.3 V+0.2||
+144||Se queda las monedas que encuentra y, cada 3 o 4, te trae algo|Keeps the coins he finds and, every 3 or 4, brings you something
+145||Salen de 2 a 4 moscas azules|2 to 4 blue flies come out
+146|e+1||
+147||Úsala y tendrás el hacha en la mano: rompe rocas, abre salas secretas y golpea#Cada golpe gasta carga, que vuelve entera en el piso siguiente|Use it to hold the axe: it breaks rocks, opens secret rooms and hits enemies#Each blow uses charge, all of it back on the next floor
+148||Cuando te hieren, salen de 2 a 6 moscas azules|When you are hurt, 2 to 6 blue flies come out
+149|D+40 Tx0.33 Rx0.8 Vx0.8|Las lágrimas vuelan en arco, explotan al caer y envenenan#¡La explosión también te hiere!|Tears fly in an arc, explode where they land and poison#The blast hurts you too!
+150||Uno de cada diez disparos es un diente con 3,2 veces tu daño#Con 9 de suerte, todos|One shot in ten is a tooth with 3.2 times your damage#With 9 luck, every one
+151||Una de cada seis lágrimas que aciertan saca una mosca azul|One in six tears that hit brings out a blue fly
+152|Tx0.67|Tu ojo derecho suelta un láser continuo: 2 veces tu daño por segundo|Your right eye gives off a steady laser: 2 times your damage per second
+153|Tx0.42|Cuatro lágrimas en cada disparo|Four tears in every shot
+154||El ojo izquierdo pega más: [D+2]|Your left eye hits harder: [D+2]
+155||El ojo izquierdo pega 1,35 veces más#Un ojo suelto flota por la sala: 17 de daño por segundo a lo que toca|Your left eye hits 1.35 times harder#A loose eye drifts around the room: 17 damage per second to what it touches
+156||Cada golpe que recibes suma una carga a tu objeto activo|Each hit you take adds a charge to your active item
+157||Cada golpe que recibes sube tu daño hasta el final del piso, hasta 6 veces|Each hit you take raises your damage until the end of the floor, up to 6 times
+158||Enseña el mapa entero, salvo las salas supersecreta y ultrasecreta, y deja un corazón de alma, una carta o una runa#Al llevarla: [pl+15], y mucho más si te saltaste una sala del tesoro|Shows the whole map but the super and ultra secret rooms, and leaves a soul heart, a card or a rune#While carried: [pl+15], and far more if you skipped a treasure room
+159|F|Las lágrimas pasan a través de rocas y obstáculos|Tears pass through rocks and obstacles
+160||Caen 5 rayos de luz junto a los enemigos#Cada uno hace 8 veces tu daño más 160|5 beams of light come down by the enemies#Each deals 8 times your damage plus 160
+161||Si mueres, sigues la partida como ???|If you die, you carry on as ???
+162||Uno de cada cinco golpes que recibes te vuelve invencible un momento#Con 27 de suerte, todos|One in five hits you take makes you invincible for a moment#With 27 luck, every one
+163||Un fantasma que te sigue y dispara a través de las rocas (3,5 de daño)|A ghost that follows you and shoots through rocks (3.5 damage)
+164||Lanza una llama azul que quema y para disparos durante 2 segundos|Throws a blue flame that burns and stops shots for 2 seconds
+165|D+1 V+0.23||
+166||Cambia todo lo suelto de la sala (monedas, corazones, cofres...) por otras cosas|Changes everything lying in the room (coins, hearts, chests...) for something else
+167||Te sigue y sus lágrimas salen de dos en dos, abiertas en V (4 de daño cada una)|Follows you, and its tears come out in pairs, spread in a V (4 damage each)
+168||En vez de llorar, apuntas con una mira: al segundo y medio cae un misil con 20 veces tu daño#¡No te quedes debajo!|Instead of crying you aim a target: a second and a half later a missile lands with 20 times your damage#Do not stand under it!
+169|D+4 Dx2 Tx0.42|La lágrima sigue adelante si le sobra daño al matar|A tear keeps going if it has damage left after a kill
+170||Una pata gigante pisa a un enemigo cada 4 segundos: 40 de daño por segundo|A giant leg stomps on an enemy every 4 seconds: 40 damage per second
+171||Frena a todos 4 segundos y les hace 10 de daño#De los que mueran así salen arañas azules|Slows everyone for 4 seconds and deals them 10 damage#Those who die from it leave blue spiders
+172||Una daga gira a tu alrededor: para disparos y hace unos 112 de daño por segundo|A dagger circles you: it stops shots and deals some 112 damage per second
+173||Uno de cada tres corazones rojos sale de alma|One red heart in three comes out as a soul heart
+174||Te sigue y dispara lágrimas de cualquier tipo (3 a 5 de daño)|Follows you and shoots tears of any kind (3 to 5 damage)
+175||Abre todas las puertas de la sala: secretas, de desafío y hasta la de Mega Satán|Opens every door in the room: secret, challenge and even Mega Satan's
+176|H+1 h1 V+0.16||
+177||Juégate una moneda para ver si te toca algo|Gamble a coin to see whether you win something
+178||Se lanza hacia donde disparas y se rompe contra el enemigo (7 de daño)#Deja un charco que petrifica y quema|Flies where you shoot and breaks on the enemy (7 damage)#Leaves a puddle that petrifies and burns
+179|e+1 F||
+180||Cuando te hieren, te tiras varios pedos que envenenan y desvían disparos|When you are hurt, you let off several farts that poison and turn shots away
+181|F|Con él, tu velocidad es como mínimo 1,5#Al usarlo, embistes y dejas rayos de luz a tu paso|While you have it, your speed is at least 1.5#On use, you charge and leave beams of light behind
+182|H+1 hF D+1 Dx2.3 T-0.4 V-0.25|Tus lágrimas buscan solas a los enemigos|Your tears seek out enemies by themselves
+183|T+0.7 V+0.16||
+184|H+1 h1 F||
+185|F|Las lágrimas pasan a través de rocas y obstáculos|Tears pass through rocks and obstacles
+186||Golpea a todos con 40 de daño, pero pagas con tu sangre#La primera vez cuesta un corazón y las demás medio, primero de los rojos|Hits everyone for 40 damage, but you pay in blood#The first time costs a heart and the rest half of one, red ones first
+187||Una bola de pelo que se balancea detrás de ti#Crece y pega más con cada enemigo que mata|A ball of hair that swings behind you#It grows and hits harder with each enemy it kills
+188||Se mueve al revés que tú y dispara hacia donde estás (3,5 de daño)|Moves the opposite way to you and shoots towards you (3.5 damage)
+189|H+1 hF T+0.2 D+0.3 S+0.2 R+2.5||
+190|o+99||
+191||Tus lágrimas cambian de efecto cada 2 o 3 segundos|Your tears change effect every 2 or 3 seconds
+192||En esta sala, tus lágrimas persiguen a los enemigos: [R+3]|For this room your tears home in on enemies: [R+3]
+193|H+1 h1 D+0.3||
+194|V+0.16 pl+15|Deja una carta|Leaves a card
+195||Deja 4 píldoras|Leaves 4 pills
+196|T+0.4|Deja 2 corazones de alma|Leaves 2 soul hearts
+197|D+0.5 R+1.5||
+198||Deja una cosa de cada: moneda, bomba, llave, corazón, carta, píldora y baratija|Leaves one of each: coin, bomb, key, heart, card, pill and trinket
+199|k+2|Los cofres traen más cosas|Chests hold more
+200||Una de cada diez lágrimas enamora: el enemigo ataca a los suyos#Con 27 de suerte, todas|One tear in ten charms: the enemy attacks its own#With 27 luck, all of them
+201|D+0.3|Una de cada diez lágrimas aturde#Con 27 de suerte, todas|One tear in ten stuns#With 27 luck, all of them
+202||Lo que tocas se vuelve de oro, y sufre más cuantas más monedas llevas#Los enemigos de oro sueltan monedas, y tus cacas suelen ser doradas|What you touch turns to gold, and hurts more the more coins you carry#Golden enemies drop coins, and your poops are often golden
+203||La mitad de las veces, lo que aparece sale doble|Half the time, what appears comes doubled
+204||La mitad de los golpes que recibes sueltan algo|Half the hits you take shake something loose
+205||Usa tu objeto activo sin cargar: cada carga que falte cuesta medio corazón, primero de los rojos|Use your active item uncharged: each missing charge costs half a heart, red ones first
+206|T+0.5 D+1|Tu cabeza gira alrededor del cuerpo, dispara desde ahí y no recibe daño: 56 por segundo a lo que toca|Your head circles your body, shoots from there and takes no damage: 56 per second to what it touches
+207||Una bola de vendas que gira a tu alrededor#Reúne más: la segunda dispara lágrimas que enamoran, la tercera es Bandage Girl y la cuarta, Super Bandage Girl|A ball of bandages that circles you#Collect more: the second shoots charming tears, the third is Bandage Girl and the fourth, Super Bandage Girl
+208|D+1|Salen más enemigos campeones (15 % más); los jefes, igual|More champion enemies turn up (15% more); bosses stay the same
+209|o+5|Tus explosiones aturden y hieren a toda la sala|Your blasts stun and hurt the whole room
+210||Quédate quieto y sin disparar un segundo y nada te hará daño|Stand still without shooting for a second and nothing can hurt you
+211||Cuando te hieren, salen de 3 a 5 arañas azules|When you are hurt, 3 to 5 blue spiders come out
+212||Si mueres, la mitad de las veces te levantas con medio corazón|If you die, half the time you get up with half a heart
+213|V-0.15|Tus lágrimas deshacen los disparos enemigos|Your tears wipe out enemy shots
+214|R+1.5|Cuando te hieren, dejas un rastro de sangre en esa sala: 20 de daño por segundo|When you are hurt, you leave a trail of blood in that room: 20 damage per second
+215||La sala del Diablo o del Ángel se abre siempre|The Devil or Angel Room always opens
+216|D+1 b+3||
+217|h1|Uno de cada veinte disparos saca una araña azul#Con 10 de suerte, todos|One shot in twenty brings out a blue spider#With 10 luck, every one
+218|H+1 h1|Cada minuto puedes recuperar medio corazón (la mitad de las veces)|Every minute you may get half a heart back (half the time)
+219||Un contenedor de corazón, vacío#Uno de cada cinco golpes que recibes suelta un corazón|One heart container, empty#One in five hits you take drops a heart
+220|o+5|Al explotar, tus bombas lanzan 10 lágrimas en círculo|When they blow up, your bombs throw 10 tears in a ring
+221||Las lágrimas rebotan en enemigos y paredes|Tears bounce off enemies and walls
+222|T+1|Mientras disparas, las lágrimas se quedan en el aire; al soltar, salen todas|While you shoot, tears hang in the air; let go and they all fly
+223|o+5|Ni el fuego ni las explosiones te hieren: las explosiones te curan medio corazón|Neither fire nor blasts hurt you: blasts heal you half a heart
+224|T+0.5 Rx0.8|Cada lágrima se parte en 4 al chocar, con la mitad de daño|Each tear splits in 4 on impact, with half the damage
+225||Algún golpe que recibas puede dejar un corazón de alma (8 %, más con suerte)#Los enemigos sueltan a veces medio corazón rojo|A hit you take may leave a soul heart (8%, more with luck)#Enemies sometimes drop half a red heart
+226|H+1 h1 s+1 b+1||
+227|c+3|Cuando te hieren, sueltas 1 o 2 monedas|When you are hurt, 1 or 2 coins drop
+228|T+0.5|Una de cada siete lágrimas asusta#Esta mejora puede pasar del límite normal de lágrimas|One tear in seven frightens#This boost can go past the usual limit on tears
+229|Tx0.23|Carga y suelta una ráfaga de lágrimas, como una escopeta|Charge and release a burst of tears, like a shotgun
+230|D+1.5 S+0.2 b+2|Tus contenedores de corazón se vuelven corazones negros#Una de cada siete lágrimas asusta|Your heart containers turn into black hearts#One tear in seven frightens
+231||Una de cada diez lágrimas frena; con 18 de suerte, todas#Vas dejando un charco pegajoso|One tear in ten slows; with 18 luck, all of them#You leave a sticky trail
+232|S+0.3|Los enemigos van siempre un 20 % más lentos|Enemies are always 20% slower
+233|R+6.5|Las lágrimas giran a tu alrededor y no chocan con rocas|Tears orbit around you and do not hit rocks
+234||De cada enemigo muerto sale una araña azul|A blue spider comes out of every enemy killed
+236||Quien te toca se convierte en caca|Whoever touches you turns into poop
+237|D+1.5 T-0.3|Guadañas del doble de tamaño que atraviesan a los enemigos|Scythes twice the size that go through enemies
+238||Media llave. Con las dos mitades se abre la puerta de Mega Satán#Más salas del Ángel (+25 %) y algún corazón eterno más|Half a key. Both halves open Mega Satan's door#More Angel Rooms (+25%) and the odd extra eternal heart
+239||Media llave. Con las dos mitades se abre la puerta de Mega Satán#Más salas del Ángel (+25 %) y algún corazón eterno más|Half a key. Both halves open Mega Satan's door#More Angel Rooms (+25%) and the odd extra eternal heart
+240||Un experimento: suben 4 estadísticas al azar y bajan 2|An experiment: 4 random stats go up and 2 go down
+241||Los premios por limpiar salas salen dobles#Una de cada tres veces no hay premio|Rewards for clearing rooms come doubled#One time in three there is no reward
+242||La mitad de los disparos enemigos rebotan en ti sin herirte|Half the enemy shots bounce off you harmlessly
+243||Un escudo para los disparos que vienen de donde apuntas|A shield stops shots coming from where you aim
+244||De vez en cuando sale también un láser con tus lágrimas|Every so often a laser comes out with your tears
+245|Dx0.8|Dos lágrimas en cada disparo|Two tears in every shot
+246||Las salas secretas salen en el mapa|Secret rooms show on the map
+247||Tus compañeros hacen el doble de daño|Your companions deal twice the damage
+248||Tus moscas y arañas, azules o compañeras, hacen el doble de daño|Your flies and spiders, blue or companions, deal twice the damage
+249||Tras cada jefe eliges entre dos objetos|After each boss you choose between two items
+250||Todas las bombas sueltas vienen de dos en dos|All bomb pickups come in pairs
+251||Deja una carta, y puedes llevar dos#Las píldoras pasan a ser cartas|Leaves a card, and you can carry two#Pills become cards
+252||Deja una píldora, y puedes llevar dos#Las cartas pasan a ser píldoras|Leaves a pill, and you can carry two#Cards become pills
+253|H+1 h1 L+1||
+254||El ojo izquierdo dispara mejor: [D+1 R+2.75]|Your left eye shoots better: [D+1 R+2.75]
+255|T+0.5 V+0.2||
+256|o+5|Tus bombas queman al tocar y dejan fuego donde explotan#El fuego no te hiere|Your bombs burn on touch and leave fire where they blow up#Fire does not hurt you
+257||Tus lágrimas prenden fuego#Una de cada diez explota; con 13 de suerte, todas#¡La explosión también te hiere!|Your tears set enemies alight#One in ten explodes; with 13 luck, all of them#The blast hurts you too!
+258||Todos tus objetos y estadísticas cambian al azar, ahora y en cada piso nuevo|All your items and stats change at random, now and on every new floor
+259|D+1|Una de cada tres lágrimas asusta#Con 20 de suerte, todas|One tear in three frightens#With 20 luck, all of them
+260|b+1 dev+15|Adiós a las maldiciones|No more curses
+261|D+0.5|De cerca pegas el triple, pero la lágrima pierde fuerza hasta desaparecer a los 0,8 segundos|Up close you hit three times as hard, but the tear fades to nothing in 0.8 seconds
+262|b+1|Si un golpe te deja con un corazón, hieres a toda la sala#Los corazones negros y efectos parecidos hacen el doble de daño|If a hit leaves you with one heart, the whole room is hurt#Black hearts and similar effects deal twice the damage
+263||Deja una runa#Al usarlo, hace lo que tu runa sin gastarla|Leaves a rune#On use, does what your rune does without spending it
+264||Una mosca gira contigo y, cuando te hieren, ataca (6,5 por segundo)|A fly circles you and attacks when you are hurt (6.5 per second)
+265||Cuando le da un disparo, uno de cada cuatro hiere a toda la sala#Tarda 2,5 segundos en poder repetirlo|When a shot hits him, one in four hurts the whole room#Needs 2.5 seconds before doing it again
+266||Deja un rastro pegajoso y, al limpiar una sala, suelta 1 o 2 arañas amigas|Leaves a sticky trail and, when a room is cleared, lays 1 or 2 friendly spiders
+267||Va hacia donde disparas y lanza láseres (3,5 de daño)|Moves where you shoot and fires lasers (3.5 damage)
+268||Suelta moscas azules mientras disparas|Lets out blue flies while you shoot
+269||Deja un rastro de sangre: 6 de daño por segundo|Leaves a trail of blood: 6 damage per second
+270||Persigue y muerde (3,2 por segundo)#Si mata a alguien, te cura medio corazón|Chases and bites (3.2 per second)#If it kills someone, it heals you half a heart
+271||Te trae algo al azar cada 5 o 6 salas|Brings you something at random every 5 or 6 rooms
+272||Una mosca amiga que explota al chocar (100 de daño)#¡Aléjate, que también te hiere!|A friendly fly that blows up on contact (100 damage)#Keep away, it hurts you too!
+273||Se lanza hacia donde disparas, explota (100 de daño) y envenena#¡La explosión también te hiere!|Rushes where you shoot, explodes (100 damage) and poisons#The blast hurts you too!
+274||Cuando te hieren, una mosca blanca gira a tu alrededor en esa sala: 150 por segundo|When you are hurt, a white fly circles you for that room: 150 per second
+275||Se carga mientras disparas y suelta un rayo de sangre (24 de daño)|Charges while you shoot and lets go a beam of blood (24 damage)
+276||Eres invencible, pero tu corazón te sigue fuera del cuerpo: si le dan, te hieren a ti#Se carga cuando disparas y, al parar, suelta un montón de lágrimas|You are invincible, but your heart follows you outside your body: if it is hit, you are hurt#It charges as you shoot and, when you stop, bursts into tears
+277||Persigue a los enemigos y los asusta (4 por segundo)|Chases enemies and scares them (4 per second)
+278||Se come los corazones rojos#Cada corazón y medio, te trae uno negro, una carta, una runa, una píldora o una araña|Eats red hearts#For every heart and a half he brings a black heart, card, rune, pill or spider
+279||Una mosca enorme gira a tu alrededor: 30 de daño por segundo|A huge fly circles you: 30 damage per second
+280||En las salas con enemigos saca arañas azules y enamora a quien toca|In rooms with enemies she lets out blue spiders and charms whoever she touches
+281||Los enemigos la toman con él en vez de contigo|Enemies pick on him instead of you
+282||Salta por encima de fosos y rocas|Jump over pits and rocks
+283||Lo cambia todo: tus objetos y estadísticas, y los pedestales, premios y rocas de la sala#Además dobla una cosa del suelo y la sala empieza otra vez, con enemigos más débiles|Changes everything: your items and stats, and the room's pedestals, pickups and rocks#It also doubles one pickup and restarts the room, with weaker enemies
+284||Cambia todos tus objetos pasivos por otros|Changes all your passive items for others
+285||Convierte a los enemigos de la sala en su versión más débil|Turns the room's enemies into their weaker version
+286||Hace lo que tu carta sin gastarla|Does what your card does without spending it
+287||Señala las rocas marcadas y las que esconden un sótano#Hasta el final del piso, uno de estos: mapa, brújula o salas secretas a la vista|Points out tinted rocks and those hiding a crawlspace#Until the end of the floor, one of these: map, compass or secret rooms in sight
+288||Salen de 4 a 8 arañas azules|4 to 8 blue spiders come out
+289||Lanza una llama roja que quema y para disparos#Dura 10 segundos o 4 golpes|Throws a red flame that burns and stops shots#Lasts 10 seconds or 4 hits
+290||Con la salud llena, guarda hasta 4 corazones rojos#Úsalo para sacarlos|At full health it stores up to 4 red hearts#Use it to take them out
+291||Los enemigos normales se vuelven caca, y los que ya lo eran mueren, jefes incluidos#Apaga hogueras y enfría la lava|Ordinary enemies turn into poop, and those that already were die, bosses included#Puts out fires and cools lava
+292|b+1|Úsalo antes de un jefe y el premio será un pacto con el diablo, con todas sus consecuencias#No hace nada en El Vacío|Use it before a boss and the reward is a deal with the devil, with all it entails#Does nothing in The Void
+293||Rayos de sangre en las cuatro direcciones, 200 de daño cada uno|Beams of blood in all four directions, 200 damage each
+294||Un pedo que empuja enemigos y disparos#Los que choquen con algo sufren 10 de daño|A fart that pushes enemies and shots away#Those that crash into something take 10 damage
+295||Por una moneda, golpea a todos con 2 veces tu daño más 10|For a coin, hits everyone for 2 times your damage plus 10
+296||Cambia un corazón de alma o negro por un contenedor rojo|Trades a soul or black heart for a red container
+297||Guárdala: el premio cambia según el piso en que la abras#Más abajo suele ser mejor: 20 monedas en Profundidades II, 2 objetos de jefe en Matriz I, la Biblia en Matriz II#En ??? y en El Vacío está vacía|Save it: what is inside depends on the floor where you open it#Deeper is usually better: 20 coins in Depths II, 2 boss items in Womb I, the Bible in Womb II#In ??? and The Void it is empty
+298||Durante 6 segundos eres invencible, pero no disparas ni hieres: [S+0.28]|For 6 seconds you are invincible, but neither shoot nor hurt: [S+0.28]
+299|S-0.3|Con enemigos delante vas cada vez más rápido#Al llegar a 2 de velocidad embistes, invencible, y vuelta a empezar|With enemies around you get faster and faster#At 2 speed you charge, invincible, and it starts over
+300|S+0.25|A buena velocidad (más de 0,85) atropellas a los enemigos: 25 de daño, y chocar no te hiere|At a good speed (over 0.85) you run enemies over: 25 damage, and bumping into them does not hurt
+301|s+3|Tras el primer golpe en una sala, los demás solo quitan medio corazón|After the first hit in a room, the rest take only half a heart
+302||Creces y rompes las rocas al andar|You grow and break rocks by walking
+303||Uno de cada cuatro golpes que recibes te vuelve invencible un rato; con 10 de suerte, todos#Las píldoras malas salen buenas|One in four hits you take makes you invincible for a while; with 10 luck, every one#Bad pills turn out good
+304|c+6 o+6 k+6|Iguala tus estadísticas, y lo que suba o baje después se reparte entre todas|Evens out your stats, and whatever goes up or down later is shared among them all
+305||Tus lágrimas envenenan|Your tears poison
+306|S+0.2|Las lágrimas atraviesan a los enemigos|Tears go through enemies
+307|H+1 h1 T+0.5 D+0.5 S+0.1 R+0.75 c+1 o+1 k+1||
+308||Vas dejando agua con los efectos de tus lágrimas: 6,7 veces tu daño por segundo|You leave a trail of water with your tears' effects: 6.7 times your damage per second
+309|T+0.5|Lágrimas algo más grandes que empujan más|Slightly bigger tears that push harder
+310|Dx2 Tx0.66 V-0.5||
+311||Si mueres, sigues como Judas Oscuro y pegas el doble|If you die, you go on as Dark Judas and hit twice as hard
+312|H+1 h1|Los corazones rojos curan el doble|Red hearts heal twice as much
+313||El primer golpe de cada sala no te hace nada|The first hit in each room does nothing to you
+314|H+1 h1 S-0.4|Rompes las rocas al andar|You break rocks by walking
+315||Tus lágrimas son imanes: arrastran enemigos, objetos y baratijas, sobre todo al caer|Your tears are magnets: they drag enemies, pickups and trinkets, above all where they land
+316||Carga y suelta una tanda de 5 lágrimas#Si te hieren a media carga, acabas en otra sala|Charge and release a wave of 5 tears#If you are hurt halfway through charging, you end up in another room
+317||Las lágrimas dejan charcos verdes: 30 de daño por segundo|Tears leave green puddles: 30 damage per second
+318||Un gemelo atado a ti que ataca de cerca (6 por segundo)|A twin tied to you that attacks up close (6 per second)
+319||Un ojo que rebota por la sala y dispara a cualquier lado, con tus efectos y el 75 % de tu daño|An eye that bounces around the room and shoots anywhere, with your effects and 75% of your damage
+320||Una mosca que mueves al disparar: 15 de daño por segundo|A fly you steer as you shoot: 15 damage per second
+321||Arrastras una bola de hierro que rompe rocas y hace unos 11 de daño por segundo|You drag an iron ball that breaks rocks and deals some 11 damage per second
+322||Imita a tus otros bebés. Si no tienes, dispara lágrimas normales (3,5 de daño)|Copies your other babies. If you have none, he shoots plain tears (3.5 damage)
+323||Ocho lágrimas en todas direcciones, como las tuyas y con 5 de daño más#Se recarga disparando|Eight tears in all directions, like yours with 5 more damage#Recharges as you shoot
+324||Te lleva a la sala del tesoro, a la secreta, a la supersecreta o a la de error|Takes you to the treasure, secret, super secret or error room
+325||En esta sala te cortas la cabeza: se queda quieta y dispara#El cuerpo sigue contigo y escupe sangre hacia donde disparas|For this room your head comes off: it stays put and shoots#The body goes with you and spurts blood where you shoot
+326||Mantén el botón: cuando la barra se vacía eres invencible un instante#Si paras un golpe justo a tiempo, rayos en cruz y un escudo breve#¡Si aguantas de más, te haces daño!|Hold the button: when the bar empties you are invincible for an instant#Block a hit just in time for a cross of beams and a short shield#Hold too long and you get hurt!
+327||Si te hieren con medio corazón rojo o menos, eres invencible 5 segundos|If you are hurt with half a red heart or less, you are invincible for 5 seconds
+328|D+1|Si te hieren con medio corazón rojo o menos, sufre toda la sala|If you are hurt with half a red heart or less, the whole room suffers
+329||Una sola lágrima gigante que diriges con los botones de disparo|A single giant tear you steer with the fire buttons
+330|Tx5.5 Dx0.2|Un chorro de lágrimas diminutas que casi no empujan|A stream of tiny tears that hardly push
+331|D+0.5 T-0.3 V-0.3|Lágrimas que persiguen, con una aureola que hace 60 de daño por segundo|Tears that home in, with a halo that deals 60 damage per second
+332||Si mueres, vuelves como Lázaro resucitado|If you die, you come back as Lazarus Risen
+333||Sabes lo que hay en todo el piso|You know what is on the whole floor
+334|H+3||
+335|s+2|Un aura aparta de ti a enemigos y disparos|An aura keeps enemies and shots away from you
+336|R-1.5 V-0.4|Lágrimas más grandes que atraviesan enemigos y rocas|Bigger tears that go through enemies and rocks
+337||Una de cada cuatro salas va a cámara lenta#Alguna que otra (13 %) va acelerada|One room in four runs in slow motion#The odd one (13%) runs fast instead
+338||Se lanza y vuelve: petrifica y hace 2 veces tu daño#También recoge cosas|Throw it and it comes back: it petrifies and deals 2 times your damage#It also fetches things
+339|R+2.5 V+0.16 b+1||
+340|S+0.3|Encoges#Deja una píldora|You shrink#Leaves a pill
+341|T+0.7 V+0.16||
+342|H+1 h1 T+0.7 V-0.16||
+343|L+1 s+1|Deja 2 llaves|Leaves 2 keys
+344|b+1|Deja 3 bombas y la baratija Cerilla|Leaves 3 bombs and the Match Stick trinket
+345|D+1 R+2.5||
+346|H+1 h1||
+347||Dobla los objetos y todo lo suelto de la sala#Después desaparece|Doubles the items and everything lying in the room#Then it is gone
+348||Hace lo que tu píldora sin gastarla|Does what your pill does without spending it
+349||Algo más de la mitad de las veces te da una moneda|A bit more than half the time it gives you a coin
+350||Al entrar en una sala, todos quedan envenenados#Los que mueren dejan un charco: 30 de daño por segundo|When you enter a room everyone is poisoned#Those that die leave a puddle: 30 damage per second
+351||Petrifica a toda la sala, y envenena y hace 5 de daño a los de cerca#La onda avanza hacia donde te mueves: rompe rocas y abre salas secretas|Petrifies the whole room, and poisons and deals 5 damage to those nearby#The wave goes the way you move: it breaks rocks and opens secret rooms
+352||Una lágrima enorme que lo atraviesa todo: 10 veces tu daño más 10#Es de cristal: si te hieren con él, pierdes 2 corazones más (sin llegar a morir) y se rompe unas salas#Mientras está roto: [R+1.5] y dejas sangre a tu paso|A huge tear that goes through everything: 10 times your damage plus 10#It is glass: if you are hurt while holding it, you lose 2 more hearts (never your last) and it stays broken for a few rooms#While broken: [R+1.5] and you leave blood behind
+353|o+5|Tus bombas explotan en forma de cruz, con tres cuartas partes del daño|Your bombs explode in a cross, with three quarters of the damage
+354|H+1 h1|Deja una baratija|Leaves a trinket
+355|R+2.5 L+1 s+1||
+356||Los objetos activos se disparan dos veces|Active items go off twice
+357||En esta sala tienes el doble de compañeros#Si no tienes, te presta un Bebé Demonio|For this room you have twice the companions#If you have none, it lends you a Demon Baby
+358||Dos lágrimas en diagonal que pasan a través de rocas|Two diagonal tears that pass through rocks
+359|D+1.5|Tus lágrimas empujan más|Your tears push harder
+360||Te sigue y dispara como tú, con el 75 % de tu daño|Follows you and shoots like you, with 75% of your damage
+361||Te sigue y dispara como tú, con tu mismo daño pero la mitad de rápido que otros|Follows you and shoots like you, with your full damage but half as often as others
+362||Una de cada tres salas te da algo|One room in three it gives you something
+363||Un ángel gira contigo, atrae los disparos y los para; hace 105 por segundo#Si para 10 en una sala, te da un corazón eterno|An angel circles you, draws shots and stops them; deals 105 per second#Stop 10 in one room and you get an eternal heart
+364||Una mosca gira a media distancia: 45 de daño por segundo|A fly circles you halfway out: 45 damage per second
+365||Una mosca recorre las paredes (30 por segundo) y distrae a los enemigos|A fly crawls along the walls (30 per second) and distracts enemies
+366|o+5|Cada bomba se reparte en 4 o 5 pequeñas|Each bomb scatters into 4 or 5 small ones
+367|o+5|Tus bombas se pegan a los enemigos y dejan telaraña#De los que mueran así salen arañas azules|Your bombs stick to enemies and leave cobweb#Those they kill leave blue spiders
+368||Sigue disparando hacia el mismo lado: irás hasta el doble de rápido, pero con peor puntería|Keep shooting the same way: you get up to twice as fast, with worse aim
+369|R+3|Las lágrimas pasan a través de rocas y, si salen por un lado de la pantalla, vuelven por el otro|Tears pass through rocks and, leaving one side of the screen, come back on the other
+370|T+0.7 R+2.5|Deja 3 corazones al azar|Leaves 3 random hearts

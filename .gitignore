@@ -1,0 +1,39 @@
+# machine-generated / third-party / game-derived
+inputs/
+build/
+logs/
+.venv/
+.podman/
+src/
+tools/steamless/
+android/build/
+android/build-jit/
+android/vendor/
+android/debug.keystore
+*.log
+*.tar
+
+# Large local toolchains / runtimes — re-fetchable, not source of record
+tools/
+wineprefix/
+
+# Owner-local game binaries/assets (never commit)
+*.exe
+*.dll
+*.iso
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local scratch / historical experiment outputs (not part of the repo)
+remill-spike/
+lifted-wrongbytes/
+phase0/
+
+# opencode-swarm session state (local only)
+.swarm/
+
+# mods bundled into local builds only (package_duo.sh --local): their authors have not given leave to share them
+android/assets-local/
+android/out/

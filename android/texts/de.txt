@@ -1,0 +1,973 @@
+c2|Drei Tränen pro Schuss
+c3|Deine Tränen suchen sich die Gegner selbst
+c5|Tränen fliegen hinaus und kommen wie ein Bumerang zurück
+c8|Ein Bruder, der dir folgt und mitschießt (3.5 Schaden)
+c9|Fliegen sind nicht mehr deine Feinde
+c10|Zwei Fliegen umkreisen dich und fangen Schüsse ab
+c11|Ein Extraleben: Stirbst du, kommst du mit voller Gesundheit zurück
+c12|Du wirst größer
+c13|Wen du berührst, den vergiftest du, zusätzlich zu 48 Schaden pro Sekunde
+c21|Zeigt auf der Karte, wo die besonderen Räume sind, zeichnet aber die Ebene nicht
+c29|3 bis 6 blaue Fliegen erscheinen
+c30|Gegner zu berühren verletzt sie: 24 Schaden pro Sekunde
+c31|Hinterlässt ein zufälliges Herz
+c33|Du fliegst in diesem Raum#Tötet Moms Fuß und Moms Herz auf der Stelle#Vor Satan stirbst du selbst!
+c34|Bei Benutzung, in diesem Raum: [D+2]#Allein durchs Tragen: [dev+12.5]
+c35|Trifft alle Gegner im Raum mit 40 Schaden
+c36|Setzt einen Haufen, der Gegner wegstößt#An einer Grube und mit einer Bombe wird er zur Brücke
+c37|Lässt eine riesige Bombe vor deine Füße fallen (185 Schaden)
+c38|Zehn Tränen im Kreis, wie deine, mit 25 Schaden mehr
+c39|Verwandelt alle Gegner 4 Sekunden lang in Stein
+c40|Du explodierst: 185 Schaden um dich herum, und es verletzt auch dich
+c41|Gegner fliehen 4 Sekunden lang vor Angst#Eine blaue Fliege erscheint
+c42|Benutze ihn und schieße, um den Kopf zu werfen: Er explodiert und hinterlässt eine Giftwolke#Macht deinen Schaden plus 185
+c44|Bringt dich in irgendeinen Raum der Ebene, außer den Fehlerraum
+c46|Mehr Glück beim Spielen und mehr Belohnungen für geräumte Räume#Schlechte Pillen werden gut
+c47|Setze ein Ziel, und anderthalb Sekunden später schlägt eine Rakete mit dem 20-Fachen deines Schadens ein
+c48|Tränen durchdringen Gegner
+c49|Dein nächster Schuss ist ein Strahl von fast einer Sekunde: insgesamt das 24-Fache deines Schadens
+c52|Du schießt Bomben mit dem 10-Fachen deines Schadens#Über 60 machen sie das 5-Fache plus 30#Sie können dich verletzen!
+c53|Münzen, Herzen und der Rest kommen zu dir#Truhen öffnen sich aus der Ferne, die mit Stacheln ohne Stich
+c54|Zeichnet die Karte der Ebene, verrät aber nicht, welcher besondere Raum welcher ist
+c55|In der Hälfte der Fälle fliegt noch eine Träne nach hinten#Mit 5 Glück immer
+c56|Verschüttet eine Pfütze, die jeden verbrennt, der hineintritt (24 Schaden pro Sekunde)
+c57|Eine Fliege kreist auf halber Entfernung: 75 Schaden pro Sekunde bei Berührung
+c58|10 Sekunden lang kann dich nichts verletzen
+c59|Bei Benutzung, in diesem Raum: [D+2]#Allein durchs Tragen: [dev+12.5]
+c60|Du kommst über Lücken von einem Feld
+c62|Alle 13 getöteten Gegner bekommst du ein halbes Herz zurück
+c63|Dein aktives Item kann zwei volle Ladungen speichern
+c64|Alles im Laden zum halben Preis
+c65|Lässt sechs Trollbomben nahe der Raummitte fallen
+c66|Gegner bewegen sich 8 Sekunden lang in Zeitlupe
+c67|Eine Schwester, die dir folgt und schießt (6 Schaden)
+c68|Ersetzt deine Tränen durch Laser
+c69|Halte den Schuss zum Aufladen: Voll geladen macht er das 4-Fache deines Schadens
+c71|Du schrumpfst
+c72|Die Bibel kann überall auftauchen
+c73|Ein Stück Fleisch, das dich umkreist#Sammle mehr: Das zweite schießt, das dritte ist Meat Boy und das vierte Super Meat Boy
+c75|Hinterlässt eine Pille, und keine schadet dir mehr#Blutspenden bringt mehr Münzen
+c76|Geheime Räume sind offen, ganz ohne Bomben
+c77|6 Sekunden lang bist du unverwundbar und kannst nicht schießen: Berühre Gegner für 40 pro Sekunde#[S+0.28]
+c78|Der Boss der Ebene wird zu einem Reiter#Allein durchs Tragen: [dev+17.5]
+c81|Neun Leben, jedes mit nur einem Herzcontainer#Beim Aufheben bleibt dir auch nur einer
+c83|Bei Benutzung: ein halbes schwarzes Herz und, in diesem Raum, [D+2 S-0.18]#Du zerbrichst Steine beim Gehen, und Gegner zu berühren macht 40 pro Sekunde
+c84|Öffnet eine Falltür zur nächsten Ebene#Auf einer Bodenverzierung öffnet sie einen Kriechkeller
+c85|Gibt dir eine Karte
+c86|Monstro landet auf einem Gegner: 120 Schaden#Ohne Gegner im Raum landet er auf dir
+c87|Jeder vierte Schuss geht in alle vier Richtungen#Mit 15 Glück jeder
+c88|Stürmt dorthin, wo du hinschießt: rund 52 Schaden pro Sekunde
+c89|Jede vierte Träne verlangsamt ihr Ziel#Mit 15 Glück alle
+c91|Die Karte zeigt weiter entfernte Räume, manchmal auch geheime#Was von oben fällt, verletzt dich nicht
+c93|6,5 Sekunden lang bist du unverwundbar, erschreckst alle und beißt: 40 pro Sekunde#Alle 2 gefressenen Gegner ein halbes Herz
+c94|Hinterlässt dir alle 2 Räume eine Münze
+c95|Ein Roboter, der Laser schießt (3.5 Schaden)
+c96|Hinterlässt dir alle 3 Räume ein halbes rotes Herz
+c97|Gibt dir etwas Zufälliges: Münze, Bombe, Schlüssel, Herz, Karte...
+c98|Hinterlässt dir alle 7 oder 8 Räume ein Seelenherz
+c99|Folgt dir und schießt Tränen, die verlangsamen (3.5 Schaden)
+c100|Folgt dir und schießt zielsuchende Tränen (3.5 Schaden)
+c102|Gibt dir eine Pille
+c103|Jede vierte Träne vergiftet#Mit 12 Glück alle
+c104|Beim Aufprall teilt sich jede Träne in zwei, mit halbem Schaden
+c105|Tauscht die Items auf den Podesten im Raum aus
+c106|Deine Bomben machen das 1.85-Fache an Schaden
+c107|In diesem Raum fliegst du ohne Kopf: Der Körper geht eigene Wege und macht 23.5 Schaden pro Sekunde
+c108|Fast jeder Treffer kostet nur ein halbes Herz
+c109|Je reicher, desto stärker: +0.04 Schaden pro Münze
+c110|Jede fünfte Träne versteinert#Mit 20 Glück die Hälfte
+c111|Ein Furz, der 5 Schaden macht und die Nächsten vergiftet: 6 Treffer mit deinem Schaden
+c112|Ein Engel umkreist dich, fängt Schüsse ab und macht 105 pro Sekunde bei Berührung#Alles andere, was dich umkreist, wird schneller
+c113|Schießt von allein auf jeden, der nahe kommt (3 Schaden)
+c114|Deine Tränen werden zu einem Messer: das 2-Fache deines Schadens in der Hand#Aufladen und loslassen, um es zu werfen: Ab einem Drittel der Ladung macht es das 6-Fache; mehr Ladung, mehr Weite
+c115|Tränen fliegen durch Steine und Hindernisse
+c116|Dein aktives Item fällt nie unter eine Ladung#Beim Aufheben wird es ganz aufgeladen
+c117|Wirst du verletzt, fliegt ein Vogel los und hackt auf Gegner ein (4.3 pro Sekunde)
+c118|Lade einen Blutstrahl auf, der alles durchdringt: das 9-Fache deines Schadens in 0,63 Sekunden
+c122|Mit einem halben roten Herz oder weniger: [D+1.5 S+0.3]
+c123|Ein zufälliger Begleiter bis zum Ende der Ebene
+c124|Macht, was irgendein anderes aktives Item machen würde
+c125|Deine Bomben verfolgen Gegner
+c126|Du schneidest dich, um in diesem Raum stärker zu werden: [D+1.2]#Das erste Mal kostet ein Herz, danach je ein halbes, rote zuerst
+c127|Die ganze Ebene beginnt von vorn, anders als zuvor
+c128|Eine Fliege kreist weit um dich: 30 Schaden pro Sekunde
+c130|Solange du es hast, ist dein Tempo mindestens 1.5#Bei Benutzung stürmst du in Laufrichtung
+c131|Hinterlässt dir alle 3 Räume eine Bombe
+c132|Tränen treffen härter, je weiter sie fliegen
+c133|Tauscht einen Herzcontainer gegen 3 Seelenherzen
+c134|Jeder dritte geräumte Raum bringt eine Truhe#Etwas mehr als jeder fünfte bringt nichts
+c135|Ein halbes Herz gegen 1 oder 2 Münzen#Rote zuerst
+c136|Hinterlässt eine Puppe, die Gegner anlockt und nach 5 Sekunden explodiert
+c137|Deine Bomben explodieren nicht mehr von selbst: alle zugleich, wenn du es benutzt
+c139|Hinterlässt ein Trinket, und du kannst zwei tragen
+c140|Deine Bomben hinterlassen eine Giftwolke, und Gift macht dir nichts
+c141|Lässt 7 Münzen aller Art fallen
+c142|Bleibt dir ein halbes Herz, bekommst du ein Seelenherz#Einmal pro Betreten eines Raums, und Blutspenden zählt nicht
+c144|Behält die Münzen, die er findet, und bringt dir alle 3 oder 4 etwas
+c145|2 bis 4 blaue Fliegen kommen heraus
+c147|Benutze sie, um die Hacke zu halten: Sie zerbricht Steine, öffnet geheime Räume und trifft Gegner#Jeder Schlag kostet Ladung, alles zurück auf der nächsten Ebene
+c148|Wirst du verletzt, kommen 2 bis 6 blaue Fliegen heraus
+c149|Tränen fliegen im Bogen, explodieren beim Aufprall und vergiften#Die Explosion verletzt auch dich!
+c150|Jeder zehnte Schuss ist ein Zahn mit dem 3.2-Fachen deines Schadens#Mit 9 Glück jeder
+c151|Jede sechste Träne, die trifft, bringt eine blaue Fliege hervor
+c152|Dein rechtes Auge sendet einen Dauerlaser: das 2-Fache deines Schadens pro Sekunde
+c153|Vier Tränen pro Schuss
+c154|Dein linkes Auge trifft härter: [D+2]
+c155|Dein linkes Auge trifft 1.35-mal härter#Ein loses Auge treibt durch den Raum: 17 Schaden pro Sekunde bei Berührung
+c156|Jeder Treffer, den du einsteckst, gibt deinem aktiven Item eine Ladung
+c157|Jeder Treffer, den du einsteckst, erhöht deinen Schaden bis zum Ende der Ebene, bis zu 6-mal
+c158|Zeigt die ganze Karte außer dem super- und dem ultrageheimen Raum und hinterlässt ein Seelenherz, eine Karte oder eine Rune#Beim Tragen: [pl+15], und weit mehr, wenn du einen Schatzraum ausgelassen hast
+c159|Tränen fliegen durch Steine und Hindernisse
+c160|5 Lichtstrahlen kommen bei den Gegnern herab#Jeder macht das 8-Fache deines Schadens plus 160
+c161|Stirbst du, machst du als ??? weiter
+c162|Jeder fünfte Treffer macht dich kurz unverwundbar#Mit 27 Glück jeder
+c163|Ein Geist, der dir folgt und durch Steine schießt (3.5 Schaden)
+c164|Wirft eine blaue Flamme, die 2 Sekunden lang brennt und Schüsse abfängt
+c166|Verwandelt alles, was im Raum liegt (Münzen, Herzen, Truhen...), in etwas anderes
+c167|Folgt dir, und ihre Tränen kommen zu zweit, als V (je 4 Schaden)
+c168|Statt zu weinen lenkst du ein Fadenkreuz: Anderthalb Sekunden später schlägt eine Rakete mit dem 20-Fachen deines Schadens ein#Steh nicht darunter!
+c169|Eine Träne fliegt weiter, wenn nach einem Kill noch Schaden übrig ist
+c170|Ein riesiges Bein stampft alle 4 Sekunden auf einen Gegner: 40 Schaden pro Sekunde
+c171|Verlangsamt alle 4 Sekunden lang und macht 10 Schaden#Wer daran stirbt, hinterlässt blaue Spinnen
+c172|Ein Dolch umkreist dich: Er fängt Schüsse ab und macht rund 112 Schaden pro Sekunde
+c173|Jedes dritte rote Herz erscheint als Seelenherz
+c174|Folgt dir und schießt alle möglichen Tränen (3 bis 5 Schaden)
+c175|Öffnet jede Tür im Raum: geheime, Herausforderungen und sogar die von Mega Satan
+c177|Setze eine Münze und sieh, ob du etwas gewinnst
+c178|Fliegt dorthin, wo du hinschießt, und zerbricht am Gegner (7 Schaden)#Hinterlässt eine Pfütze, die versteinert und brennt
+c180|Wirst du verletzt, lässt du mehrere Fürze, die vergiften und Schüsse ablenken
+c181|Solange du es hast, ist dein Tempo mindestens 1.5#Bei Benutzung stürmst du los und hinterlässt Lichtstrahlen
+c182|Deine Tränen suchen sich die Gegner selbst
+c185|Tränen fliegen durch Steine und Hindernisse
+c186|Trifft alle mit 40 Schaden, aber du zahlst mit Blut#Das erste Mal kostet ein Herz, danach je ein halbes, rote zuerst
+c187|Ein Haarknäuel, das hinter dir schwingt#Es wächst und trifft härter mit jedem Gegner, den es tötet
+c188|Bewegt sich entgegengesetzt zu dir und schießt in deine Richtung (3.5 Schaden)
+c191|Deine Tränen wechseln alle 2 oder 3 Sekunden ihren Effekt
+c192|In diesem Raum verfolgen deine Tränen Gegner: [R+3]
+c194|Hinterlässt eine Karte
+c195|Hinterlässt 4 Pillen
+c196|Hinterlässt 2 Seelenherzen
+c198|Hinterlässt von allem eins: Münze, Bombe, Schlüssel, Herz, Karte, Pille und Trinket
+c199|Truhen enthalten mehr
+c200|Jede zehnte Träne bezaubert: Der Gegner greift seine eigenen Leute an#Mit 27 Glück alle
+c201|Jede zehnte Träne betäubt#Mit 27 Glück alle
+c202|Was du berührst, wird zu Gold, und es schmerzt mehr, je mehr Münzen du hast#Goldene Gegner lassen Münzen fallen, und deine Haufen sind oft golden
+c203|In der Hälfte der Fälle kommt alles doppelt
+c204|Die Hälfte der Treffer lässt etwas fallen
+c205|Benutze dein aktives Item ungeladen: Jede fehlende Ladung kostet ein halbes Herz, rote zuerst
+c206|Dein Kopf umkreist deinen Körper, schießt von dort und nimmt keinen Schaden: 56 pro Sekunde bei Berührung
+c207|Ein Knäuel Verbände, das dich umkreist#Sammle mehr: Das zweite schießt bezaubernde Tränen, das dritte ist Bandage Girl und das vierte Super Bandage Girl
+c208|Mehr Champion-Gegner (15 % mehr); Bosse bleiben gleich
+c209|Deine Explosionen betäuben und verletzen den ganzen Raum
+c210|Steh eine Sekunde still, ohne zu schießen, und nichts kann dich verletzen
+c211|Wirst du verletzt, kommen 3 bis 5 blaue Spinnen heraus
+c212|Stirbst du, stehst du in der Hälfte der Fälle mit einem halben Herz wieder auf
+c213|Deine Tränen löschen gegnerische Schüsse
+c214|Wirst du verletzt, ziehst du in diesem Raum eine Blutspur: 20 Schaden pro Sekunde
+c215|Der Teufels- oder Engelsraum öffnet sich immer
+c217|Jeder zwanzigste Schuss bringt eine blaue Spinne hervor#Mit 10 Glück jeder
+c218|Jede Minute bekommst du vielleicht ein halbes Herz zurück (in der Hälfte der Fälle)
+c219|Ein Herzcontainer, leer#Jeder fünfte Treffer lässt ein Herz fallen
+c220|Beim Explodieren schleudern deine Bomben 10 Tränen im Kreis
+c221|Tränen prallen von Gegnern und Wänden ab
+c222|Solange du schießt, bleiben die Tränen in der Luft; lass los, und alle fliegen
+c223|Weder Feuer noch Explosionen verletzen dich: Explosionen heilen ein halbes Herz
+c224|Jede Träne teilt sich beim Aufprall in 4, mit halbem Schaden
+c225|Ein Treffer kann ein Seelenherz hinterlassen (8 %, mehr mit Glück)#Gegner lassen manchmal ein halbes rotes Herz fallen
+c227|Wirst du verletzt, fallen 1 oder 2 Münzen
+c228|Jede siebte Träne erschreckt#Dieser Bonus kann die übliche Tränengrenze überschreiten
+c229|Lade eine Tränensalve auf, wie bei einer Schrotflinte
+c230|Deine Herzcontainer werden zu schwarzen Herzen#Jede siebte Träne erschreckt
+c231|Jede zehnte Träne verlangsamt; mit 18 Glück alle#Du hinterlässt eine klebrige Spur
+c232|Gegner sind immer 20 % langsamer
+c233|Tränen kreisen um dich und treffen keine Steine
+c234|Aus jedem getöteten Gegner kommt eine blaue Spinne
+c236|Wer dich berührt, wird zu Kacke
+c237|Doppelt so große Sensen, die Gegner durchdringen
+c238|Ein halber Schlüssel. Beide Hälften öffnen Mega Satans Tür#Mehr Engelsräume (+25 %) und ab und zu ein ewiges Herz mehr
+c239|Ein halber Schlüssel. Beide Hälften öffnen Mega Satans Tür#Mehr Engelsräume (+25 %) und ab und zu ein ewiges Herz mehr
+c240|Ein Experiment: 4 zufällige Werte steigen und 2 sinken
+c241|Belohnungen für geräumte Räume kommen doppelt#Jedes dritte Mal gibt es keine
+c242|Die Hälfte der gegnerischen Schüsse prallt harmlos von dir ab
+c243|Ein Schild fängt Schüsse aus deiner Zielrichtung ab
+c244|Hin und wieder kommt mit deinen Tränen ein Laser
+c245|Zwei Tränen pro Schuss
+c246|Geheime Räume erscheinen auf der Karte
+c247|Deine Begleiter machen doppelten Schaden
+c248|Deine Fliegen und Spinnen, blau oder Begleiter, machen doppelten Schaden
+c249|Nach jedem Boss wählst du zwischen zwei Items
+c250|Alle Bomben zum Aufheben kommen zu zweit
+c251|Hinterlässt eine Karte, und du kannst zwei tragen#Pillen werden zu Karten
+c252|Hinterlässt eine Pille, und du kannst zwei tragen#Karten werden zu Pillen
+c254|Dein linkes Auge schießt besser: [D+1 R+2.75]
+c256|Deine Bomben brennen bei Berührung und hinterlassen Feuer#Feuer verletzt dich nicht
+c257|Deine Tränen setzen Gegner in Brand#Jede zehnte explodiert; mit 13 Glück alle#Die Explosion verletzt auch dich!
+c258|Alle deine Items und Werte ändern sich zufällig, jetzt und auf jeder neuen Ebene
+c259|Jede dritte Träne erschreckt#Mit 20 Glück alle
+c260|Keine Flüche mehr
+c261|Aus der Nähe triffst du dreimal so hart, aber die Träne verblasst in 0,8 Sekunden
+c262|Lässt dir ein Treffer ein Herz, wird der ganze Raum verletzt#Schwarze Herzen und ähnliche Effekte machen doppelten Schaden
+c263|Hinterlässt eine Rune#Macht bei Benutzung, was deine Rune macht, ohne sie zu verbrauchen
+c264|Eine Fliege umkreist dich und greift an, wenn du verletzt wirst (6.5 pro Sekunde)
+c265|Trifft ihn ein Schuss, verletzt er in einem von vier Fällen den ganzen Raum#Braucht danach 2,5 Sekunden Pause
+c266|Hinterlässt eine klebrige Spur und legt in geräumten Räumen 1 oder 2 freundliche Spinnen
+c267|Bewegt sich dorthin, wo du hinschießt, und feuert Laser (3.5 Schaden)
+c268|Lässt blaue Fliegen frei, solange du schießt
+c269|Hinterlässt eine Blutspur: 6 Schaden pro Sekunde
+c270|Jagt und beißt (3.2 pro Sekunde)#Tötet er jemanden, heilt er dir ein halbes Herz
+c271|Bringt dir alle 5 oder 6 Räume etwas Zufälliges
+c272|Eine freundliche Fliege, die bei Berührung explodiert (100 Schaden)#Halte Abstand, sie verletzt auch dich!
+c273|Stürmt dorthin, wo du hinschießt, explodiert (100 Schaden) und vergiftet#Die Explosion verletzt auch dich!
+c274|Wirst du verletzt, umkreist dich in diesem Raum eine weiße Fliege: 150 pro Sekunde
+c275|Lädt auf, solange du schießt, und feuert einen Blutstrahl (24 Schaden)
+c276|Du bist unverwundbar, aber dein Herz folgt dir außerhalb deines Körpers: Wird es getroffen, bist du verletzt#Es lädt beim Schießen auf und platzt beim Aufhören in Tränen
+c277|Jagt Gegner und erschreckt sie (4 pro Sekunde)
+c278|Frisst rote Herzen#Für je anderthalb Herzen bringt er ein schwarzes Herz, eine Karte, Rune, Pille oder Spinne
+c279|Eine riesige Fliege umkreist dich: 30 Schaden pro Sekunde
+c280|In Räumen mit Gegnern lässt sie blaue Spinnen frei und bezaubert, wen sie berührt
+c281|Gegner gehen auf ihn los statt auf dich
+c282|Springe über Gruben und Steine
+c283|Ändert alles: deine Items und Werte sowie Podeste, Fundsachen und Steine im Raum#Verdoppelt auch eine Fundsache und startet den Raum neu, mit schwächeren Gegnern
+c284|Tauscht alle deine passiven Items aus
+c285|Verwandelt die Gegner im Raum in ihre schwächere Form
+c286|Macht, was deine Karte macht, ohne sie zu verbrauchen
+c287|Zeigt markierte Steine und solche mit Kriechkeller#Bis zum Ende der Ebene eins davon: Karte, Kompass oder geheime Räume sichtbar
+c288|4 bis 8 blaue Spinnen kommen heraus
+c289|Wirft eine rote Flamme, die brennt und Schüsse abfängt#Hält 10 Sekunden oder 4 Treffer
+c290|Bei voller Gesundheit speichert es bis zu 4 rote Herzen#Benutze es, um sie herauszuholen
+c291|Gewöhnliche Gegner werden zu Kacke, und die es schon waren, sterben, Bosse eingeschlossen#Löscht Feuer und kühlt Lava
+c292|Benutze es vor einem Boss, und die Belohnung ist ein Teufelspakt, mit allem, was dazugehört#Macht nichts in der Leere
+c293|Blutstrahlen in alle vier Richtungen, je 200 Schaden
+c294|Ein Furz, der Gegner und Schüsse wegstößt#Wer irgendwo aufprallt, nimmt 10 Schaden
+c295|Für eine Münze trifft es alle mit dem 2-Fachen deines Schadens plus 10
+c296|Tauscht ein Seelen- oder schwarzes Herz gegen einen roten Container
+c297|Heb sie auf: Der Inhalt hängt von der Ebene ab, auf der du sie öffnest#Tiefer ist meist besser: 20 Münzen in Tiefen II, 2 Boss-Items in Mutterleib I, die Bibel in Mutterleib II#In ??? und der Leere ist sie leer
+c298|6 Sekunden lang bist du unverwundbar, schießt und verletzt aber nicht: [S+0.28]
+c299|Mit Gegnern um dich wirst du immer schneller#Bei Tempo 2 stürmst du los, unverwundbar, und es beginnt von vorn
+c300|Bei hohem Tempo (über 0.85) rennst du Gegner um: 25 Schaden, und Anrempeln verletzt dich nicht
+c301|Nach dem ersten Treffer in einem Raum kosten alle weiteren nur ein halbes Herz
+c302|Du wächst und zerbrichst Steine beim Gehen
+c303|Jeder vierte Treffer macht dich eine Weile unverwundbar; mit 10 Glück jeder#Schlechte Pillen werden gut
+c304|Gleicht deine Werte aus, und was später steigt oder sinkt, verteilt sich auf alle
+c305|Deine Tränen vergiften
+c306|Tränen durchdringen Gegner
+c308|Du hinterlässt eine Wasserspur mit den Effekten deiner Tränen: das 6.7-Fache deines Schadens pro Sekunde
+c309|Etwas größere Tränen, die stärker stoßen
+c311|Stirbst du, machst du als Dunkler Judas weiter und triffst doppelt so hart
+c312|Rote Herzen heilen doppelt so viel
+c313|Der erste Treffer in jedem Raum macht dir nichts
+c314|Du zerbrichst Steine beim Gehen
+c315|Deine Tränen sind Magnete: Sie ziehen Gegner, Fundsachen und Trinkets mit, vor allem dort, wo sie landen
+c316|Lade eine Welle aus 5 Tränen auf#Wirst du beim Laden verletzt, landest du in einem anderen Raum
+c317|Tränen hinterlassen grüne Pfützen: 30 Schaden pro Sekunde
+c318|Ein an dich gebundener Zwilling, der aus der Nähe angreift (6 pro Sekunde)
+c319|Ein Auge, das durch den Raum prallt und überallhin schießt, mit deinen Effekten und 75 % deines Schadens
+c320|Eine Fliege, die du beim Schießen lenkst: 15 Schaden pro Sekunde
+c321|Du ziehst eine Eisenkugel, die Steine zerbricht und rund 11 Schaden pro Sekunde macht
+c322|Ahmt deine anderen Babys nach. Hast du keine, schießt er einfache Tränen (3.5 Schaden)
+c323|Acht Tränen in alle Richtungen, wie deine mit 5 Schaden mehr#Lädt sich beim Schießen auf
+c324|Bringt dich in den Schatz-, geheimen, supergeheimen oder Fehlerraum
+c325|In diesem Raum löst sich dein Kopf: Er bleibt stehen und schießt#Der Körper folgt dir und spritzt Blut dorthin, wo du hinschießt
+c326|Halte die Taste: Ist der Balken leer, bist du einen Augenblick unverwundbar#Blocke einen Treffer im richtigen Moment für ein Strahlenkreuz und einen kurzen Schild#Zu lange, und du verletzt dich!
+c327|Wirst du mit einem halben roten Herz oder weniger verletzt, bist du 5 Sekunden unverwundbar
+c328|Wirst du mit einem halben roten Herz oder weniger verletzt, leidet der ganze Raum
+c329|Eine einzige riesige Träne, die du mit den Schusstasten lenkst
+c330|Ein Strom winziger Tränen, die kaum stoßen
+c331|Zielsuchende Tränen mit einem Heiligenschein, der 60 Schaden pro Sekunde macht
+c332|Stirbst du, kommst du als Auferstandener Lazarus zurück
+c333|Du weißt, was es auf der ganzen Ebene gibt
+c335|Eine Aura hält Gegner und Schüsse von dir fern
+c336|Größere Tränen, die Gegner und Steine durchdringen
+c337|Jeder vierte Raum läuft in Zeitlupe#Manche (13 %) laufen dafür schneller
+c338|Wirf ihn, und er kommt zurück: Er versteinert und macht das 2-Fache deines Schadens#Er holt auch Dinge
+c340|Du schrumpfst#Hinterlässt eine Pille
+c343|Hinterlässt 2 Schlüssel
+c344|Hinterlässt 3 Bomben und das Trinket Streichholz
+c347|Verdoppelt die Items und alles, was im Raum liegt#Danach ist es weg
+c348|Macht, was deine Pille macht, ohne sie zu verbrauchen
+c349|In etwas mehr als der Hälfte der Fälle gibt es dir eine Münze
+c350|Betrittst du einen Raum, sind alle vergiftet#Wer stirbt, hinterlässt eine Pfütze: 30 Schaden pro Sekunde
+c351|Versteinert den ganzen Raum, vergiftet und macht 5 Schaden bei den Nächsten#Die Welle läuft in deine Richtung: Sie zerbricht Steine und öffnet geheime Räume
+c352|Eine riesige Träne, die alles durchdringt: das 10-Fache deines Schadens plus 10#Sie ist aus Glas: Wirst du verletzt, während du sie hältst, verlierst du 2 Herzen mehr (nie das letzte), und sie bleibt ein paar Räume zerbrochen#Zerbrochen: [R+1.5] und du hinterlässt Blut
+c353|Deine Bomben explodieren als Kreuz, mit drei Vierteln des Schadens
+c354|Hinterlässt ein Trinket
+c356|Aktive Items wirken zweimal
+c357|In diesem Raum hast du doppelt so viele Begleiter#Hast du keine, leiht sie dir ein Dämonenbaby
+c358|Zwei diagonale Tränen, die durch Steine fliegen
+c359|Deine Tränen stoßen stärker
+c360|Folgt dir und schießt wie du, mit 75 % deines Schadens
+c361|Folgt dir und schießt wie du, mit vollem Schaden, aber halb so oft wie andere
+c362|In jedem dritten Raum gibt er dir etwas
+c363|Ein Engel umkreist dich, zieht Schüsse an und fängt sie ab; macht 105 pro Sekunde#Fängt er 10 in einem Raum, bekommst du ein ewiges Herz
+c364|Eine Fliege kreist auf halber Entfernung: 45 Schaden pro Sekunde
+c365|Eine Fliege krabbelt die Wände entlang (30 pro Sekunde) und lenkt Gegner ab
+c366|Jede Bombe zerfällt in 4 oder 5 kleine
+c367|Deine Bomben kleben an Gegnern und hinterlassen Spinnweben#Wen sie töten, der hinterlässt blaue Spinnen
+c368|Schieße weiter in dieselbe Richtung: bis zu doppelt so schnell, aber ungenauer
+c369|Tränen fliegen durch Steine und kommen auf der anderen Seite des Bildschirms zurück
+c370|Hinterlässt 3 zufällige Herzen
+c371|Wirst du verletzt, regnen 6 Trollbomben herab, mit den Effekten deiner Bomben
+c372|Ein elektrisches Baby, das alle 30 Sekunden mit Gegnern eine Batterie hinterlassen, dir eine Ladung geben oder alle versteinern kann#Höchstens zwei Batterien und zwei Ladungen pro Raum
+c373|Triff mehrmals hintereinander, und jede Träne schlägt 25 % härter zu, bis zum Doppelten#Ein Fehlschuss kann dich zum Anfang zurückwerfen
+c374|Jede zehnte Träne ruft einen Lichtstrahl: das 3-Fache deines Schadens#Mit 9 Glück die Hälfte
+c375|Weder Explosionen noch Herabfallendes verletzen dich#Jeder fünfte Schuss prallt von dir ab
+c376|Was du im Laden kaufst, wird sofort ersetzt, jedes Mal teurer
+c377|Spinnen beachten dich nicht und verletzen dich nicht bei Berührung
+c378|Schieße 2,35 Sekunden ohne Pause, und dir fällt eine brennende Pobombe heraus
+c379|Doppelt so große Tränen, die durch Steine fliegen
+c380|Türen, Truhen und Blöcke öffnen sich mit Münzen statt Schlüsseln
+c381|Dein nächster Lauf beginnt mit einem kostenlosen Item
+c382|Wirf ihn, um einen Gegner zu fangen; benutze ihn erneut, und er kämpft für dich#Tritt nach dem Fang auf den Ball, und er lädt sofort auf
+c383|Jede Träne in der Luft platzt in einen Kreis aus 6
+c384|Lädt auf, solange du schießt, und prallt dann durch den Raum: 5 bis 20 Schaden pro Treffer
+c385|Frisst Münzen und wächst bei 6, 12 und 24#Erst hinterlässt er ab und zu Belohnungen, dann schießt er Tränen, die Münzen bringen, und zuletzt jagt er Gegner und wirft Bomben
+c386|Tauscht Steine und Hindernisse aus#Mit Glück bekommst du einen Knopf, Kriechkeller oder eine Falltür
+c387|Begleitet dich in einem großen Licht, das Gegner und Schüsse verlangsamt
+c388|Behält die Schlüssel, die er findet, und gibt dir dafür Truhen
+c389|Hinterlässt dir alle 7 oder 8 Räume eine Rune oder einen Seelenstein
+c390|Ein Engel, der Tränen des Heiligen Herzens schießt: zielsuchend, 10 Schaden
+c391|Gegner verletzen einander mit ihren Schüssen und bekämpfen sich schließlich
+c392|Auf jeder Ebene die Kraft eines zufälligen Sternzeichens
+c393|Jede siebte Träne vergiftet, und dich zu berühren auch#Wer daran stirbt, hinterlässt vielleicht ein schwarzes Herz
+c394|Du schießt von allein, pausenlos, auf ein rotes Ziel, das du mit den Schusstasten bewegst#Drücke Ablegen, um aufzuhören und das Ziel zurückzuholen
+c395|Lade einen Laserring auf: je mehr Ladung, desto größer und stärker
+c396|Öffnet ein Portal, dann ein zweites: Geh von einem zum anderen, auch zwischen Räumen
+c397|Ein Lichtstrahl lenkt deine Tränen: Sie fliegen dorthin, wo du hinsiehst
+c398|Jede zehnte Träne schrumpft ihr Ziel, und dann zertrittst du es
+c399|Schieße 2,35 Sekunden und lass los: Ein schwarzer Ring umgibt dich 2 Sekunden und macht das 30-Fache deines Schadens
+c400|Ein Speer vor dir: das Doppelte deines Schadens bei Berührung, und er kann erschrecken
+c401|Jede vierte Träne klebt, schwillt an und explodiert: dein Schaden plus 60
+c402|Jedes Item kann überall auftauchen#Hinterlässt 1 bis 6 zufällige Fundsachen
+c403|Du siehst das Leben der Gegner und den Schaden, den du machst#Eine Spinne folgt dir, verpasst ihnen allerlei Leiden und hinterlässt manchmal Batterien oder blaue Spinnen
+c404|Fängt Schüsse ab. Manchmal antwortet er mit einem Furz, der bezaubert, vergiftet oder stößt (5 oder 6 Schaden)
+c405|Drücke zweimal eine Schusstaste, um ihn zu werfen#Gegner und Fundsachen, die er berührt, werden zu anderen
+c406|Multipliziert Schaden, Tränen, Reichweite und Tempo, jeweils mit einer Zahl von 0.5 bis 2#Jede Benutzung würfelt neu
+c407|Eine Aura stärkt dich nach ihrer Farbe: rot [D+4], blau [T+2], gelb [S+0.5], orange [R+3]#Wirst du verletzt, verschwindet sie; der nächste Raum bringt eine neue
+c408|Jeder vierte getötete Gegner hinterlässt einen schwarzen Ring: das 30-Fache deines Schadens in 2 Sekunden#Mit Glück öfter
+c409|Ohne rote Herzen fliegst du, und alle 40 Sekunden mit Gegnern schützt dich 10 Sekunden lang ein Schild
+c410|Hin und wieder wirfst du ein Auge, das vorrückt und wie du schießt (3 %; mit 20 Glück 10 %)
+c411|Jeder getötete Gegner im Raum macht dich wütender: [D+0.5], bis zu [D+5]
+c412|Alle 15 Treffer entsteht ein Dämonenbegleiter; ab dem dritten alle 30#Höchstens vier
+c413|Alle 15 aufgehobenen Herzen entsteht ein Engelsbegleiter, mit einem Seelenherz#Höchstens fünf
+c414|In Schatzräumen wählst du zwischen zwei Items
+c415|Mit allen roten Herzen voll: [Dx2 V-0.3]#Ein Treffer, und in diesem Raum ist es weg
+c416|Räume ohne Belohnung geben 1 bis 3 Münzen#Du kannst bis zu 999 tragen
+c417|Sie prallt mit einer schmerzhaften Aura durch den Raum: 7.5 bis 10 pro Sekunde#In der Aura: [Dx1.5]
+c418|Jede Träne hat einen anderen Effekt
+c419|Bringt dich in einen nicht geräumten Raum, erst gewöhnliche, zuletzt die besondersten
+c420|Geh im Kreis, um ein Pentagramm zu zeichnen: 130 Schaden in 4 Sekunden
+c421|Ein Furz, der die Nächsten bezaubert
+c422|Du kehrst in den vorigen Raum zurück, als wäre dieser nie passiert: 3-mal pro Ebene#Danach verlangsamt es nur Gegner für 8 Sekunden
+c423|Ein großer Heiligenschein umgibt dich und macht jede Sekunde deinen Schaden#Manchmal schickt er Schüsse zurück
+c424|Hinterlässt einen Sack, und was erscheint, kann in einem weiteren stecken
+c425|Ein Licht vor dir verlangsamt Gegner und Schüsse#Hebt den Fluch der Dunkelheit auf dieser Ebene auf
+c426|Eine Fliege wiederholt kurz darauf deine Schritte: 30 Schaden pro Sekunde
+c427|Setzt ein TNT-Fass, das du schieben kannst#Benutze es erneut, um es aus der Ferne zu zünden
+c429|Jede zwanzigste Träne, die trifft, bringt eine Münze hervor
+c430|Eine Fliege wiederholt deine Schritte und schießt mit deinem Schaden auf die Nächsten
+c431|Ein Baby wiederholt deine Schritte#Tränen, die hindurchfliegen, kommen verdoppelt, schneller und weiter heraus
+c432|Deine Bomben hinterlassen beim Explodieren oft etwas (63 %, auf jeder Ebene weniger)#Manche bezaubern Gegner
+c433|Gegner, die auf deinen Schatten treten, rufen einen freundlichen schwarzen Stürmer (8.7 pro Treffer)
+c434|Jeder getötete Gegner bringt eine Fliege ins Glas, bis zu 20#Benutze es, um sie freizulassen
+c435|Schießt im Kreuz (3.5 Schaden pro Träne)
+c436|Wirst du verletzt, schießt du in diesem Raum schneller
+c437|Der Raum beginnt mit seinen Gegnern von vorn, und ihn zu räumen gibt noch eine Belohnung
+c438|Du schrumpfst
+c439|Hinterlässt ein Trinket#Solange du es hast: [L+1], und Trinkets wirken doppelt
+c440|Ab und zu hörst du auf zu schießen, drückst und lässt eine Tränensalve und einen Stein heraus
+c441|Ein gigantischer Blutstrahl, 15 Sekunden lang, auch wenn du Raum oder Ebene wechselst
+c442|Mit genau einem vollen roten Herz: [T+2 R+1.5 V+0.2]
+c443|Jeder fünfzehnte Schuss ist eine Rasierklinge mit dem 4-Fachen deines Schadens#Mit 14 Glück jeder
+c444|Alle 15 Tränen kommt eine ganze Traube heraus
+c445|Ein Wolf heult, wenn nebenan ein geheimer Raum ist#Ein Hund bellt, wenn ein Stein einen Kriechkeller verbirgt
+c446|Solange du schießt, vergiftet dein grüner Atem die Nächsten
+c447|Schieße 7,5 Sekunden ohne Pause, und eine Stinkwolke kommt heraus: 15 Sekunden lang das 5-Fache deines Schadens pro Sekunde#Schieb sie mit Tränen umher
+c448|Ein Treffer kann ein rotes Herz hinterlassen oder dich bluten lassen#Blutend verspritzt du Tränen in Schussrichtung und verlierst alle 20 Sekunden ein halbes Herz, stirbst aber nie daran#Heile ein rotes Herz, um es zu stoppen
+c449|Jeder vierte gegnerische Schuss prallt von dir ab und betäubt sie
+c450|Alle 20 Tränen wirfst du eine deiner Münzen: das 1.5-Fache deines Schadens plus 10#Wen sie trifft, der wird zu Gold und lässt beim Sterben 1 bis 3 fallen
+c451|Hinterlässt eine Karte, und Tarotkarten wirken doppelt oder besser
+c452|Wirst du verletzt, fliegen 10 Tränen im Kreis mit deinem Schaden plus 25#Manchmal ziehst du auch eine Blutspur
+c453|Knochentränen zersplittern beim Aufprall in 1 bis 3 Stücke
+c454|Hinterlässt eine Karte, Rune oder Pille, und du kannst zwei tragen
+c455|Hinterlässt einen Glückspfennig
+c457|Jeder fünfte Treffer kostet dich nichts
+c458|Hinterlässt ein Trinket, und du kannst zwei tragen
+c459|Jeder fünfte Schuss ist ein Popel, der 10 Sekunden klebt und jede Sekunde deinen Schaden macht
+c460|Jede zwanzigste Träne betäubt#Deine Sicht wird etwas dunkler
+c461|Jede siebte Träne ist ein Eiersack: Er verlangsamt und lässt blaue Spinnen oder Fliegen frei#Mit 5 Glück die Hälfte
+c462|Tränen durchdringen Gegner und verfolgen nach dem ersten weitere mit doppeltem Schaden
+c463|Jede vierte Träne zerbricht Steine und öffnet geheime Türen
+c464|Belohnungen von Räumen und Champions sind das, was du am meisten brauchst
+c465|Du schießt in jede Richtung, nicht nur in vier
+c466|Der Erste, den du in jedem Raum tötest, explodiert und vergiftet seine Nachbarn, die ihrerseits explodieren
+c467|Ein Finger folgt dir und verletzt ständig, auf wen er zeigt, mit einem Zehntel deines Schadens
+c468|Ein Schatten wiederholt deine Schritte: 75 Schaden pro Sekunde#Nach 666 Schaden vereint er sich mit dir: Deine Berührung schmerzt mehr und freundliche schwarze Stürmer erscheinen
+c469|Eine traurige Wolke, die eine Pfütze hinterlässt (6 Schaden pro Sekunde)#Wer sie berührt, kann von einem Lichtstrahl getroffen werden
+c470|Prallt durch den Raum (30 pro Sekunde). Solange du schießt, hält sie an und schirmt dich ab
+c471|Ein kleiner Monstro, der mit dir auflädt und eine Salve spuckt (3.5 pro Träne)
+c472|Deine Begleiter folgen ihm und zielen selbst#Solange du schießt, bleibt er stehen; hörst du auf, kommt er zurück
+c473|Bewegt sich ganz langsam dorthin, wo du hinschießt, fängt Schüsse ab und macht rund 40 pro Sekunde
+c474|Deine kaputte Kanone. Benutze sie, und sie wird wieder zur Glaskanone
+c475|Alles im Raum stirbt#Drei Sekunden später auch du
+c476|Verdoppelt eine Fundsache im Raum, wobei die Kopie abweichen kann
+c477|Verschlingt die Items auf den Podesten im Raum#Aktive wirken künftig alle mit ihr; jedes passive erhöht zwei zufällige Werte
+c478|Alles steht still, bis du schießt, oder 30 Sekunden lang#Vorsicht: Einen erstarrten Gegner zu berühren tut trotzdem weh
+c479|Du verschluckst deine Trinkets, und ihr Effekt bleibt für immer#Es tauchen mehr Trinkets auf
+c480|Verwandelt Fundsachen im Raum in blaue Fliegen und Spinnen und verdoppelt die, die du hast#Gibt es nichts zu verwandeln, bekommst du eine
+c481|Ein Wert steigt, ein anderer sinkt, und deine Tränen ändern sich in diesem Raum#Bild und Musik spielen verrückt
+c482|Du wirst zufällig zu einer anderen Figur#Du verlierst das zuletzt aufgehobene Item
+c483|Eine Explosion auf der ganzen Ebene: 200 Schaden für jeden Gegner, und alle Steine sind weg#Öffnet geheime Räume, auch Boss Rush und Hush, selbst wenn es spät ist
+c484|Ein Furz, der Gegner stößt und Steine um dich aufwirft#Zerbricht Steine und öffnet Räume
+c485|Kopf: Alles im Raum verdoppelt sich, auch Items#Zahl: Alles verschwindet, und dir bleibt eine Münze
+c486|Tut so, als wärst du verletzt, ohne dass es etwas kostet: Alles, was ein Treffer auslöst, passiert
+c487|Schält einen Herzcontainer ab für ein Stück Fleisch und dauerhaft [D+0.2]#In diesem Raum auch [R+1.5] und eine Blutspur
+c488|In diesem Raum der Effekt eines zufälligen Items
+c489|Wähle mit der Ablegetaste, welcher Würfel er sein soll (außer dem Spindown)#Er lädt so lange wie der zuletzt benutzte
+c490|Hinterlässt 2 Items, wie sie zum Raum passen, in dem du bist#Sie kommt ungeladen
+c491|Hinterlässt dir alle 7 Räume eine Pille#Nimmst du eine, wird der ganze Raum vergiftet
+c492|Eine Fee warnt dich vor geheimen Räumen, markierten Steinen und Kriechkellern
+c493|Je mehr leere Container, desto härter triffst du, jeder zählt mehr als der vorige
+c494|Tränen sprühen beim Aufprall Funken: Sie springen auf 4 andere Gegner über, mit halbem Schaden
+c495|Ab und zu (8 %) spuckst du eine blaue Flamme, die 2 Sekunden brennt und Schüsse abfängt#Mit 10 Glück in der Hälfte der Fälle
+c496|Ganz selten (3 %) tötet eine Nadel sofort und lässt den Gegner in 10 Tränen platzen#Mit 13 Glück jede vierte; Bosse nehmen das 3-Fache deines Schadens
+c497|Du betrittst Räume getarnt: Niemand sieht dich, bis du schießt, und du hast [S+0.5]#Gibst du die Deckung auf, verletzt du die Nächsten und triffst kurz besser
+c498|Öffnet sich ein Teufels- oder Engelsraum, öffnen sich beide#Betritt einen, und der andere ist weg
+c499|Teufelsräume werden zu Engelsräumen, und sie öffnen sich immer
+c500|Hinterlässt dir alle 7 oder 8 Räume einen Sack
+c501|Dein Geld ist deine Gesundheit: 25 Münzen ergeben einen Herzcontainer
+c502|Manchmal kommt eine Eiterträne: doppelter Schaden, und sie verlangsamt#Auch wenn du verletzt wirst
+c503|Jede zwanzigste Träne ruft Big Horns Hand: sofortiger Tod oder 36 Schaden am Boss#Mit 15 Glück jede fünfte. Gegner zu berühren verletzt sie (7 pro Sekunde)
+c504|Hinterlässt eine Fliege, die stehen bleibt und schießt (3.5 Schaden)
+c505|In jedem fünften Raum mit Gegnern steht einer auf deiner Seite
+c506|Von hinten triffst du doppelt so hart, und der Gegner blutet beim Gehen
+c507|Schlürft an jedem: dein Schaden plus ein Zehntel ihres Lebens#Manchmal kommt ein halbes Herz heraus
+c508|Eine Klinge umkreist dich: das 1.5-Fache deines Schadens pro Sekunde, und wen sie berührt, der blutet beim Gehen
+c509|Ein Auge umkreist dich und schießt 3-mal pro Sekunde auf die Nächsten (3.5 Schaden)#Bei Berührung: 20 pro Sekunde
+c510|In diesem Raum kämpft ein Boss aus Delirium mit dir
+c511|Eine Fliege kreist um einen Gegner, bis er stirbt, und verletzt die anderen (30 pro Sekunde)
+c512|Wirf ein Schwarzes Loch, das 6 Sekunden alles einsaugt: 6 Schaden pro Sekunde, auch Steine
+c513|Bezaubert oder erschreckt manchmal Gegner#Ein Treffer kann einen Regenbogenhaufen hervorbringen
+c514|Das Spiel ruckelt: Gegner und Schüsse frieren ab und zu ein, und diese Schüsse verschwinden#Jede vierte Belohnung kommt doppelt
+c515|Ein Überraschungs-Item, passend zum Raum, in dem du es öffnest#Oder ein Stück Kohle, oder ein Haufen
+c516|Stellt einen Sprenger auf, der den Raum mit deinen eigenen Tränen begießt
+c517|Lege Bomben, so schnell du drücken kannst, ohne dass sie sich wegstoßen
+c518|Auf jeder Ebene ein anderes Baby, mit anderen Tränen
+c519|Ein Begleiter, der sich alle 10 Sekunden verwandelt
+c520|15 getötete Gegner geben deinem aktiven Item eine Ladung
+c521|Benutze ihn, und etwas aus dem Laden oder dem Teufelsraum kostet dich nichts#Solange du ihn hast, ist im Laden immer etwas im Angebot
+c522|3 Sekunden lang hältst du Schüsse in der Luft, dann wirfst du sie zurück#Stößt auch Gegner
+c523|Packe bis zu 10 Dinge aus dem Raum ein, auch Items, und packe sie aus, wo du willst
+c524|Ein Lichtbogen verbindet deine Tränen: das 4.5-Fache deines Schadens pro Sekunde
+c525|Wirst du verletzt, fällt ein Stück von dir ab, umkreist dich und fängt Schüsse ab (30 pro Sekunde)#Höchstens drei, und sie zerbrechen
+c526|Ein kleiner Reiter, der Heuschrecken freilässt; er wechselt alle 10 Sekunden
+c527|Zeig auf etwas, und ein Geist kümmert sich darum: öffnet Türen und Truhen, holt ein Item, greift an, sprengt Steine oder drückt den Knopf#Im Laden oder beim Teufel stiehlt er vielleicht (in der Hälfte der Fälle)
+c528|Ein Prisma umkreist dich: Tränen, die hindurchfliegen, teilen sich in 4
+c529|Deine Tränen sind Murmeln, die aneinanderstoßen und halten, bis sie liegen bleiben
+c530|Töte Gegner in der Reihenfolge, die der Schädel anzeigt, und du bekommst eine Belohnung oder Verbesserung
+c531|Tränen fliegen im Bogen und zerfallen beim Aufkommen in kleine
+c532|Tränen werden langsamer, bleiben stehen und platzen in 5 bis 8 kleine#Treffen sie sich, schwellen sie an
+c533|Du schießt Lichtschäfte, die alles durchdringen: ein Drittel deines Schadens, aber sie treffen oft
+c534|Trage zwei aktive Items und wechsle mit der Ablegetaste
+c535|In Bossräumen nimmt ein Schild den ersten Treffer
+c536|Opfere bis zu 2 Begleiter: für jeden ein Item vom Teufel#Blaue Fliegen und Spinnen werden zu Münzen
+c537|Hinterlässt eine Pille#Ein Baby, das eine Pfütze spuckt; jede genommene Pille ändert ihre Art
+c538|Hinterlässt 3 Trinkets#Jeder zehnte Treffer lässt dich deins verschlucken, und sein Effekt bleibt für immer
+c539|Wirst du verletzt, schlüpft aus dem Ei ein freundlicher Gegner#Je mehr Räume ohne Treffer, desto stärker
+c540|Tränen hüpfen über den Boden und spritzen bei jedem Sprung
+c541|Ein Knochenherz, und hinterlässt 3 rote Herzen
+c542|Eine Rippe umkreist dich und schickt Schüsse zurück
+c543|Wirst du verletzt, wächst ein weißer Haufen#Daneben: [Tx2.5 Dx1.2], zielsuchende Tränen und die Hälfte der Treffer abgewehrt
+c544|Eine scharfe Rippe schwebt vor dir: das 6-Fache deines Schadens pro Sekunde
+c545|Die Toten dieses Raums kehren zurück, um dir zu helfen, höchstens 8: manche als Knochen, die dich umkreisen, andere als Skelette
+c546|Ein Lichtring umgibt dich und versteinert, wen er berührt
+c547|Ein Knochenherz, und hinterlässt das Trinket Mysteriöses Papier
+c548|Ein Kieferknochen, den du beim Schießen wirfst: Er kommt zurück (7 Schaden) und hebt Dinge auf
+c549|Tauscht deine roten Container gegen 6 leere Knochenherzen#Jedes, das zerbricht, wirft 10 Knochen und gibt dir [T+0.4]
+c550|Moms Fuß versucht dich ständig zu zertreten; benutze sie, um ihn in diesem Raum zu stoppen#Schaffe damit den Boss Rush, um die andere Hälfte der Schaufel zu bekommen
+c551|Die andere Hälfte von Moms Schaufel#Geh mit der ganzen Schaufel in den Dunklen Raum graben: Dort wartet ein Erdhügel
+c552|Gräbt ein Loch zur nächsten Ebene, oder zu einem Kriechkeller auf einer Bodenverzierung#Im Dunklen Raum gibt es einen Erdhügel, der sich lohnt
+c553|Jede vierte Träne klebt eine Spore an, die nach 2,5 Sekunden platzt, vergiftet und weitere freisetzt
+c554|Du erschreckst Gegner, die dir nahe kommen
+c555|Zahle 5 Münzen für [D+1.2] in diesem Raum
+c556|In diesem Raum hast du Brimstone#Benutze es erneut, und der Strahl wächst
+c557|Eins davon: eine Botschaft, ein Seelenherz, eine Karte, eine Rune oder ein Trinket
+c558|Manchmal fliegen 1 bis 3 weitere Tränen irgendwohin
+c559|Du elektrisierst die Nächsten, und es springt auf 4 weitere über: bis zum 3.75-Fachen deines Schadens pro Sekunde
+c560|Jeder Treffer im Raum macht dich schneller: [T+1.2] der erste und [T+0.4] die übrigen#Und 10 Tränen fliegen im Kreis
+c561|Ein Strom winziger Tränen, die ständig Effekt und Bewegung wechseln
+c562|Von nun an können deine Werte nicht mehr sinken
+c563|Jede Bombe explodiert mit einem anderen Effekt
+c565|Ein Welpe, der beißt. Nach 15 Opfern wird er gefährlich, auch für dich, und lässt manchmal ein halbes Herz fallen#Nach 40 ist er eine Bestie, die Steine zerbricht. Verletze ihn genug, und er ist wieder klein
+c566|Ein halbes Seelenherz auf jeder neuen Ebene#Im Traum zwischen den Ebenen siehst du den nächsten Boss und das Item im Schatzraum
+c567|Jeder Raum ohne Kratzer gibt dir [T+0.4], bis zu [T+2]#Ein Treffer, und sie erlischt
+c568|Drücke zweimal eine Schusstaste: Ein Schild wirft eine Sekunde lang Schüsse und Laser zurück
+c569|Auf jeder neuen Ebene leert es deine roten Herzen und gibt dir für jedes Tempo und Schaden
+c570|Jede Träne hat ihre eigene Farbe und Wirkung
+c571|Pfützen und Bodenstacheln verletzen dich nicht
+c572|Du lenkst deine Tränen in der Luft
+c573|Jeder fünfte Schuss fügt eine Träne hinzu, die dich umkreist
+c574|Eine Weihrauchwolke umgibt dich und verletzt: je näher, desto schlimmer
+c575|Eine Spinne lebt in deinem Kopf und fügt 4 verlangsamende Tränen hinzu (1.5 Schaden)#Ein Treffer kann sie auf die Jagd schicken
+c576|Lebende Haufen sind auf deiner Seite, und ein zerstörter bringt 1 bis 4 hervor#Mehr Haufen, wo Steine waren
+c577|Alle Items auf Podesten kommen zu zweit (nicht die mit Preis)#Nach dem ersten Treffer kann das Schwert jederzeit fallen und dich töten
+c578|Eine große gelbe Pfütze: 24 Schaden pro Sekunde
+c579|Ein Schwert statt Tränen: das 3-Fache deines Schadens plus 3.5, so schnell du drückst#Lade es für einen Rundschlag. Bei voller Gesundheit feuert jeder Hieb einen Schuss
+c580|Öffnet einen neuen roten Raum, wo ein Türrahmen an der Wand ist; er kann ein besonderer sein#Verlasse die Karte, und du landest im Fehlerraum
+c581|Eine Fliege, die gegnerische Schüsse jagt (15 Schaden pro Sekunde bei Berührung)
+c582|Jeder Bissen lässt das Bild mehr schwimmen und lädt langsamer#Es lässt nach, wenn du Räume wechselst oder räumst
+c583|Lege beim Schießen eine Bombe, und sie fliegt in diese Richtung
+c584|Ein Irrlicht umkreist dich und schießt durch Steine, kann aber zerstört werden#Mit einem zweiten aktiven Item erscheinen besondere Irrlichter#Der erste Teufelsraum wird ein Engelsraum, und Pakte schließen die anderen nicht
+c585|Lädt mit Seelenherzen auf#Voll gibt er 3 Seelenherzen und 2 Engels-Items; nach einem Teufelspakt 2 und 1
+c586|Im ersten Raum jeder Ebene führt eine Leiter zu einem Engelsladen
+c588|Du siehst, wo der Boss ist#Ist er besiegt, der Rest der Ebene mit [D+3 L+1], der Sonnenkarte, geladenem aktiven Item und ohne Flüche
+c589|Ein geheimer und ein supergeheimer Raum mehr pro Ebene, einer davon markiert#Drinnen gibt ein Mondstrahl ein halbes Seelenherz und [T+0.5] für die Ebene; der erste doppelt
+c590|Fast alle Türen bleiben offen
+c591|Du bezauberst Gegner, die dir nahe kommen
+c592|Du wirfst Steine: Ihr Schaden schwankt, sie stoßen stärker und zerbrechen Steine
+c593|Drücke zweimal eine Richtung, um unverwundbar loszustürmen: das 4-Fache deines Schadens plus 8#Alle 3 Sekunden
+c594|Zwei leere Herzcontainer und ein halbes Herz Heilung#Stillstehen sammelt Tempo (bis [S+0.5]); Gehen entlädt es in Giftwolken, die dir nichts tun
+c595|In jedem Raum umkreisen dich 13 Sekunden lang 7 Tränen: das 1.5-Fache deines Schadens plus 5#Gegnerische Schüsse schließen sich manchmal an
+c596|Deine Tränen gefrieren, wen sie töten#Schiebe die Eisstatue, und sie platzt in 10 Splitter
+c597|Halte dich 3 Sekunden zurück, und ein Sturzbach bricht los, der beim Schießen nachlässt
+c598|Du bist winzig: Du passt zwischen Steinen durch, und viele Schüsse gehen über dich hinweg
+c599|Ein Fluchraum mehr pro Ebene, alle besser und mit einer Münze
+c600|Dein linkes Auge schießt 1.4-mal schneller
+c601|Teufelspakte schließen dir die Engelsräume nicht#Ein Treffer auf rote Herzen senkt ihre Chance weniger
+c602|Jeder Laden hat eine Falltür zu einem weiteren im Untergrund, mit Trinkets, Karten, Runen, seltenen Herzen und Items aller Art
+c603|Lädt dein aktives Item auf und hinterlässt 2 bis 4 Batterien
+c604|Hebe Steine, Haufen, Fässer und sogar manche Gegner hoch und wirf sie#Du kannst sie in einen anderen Raum tragen
+c605|In diesem Raum springt dir ein Auge heraus: 36 Schaden pro Sekunde und eine Blutspur#Solange trifft dein rechtes Auge 1.35-mal härter
+c606|Jede zwanzigste Träne öffnet einen Riss, der alles Nahe einsaugt: das 3-Fache deines Schadens pro Sekunde#Mit 15 Glück jede fünfte
+c607|Ein Baby, das wild in alle Richtungen weint (3.5 bis 5.25 Schaden)
+c608|Schießt eisige Tränen (3.5 Schaden): Sie versteinern und gefrieren, wen sie töten
+c609|Tauscht die Items auf Podesten, aber jedes vierte verschwindet
+c610|Ein Vogel, der sich in jedem Raum auf den Ersten stürzt, der dich verletzt: 45 Schaden und eine Steinwelle#Danach greift er weiter an (6.5 pro Sekunde)
+c611|Ein Schrei, der verletzt und stößt: je mehr Ladungen, desto lauter
+c612|Eine Seele, die an einem Treffer stirbt und auf der nächsten Ebene zurück ist#Bringe sie lebend dorthin, und sie gibt dir Seelenherzen, ewige Herzen oder ein Item
+c614|Ohne Bomben kannst du eine mit einem halben Herz bezahlen#Sie hinterlassen Blutpfützen
+c615|Es furzt weg, was dich gleich verletzt hätte, und fliegt davon#Berühre es, um es wieder bereit zu machen
+c616|Ab und zu (8 %) spuckst du eine rote Flamme, die brennt und Schüsse abfängt#Mit 10 Glück in der Hälfte der Fälle
+c617|Jede sechste Träne magnetisiert: Der Gegner zieht Fundsachen, Schüsse und andere Gegner an#Mit 5 Glück alle
+c618|Jede sechste Träne markiert ihr Ziel, und die anderen steuern darauf zu#Mit 5 Glück alle
+c619|Eine Verbesserung, die zu deiner Figur gehört
+c621|Ein riesiger Bonus, [D+21.6], der über 3 Minuten nachlässt#Töten verlängert ihn
+c622|Du lässt alles zurück und kommst in ein Schlafzimmer mit Geschenken#Wähle für jedes Item, das du hattest, eins aus 3 derselben Art; der Ausgang führt zur nächsten Ebene
+c623|Wirf einen deiner Schlüssel: Er verletzt, zerbricht Steine und öffnet Türen#Wer daran stirbt, lässt vielleicht fallen, was in einer Truhe wäre
+c624|Hinterlässt 5 Karten
+c625|30 Sekunden riesig und unverwundbar zerquetschst du alles, auch von Raum zu Raum: [Dx4 R+2 T-1.9]
+c626|Ein halbes Messer. Mit der anderen Hälfte kannst du es werfen (25 Schaden), und es öffnet die Tür aus Fleisch
+c627|Ein halbes Messer. Mit der anderen Hälfte kannst du es werfen (25 Schaden), und es öffnet die Tür aus Fleisch
+c628|Bringt dich an einen Ort, wo jedes Item des Spiels ist#Wähle eins und kehre damit zurück
+c629|Ein Roboter, der gegnerische Schüsse aus der Luft holt (3 pro Sekunde bei Berührung)
+c631|Teilt jeden Gegner in zwei, jede Hälfte mit 40 % seines Lebens#Wer sich nicht teilen lässt, nimmt 25 Schaden
+c632|Feuer, Gift, Angst und Verwirrung machen dir nichts
+c633|Ein Schild, der einen Treffer abfängt, nur einmal#Kommst du geschwächt an, füllt er dich auf 6 Herzen auf
+c634|In Räumen mit Gegnern öffnen sich rote Risse#Tritt darauf, und Geister kommen heraus, jagen und explodieren
+c635|Eine Puppe geht dorthin, wo du hinschießt#Benutze es, um die Plätze zu tauschen, kurz unverwundbar; worauf du landest, das zerbricht
+c636|Zurück zum Anfang des Laufs mit allem, was du hast#Die Uhr läuft weiter
+c637|Jedes zehnte Mal wirfst du eine Faust, die betäubt und wegschleudert#Mit 9 Glück immer. Ein Aufprall verletzt
+c638|Wirf den Radierer und lösche einen Gegner: Er taucht im ganzen Lauf nicht mehr auf#Bosse nehmen 15 Schaden. Einmal pro Ebene
+c639|Ein verfaultes Herz mehr
+c640|Öffne sie, und sie speit Flammen, solange sie Ladung hat#Jeder getötete Gegner füllt sie etwas
+c641|In Räumen mit Gegnern folgt dir eine Kette aus Tränen (3.5 Schaden)
+c642|Ein zum Raum passendes Item gegen ein zerbrochenes Herz, das sich nie wieder füllt#Jede Benutzung macht wahrscheinlicher, dass die nächsten Items wieder dieses sind, wenn du es nicht hast
+c643|Zusätzlich zu deinen Tränen: Lade einen großen heiligen Strahl auf
+c644|Erhöht deinen schlechtesten Wert#Und gibt dir 3 Münzen, eine Bombe oder einen Schlüssel: was dir am meisten fehlt
+c645|Ein Tumor umkreist dich und fängt Schüsse ab (3.5 pro Sekunde)#Er teilt sich in kleinere, dann in blaue Spinnen, und ist nach 5 Sekunden zurück
+c646|Deine Bomben entlassen ein Kreuz aus Blutstrahlen, die dich nicht verletzen
+c647|Dein aktives Item lädt nicht mehr durch geräumte Räume, sondern durch Schaden an Gegnern#Jede Ebene braucht mehr Schaden
+c649|Sie prallt diagonal umher und schießt dabei (3 Schaden; 6 pro Sekunde bei Berührung)
+c650|Baby Plum kämpft 10 Sekunden an deiner Seite
+c651|Ein Stern wandert langsam vom Anfang der Ebene zum Boss#In seinem Licht: [Tx2.5 Dx1.8], zielsuchende Tränen und die Hälfte der Treffer abgewehrt
+c652|Schiebe ihn wie einen Eiswürfel: Er verlangsamt, macht bis zu 17.5 Schaden und gefriert, wen er tötet
+c653|Solange du es hast, steigen rote Geister aus den Toten; benutze es, um sie zu sprengen#Tötet auch geisterhafte Gegner, Bosse eingeschlossen, unter der Hälfte ihres Lebens
+c654|Du kennst jede Pille, und alle sind schlecht#Aber sie tun dir gut: Die einen Wert senken, geben [D+0.6], und die übrigen ein schwarzes Herz
+c655|Ein Kreisel umkreist dich und fängt Schüsse ab (10.5 pro Sekunde)#Benutze ihn: [S+0.5], und alles, was dich umkreist, wird schneller und trifft härter
+c656|Alle Items auf Podesten kommen zu zweit (nicht die mit Preis)#Nach dem ersten Treffer kann das Schwert jederzeit fallen und dich töten
+c657|Tote Gegner platzen in Tränen mit deinen Effekten
+c658|Wirst du verletzt, kommt ein kleiner Isaac heraus, der jagt und schießt
+c659|Größere Tränen
+c660|Im ersten Raum jeder Ebene zwei Portale: rot zum Boss, gelb zum Schatz, blau zum geheimen Raum#Verlässt du den Raum, sind sie weg
+c661|Wo du jemanden tötest, wächst ein Baby und schießt von dort. Höchstens fünf
+c663|Alle 6 Sekunden bist du eine Sekunde unverwundbar#Kurz davor blinkst du
+c664|Jedes Podest wechselt zwischen seinem Item und Essen#Essen heilt 2 Herzen, erhöht zwei Werte und gibt [D+3.6], das nachlässt, auf Kosten von [S-0.03]
+c665|Du siehst, was in Truhen, Säcken, Feuern und Händlern steckt, bevor du sie anfasst
+c667|Der Keeper spielt als zweite Figur mit, und der Teufel verlangt Münzen#Stirbt er, ist er weg: Er hinterlässt blaue Spinnen und nimmt mit, was er aufgehoben hat
+c668|Der Aufstieg nach Hause beginnt#Trinkets, die du in Schatz- und Bossräumen gelassen hast, sind jetzt rissige Schlüssel
+c670|In geräumten Räumen wählst du zwischen zwei Belohnungen
+c671|Hinterlässt ein rotes Herz#Von nun an erhöht Heilen mit roten Herzen langsam deine Werte
+c672|Der Teufel verlangt Münzen, und der Laden Herzen#Die übrige Ware im Laden ist von Stacheln umgeben
+c673|Betritt einen Teufelsraum, ohne etwas zu nehmen, und auf der nächsten Ebene: ein Seelenherz und [D+1]
+c674|Ein tödlicher Treffer tötet dich nicht: Du machst als Geist weiter, an deinen Körper gekettet, mit einem halben Herz#Halte 10 Sekunden durch, und du lebst wieder. Lädt mit einem Seelenherz auf
+c675|Wirst du verletzt, öffnen sich verschlossene Türen, zerbrechen markierte Steine und erscheint ein Raum auf der Karte
+c676|Beginne eine Ebene mit einem roten Herz oder weniger, und du bekommst einen leeren Container
+c677|Der erste Treffer im Kampf wirft dich aus deinem Körper: Die Zeit steht 2 Sekunden still, und du bist blitzschnell#Bis dahin fliegst du, schießt durch Steine, und der nächste Treffer macht nichts
+c678|Lade Föten auf, die Gegner verfolgen: rund das 2.8-Fache deines Schadens pro Sekunde
+c679|Lädt auf, solange du schießt, und umgibt sich mit einem schwarzen Ring: 52.5 Schaden in einer Sekunde
+c680|Beim Schießen rumort dein Bauch: Lass los, und ein kurzer, brutaler Strahl schießt dir hinten heraus
+c681|Stürmt dorthin, wo du hinschießt, und verschlingt Fundsachen: Er wächst, trifft härter und gibt dir für jede eine blaue Fliege#Nach vier öffnet er ein Portal in einen unerforschten Raum
+c682|Manchmal bricht er aus dem Boden und packt einen Gegner: 8 Schaden pro Sekunde, und der kann sich nicht bewegen
+c683|Tote Gegner hinterlassen Knochensplitter, die verletzen und Schüsse abfangen
+c684|Aus jedem dritten Toten kommt ein Geist, der Gegner jagt und nach 5 Sekunden explodiert, ohne dich zu verletzen
+c685|Ein zufälliges Irrlicht, das dich umkreist#Jede Benutzung gibt eins mehr, bis zu 12
+c686|Hinterlässt ein Seelenherz#Von nun an erhöht das Aufheben von Seelenherzen langsam deine Werte
+c687|Ein zufälliges freundliches Monster, das sich mit dir bewegt und angreift
+c688|Ein Extraleben: Du kommst im selben Raum zurück, winzig, mit einem halben Herz und [S+0.2]
+c689|Podeste wechseln sehr schnell zwischen 5 Items: Greif im richtigen Moment zu
+c690|Du prallst ab: Die Hälfte der Stöße verletzt dich nicht, und die Hälfte der Schüsse wird abgelenkt
+c691|Items der Qualität 0 oder 1 erscheinen nie wieder#Die der Qualität 2 werden manchmal ausgetauscht (jedes dritte)
+c692|Stacheln im Teufelsraum: Jeder Stich ist ein Glücksspiel#Du kannst [D+0.5], 6 Münzen, schwarze Herzen, ein Item gewinnen oder Leviathan werden. Oder nichts (35 %)
+c693|Acht Fliegen umkreisen dich. Fängt eine einen Schuss ab, fliegt sie als blaue Fliege davon#Jeder geräumte Raum bringt eine neue
+c694|Drei zerbrochene Herzen, die sich nie füllen: Jedes gibt [D+0.25]#Ein tödlicher Treffer zerbricht 2 weitere, statt dich zu töten; bei 12 ist Schluss
+c695|Jeder Treffer macht dich bis zum Ende der Ebene schneller: bis zu [S+1.02 T+3]
+c696|Ein Heiligenschein umgibt dich: Wer darin verweilt, bekommt ein Lichtkreuz ab#Jeder Treffer macht ihn auf dieser Ebene größer
+c697|Bosse haben einen Doppelgänger, langsamer und mit drei Vierteln des Lebens#Besiege ihn für ein Extra-Item
+c698|Zwillinge, die wie du schießen, jeder mit 37.5 % deines Schadens
+c699|Nach 4 geräumten Räumen betrittst du den nächsten mit einem riesigen Blutstrahl
+c700|Jede Karte, Rune oder Pille wiederholt auch die 3 davor
+c701|Jede Ebene beginnt mit einer alten, verschlossenen Truhe#Darin sind Seelenherzen, Trinkets oder Items von Mom, Dad oder den Engeln
+c702|Jeder Treffer bringt ein Irrlicht hervor, das dich umkreist und bis zum Ende der Ebene schießt. Höchstens sechs
+c703|Du tauschst mit einem Esau, der eigene Gesundheit und Items hat, so viele wie du beim ersten Mal#Er fliegt, mit 3 schwarzen Herzen und [D+2]. Stirbt einer, ist es vorbei
+c704|Fünf Sekunden Raserei mit bloßen Händen: [D+3 T+2 S+0.4]#Deine Schläge werfen Schüsse zurück, und jeder Kill gibt eine Sekunde mehr. Lädt durch Schaden auf
+c705|Eine Sekunde als Schatten: Du gehst durch Gegner und Schüsse und nagelst sie fest#Am Ende trifft es alle zugleich, härter, je mehr du berührt hast
+c706|Verschlingt die Items auf den Podesten im Raum, und aus jedem kommt eine Heuschrecke, die mit dir angreift#Manche Items geben besondere
+c708|Du schießt nur aus dem rechten Auge
+c709|Du stürmst los, packst einen Gegner, auch Bosse, und schmetterst ihn zu Boden#Die ganze Zeit unverwundbar
+c710|Lege 8 Dinge in den Beutel und benutze ihn, um ein Item herzustellen#Je besser, was hineinkommt, desto besser, was herauskommt
+c711|Jedes Podest hat ein zweites, geisterhaftes Item; benutze dies, um sie umzudrehen#Nimm eins, dreh um und nimm das andere. Übrige Geister verschwinden, wenn du gehst
+c712|Ein Irrlicht, das dich umkreist und dir den Effekt eines zufälligen Items gibt, solange es lebt
+c713|Ein halbes Herz wird zu einem Blutklumpen, der mit dir schießt#Jede Herzart ergibt einen anderen
+c714|Ruft deinen Körper aus jeder Entfernung zurück#Auf dem Rückweg ist die Seele unverwundbar
+c715|Hebt deinen nächsten Haufen für später auf; benutze es erneut, um ihn herauszuholen
+c716|Alle 3 ausgegebenen Münzen verbessern dich: [S+0.03], [D+0.5] oder [R+0.25]
+c717|Aus jedem Stein, den du zerbrichst, kommen 2 blaue Spinnen#In Räumen mit Gegnern kommen sie manchmal von selbst
+c719|Hinterlässt etwas aus dem Laden, samt Preisschild
+c720|Ein Glas, das je nach Ladung gibt: wenig für wenig#Bei 12 ein riesiger zufälliger Effekt
+c721|Von nun an ist jedes Item verfälscht, mit zufällig erfundenen Effekten
+c722|Kettet den nächsten Gegner 5 Sekunden an: Er bewegt sich nicht und greift nicht an
+c723|Tauscht jedes Item im Raum gegen das vorige in der Liste des Spiels
+c724|Wirst du verletzt, fliegt das Verlorene als rote Herzen heraus#Heb sie innerhalb von anderthalb Sekunden auf
+c725|Mach genug Schaden, und du läufst rot an. Hör dann auf zu schießen, und etwas kommt heraus: ein Haufen, eine nützliche Pfütze, ein Giftfurz oder 5 brennende Bomben
+c726|Drücke zweimal eine Schusstaste, um Blut zu niesen: das 1.5-Fache deines Schadens#Wen es trifft, der leidet mehr unter Blutstrahlen
+c727|Aus deinen Bomben kommt ein Geist, der Gegner jagt (das 2-Fache deines Schadens pro Sekunde) und nach 10 Sekunden explodiert
+c728|In diesem Raum geht ein an dich gebundener Dämon auf den nächsten Gegner los und schießt wie du, mit 75 % deines Schadens
+c729|Wirf deinen Kopf: Er verletzt, wo er landet, und schießt von dort#Tritt darauf oder benutze dies erneut, um ihn zurückzuholen
+c731|Dein rechtes Auge trifft 1.28-mal härter: [R+6.5 V-0.3]
+c732|Hinterlässt eine Rune oder einen Seelenstein
+t1|Wirst du verletzt, fällt eine Münze
+t2|Die Hälfte der Haufen verbirgt etwas
+t3|Dein aktives Item braucht eine Ladung weniger
+t4|Jedes Mal, wenn du dein aktives Item benutzt, landest du in einem anderen Raum
+t5|Doppelt so viele Champion-Gegner
+t6|Münzen kommen zu dir
+t7|Mehr Engelsräume (anderthalbmal so viele), und die Bibel gibt es öfter in Läden und Bibliotheken
+t8|Jeder zwanzigste Treffer macht dich 6,5 Sekunden zum Vielfraß: unverwundbar, mit Bissen für 40 pro Sekunde
+t9|Deine Tränen schwellen im Flug an und schrumpfen wieder
+t10|Tränen wellen sich und fliegen durch Steine
+t11|Tränen drehen sich wie ein Korkenzieher und fliegen durch Steine
+t12|50 % breitere Tränen, die stärker stoßen
+t13|Nimm eine Sache aus dem Laden umsonst
+t14|Pfützen und Bodenstacheln verletzen dich nicht
+t15|Jeder dritte zerbrochene Stein gibt eine Münze
+t16|Alle 20 Sekunden stampft Moms Fuß irgendwo im Raum auf
+t17|Manche Seelenherzen sind schwarz (10 % mehr)
+t18|Ewige Herzen sind etwas leichter zu finden (+3 %)
+t19|Goldene Truhen öffnen sich ohne Schlüssel
+t20|Bleibt dir ein halbes Herz, gibt sie dir ein schwarzes#Nach drei Mal aufgebraucht
+t21|Wechselt ständig zwischen vier Papieren: dem Polaroid, dem Negativ, einer fehlenden Seite und dem Suchplakat
+t22|Sehr wenige Herzen, aber alle schwarz#Dafür mehr Schlüssel
+t23|Stirbst du, kommst du als The Lost zurück
+t24|Mehr Münzen in Haufen (+20 %)#Hebst du eine auf, furzt du, was vergiftet und stößt
+t25|Alle 30 Sekunden furzt oder kackst du
+t26|Tränen fliegen im Zickzack und durch Steine
+t28|Stirbst du, kommst du in einem von fünf Fällen als ??? zurück
+t29|Wirst du verletzt, kommen 1 oder 2 blaue Fliegen heraus
+t30|Jede zehnte Träne vergiftet#Mit 18 Glück alle
+t31|Jede zehnte Träne durchdringt alles, auch Steine#Mit 18 Glück alle
+t32|In jedem vierten Raum der Effekt eines zufälligen Pilzes
+t33|Mit einem halben roten Herz oder weniger gesellt sich der kleine Steven zu dir#Wirst du verletzt, kommt vielleicht ein Zwilling und kämpft in diesem Raum
+t34|Mehr Herzen: manchmal als Raumbelohnung (10 %) oder als Zugabe in Truhen, markierten Steinen und Automaten (33 %)
+t36|Mehr Schlüssel: manchmal als Raumbelohnung (10 %) oder als Zugabe in Truhen, markierten Steinen und Automaten (33 %)
+t38|Jedes zehnte Herz ist ein Seelen-, schwarzes oder Knochenherz
+t40|Jeder fünfte Treffer macht dich wütend: [D+1.8] in diesem Raum#Mit 8 Glück jeder
+t41|Mehr Bomben: manchmal als Raumbelohnung (10 %) oder als Zugabe in Truhen, markierten Steinen und Automaten (33 %)#Befreit dich von der Zecke
+t42|Mehr Belohnungen für geräumte Räume (+8 %) und Zugaben in Truhen, markierten Steinen und Automaten (33 %)
+t43|Bleibt dir ein halbes Herz oder weniger, flüchtest du in einen anderen Raum
+t44|Mehr Pillen: manchmal als Raumbelohnung (10 %) oder als Zugabe in Truhen, markierten Steinen und Automaten (33 %)
+t45|Mehr Karten: manchmal als Raumbelohnung (10 %) oder als Zugabe in Truhen, markierten Steinen und Automaten (33 %)
+t46|Jeder zehnte geräumte Raum heilt dir ein halbes Herz#Mit 18 Glück alle
+t48|Jeder zwanzigste Treffer verletzt den ganzen Raum mit 80 Schaden#Schwarze Herzen und ähnliche Effekte machen doppelt so viel
+t49|Jede vierte aufgehobene Münze gibt auch ein halbes rotes Herz#Wahrscheinlicher bei 5ern und 10ern
+t50|Jede vierte aufgehobene Münze gibt auch eine Bombe#Wahrscheinlicher bei 5ern und 10ern
+t51|Jede vierte aufgehobene Münze gibt auch einen Schlüssel#Wahrscheinlicher bei 5ern und 10ern
+t52|Die Hälfte der aufgehobenen Münzen zählt eins mehr
+t53|Heilt dir ein Herz beim Betreten eines Bossraums, und Bosse haben 15 % weniger Leben#Sie lässt nicht los: Nur das Streichholz oder Verschlucken entfernt sie
+t54|Ein Kopf, der dir folgt und durchdringende Tränen schießt (3.5 Schaden)
+t55|Ein ewiges Herz auf jeder neuen Ebene
+t56|Teufelspakte kosten nur einen Container#Die für 3 Seelenherzen bleiben gleich
+t57|Eine Seele, die durch den Raum treibt und dorthin schießt, wo du hinschießt (3.5 Schaden)
+t58|Ein Kill kann dir in diesem Raum [D+0.5] geben (jeder 15.)#Mit 10 Glück immer
+t59|Jede vierte Ebene beginnt mit den besonderen Räumen auf der Karte#Mit 3 Glück alle
+t60|Jeder zwanzigste getötete Gegner ruft einen Vogel, der für dich angreift#Mit 8 Glück jeder
+t61|Alle Truhen sind rote
+t62|Markierte Steine und solche mit Kriechkeller blitzen alle 10 Sekunden auf
+t63|Trollbomben werden zu gewöhnlichen Bomben zum Aufheben
+t64|Alle 3 Sekunden der Effekt eines anderen Wurms
+t67|Die Hälfte der Treffer wirft einen Würfel: D6, D8, D10, D12 oder D20
+t68|Du bist ein Magnet: Du ziehst Fundsachen und Gegner an
+t69|Ab und zu verschmilzt du mit der Umgebung und verwirrst Gegner#Öffnet die seltsame Tür in Tiefen II
+t70|In Räumen mit Gegnern kommt ab und zu eine blaue Spinne aus dir
+t71|Deine Bomben hinterlassen eine Pfütze, die verletzt
+t72|Mehr Batterien, und mancher geräumte Raum (5 %) gibt eine Extraladung
+t73|Jede zehnte explodierende Bombe hinterlässt eine neue
+t74|Mancher zerbrochene Stein (0.5 %) verbirgt einen Kriechkeller
+t75|In jedem Raum der Effekt eines zufälligen Trinkets
+t76|Truhen auf gut Glück: mehr darin oder nur eine Fliege
+t77|Deine Tränen stoßen stärker
+t78|Gift, Angst, Frost und der Rest halten bei Gegnern doppelt so lange
+t79|Jede vierte Karte, Rune oder Pille hinterlässt dir noch eine gleiche
+t80|[D+0.5] für jedes böse Item, das du trägst
+t81|Nach einem Treffer dauert es doppelt so lange, bis du wieder verletzt werden kannst
+t82|Mehr Schatzräume mit zwei Items zur Wahl (+15 %)
+t83|Läden öffnen sich ohne Schlüssel
+t84|Etwas mehr Münzen und weniger Herzen als Belohnung (5 %)#Greed taucht nicht mehr in Läden oder geheimen Räumen auf
+t85|Spenden wird in einem von drei Fällen belohnt: Der Automat heilt dich, gibt eine Münze zurück, gibt [L+1] oder ruft einen Bettler
+t86|Aus jedem zerstörten Haufen kommt eine blaue Fliege
+t87|Jeder benutzte Schlüssel heilt ein halbes Herz#Halbe Herzen werden zu ganzen
+t88|Aktive Items erscheinen nicht mehr
+t89|Deine Begleiter bleiben näher bei dir
+t90|Haufen explodieren beim Zerstören (100 Schaden)#Geh weg!
+t91|Jeder dritte Haufen ist schwarz, und mancher (5 %) verbirgt ein schwarzes Herz
+t92|Deine guten Werte werden noch besser: 20 % mehr auf alle über Isaacs Anfangswerten
+t93|In jedem siebten Raum sind die Fliegen auf deiner Seite
+t94|Doppelt so viele blaue Fliegen und Heuschrecken, wann immer welche kommen
+t95|Ganz selten (3 %) wirfst du einen schwarzen Zahn, der vergiftet: das 2-Fache deines Schadens
+t96|Tränen wirbeln umher und fliegen durch Steine#Jede zehnte ist zielsuchend; mit 9 Glück alle
+t97|Nach 12 bis 20 Treffern kommt ein Begleiter heraus, der Schüsse abfängt#Sie gibt zwei und ist weg
+t98|Jeder zehnte Schuss ist ein Popel, der 10 Sekunden klebt und jede Sekunde deinen Schaden macht#Die Hälfte ist zielsuchend
+t99|Jede zehnte Träne prallt ab
+t100|Mit geladenem aktiven Item: [T+0.2 D+0.5 S+0.25 R+0.75 V+0.1 L+1]
+t101|Mit völlig leerem aktiven Item: [T+0.5 D+1.5 S+0.5 R+1.5 V+0.3 L+2]
+t102|Solange du es trägst, ein geheimer Raum mehr pro Ebene
+t103|Trage gleich viele Münzen, Bomben und Schlüssel, und alles kommt doppelt
+t104|Ein Treffer kann ihn zerbrechen (2 %), dann hinterlässt er ein Item
+t105|Ein Treffer kann sie zerbrechen (2 %), dann hinterlässt sie das Mittagessen
+t106|Deine Pfützen sind größer
+t107|Treffer nehmen zuerst deine roten Herzen#Sie zu verlieren senkt die Chance auf Teufels- oder Engelsraum
+t108|Jede dritte Explosion, die dich trifft, knackt sie: Heraus kommen ein Herz, eine Münze, ein Schlüssel und noch ein Trinket
+t109|Deine Begleiter verlassen nie ihren Platz an deiner Seite
+t110|Auch in Mutterleib und Leichnam gibt es Läden
+t111|Auch in Mutterleib und Leichnam gibt es Schatzräume
+t112|Jeder Schatzraum hat einen Automaten, um das Item zu tauschen
+t113|In jedem Raum mit Gegnern eine Heuschrecke, die explodiert: das 2-Fache deines Schadens plus Explosion
+t114|In jedem Raum mit Gegnern eine Heuschrecke, die vergiftet: das 2-Fache deines Schadens
+t115|In jedem Raum mit Gegnern eine Heuschrecke, die verlangsamt: das 2-Fache deines Schadens
+t116|In jedem Raum mit Gegnern eine Heuschrecke, die hart trifft: das 4-Fache deines Schadens
+t117|In jedem Raum mit Gegnern 1 bis 4 Heuschrecken: je das 2-Fache deines Schadens
+t118|Jeder zwanzigste getötete Gegner gibt dir in diesem Raum Flügel
+t119|Jede neue Ebene heilt die Hälfte dessen, was dir fehlt, mindestens ein halbes Herz
+t120|Du betrittst den Bossraum mit geladenem aktiven Item
+t121|Der erste Treffer auf jeder Ebene macht dir nichts
+t122|Du lässt alles fallen! Das aktive Item bei jeder Benutzung; ein passives bei manchem Treffer (2 %)
+t123|Engel geben ein Engels-Item statt eines halben Schlüssels
+t124|Die letzte Tür, durch die du gehst, bleibt offen
+t125|Elektrische Strahlen verbinden deine Begleiter und verletzen, wer sie kreuzt (6 Schaden)
+t126|Jede aufgehobene Münze bringt eine blaue Fliege hervor
+t127|Die Schüsse deiner Begleiter verfolgen Gegner
+t128|Mancher Treffer (4 %) gibt dir ein Knochenherz
+t129|Jeder zehnte Schuss ist ein Zahn mit dem 3.2-Fachen deines Schadens#Mit 9 Glück jeder
+t130|Jede zehnte Träne verlangsamt#Mit 18 Glück alle
+t131|Jede sechste aufgehobene Münze gibt auch ein halbes Seelenherz#Wahrscheinlicher bei 5ern und 10ern
+t132|In jedem vierten Raum der Effekt einer zufälligen Spritze
+t133|Deine Bomben explodieren früher
+t134|Deine Fürze reichen weiter
+t135|In jedem fünften Raum brennen einige Gegner von Anfang an
+t136|Explosionen öffnen verschlossene Türen, Blöcke und Truhen#Auch die seltsame Tür in Tiefen II
+t137|Was du auf einer Ebene liegen lässt (bis zu 4 Dinge), wartet am Anfang der nächsten
+t138|Jedes Mal, wenn du dein aktives Item benutzt, wird es zu einem anderen
+t139|Für die Effekte deiner Tränen zählst du 4 Glück mehr
+t140|Die Hälfte der aufgehobenen roten Herzen wird zu blauen Spinnen#Auch die, die du brauchst!
+t141|Deine Begleiter schießen doppelt so schnell
+t142|Jede neue Ebene beginnt mit 4 Irrlichtern
+t143|Dein aktives Item lädt nicht mehr durch geräumte Räume#Dafür hinterlässt jeder fünfte eine Batterie; mit 5 Glück jeder dritte
+t144|Geht eine Träne gleich daneben, schwenkt sie scharf zum Gegner
+t145|Zerbricht beim ersten Treffer, den du einsteckst
+t146|Schatzräume bieten Teufelspakte an
+t147|Jede sechste aufgehobene Münze gibt eine Ladung#Wahrscheinlicher bei 5ern und 10ern
+t148|Alle deine Begleiter umkreisen dich
+t149|Wirst du gleich verletzt und ist dein aktives Item geladen, löst es kurz vorher von selbst aus
+t150|Verschlossene Türen öffnen sich umsonst, aber vorher kommst du durch einen von Hushs Räumen voller Gegner
+t151|Fast alle Stacheln ziehen sich ein, auch die von Fluchräumen und Mimics
+t152|Weitere 15 %, wenn du noch in keinem warst#Sie können auch in Mutterleib und Leichnam erscheinen
+t153|In jedem vierten Raum der Effekt eines von Moms Items
+t154|In der Hälfte der neuen Räume leiht er dir einen Würfel zum einmaligen Gebrauch, bis du gehst#Er nimmt deiner Karte nicht den Platz
+t155|Die Kathedrale hat einen Schatzraum und einen Laden
+t156|Ein Herzcontainer mehr, solange du ihn trägst
+t157|Alle 15 Schüsse kommt einer, der explodiert und wie ein Bumerang zurückfliegt#Pass auf, wenn er zurückkommt!
+t158|Wirst du verletzt, verlierst du 2 Münzen, Bomben oder Schlüssel#Mit Glück werden am Boden bessere daraus
+t159|Fast alle Truhen sind golden, ab und zu mit einer Karte, Pille oder einem Trinket extra
+t160|Ein Sack auf jeder neuen Ebene
+t161|Scheol hat einen Schatzraum und einen Laden
+t162|Jeder dritte geräumte Raum macht dich zu Azazel#Hält, bis du noch einen räumst und gehst
+t163|Lebende Haufen sind auf deiner Seite, und jeder geräumte Raum bringt einen neuen
+t164|Jede gelegte Bombe zählt doppelt
+t165|Ab dem Mutterleib keine Münzen oder Schlüssel, sondern anderes: Bomben, Herzen, Pillen, Karten, Trinkets, Batterien... oder eine Fliege
+t166|In der Hälfte der Räume der Effekt eines zufälligen passiven Items
+t167|Jeder vierte geräumte Raum bringt ein freundliches Skelett
+t168|Ein Knochenherz auf jeder neuen Ebene
+t169|Zählt als Guppy-Item, solange du sie trägst
+t170|Jeder dritte geräumte Raum öffnet daneben einen roten Raum#Seltener in roten Räumen
+t171|Die Hälfte der Teufelspakte kostet Münzen
+t172|Jede aufgehobene Münze schickt dich in einen anderen Raum, manchmal einen geheimen
+t173|Nimm einen Teufelspakt umsonst#Für Engelsräume zählt er trotzdem als Pakt
+t174|Mehr Teufelsräume (+10 %), und reichere: mehr Pakte und schwarze Herzen, aber auch mehr Gegner#Krampus kommt nicht
+t175|Öffnet den Weg zu Hush, auch wenn es spät ist#Mit der Büchse der Pandora wird er verbraucht, und 6 Items kommen heraus
+t176|Ein Blutklumpen, der sich mit dir bewegt und wie du schießt, mit 35 % deines Schadens#Stirbt er, ist er im nächsten Raum zurück
+t177|Ein geschaffter Herausforderungsraum gibt eine Truhe; einer mit Bossen ein Item
+t178|Die Hälfte der Treffer lässt dich explodieren#Blutautomaten geben ihren Preis, ohne kaputtzugehen
+t179|Deine Begleiter bewegen sich genau wie du#Halte die Ablegetaste, damit sie stehen bleiben
+t180|Eine Seele, die sich mit dir bewegt und wie du schießt, mit halbem Schaden; sie benutzt auch die meisten deiner aktiven Items#Stirbt an einem Treffer und ist auf der nächsten Ebene zurück
+t181|Mit deinem aktiven Item löst noch eins aus, klein und zufällig
+t182|Engelsräume geben dir 5 Irrlichter#Bettlern zu geben manchmal eins
+t183|In der Hälfte der Räume kommt einer deiner Begleiter doppelt#Hast du keine, leiht er dir ein Geschwister
+t184|Läden verkaufen Begleiter für 10 Münzen
+t185|Jeder sechste getötete Gegner hinterlässt eine zufällige Heuschrecke
+t186|Eine Heuschrecke, die mit dir angreift
+t187|Die Hälfte der Schatzräume hat ein Rätsel-Item dazu#Auf den alternativen Ebenen siehst du vielleicht das verborgene
+t188|In jedem fünften Raum sind einige Gegner anfangs versteinert; töte sie so, und sie gefrieren
+t189|Ein Kill macht dich eine Sekunde unverwundbar, bis zu 5 zusammen
+k1|Bringt dich an den Anfang der Ebene
+k2|In diesem Raum verfolgen deine Tränen Gegner
+k3|Moms Fuß stampft auf einen Gegner#Ohne Gegner stampft er auf dich
+k4|In diesem Raum: [D+1.5 S+0.3]
+k5|Bringt dich zum Bossraum
+k6|Hinterlässt 2 Seelenherzen
+k7|Hinterlässt 2 rote Herzen
+k8|6 Sekunden lang bist du unverwundbar und rammst Gegner: 40 pro Sekunde bei Berührung, ohne zu schießen#[S+0.28]
+k9|Von allem etwas: Münze, Bombe, Schlüssel und Herz
+k10|Bringt dich zum Laden
+k11|Hinterlässt einen Spielautomaten oder manchmal einen Wahrsager
+k12|In diesem Raum ein Herzcontainer mehr und [D+0.3 Dx1.5 S+0.3 R+5.25]
+k13|Du fliegst in diesem Raum
+k14|Trifft alle Gegner im Raum mit 40 Schaden
+k15|Hinterlässt einen Blutspendeautomaten
+k16|In diesem Raum: [D+2]
+k17|Lässt 6 Trollbomben fallen
+k18|Bringt dich zum Schatzraum
+k19|Bringt dich zum geheimen Raum
+k20|Heilt dich ganz, trifft alle mit 100 Schaden und zeigt die Karte (außer dem supergeheimen Raum)
+k21|Hinterlässt einen Bettler; jeder dritte ist der des Teufels
+k22|Zeigt die ganze Karte der Ebene, außer dem supergeheimen Raum
+k23|Du hast doppelt so viele Bomben
+k24|Du hast doppelt so viele Münzen
+k25|Du hast doppelt so viele Schlüssel
+k26|Du hast doppelt so viele rote Herzen, bis zu deinem Maximum
+k27|Alles, was im Raum liegt, wird zu Bomben
+k28|Alles, was im Raum liegt, wird zu Münzen
+k29|Alles, was im Raum liegt, wird zu Schlüsseln
+k30|Alles, was im Raum liegt, wird zu Herzen
+k31|Bringt dich zum Teufels- oder Engelsraum
+k32|Zerbricht alle Steine im Raum
+k33|Verdoppelt alles, was im Raum liegt
+k34|Öffnet eine Falltür zur nächsten Ebene oder manchmal zu einem Kriechkeller
+k35|Hebt die Flüche dieser Ebene auf
+k36|Zeigt die ganze Karte der Ebene
+k37|Tauscht die Items auf den Podesten im Raum aus
+k38|3 blaue Fliegen und 3 blaue Spinnen kommen heraus
+k39|30 Sekunden lang kann dich nichts verletzen
+k40|Macht, was eine zufällige Rune macht#In einem von vier Fällen wird sie nicht verbraucht
+k41|Trifft alle mit 40 Schaden#Items im Raum werden zu zufälligen Verbesserungen, Fundsachen zu blauen Fliegen
+k42|Fliegt in deine Laufrichtung und tötet, wen sie berührt, Bosse eingeschlossen#Nur nicht Delirium
+k43|Alles umsonst in diesem Laden oder Teufelsraum
+k44|Gibt dir einen Tipp, mehr oder weniger nützlich
+k45|Füllt den Raum mit Haufen
+k46|Du stirbst! Dafür lässt sie 10 Dinge am Boden, auch Items#Lohnt sich nur mit einem Leben in Reserve
+k47|Öffnet jede Tür im Raum
+k48|Benutzt dein aktives Item, ohne Ladung zu verbrauchen
+k49|Tauscht die Items und alles, was im Raum liegt, gegen anderes
+k50|Zwei von Moms Händen greifen herab, und jede nimmt einen Gegner mit
+k51|Der nächste Treffer in diesem Raum macht dir nichts#In einem von vier Fällen hinterlässt sie noch eine gleiche
+k52|In diesem Raum bist du riesig und zerbrichst Steine beim Gehen: [D+7 R+30]
+k53|Hinterlässt 3 Karten
+k54|In diesem Raum sind alle in Zeitlupe, nur du nicht: [S+0.5 V-1]
+k55|Macht, was eine zufällige Rune macht, nur schwächer
+k56|Du lässt alles fallen außer einem Herz#Münzen und Bomben kommen gebündelt als Item, wenn es genug sind
+k57|Eine Minute lang hält eine Aura Gegner und Schüsse fern
+k58|Eine Minute lang versucht Moms Fuß, dich zu zertreten
+k59|Eine Minute lang zwei Herzcontainer mehr und [T+1.5 S-0.1]
+k60|Bringt dich zu einem Boss von zwei Ebenen tiefer#Besiege ihn, und ein Item gehört dir
+k61|Hinterlässt 2 Knochenherzen
+k62|Ein zum Raum passendes Item gegen ein zerbrochenes Herz, das sich nie wieder füllt
+k63|10 Sekunden lang bist du eine Statue: unbeweglich, unverwundbar, und du schießt 4-mal schneller
+k64|Hinterlässt 2 bis 4 goldene Truhen
+k65|Verkauft alles im Raum, auch Items, zum Ladenpreis#Gibt es nichts, eine Münze
+k66|Der Effekt eines zufälligen Würfelraums
+k67|30 Sekunden lang sind Gegner langsam und nehmen doppelten Schaden
+k68|30 Sekunden lang schießt du zu dritt, und Tote lassen Münzen fallen#[S-0.1]
+k69|In diesem Raum getötete Gegner kehren als Skelette auf deiner Seite zurück
+k70|Du schluckst 5 zufällige Pillen, ob du willst oder nicht
+k71|30 Sekunden lang fliegst du, und ein Engel schießt mit dir#Tötet Moms Fuß und Moms Herz. Vor Satan stirbst du!
+k72|7 Steingruppen schießen empor, oft mit einem markierten darunter
+k73|Du verlierst dein ältestes passives Item (nicht die vom Start), und 2 zum Raum passende erscheinen
+k74|Bringt dich zum ultrageheimen Raum; zurück geht es durch rote Räume
+k75|Bis zum Ende der Ebene im Dunkeln: [D+1.5], du fliegst und schießt durch Steine#Solange sind deine Herzen aus Knochen
+k76|Hinterlässt einen Automaten, der die Items im Raum tauscht
+k77|Öffnet eine Falltür zu einem Kriechkeller
+k78|Öffnet einen roten Raum, wo ein Türrahmen an der Wand ist#Zerbricht bei Benutzung
+k79|Hinterlässt 1 bis 20 rote Herzen
+k80|Wiederholt das zuletzt Benutzte: Karte, Rune, Pille oder aktives Item
+k81|Jedes Podest im Raum wechselt zwischen zwei Items: wähle
+k82|In diesem Raum lassen Tote ein halbes rotes Herz fallen#Heb es innerhalb von 2 Sekunden auf
+k83|Öffnet jede Tür im Raum und einen roten Raum an jeder freien Wand
+k84|Drei Sekunden als Schatten: Du gehst durch Gegner und Schüsse und machst danach für jeden mehr Schaden
+k85|Acht Giftfürze und eine Kette aus 7 Pobomben#Auf ihrer Pfütze: [T+1.5 D+1]
+k86|In diesem Raum greifen 14 Vögel für dich an
+k87|Zehn Sekunden Raserei mit bloßen Händen, und eine mehr pro Kill
+k88|Ein gigantischer Blutstrahl, 7,5 Sekunden lang
+k89|Du stirbst und stehst sofort mit einem halben Herz auf#Trägst du ihn beim Sterben, benutzt er sich selbst: ein Extraleben
+k90|Tauscht die Items und alles, was im Raum liegt: Alles aus dem Spiel kann kommen
+k91|In diesem Raum bist du The Lost: Ein Teufelspakt ist umsonst#Auch ins Mausoleum oder nach Gehenna kommst du umsonst
+k92|Ein zufälliger Begleiter, für immer
+k93|Hinterlässt 1 bis 25 Münzen
+k94|15 Heuschrecken aller Art kommen heraus
+k95|In diesem Raum kämpft The Forgotten als zweite Figur mit
+k96|6 zufällige Irrlichter kommen heraus
+k97|In diesem Raum kämpft Esau mit dir, mit so vielen Items, wie du trägst
+p0|Ein Furz, der die Nächsten vergiftet
+p1|Nimmt dir ein Herz#Hast du nur noch eins, das Gegenteil: heilt dich ganz
+p3|Tauscht deine Bomben gegen deine Schlüssel und umgekehrt
+p4|Du lässt 5 brennende Bomben nacheinander fallen: Lauf!
+p6|Du verlierst einen Herzcontainer#Hast du einen oder keinen, bekommst du ihn
+p7|Ein Herzcontainer, leer
+p8|Nichts: Du ziehst nur eine Grimasse
+p9|Nichts... aber die dritte macht dich erwachsen, mit einem Herzcontainer mehr
+p10|Eine Fliege, die dich umkreist und Schüsse abfängt
+p19|Bringt dich in irgendeinen Raum und ganz selten in den Fehlerraum
+p20|Lädt dein aktives Item auf und hinterlässt 1 oder 2 Batterien
+p21|Dir bleibt ein einziges volles Herz#Dafür liegen 1 bis 4 rote Herzen am Boden
+p22|Zwei Sekunden, ohne dich bewegen oder schießen zu können
+p23|Alle geheimen Räume der Ebene öffnen sich
+p24|Bezaubert alle Gegner im Raum
+p25|Du vergisst die Karte bis zum Ende der Ebene
+p26|Eine große Pfütze, die Gegner verletzt
+p27|30 Sekunden lang schießt du diagonal
+p28|In diesem Raum kostet kein Treffer mehr als ein halbes Herz
+p29|In diesem Raum kostet jeder Treffer ein ganzes Herz
+p30|Zwei Sekunden lang lässt du Haufen hinter dir
+p31|Das Labyrinth verwirrt dich bis zum Ende der Ebene: Manchmal kommst du in einem anderen Raum heraus
+p32|Du wirst größer, aber nicht leichter zu treffen
+p33|Du schrumpfst und bist schwerer zu treffen
+p34|Aus den Haufen im Raum schlüpft je eine blaue Spinne
+p35|Aus den Gegnern im Raum schlüpft je eine blaue Spinne; gibt es keine, 1 bis 3
+p36|6,5 Sekunden Vielfraß: unverwundbar, du erschreckst alle und beißt, 40 pro Sekunde#Alle 2 gefressenen Gegner ein halbes Herz
+p37|30 Sekunden lang wird das Bild ab und zu grob gepixelt
+p38|3 blaue Fliegen kommen heraus
+p39|Eine rutschige Pfütze
+p40|Eine klebrige Pfütze, die verlangsamt
+p41|Die Gegner im Raum bewegen sich in Zeitlupe
+p42|Die Gegner im Raum werden schneller
+p43|Du verschluckst dein Trinket, und sein Effekt bleibt für immer
+p44|Du spuckst eine Träne, die explodiert und vergiftet#Die Explosion verletzt auch dich!
+p45|Sechs Sekunden unverwundbar, aber ohne zu schießen oder zu verletzen
+p46|Gibt dir die letzte genommene Pille zurück
+p49|Ein zufälliger Wert steigt und ein anderer sinkt

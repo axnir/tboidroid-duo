@@ -1,0 +1,190 @@
+371||Cuando te hieren, llueven 6 bombas trol, con los efectos de tus bombas|When you are hurt, 6 troll bombs rain down, with your own bombs' effects
+372||Un bebé eléctrico que, cada 30 segundos con enemigos en la sala, puede dejar una pila, darte una carga o petrificarlos a todos#Dos pilas y dos cargas por sala como mucho|An electric baby that, every 30 seconds with enemies in the room, may leave a battery, give you a charge or petrify them all#Two batteries and two charges per room at most
+373||Acierta seguido y cada lágrima pega un 25 % más, hasta el doble#Fallar puede devolverte al principio|Hit in a row and each tear strikes 25% harder, up to double#A miss may send you back to the start
+374||Una de cada diez lágrimas llama a un rayo de luz: 3 veces tu daño#Con 9 de suerte, la mitad|One tear in ten calls down a beam of light: 3 times your damage#With 9 luck, half of them
+375||Ni explosiones ni cosas que caen te hieren#Uno de cada cinco disparos te rebota|Neither blasts nor falling things hurt you#One shot in five bounces off you
+376||Lo que compras en la tienda se repone al momento, cada vez más caro|What you buy in the shop is restocked at once, dearer each time
+377||Las arañas te ignoran y no te hieren al tocarte|Spiders ignore you and do not hurt you on touch
+378||Dispara 2,35 segundos sin parar y sale de ti una bomba de caca encendida|Shoot for 2.35 seconds without a break and a lit butt bomb drops out of you
+379||Lágrimas el doble de grandes que pasan a través de rocas|Tears twice the size that pass through rocks
+380|c+5|Puertas, cofres y bloques se abren con monedas en vez de con llaves|Doors, chests and blocks open with coins instead of keys
+381|T+0.7|La próxima partida empezará con un objeto de regalo|Your next run will start with a free item
+382||Lánzala para atrapar a un enemigo; úsala otra vez y luchará a tu lado#Pisa la bola tras atraparlo y se recarga al momento|Throw it to catch an enemy; use it again and it fights on your side#Step on the ball after the catch and it recharges at once
+383||Cada lágrima que haya en el aire se parte en un círculo de 6|Every tear in the air bursts into a ring of 6
+384||Se carga mientras disparas y sale rebotando por la sala: de 5 a 20 de daño por golpe|Charges while you shoot and goes bouncing around the room: 5 to 20 damage a hit
+385||Come monedas y crece con 6, 12 y 24#Primero puede dejar premios, luego dispara lágrimas que dan monedas y al final persigue enemigos y suelta bombas|Eats coins and grows at 6, 12 and 24#First it may leave rewards, then it shoots tears that give coins, and at last it chases enemies and drops bombs
+386||Cambia las rocas y obstáculos por otros#Con suerte sale un botón, un sótano o una trampilla|Changes rocks and obstacles for others#With luck you get a button, a crawlspace or a trapdoor
+387||Te acompaña con una gran luz que frena a enemigos y disparos|Goes with you in a great light that slows enemies and shots
+388||Se queda las llaves que encuentra y te da cofres a cambio|Keeps the keys he finds and gives you chests in return
+389||Te deja una runa o una piedra de alma cada 7 u 8 salas|Leaves you a rune or soul stone every 7 or 8 rooms
+390||Un ángel que dispara lágrimas de Sagrado Corazón: persiguen y hacen 10 de daño|An angel who shoots Sacred Heart tears: they home in and deal 10 damage
+391||Los enemigos se hieren entre ellos con sus disparos, y acaban peleándose|Enemies hurt each other with their shots, and end up fighting
+392||En cada piso, el poder de un signo del zodiaco al azar|On each floor, the power of a random star sign
+393||Una de cada siete lágrimas envenena, y tocarte también#Quien muera por tocarte puede dejar un corazón negro|One tear in seven poisons, and so does touching you#Whoever dies from touching you may leave a black heart
+394|T+0.7 R+3|Disparas solo, sin parar, hacia una mira roja que mueves con los botones de disparo#Suelta (botón de soltar) para parar y traer la mira contigo|You shoot by yourself, non-stop, at a red target you move with the fire buttons#Press drop to stop and bring the target back
+395||Carga y suelta un anillo láser: cuanto más cargado, más grande y más fuerte|Charge and release a laser ring: the more charge, the bigger and stronger
+396||Abre un portal, y luego otro: pasa de uno a otro aunque estén en salas distintas|Opens a portal, then another: step from one to the other, even across rooms
+397|T+1 R+2.5 V+0.16|Un haz de luz guía tus lágrimas: van por donde tú mires|A beam of light guides your tears: they go wherever you face
+398||Una de cada diez lágrimas encoge al enemigo, y encogido lo aplastas al pisarlo|One tear in ten shrinks its target, and once shrunk you crush it underfoot
+399||Dispara 2,35 segundos y suelta: un anillo negro te rodea 2 segundos y hace 30 veces tu daño|Shoot for 2.35 seconds and let go: a black ring surrounds you for 2 seconds and deals 30 times your damage
+400||Una lanza delante de ti: el doble de tu daño al tocar, y puede asustar|A spear in front of you: twice your damage on touch, and it may frighten
+401||Una de cada cuatro lágrimas se pega, crece y explota: tu daño más 60|One tear in four sticks, swells and blows up: your damage plus 60
+402||Cualquier objeto puede salir en cualquier sitio#Deja de 1 a 6 cosas al azar|Any item can turn up anywhere#Leaves 1 to 6 random pickups
+403||Ves la vida de los enemigos y el daño que haces#Una araña te sigue, les contagia de todo y a veces deja pilas o arañas azules|You see enemies' health and the damage you deal#A spider follows you, gives them all sorts of ailments and sometimes leaves batteries or blue spiders
+404||Para disparos. A veces responde con un pedo que enamora, envenena o empuja (5 o 6 de daño)|Stops shots. Sometimes he answers with a fart that charms, poisons or pushes (5 or 6 damage)
+405||Pulsa dos veces un botón de disparo para lanzarlo#Los enemigos y premios que toca se convierten en otros|Double-tap a fire button to throw it#Enemies and pickups it touches turn into others
+406||Multiplica tu daño, lágrimas, alcance y velocidad, cada uno por un número entre 0,5 y 2#Cada uso vuelve a tirar los dados|Multiplies your damage, tears, range and speed, each by a number from 0.5 to 2#Every use rolls again
+407||Un aura te mejora según su color: roja [D+4], azul [T+2], amarilla [S+0.5], naranja [R+3]#Si te hieren se va, y en la sala siguiente llega otra|An aura boosts you by its colour: red [D+4], blue [T+2], yellow [S+0.5], orange [R+3]#Get hurt and it leaves; the next room brings another
+408||Uno de cada cuatro enemigos muertos deja un anillo negro: 30 veces tu daño en 2 segundos#Más a menudo con suerte|One enemy killed in four leaves a black ring: 30 times your damage in 2 seconds#More often with luck
+409|b+2|Sin corazones rojos vuelas y, cada 40 segundos con enemigos, un escudo te protege 10|With no red hearts you fly and, every 40 seconds with enemies around, a shield covers you for 10
+410||A veces lanzas un ojo que avanza y dispara como tú (3 %; con 20 de suerte, 10 %)|Now and then you throw an eye that moves on and shoots like you (3%; with 20 luck, 10%)
+411||Cada enemigo muerto en la sala te enfurece: [D+0.5], hasta un máximo de [D+5]|Each enemy killed in the room enrages you: [D+0.5], up to [D+5]
+412||Cada 15 golpes que recibes nace un compañero demonio; desde el tercero, cada 30#Cuatro como mucho|Every 15 hits you take a demon companion is born; from the third on, every 30#Four at most
+413||Cada 15 corazones que coges nace un compañero ángel, con un corazón de alma#Cinco como mucho|Every 15 hearts you pick up an angel companion is born, with a soul heart#Five at most
+414||En las salas del tesoro eliges entre dos objetos|In treasure rooms you choose between two items
+415|s+2|Con todos tus corazones rojos llenos: [Dx2 V-0.3]#Un golpe y lo pierdes en esa sala|With all your red hearts full: [Dx2 V-0.3]#One hit and you lose it for that room
+416||Las salas que no darían premio dan de 1 a 3 monedas#Puedes llevar hasta 999|Rooms that would give no reward give 1 to 3 coins#You can carry up to 999
+417||Rebota por la sala con un aura que hiere: de 7,5 a 10 por segundo#Dentro del aura: [Dx1.5]|She bounces around the room in an aura that hurts: 7.5 to 10 per second#Inside the aura: [Dx1.5]
+418||Cada lágrima lleva un efecto distinto|Every tear carries a different effect
+419||Te lleva a una sala que no hayas limpiado, empezando por las normales y dejando las más especiales para el final|Takes you to a room you have not cleared, ordinary ones first and the most special ones last
+420||Anda en círculo y dibujarás un pentagrama: 130 de daño en 4 segundos|Walk in a circle to draw a pentagram: 130 damage in 4 seconds
+421||Un pedo que enamora a los que estén cerca|A fart that charms those nearby
+422||Vuelves a la sala de antes como si esta no hubiera pasado: 3 veces por piso#Después solo frena a los enemigos 8 segundos|You go back to the previous room as if this one never happened: 3 times per floor#After that it just slows enemies for 8 seconds
+423||Un gran halo te rodea y hiere con tu daño cada segundo#A veces devuelve disparos|A great halo surrounds you and hurts with your damage every second#Sometimes it returns shots
+424||Deja un saco, y lo que aparece puede venir metido en otro|Leaves a sack, and what appears may come inside another
+425||Una luz delante de ti frena a enemigos y disparos#Quita la Maldición de la Oscuridad de este piso|A light in front of you slows enemies and shots#Lifts the Curse of Darkness from this floor
+426||Una mosca repite tus pasos un momento después: 30 de daño por segundo|A fly repeats your steps a moment later: 30 damage per second
+427||Pone un barril de dinamita que puedes empujar#Úsalo otra vez y explota a distancia|Places a barrel of TNT you can push#Use it again to set it off from afar
+428|hF s+4||
+429||Una de cada veinte lágrimas que aciertan saca una moneda|One in twenty tears that hit brings out a coin
+430||Una mosca repite tus pasos y dispara a los de cerca con tu daño|A fly repeats your steps and shoots those nearby with your damage
+431||Un bebé repite tus pasos#Las lágrimas que lo cruzan salen dobles y llegan más lejos y más rápido|A baby repeats your steps#Tears that go through it come out doubled, faster and further
+432|o+5|Tus bombas suelen dejar un premio al explotar (63 %, bajando en cada piso)#Alguna enamora a los enemigos|Your bombs often leave a pickup when they blow up (63%, dropping on each floor)#Some charm enemies
+433||Los enemigos que pisan tu sombra hacen salir un gusano negro amigo (8,7 por golpe)|Enemies who step on your shadow bring out a friendly black charger (8.7 a hit)
+434||Cada enemigo muerto mete una mosca en el tarro, hasta 20#Úsalo para soltarlas|Each enemy killed puts a fly in the jar, up to 20#Use it to let them out
+435||Dispara en cruz (3,5 de daño por lágrima)|Shoots in a cross (3.5 damage a tear)
+436||Cuando te hieren, disparas más rápido en esa sala|When you are hurt, you shoot faster in that room
+437||La sala vuelve a empezar con sus enemigos, y al limpiarla da otro premio|The room starts over with its enemies, and clearing it gives another reward
+438|T+0.75 s+1|Encoges|You shrink
+439||Deja una baratija#Mientras lo lleves: [L+1], y las baratijas hacen el doble|Leaves a trinket#While you hold it: [L+1], and trinkets do twice as much
+440||De vez en cuando dejas de disparar, aprietas y sueltas un montón de lágrimas y una piedra|Every so often you stop shooting, strain and let out a burst of tears and a stone
+441||Un rayo de sangre gigantesco durante 15 segundos, aunque cambies de sala o de piso|A gigantic beam of blood for 15 seconds, even if you change room or floor
+442||Con un solo corazón rojo entero: [T+2 R+1.5 V+0.2]|With exactly one full red heart: [T+2 R+1.5 V+0.2]
+443|T+0.3|Uno de cada quince disparos es una cuchilla con 4 veces tu daño#Con 14 de suerte, todos|One shot in fifteen is a razor blade with 4 times your damage#With 14 luck, every one
+444||Cada 15 lágrimas, sale un puñado de golpe|Every 15 tears, a whole cluster comes out
+445|D+0.3 S+0.1|Un lobo aúlla si hay una sala secreta al lado#Un perro ladra si una roca esconde un sótano|A wolf howls if a secret room is next door#A dog barks if a rock hides a crawlspace
+446||Mientras disparas, tu aliento verde envenena a los de cerca|While you shoot, your green breath poisons those nearby
+447||Dispara 7,5 segundos sin parar y sale una nube apestosa: 5 veces tu daño por segundo durante 15#Muévela a base de lágrimas|Shoot for 7.5 seconds without a break and a stinking cloud comes out: 5 times your damage per second for 15#Push it around with tears
+448||Un golpe puede dejar un corazón rojo o hacerte sangrar#Sangrando escupes lágrimas hacia donde disparas y pierdes medio corazón cada 20 segundos, sin llegar a morir#Cúrate un corazón rojo para pararlo|A hit may leave a red heart or make you bleed#Bleeding, you spurt tears where you shoot and lose half a heart every 20 seconds, though it never kills you#Heal a red heart to stop it
+449|s+1|Uno de cada cuatro disparos enemigos te rebota y los aturde|One enemy shot in four bounces off you and stuns them
+450||Cada 20 lágrimas lanzas una moneda tuya: 1,5 veces tu daño más 10#Quien la recibe se vuelve de oro, y al morir suelta de 1 a 3|Every 20 tears you throw one of your coins: 1.5 times your damage plus 10#Whoever it hits turns to gold, and drops 1 to 3 on death
+451||Deja una carta, y las del tarot hacen el doble o algo mejor|Leaves a card, and tarot cards do twice as much or something better
+452||Cuando te hieren, salen 10 lágrimas en círculo con tu daño más 25#A veces dejas también un rastro de sangre|When you are hurt, 10 tears fly out in a ring with your damage plus 25#Sometimes you leave a trail of blood as well
+453|R+1.5|Las lágrimas de hueso se astillan al chocar en 1 a 3 trozos|Bone tears splinter into 1 to 3 pieces on impact
+454||Deja una carta, runa o píldora, y puedes llevar dos|Leaves a card, rune or pill, and you can carry two
+455|R+2.5|Deja una moneda de la suerte|Leaves a lucky penny
+456|H+1 h1||
+457|s+1|Uno de cada cinco golpes que recibes no te quita nada|One in five hits you take costs you nothing
+458||Deja una baratija, y puedes llevar dos|Leaves a trinket, and you can carry two
+459||Uno de cada cinco disparos es un moco que se pega 10 segundos y hace tu daño cada segundo|One shot in five is a bogey that sticks for 10 seconds and deals your damage every second
+460||Una de cada veinte lágrimas aturde#Ves un poco más oscuro|One tear in twenty stuns#Your sight gets a little darker
+461||Una de cada siete lágrimas es un saco de huevos: frena y saca arañas o moscas azules#Con 5 de suerte, la mitad|One tear in seven is an egg sack: it slows and lets out blue spiders or flies#With 5 luck, half of them
+462|R+1.5|Las lágrimas atraviesan a los enemigos y, tras el primero, persiguen a otros con el doble de daño|Tears go through enemies and, after the first, chase others with twice the damage
+463|D+0.3|Una de cada cuatro lágrimas rompe rocas y abre puertas secretas|One tear in four breaks rocks and opens secret doors
+464|s+2|Los premios de las salas y de los campeones son lo que más falta te haga|Rewards from rooms and champions are whatever you need most
+465|T+0.3|Disparas en cualquier dirección, no solo en cuatro|You shoot in any direction, not just four
+466||El primero que matas en cada sala explota y contagia veneno a los de al lado, que explotan a su vez|The first one you kill in each room explodes and spreads poison to its neighbours, who explode in turn
+467||Un dedo te sigue y va hiriendo a quien señala, con una décima parte de tu daño|A finger follows you and keeps hurting whoever it points at, with a tenth of your damage
+468||Una sombra repite tus pasos: 75 de daño por segundo#Cuando ha hecho 666 se une a ti: haces más daño al tocar y salen gusanos negros amigos|A shadow repeats your steps: 75 damage per second#Once it has dealt 666 it joins you: your touch hurts more and friendly black chargers appear
+469||Una nube triste que deja un charco (6 de daño por segundo)#A quien la toca le puede caer un rayo de luz|A sad cloud that leaves a puddle (6 damage per second)#Whoever touches it may be struck by a beam of light
+470||Rebota por la sala (30 por segundo). Mientras disparas se para y te cubre de los disparos|Bounces around the room (30 per second). While you shoot it stops and shields you from shots
+471||Un pequeño Monstro que se carga contigo y escupe una ráfaga (3,5 por lágrima)|A small Monstro that charges with you and spits a burst (3.5 a tear)
+472||Tus compañeros le siguen y apuntan solos#Mientras disparas se queda quieto; al parar, vuelve a tu lado|Your companions follow him and aim by themselves#While you shoot he stays put; when you stop he returns to you
+473||Avanza despacísimo hacia donde disparas, para disparos y hace unos 40 por segundo|Moves ever so slowly where you shoot, stops shots and deals some 40 per second
+474||Tu cañón roto. Úsalo y volverá a ser el Cañón de Cristal|Your broken cannon. Use it and it becomes the Glass Cannon again
+475||Muere todo lo que haya en la sala#Tres segundos después, tú también|Everything in the room dies#Three seconds later, so do you
+476||Dobla una de las cosas sueltas de la sala, aunque la copia puede variar|Doubles one of the pickups in the room, though the copy may vary
+477||Se traga los objetos de los pedestales de la sala#Los activos se usarán todos a la vez con él; cada pasivo sube dos estadísticas al azar|Swallows the items on the room's pedestals#Active ones will all go off with it; each passive raises two random stats
+478||Todo se para hasta que dispares, o durante 30 segundos#Ojo: tocar a un enemigo parado sigue doliendo|Everything stops until you shoot, or for 30 seconds#Careful: touching a frozen enemy still hurts
+479||Te tragas tus baratijas y su efecto se queda para siempre#Salen más baratijas|You swallow your trinkets and their effect stays for good#More trinkets turn up
+480||Convierte lo suelto de la sala en moscas y arañas azules, y dobla las que ya tengas#Sin nada que usar, te da una|Turns the room's pickups into blue flies and spiders, and doubles those you have#With nothing to use, it gives you one
+481||Una estadística sube, otra baja y tus lágrimas cambian en esta sala#Los gráficos y la música se vuelven locos|One stat goes up, another goes down and your tears change for this room#Graphics and music go haywire
+482||Pasas a ser otro personaje al azar#Pierdes el último objeto que cogiste|You become another character at random#You lose the last item you picked up
+483||Una explosión en todo el piso: 200 de daño a cada enemigo, y adiós a todas las rocas#Abre las salas secretas, y también el Boss Rush y Hush aunque sea tarde|A blast across the whole floor: 200 damage to every enemy, and goodbye to all rocks#Opens secret rooms, and Boss Rush and Hush too even if it is late
+484||Un pedo que empuja a los enemigos y levanta rocas a tu alrededor#Rompe rocas y abre salas|A fart that pushes enemies and raises rocks around you#Breaks rocks and opens rooms
+485||Cara: se dobla todo lo de la sala, objetos incluidos#Cruz: desaparece y te quedas con una moneda|Heads: everything in the room is doubled, items included#Tails: it vanishes and you are left with one coin
+486||Hace como si te hirieran, sin quitarte vida: salta todo lo que se activa con un golpe|Acts as if you were hurt, at no cost: everything triggered by a hit goes off
+487||Pela un contenedor de corazón a cambio de un trozo de carne y [D+0.2] para siempre#En esta sala, además, [R+1.5] y un rastro de sangre|Peels off a heart container for a piece of meat and [D+0.2] for good#For this room, also [R+1.5] and a trail of blood
+488||En esta sala, el efecto de un objeto al azar|For this room, the effect of a random item
+489||Elige con el botón de soltar qué dado quieres que sea (todos menos el Spindown)#Tarda en cargarse lo que el último que usaste|Choose with the drop button which die it should be (any but the Spindown)#It takes as long to charge as the last one you used
+490||Deja 2 objetos, de los que suelen salir en la sala en la que estés#Viene sin cargar|Leaves 2 items, of the kind found in the room you are in#It comes uncharged
+491||Te deja una píldora cada 7 salas#Cuando tomas una, toda la sala queda envenenada|Leaves you a pill every 7 rooms#When you take one, the whole room is poisoned
+492|L+1|Un hada te avisa de salas secretas, rocas marcadas y sótanos|A fairy warns you of secret rooms, tinted rocks and crawlspaces
+493||Cuantos más contenedores vacíos, más pegas, y cada uno suma más que el anterior|The more empty containers, the harder you hit, each adding more than the last
+494||Las lágrimas sueltan chispas al chocar: saltan a otros 4 enemigos con la mitad de tu daño|Tears give off sparks on impact: they leap to 4 other enemies with half your damage
+495||Alguna vez (8 %) escupes una llama azul que quema y para disparos 2 segundos#Con 10 de suerte, la mitad|Now and then (8%) you spit a blue flame that burns and stops shots for 2 seconds#With 10 luck, half the time
+496||Muy de vez en cuando (3 %) sale una aguja que mata al instante y revienta al enemigo en 10 lágrimas#Con 13 de suerte, una de cada cuatro; a los jefes les hace 3 veces tu daño|Once in a long while (3%) a needle kills outright and bursts the enemy into 10 tears#With 13 luck, one in four; bosses take 3 times your damage
+497||Entras camuflado en las salas: nadie te ve hasta que dispares, y vas a [S+0.5]#Al descubrirte hieres a los de cerca y pegas mejor un instante|You enter rooms in camouflage: no one sees you until you shoot, and you have [S+0.5]#When you break cover you hurt those nearby and hit better for an instant
+498||Si se abre una sala del Diablo o del Ángel, se abren las dos#Entra en una y la otra desaparece|If a Devil or Angel Room opens, both do#Enter one and the other is gone
+499||Las del Diablo pasan a ser del Ángel, y se abren siempre|Devil Rooms become Angel Rooms, and they always open
+500||Te deja un saco cada 7 u 8 salas|Leaves you a sack every 7 or 8 rooms
+501||Tu dinero es tu salud: 25 monedas valen por un contenedor de corazón|Your money is your health: 25 coins make up one heart container
+502||A veces sale una lágrima de pus: el doble de daño, y frena#También cuando te hieren|Sometimes a tear of pus comes out: twice the damage, and it slows#Also when you are hurt
+503||Una de cada veinte lágrimas llama a la mano de Big Horn: mata al instante, o 36 de daño a un jefe#Con 15 de suerte, una de cada cinco. Tocar a los enemigos los hiere (7 por segundo)|One tear in twenty calls Big Horn's hand: instant death, or 36 damage to a boss#With 15 luck, one in five. Touching enemies hurts them (7 per second)
+504||Deja una mosca quieta que dispara (3,5 de daño)|Leaves a fly that stays put and shoots (3.5 damage)
+505||En una de cada cinco salas con enemigos aparece uno de tu parte|In one room in five with enemies, one turns up on your side
+506||Por la espalda pegas el doble, y el enemigo sangra al moverse|From behind you hit twice as hard, and the enemy bleeds as it moves
+507||Sorbe a todos: tu daño más una décima parte de su vida#A veces suelta medio corazón|Sips from everyone: your damage plus a tenth of their health#Sometimes half a heart comes out
+508||Una cuchilla gira a tu alrededor: 1,5 veces tu daño por segundo, y quien la toca sangra al moverse|A razor circles you: 1.5 times your damage per second, and whoever it touches bleeds as they move
+509||Un ojo gira a tu alrededor y dispara a los de cerca (3,5 de daño), 3 veces por segundo#Al tocar: 20 por segundo|An eye circles you and shoots those nearby (3.5 damage), 3 times a second#On touch: 20 per second
+510||En esta sala lucha contigo un jefe de Delirio|For this room a Delirium boss fights with you
+511||Una mosca se queda dando vueltas a un enemigo hasta que muere, y hiere a los demás (30 por segundo)|A fly keeps circling one enemy until it dies, and hurts the others (30 per second)
+512||Lanza un agujero negro que se lo traga todo 6 segundos: 6 de daño por segundo, rocas incluidas|Throw a black hole that sucks in everything for 6 seconds: 6 damage per second, rocks included
+513|D+0.1 s+1|A veces enamora o asusta a los enemigos#Un golpe puede sacar una caca arcoíris|Sometimes charms or frightens enemies#A hit may bring out a rainbow poop
+514||El juego se atasca: enemigos y disparos se quedan parados a ratos, y esos disparos desaparecen#Uno de cada cuatro premios sale doble|The game lags: enemies and shots freeze now and then, and those shots vanish#One reward in four comes doubled
+515||Un objeto sorpresa, de los de la sala en la que lo abras#O un trozo de carbón, o una caca|A surprise item, of the kind found in the room where you open it#Or a lump of coal, or a poop
+516||Pone un aspersor que riega la sala con tus mismas lágrimas|Places a sprinkler that waters the room with your very tears
+517|o+7|Pon bombas tan rápido como pulses, sin que se empujen entre ellas|Place bombs as fast as you can press, without them pushing each other
+518||Un bebé distinto en cada piso, con otras lágrimas|A different baby on each floor, with other tears
+519||Un compañero que cada 10 segundos es otro|A companion who is a different one every 10 seconds
+520||Una carga para tu objeto activo por cada 15 enemigos muertos|Every 15 kills add one charge to your active item
+521||Úsalo y algo de la tienda, o de la sala del Diablo, te sale gratis#Mientras lo lleves, siempre habrá algo rebajado en la tienda|Use it and something from the shop, or from the Devil Room, costs you nothing#While you hold it, something in the shop is always on sale
+522||Durante 3 segundos sujetas los disparos en el aire y luego los devuelves#También empuja a los enemigos|For 3 seconds you hold shots in the air, then throw them back#It pushes enemies too
+523||Guarda hasta 10 cosas de la sala, objetos incluidos, y sácalas donde quieras|Pack up to 10 things from the room, items included, and unpack them wherever you like
+524||Un arco eléctrico une tus lágrimas: 4,5 veces tu daño por segundo|An electric arc joins your tears: 4.5 times your damage per second
+525||Cuando te hieren, se te cae un trozo que gira contigo y para disparos (30 por segundo)#Tres como mucho, y se rompen|When you are hurt, a piece of you falls off, circles you and stops shots (30 per second)#Three at most, and they break
+526||Un jinete pequeño que suelta langostas; cambia cada 10 segundos|A little horseman who lets out locusts; he changes every 10 seconds
+527||Señala algo con la mira y un fantasma se encarga: abre puertas y cofres, trae un objeto, ataca, vuela rocas o pulsa el botón#En la tienda o con el diablo, puede robar (la mitad de las veces)|Point at something and a ghost sees to it: opens doors and chests, fetches an item, attacks, blows up rocks or presses the button#In the shop or with the devil he may steal (half the time)
+528||Un prisma gira contigo: las lágrimas que lo cruzan se parten en 4|A prism circles you: tears that cross it split into 4
+529||Tus lágrimas son canicas que chocan entre ellas y duran hasta pararse|Your tears are marbles that knock into each other and last until they stop
+530||Mata a los enemigos en el orden que marca la calavera y tendrás un premio o una mejora|Kill enemies in the order the skull marks and you get a reward or an upgrade
+531|D+1 Dx1.5 Tx0.33 Rx0.8|Las lágrimas hacen una curva por el aire y, al caer, se deshacen en otras más pequeñas|Tears curve through the air and break up into little ones where they come down
+532||Las lágrimas se frenan hasta pararse y revientan en 5 a 8 pequeñas#Si se juntan, engordan|Tears slow to a stop and burst into 5 to 8 small ones#If they meet, they swell
+533||Disparas haces de luz que lo atraviesan todo: un tercio de tu daño, pero golpean muchas veces|You shoot shafts of light that go through everything: a third of your damage, but they hit many times
+534||Lleva dos objetos activos y cámbialos con el botón de soltar|Carry two active items and swap them with the drop button
+535|h1 s+1|En las salas de jefe, un escudo para el primer golpe|In boss rooms, a shield takes the first hit
+536||Ofrece hasta 2 compañeros: por cada uno, un objeto del diablo#Las moscas y arañas azules se vuelven monedas|Offer up to 2 companions: for each, an item from the devil#Blue flies and spiders turn into coins
+537||Deja una píldora#Un bebé que escupe un charco; con cada píldora que tomas cambia de tipo|Leaves a pill#A baby that spits a puddle; each pill you take changes its kind
+538||Deja 3 baratijas#Uno de cada diez golpes que recibes hace que te tragues la tuya, y su efecto se queda para siempre|Leaves 3 trinkets#One in ten hits you take makes you swallow yours, and its effect stays for good
+539||Cuando te hieren, el huevo se abre y sale un enemigo amigo#Cuantas más salas aguantes sin un golpe, más fuerte|When you are hurt, the egg hatches into a friendly enemy#The more rooms you go without a hit, the stronger
+540||Las lágrimas botan por el suelo y salpican en cada bote|Tears skip along the floor and splash with each bounce
+541||Un corazón de hueso, y deja 3 corazones rojos|One bone heart, and leaves 3 red hearts
+542||Una costilla gira contigo y devuelve los disparos|A rib circles you and sends shots back
+543||Cuando te hieren, brota una caca blanca#A su lado: [Tx2.5 Dx1.2], lágrimas que persiguen y la mitad de los golpes parados|When you are hurt, a white poop sprouts#Beside it: [Tx2.5 Dx1.2], tears that home in and half the hits blocked
+544||Una costilla afilada flota delante de ti: 6 veces tu daño por segundo|A sharp rib floats in front of you: 6 times your damage per second
+545||Los muertos de esta sala vuelven para ayudarte, 8 como mucho: unos como huesos que giran contigo, otros como esqueletos|The dead of this room come back to help you, 8 at most: some as bones that circle you, others as skeletons
+546||Un anillo de luz te rodea y petrifica a quien toca|A ring of light surrounds you and petrifies whoever it touches
+547|T+0.7|Un corazón de hueso, y deja la baratija Papel Misterioso|One bone heart, and leaves the Mysterious Paper trinket
+548||Una mandíbula que lanzas al disparar: va y vuelve (7 de daño) y recoge cosas|A jawbone you throw as you shoot: it goes and comes back (7 damage) and picks things up
+549||Cambia tus contenedores rojos por 6 corazones de hueso vacíos#Cada uno que se rompa lanza 10 huesos y te da [T+0.4]|Swaps your red containers for 6 empty bone hearts#Each one that breaks throws 10 bones and gives you [T+0.4]
+550||El pie de Mamá intenta pisarte sin descanso; úsalo y para en esta sala#Supera el Boss Rush con esto y tendrás la otra mitad de la pala|Mom's foot keeps trying to stomp you; use it to stop her for this room#Beat the Boss Rush with it to get the other half of the shovel
+551||La otra mitad de la Pala de Mamá#Con la pala entera, ve a cavar al Cuarto Oscuro: hay un montón de tierra esperándote|The other half of Mom's Shovel#With the whole shovel, go and dig in the Dark Room: a heap of earth is waiting for you
+552||Cava un agujero al piso siguiente, o a un sótano si lo haces en un adorno del suelo#En el Cuarto Oscuro hay un montón de tierra que merece la pena|Digs a hole to the next floor, or to a crawlspace if you do it on a floor decoration#The Dark Room has a heap of earth well worth digging
+553||Una de cada cuatro lágrimas pega una espora que revienta a los 2,5 segundos, envenena y suelta más|One tear in four sticks a spore that bursts after 2.5 seconds, poisons and lets out more
+554||Asustas a los enemigos que se te acercan|You scare enemies who come near you
+555|c+5|Paga 5 monedas a cambio de [D+1.2] en esta sala|Pay 5 coins for [D+1.2] in this room
+556||En esta sala tienes Azufre#Úsalo más veces y el rayo crece|For this room you have Brimstone#Use it again and the beam grows
+557||Una de estas cosas: un mensaje, un corazón de alma, una carta, una runa o una baratija|One of these: a message, a soul heart, a card, a rune or a trinket
+558||A veces salen de 1 a 3 lágrimas más hacia cualquier lado|Sometimes 1 to 3 more tears go off in any direction
+559||Sueltas descargas a los de cerca, que saltan a otros 4: hasta 3,75 veces tu daño por segundo|You zap those nearby, and it leaps to 4 more: up to 3.75 times your damage per second
+560||Cada golpe en la sala te acelera: [T+1.2] el primero y [T+0.4] los demás#Y salen 10 lágrimas en círculo|Every hit in the room speeds you up: [T+1.2] the first and [T+0.4] the rest#And 10 tears fly out in a ring

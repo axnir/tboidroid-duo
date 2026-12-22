@@ -1,0 +1,143 @@
+<img src="docs/duo/icon.png" alt="TboiDroid Duo: a console with two screens, crying" width="112" align="left">
+
+# TboiDroid Duo: The Binding of Isaac for Android
+
+**An unofficial port of Repentance+ for any phone, tablet or handheld, with an optional second screen. Bring your own copy of the game.**
+<br clear="left">
+
+TboiDroid Duo runs the PC version of **The Binding of Isaac: Repentance+** on Android (arm64), with no emulator, no Wine and
+no Box86. On devices with two displays, such as the AYN Thor, the other screen shows the map, what every item does, the
+boss and everything Isaac carries, drawn with the game's own art.
+
+> **You do not need two screens.** An ordinary Android phone, a tablet or a single-screen handheld, such as an AYN Odin, can
+> play it too. The second screen is only an extra for devices that have one: without it the whole game is there, looking as it
+> always has, nothing is missing and nothing needs setting up. No controller? There are touch buttons.
+
+It is built on caos-obliquo's [tboi-recomp](https://github.com/caos-obliquo/tboi-recomp), which first brought the game to
+Android. Without that work, and the projects behind it, this one would not exist.
+
+<img src="docs/duo/two-screens.webp" alt="Two screens at work: item cards, the map, a shop, a boss, My Stuff, drawing on the map, the save files and choosing a character" width="880">
+
+[Video, 60 seconds](https://github.com/espi0207/tboidroid-duo/releases/latest/download/tboidroid-duo.mp4)
+
+## What TboiDroid Duo adds
+
+- **A second screen that belongs to the game.** The floor's map as big as it fits, coins, bombs and keys, every item, every
+  stat and the time left for the Boss Rush and Hush. What it shows is no longer drawn over the top screen.
+- **What every item does, before you take it.** Walk up to an item, trinket, card or pill and its card comes up below:
+  quality, price, what it does and which transformation it counts towards.
+- **The boss, face to face.** Its portrait and its health, each boss with its own bar.
+- **You can touch it.** Use the active item or the card in your pocket, read what anything you carry does, ask what a room
+  is, or draw on the map with a finger: your notes stay on their rooms.
+- **More than runs.** The completion marks of each save file while you choose it, what every character has left to beat, how
+  to unlock the ones you do not have, and a diary of your last runs.
+- **Achievements stay on** with the two mods it gets along with: Enhanced Boss Bars, which the app can download for you, and
+  External Item Descriptions.
+- **Your run is saved when you leave the app**, not only at the start of each floor.
+- **Five languages:** English, Spanish, French, German and Russian, in the start menu, on the second screen and in the
+  descriptions. The game brings its own translation, and the Japanese, Korean and Chinese ones too.
+- **A start menu** with the language, mods, save files, picture, touch buttons and a switch for the second screen.
+
+**Nothing from the game is distributed here.** The APK (9 MB) contains no game code and no game files: a small translator
+turns **your own** `isaac-ng.exe` into ARM64 code on your device, once, in a few seconds. The Binding of Isaac is © Nicalis,
+Inc. and Edmund McMillen; this project is not affiliated with or endorsed by them. If you like the game,
+[buy it](https://store.steampowered.com/app/250900/).
+
+*Versión en español: [README.es.md](README.es.md)*
+
+## Screenshots
+
+Taken on an AYN Thor.
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/duo/map.webp" alt="A run: the game above; below, the floor's map, what Isaac carries and his stats"><br><sub>A run: the map, what you carry and your stats</sub></td>
+    <td width="33%"><img src="docs/duo/treasure.webp" alt="A treasure room: below, what the item does"><br><sub>A treasure room: what the item does, before you take it</sub></td>
+    <td width="33%"><img src="docs/duo/boss.webp" alt="A boss: below, its portrait and its health"><br><sub>A boss: its portrait and its health</sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/duo/shop.webp" alt="A shop: below, the item's card with its price"><br><sub>A shop: the same card, with the price</sub></td>
+    <td width="33%"><img src="docs/duo/stuff.webp" alt="My Stuff on the lower screen, with an item chosen"><br><sub>My Stuff: touch anything to read it</sub></td>
+    <td width="33%"><img src="docs/duo/choose.webp" alt="The character page: below, what Judas needs to be unlocked"><br><sub>Choosing a character: how to unlock the ones you do not have</sub></td>
+  </tr>
+</table>
+
+<img src="docs/duo/menu.webp" alt="The start menu: language, second screen, mods, open the game directly" width="620">
+
+## Status
+
+Playable. Verified on the device: import from the Steam folder, menus, saves, a full run up to Mom, bosses, shops, achievements, mods,
+saving on leaving and Continue, playing with touch only and with one screen.
+
+| Device | GPU | Result |
+|---|---|---|
+| AYN Thor (Android 13), with two screens and with one | Adreno 740 | 60 fps, also with some sixty enemies in the room |
+
+Phones and other handheld consoles have not been tried yet: it is made for them too, and if you play on one, tell how it went in an issue: *More options*, *Export the log*.
+
+Requirements: any arm64 device with Android 11 or later, one screen or two, 1.2 GB free, and Repentance+ **v1.9.7.20** from Steam.
+
+Good to know:
+
+- Online play does not work.
+- With other mods, the game holds achievements back until you beat Mom, as it does on PC.
+- With a great many mods on (around thirty) the game may close while loading.
+- With a language other than English, part of the main menu stays in English.
+- What things do was checked against the game's data and other sources, but it is some 1,050 texts in five languages: if one
+  is wrong, open an issue.
+
+## Install and play
+
+1. Install the APK from [Releases](../../releases). [Obtainium](https://github.com/ImranR98/Obtainium) can also install it
+   and keep it updated: add `https://github.com/espi0207/tboidroid-duo` as an app.
+2. On the PC, in Steam: right click on the game, *Manage*, *Browse local files*. Copy that whole folder, *The Binding of Isaac
+   Rebirth*, to your device.
+3. Open TboiDroid Duo, tap **Import files** and pick the folder. You can delete the copy afterwards.
+4. Tap **Play**. The first time it prepares the game from your copy (a progress bar; about 12 seconds on an AYN Thor).
+
+To bring your progress, copy `rep+persistentgamedata1.dat` from *Documents\My Games\Binding of Isaac Repentance+* and import it
+in **More options**. Turn on **Open the game directly** to skip the start menu; tap the screen or press a button while it
+opens to get it back.
+
+You do not need External Item Descriptions: what each thing does is written into the app. If you are subscribed to
+[it](https://steamcommunity.com/sharedfiles/filedetails/?id=836319872), the import brings it along from the game's folder, for
+its descriptions in other languages and over the game when you play on one screen.
+
+## Build
+
+1. The translator, in `translator/`: `cargo build --release --lib --target aarch64-linux-android`.
+2. The Windows layer comes from the projects behind this one, as told in
+   [tboi-recomp](https://github.com/caos-obliquo/tboi-recomp#build-it-yourself).
+   `android/build_android.py --jit --skip-java --skip-apk` compiles it with the translator (`TRADUCTOR` says where it is).
+3. `android/package_duo.sh out.apk` makes the APK; the script says what it needs.
+
+## How it works
+
+- **Translator** (`translator/`, `android/jit/`): a Rust crate with [iced](https://github.com/icedland/iced) and
+  [Cranelift](https://cranelift.dev) that turns the 32-bit x86 functions of your `isaac-ng.exe`, about 17,000, into ARM64
+  code. All of them before the first start, anything else on demand, and kept in a file on the device.
+- **Windows layer:** what the game asks of Windows, OpenGL and Steam, answered on Android. It comes from the projects this one
+  is built on.
+- **Second screen** (`android/assets/panel/`): a page drawn with the art of your copy. What it tells comes from the running game,
+  through its own mod language, and from your save files, which it only reads.
+- **Descriptions** (`android/texts/`): this project's own words, one file per language.
+- **Android app** (`android/java/`): the start menu, the import and the two screens.
+
+What changed in each version: [`CHANGELOG.md`](CHANGELOG.md).
+
+## Credits
+
+- [tboi-recomp](https://github.com/caos-obliquo/tboi-recomp), by caos-obliquo, and the projects behind it:
+  [the-browsing-of-isaac](https://github.com/chiikabu/the-browsing-of-isaac) and
+  [isaac-repentance-plus-native-aarch64](https://github.com/erofey88/isaac-repentance-plus-native-aarch64).
+- [Enhanced Boss Bars](https://github.com/wofsauge/Enhanced-Boss-Bars), by Wofsauge (MIT): the app downloads it from there if
+  the player asks for it.
+- Where the completion marks live in a save file:
+  [isaac-save-edit-script](https://github.com/jamesthejellyfish/isaac-save-edit-script) (MIT).
+- The start menu's letters: [National Park](https://github.com/benhoepner/National-Park) (SIL Open Font License).
+
+## License
+
+The code in this repository is GPL-3.0 (see [`LICENSE`](LICENSE)), like the projects it comes from. Third-party components and
+their licenses: [`NOTICE.md`](NOTICE.md). The game, its code and its data are not covered and remain the property of their
+owners.

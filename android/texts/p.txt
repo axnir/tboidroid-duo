@@ -1,0 +1,50 @@
+0||Un pedo que envenena a los que estén cerca|A fart that poisons those nearby
+1||Te quita un corazón#Si solo te queda uno, al revés: te cura del todo|Takes a heart from you#If you have only one left, the opposite: it heals you fully
+2|s+2||
+3||Cambia tus bombas por tus llaves, y tus llaves por tus bombas|Swaps your bombs for your keys, and your keys for your bombs
+4||Vas soltando 5 bombas encendidas: ¡corre!|You drop 5 lit bombs one after another: run!
+5|hF||
+6||Pierdes un contenedor de corazón#Si tienes uno o ninguno, lo ganas|You lose a heart container#If you have one or none, you gain it
+7||Un contenedor de corazón, vacío|One heart container, empty
+8||Nada: solo pones una cara rara|Nothing: you just pull a funny face
+9||Nada... pero a la tercera te haces mayor y ganas un contenedor de corazón|Nothing... but the third one makes a grown-up of you, with one more heart container
+10||Una mosca que gira a tu alrededor y para disparos|A fly that circles you and stops shots
+11|R-2||
+12|R+2.5||
+13|S-0.12||
+14|S+0.15||
+15|T-0.28||
+16|T+0.35||
+17|L-1||
+18|L+1||
+19||Te lleva a una sala cualquiera, y muy rara vez a la de error|Takes you to any room, and very rarely to the error room
+20||Recarga tu objeto activo y deja 1 o 2 pilas|Recharges your active item and leaves 1 or 2 batteries
+21||Te quedas con un solo corazón lleno#A cambio, de 1 a 4 corazones rojos en el suelo|You are left with a single full heart#In return, 1 to 4 red hearts on the floor
+22||Dos segundos sin poder moverte ni disparar|Two seconds unable to move or shoot
+23||Se abren todas las salas secretas del piso|Every secret room on the floor opens
+24||Enamora a todos los enemigos de la sala|Charms every enemy in the room
+25||Olvidas el mapa hasta el final del piso|You forget the map until the end of the floor
+26||Un gran charco que hiere a los enemigos|A big puddle that hurts enemies
+27||Durante 30 segundos disparas en diagonal|For 30 seconds you shoot diagonally
+28||En esta sala, ningún golpe te quita más de medio corazón|For this room, no hit takes more than half a heart
+29||En esta sala, cada golpe te quita un corazón entero|For this room, every hit takes a whole heart
+30||Dos segundos dejando cacas a tu paso|Two seconds leaving poops behind you
+31||El laberinto te confunde hasta el final del piso: a veces sales a otra sala|The maze confuses you until the end of the floor: sometimes you come out in another room
+32||Te haces más grande, pero no es más fácil darte|You grow bigger, but no easier to hit
+33||Encoges, y es más difícil darte|You shrink, and are harder to hit
+34||Las cacas de la sala crían: una araña azul cada una|The room's poops hatch: one blue spider each
+35||Los enemigos de la sala crían: una araña azul cada uno; si no hay, de 1 a 3|The room's enemies hatch: one blue spider each; with none about, 1 to 3
+36||Comecocos 6,5 segundos: invencible, asustas a todos y muerdes, 40 por segundo#Cada 2 enemigos comidos, medio corazón|A muncher for 6.5 seconds: invincible, you scare everyone and bite, 40 per second#Every 2 enemies eaten, half a heart
+37||Durante 30 segundos, la pantalla se llena de píxeles gordos a ratos|For 30 seconds, the screen goes chunky with pixels now and then
+38||Salen 3 moscas azules|3 blue flies come out
+39||Un charco resbaladizo|A slippery puddle
+40||Un charco pegajoso que frena|A sticky puddle that slows
+41||Los enemigos de la sala van a cámara lenta|The room's enemies move in slow motion
+42||Los enemigos de la sala van acelerados|The room's enemies speed up
+43||Te tragas tu baratija y su efecto se queda para siempre|You swallow your trinket and its effect stays for good
+44||Escupes una lágrima que explota y envenena#¡La explosión también te hiere!|You spit a tear that explodes and poisons#The blast hurts you too!
+45||Seis segundos invencible, pero sin disparar ni herir a nadie|Six seconds invincible, but neither shooting nor hurting anyone
+46||Te devuelve la última píldora que tomaste|Gives you back the last pill you took
+47|V-0.15||
+48|V+0.15||
+49||Una estadística al azar sube y otra baja|One random stat goes up and another goes down

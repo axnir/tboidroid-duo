@@ -1,0 +1,188 @@
+1||Cuando te hieren, sueltas una moneda|When you are hurt, a coin drops
+2||La mitad de las cacas esconden algo|Half the poops hide something
+3||Tu objeto activo necesita una carga menos|Your active item needs one charge less
+4||Cada vez que usas tu objeto activo apareces en otra sala|Each time you use your active item you end up in another room
+5||El doble de enemigos campeones|Twice as many champion enemies
+6||Las monedas vienen hacia ti|Coins come to you
+7||Más salas del Ángel (la mitad más), y la Biblia sale más en tiendas y bibliotecas|More Angel Rooms (half as many again), and the Bible turns up more in shops and libraries
+8||Uno de cada veinte golpes te vuelve comecocos 6,5 segundos: invencible y a mordiscos (40 por segundo)|One hit in twenty turns you into a muncher for 6.5 seconds: invincible, biting for 40 per second
+9||Tus lágrimas crecen y encogen mientras vuelan|Your tears swell and shrink as they fly
+10|T+0.4|Las lágrimas ondulan y pasan a través de rocas|Tears ripple and pass through rocks
+11|T+0.4|Las lágrimas avanzan en espiral y pasan a través de rocas|Tears corkscrew along and pass through rocks
+12||Lágrimas un 50 % más anchas, que empujan más|Tears 50% wider, which push harder
+13||Llévate gratis una cosa de la tienda|Take one thing from the shop for free
+14||Los charcos y los pinchos del suelo no te hieren|Puddles and floor spikes do not hurt you
+15||De una de cada tres rocas rotas sale una moneda|One broken rock in three gives a coin
+16||Cada 20 segundos, el pie de Mamá pisa en cualquier parte de la sala|Every 20 seconds, Mom's foot stomps somewhere in the room
+17||Algunos corazones de alma salen negros (10 % más)|Some soul hearts come out black (10% more)
+18||Un poco más fácil encontrar corazones eternos (+3 %)|Eternal hearts are a little easier to find (+3%)
+19||Los cofres dorados se abren sin llave|Golden chests open without a key
+20||Si te quedas con medio corazón, te da uno negro#Se gasta a las tres veces|Left with half a heart, it gives you a black one#Used up after three times
+21||Va cambiando entre cuatro papeles: la Polaroid, el Negativo, una página perdida y el cartel de Se Busca|Keeps changing between four papers: the Polaroid, the Negative, a missing page and the missing poster
+22||Muy pocos corazones, pero todos negros#A cambio, más llaves|Very few hearts, but all of them black#In return, more keys
+23||Si mueres, vuelves como El Perdido|If you die, you come back as The Lost
+24||Más monedas en las cacas (+20 %)#Al coger una te tiras un pedo que envenena y empuja|More coins in poops (+20%)#Picking one up makes you fart, which poisons and pushes
+25||Cada 30 segundos te tiras un pedo o haces caca|Every 30 seconds you fart or poop
+26|T+0.4 R+1.5|Las lágrimas avanzan en zigzag y pasan a través de rocas|Tears zigzag along and pass through rocks
+27|V+0.5||
+28||Si mueres, una de cada cinco veces vuelves como ???|If you die, one time in five you come back as ???
+29||Cuando te hieren, salen 1 o 2 moscas azules|When you are hurt, 1 or 2 blue flies come out
+30||Una de cada diez lágrimas envenena#Con 18 de suerte, todas|One tear in ten poisons#With 18 luck, all of them
+31||Una de cada diez lágrimas lo atraviesa todo, rocas incluidas#Con 18 de suerte, todas|One tear in ten goes through everything, rocks too#With 18 luck, all of them
+32||En una de cada cuatro salas, el efecto de una seta al azar|In one room in four, the effect of a random mushroom
+33||Con medio corazón rojo o menos te acompaña el pequeño Steven#Si te hieren, puede salir un gemelo a pelear en esa sala|With half a red heart or less, little Steven joins you#If you are hurt, a twin may come out to fight in that room
+34||Más corazones: a veces como premio de sala (10 %) o de propina en cofres, rocas marcadas y máquinas (33 %)|More hearts: sometimes as a room's reward (10%) or as a bonus in chests, tinted rocks and machines (33%)
+35|D+2||
+36||Más llaves: a veces como premio de sala (10 %) o de propina en cofres, rocas marcadas y máquinas (33 %)|More keys: sometimes as a room's reward (10%) or as a bonus in chests, tinted rocks and machines (33%)
+37|S+0.15||
+38||Uno de cada diez corazones es de alma, negro o de hueso|One heart in ten is a soul, black or bone one
+39|T+1||
+40||Uno de cada cinco golpes que recibes te enfada: [D+1.8] en esa sala#Con 8 de suerte, todos|One in five hits you take makes you angry: [D+1.8] for that room#With 8 luck, every one
+41||Más bombas: a veces como premio de sala (10 %) o de propina en cofres, rocas marcadas y máquinas (33 %)#Te quita la Garrapata|More bombs: sometimes as a room's reward (10%) or as a bonus in chests, tinted rocks and machines (33%)#Gets rid of the Tick
+42|L+1|Más premios al limpiar salas (+8 %) y propinas en cofres, rocas marcadas y máquinas (33 %)|More rewards for clearing rooms (+8%) and bonuses in chests, tinted rocks and machines (33%)
+43||Si te dejan con medio corazón o menos, escapas a otra sala|Left with half a heart or less, you escape to another room
+44||Más píldoras: a veces como premio de sala (10 %) o de propina en cofres, rocas marcadas y máquinas (33 %)|More pills: sometimes as a room's reward (10%) or as a bonus in chests, tinted rocks and machines (33%)
+45||Más cartas: a veces como premio de sala (10 %) o de propina en cofres, rocas marcadas y máquinas (33 %)|More cards: sometimes as a room's reward (10%) or as a bonus in chests, tinted rocks and machines (33%)
+46||Una de cada diez salas limpias te cura medio corazón#Con 18 de suerte, todas|One cleared room in ten heals you half a heart#With 18 luck, all of them
+48||Uno de cada veinte golpes hiere a toda la sala con 80 de daño#Los corazones negros y efectos parecidos hacen el doble|One hit in twenty hurts the whole room for 80 damage#Black hearts and similar effects deal twice as much
+49||Una de cada cuatro monedas que coges da también medio corazón rojo#Más fácil con las de 5 y 10|One coin in four you pick up also gives half a red heart#Likelier with nickels and dimes
+50||Una de cada cuatro monedas que coges da también una bomba#Más fácil con las de 5 y 10|One coin in four you pick up also gives a bomb#Likelier with nickels and dimes
+51||Una de cada cuatro monedas que coges da también una llave#Más fácil con las de 5 y 10|One coin in four you pick up also gives a key#Likelier with nickels and dimes
+52||La mitad de las monedas que coges cuentan por una más|Half the coins you pick up count for one more
+53||Te cura un corazón al entrar en la sala del jefe, y los jefes tienen un 15 % menos de vida#No se puede soltar: solo sale con la Cerilla o tragándotela|Heals you a heart on entering a boss room, and bosses have 15% less health#It will not let go: only the Match Stick or swallowing it gets it off
+54||Una cabeza que te sigue y dispara lágrimas que atraviesan (3,5 de daño)|A head that follows you and shoots piercing tears (3.5 damage)
+55||Un corazón eterno en cada piso nuevo|An eternal heart on every new floor
+56||Los pactos con el diablo cuestan un solo contenedor#Los de 3 corazones de alma no bajan|Deals with the devil cost a single container#Those at 3 soul hearts stay the same
+57||Un alma que flota por la sala y dispara hacia donde tú (3,5 de daño)|A soul that drifts around the room and shoots the way you do (3.5 damage)
+58||Matar puede darte [D+0.5] en esa sala (uno de cada 15 muertos)#Con 10 de suerte, siempre|A kill may give you [D+0.5] for that room (one in 15)#With 10 luck, always
+59||Uno de cada cuatro pisos empieza con las salas especiales marcadas en el mapa#Con 3 de suerte, todos|One floor in four starts with the special rooms marked on the map#With 3 luck, all of them
+60||Uno de cada veinte enemigos muertos llama a un pájaro que ataca por ti#Con 8 de suerte, todos|One enemy killed in twenty calls a bird that attacks for you#With 8 luck, every one
+61||Todos los cofres son rojos|All chests are red ones
+62||Las rocas marcadas y las que esconden un sótano brillan cada 10 segundos|Tinted rocks and those hiding a crawlspace flash every 10 seconds
+63||Las bombas trol se vuelven bombas normales que puedes coger|Troll bombs turn into ordinary bombs you can take
+64||Cada 3 segundos, el efecto de otro gusano|Every 3 seconds, another worm's effect
+65|R+3||
+66|V-0.5||
+67||La mitad de los golpes que recibes tiran un dado: D6, D8, D10, D12 o D20|Half the hits you take roll a die: D6, D8, D10, D12 or D20
+68||Eres un imán: atraes premios y también enemigos|You are a magnet: you draw pickups and enemies alike
+69||A ratos te camuflas y confundes a los enemigos#Abre la puerta extraña de Profundidades II|Now and then you blend in and confuse enemies#Opens the strange door in Depths II
+70||En las salas con enemigos te sale alguna araña azul|In rooms with enemies the odd blue spider comes out of you
+71||Tus bombas dejan un charco que hiere|Your bombs leave a puddle that hurts
+72||Más pilas, y alguna sala limpia (5 %) te da una carga de más|More batteries, and the odd cleared room (5%) gives an extra charge
+73||Una de cada diez bombas que explotan deja otra|One bomb in ten that blows up leaves another
+74||Alguna roca rota (0,5 %) esconde un sótano|The odd broken rock (0.5%) hides a crawlspace
+75||En cada sala, el efecto de una baratija al azar|In each room, the effect of a random trinket
+76||Cofres a cara o cruz: más premios, o solo una mosca|Chests at heads or tails: more inside, or just a fly
+77||Tus lágrimas empujan más|Your tears push harder
+78||Veneno, miedo, hielo y demás duran el doble en los enemigos|Poison, fear, freezing and the rest last twice as long on enemies
+79||Una de cada cuatro cartas, runas o píldoras que usas te deja otra igual|One card, rune or pill in four leaves you another just like it
+80||[D+0.5] por cada objeto maligno que lleves|[D+0.5] for each evil item you carry
+81||Tras un golpe, el doble de tiempo sin que puedan herirte|After a hit, twice as long before you can be hurt again
+82||Más salas del tesoro con dos objetos a elegir (+15 %)|More treasure rooms with two items to choose from (+15%)
+83||Las tiendas se abren sin llave|Shops open without a key
+84||Algunas monedas más y corazones menos como premio (5 %)#Codicia no vuelve a salir en tiendas ni salas secretas|A few more coins and fewer hearts as rewards (5%)#Greed no longer shows up in shops or secret rooms
+85||Donar en la máquina se agradece una de cada tres veces: te cura, te devuelve una moneda, te da [L+1] o llama a un mendigo|Giving to the donation machine is thanked one time in three: it heals you, returns a coin, gives [L+1] or calls a beggar
+86||De cada caca rota sale una mosca azul|A blue fly comes out of every broken poop
+87||Cada llave que usas te cura medio corazón#Los medios corazones se vuelven enteros|Each key you use heals half a heart#Half hearts become whole
+88||Ya no salen objetos activos|Active items no longer appear
+89||Tus compañeros van más pegados a ti|Your companions stay closer to you
+90||Las cacas explotan al romperlas (100 de daño)#¡Aléjate!|Poops blow up when broken (100 damage)#Stand back!
+91||Una de cada tres cacas es negra, y alguna (5 %) esconde un corazón negro|One poop in three is black, and the odd one (5%) hides a black heart
+92||Tus estadísticas buenas son aún mejores: un 20 % más en las que superen lo que Isaac trae de serie|Your good stats get even better: 20% more on any above what Isaac starts with
+93||En una de cada siete salas las moscas están de tu parte|In one room in seven, flies are on your side
+94||El doble de moscas y langostas azules cada vez que salen|Twice the blue flies and locusts whenever they come out
+95||Muy de vez en cuando (3 %) lanzas un diente negro que envenena: 2 veces tu daño|Once in a long while (3%) you throw a black tooth that poisons: 2 times your damage
+96|T+0.4 R+1.5|Las lágrimas giran muy rápido y pasan a través de rocas#Una de cada diez persigue; con 9 de suerte, todas|Tears whirl along and pass through rocks#One in ten homes in; with 9 luck, all of them
+97||Tras 12 a 20 golpes sale un compañero que para disparos#Da dos y desaparece|After 12 to 20 hits a companion comes out that stops shots#It gives two and is gone
+98||Uno de cada diez disparos es un moco que se pega 10 segundos y hace tu daño cada segundo#La mitad persiguen|One shot in ten is a bogey that sticks for 10 seconds and deals your damage every second#Half of them home in
+99||Una de cada diez lágrimas rebota|One tear in ten bounces
+100||Con el objeto activo cargado: [T+0.2 D+0.5 S+0.25 R+0.75 V+0.1 L+1]|With your active item charged: [T+0.2 D+0.5 S+0.25 R+0.75 V+0.1 L+1]
+101||Con el objeto activo vacío del todo: [T+0.5 D+1.5 S+0.5 R+1.5 V+0.3 L+2]|With your active item completely empty: [T+0.5 D+1.5 S+0.5 R+1.5 V+0.3 L+2]
+102||Mientras la lleves, una sala secreta más por piso|While you carry it, one more secret room per floor
+103||Lleva las mismas monedas, bombas y llaves, y todo saldrá doble|Carry the same number of coins, bombs and keys, and everything comes doubled
+104||Un golpe puede romperlo (2 %), y entonces deja un objeto|A hit may break it (2%), and then it leaves an item
+105||Un golpe puede romperla (2 %), y entonces deja el Almuerzo|A hit may break it (2%), and then it leaves the Lunch
+106||Tus charcos son más grandes|Your puddles are bigger
+107||Los golpes te quitan primero los corazones rojos#Perderlos baja la probabilidad de sala del Diablo o del Ángel|Hits take your red hearts first#Losing them lowers the chance of a Devil or Angel Room
+108||Una de cada tres explosiones que te alcanzan la abre: suelta un corazón, una moneda, una llave y otra baratija|One blast in three that reaches you cracks it: out come a heart, a coin, a key and another trinket
+109||Tus compañeros no se mueven de su sitio a tu lado|Your companions never leave their place at your side
+110||También hay tiendas en Matriz y en Cadáver|There are shops in the Womb and the Corpse too
+111||También hay salas del tesoro en Matriz y en Cadáver|There are treasure rooms in the Womb and the Corpse too
+112||Cada sala del tesoro tiene una máquina para cambiar el objeto|Every treasure room has a machine to change the item
+113||En cada sala con enemigos, una langosta que explota: 2 veces tu daño más la explosión|In every room with enemies, a locust that explodes: 2 times your damage plus the blast
+114||En cada sala con enemigos, una langosta que envenena: 2 veces tu daño|In every room with enemies, a locust that poisons: 2 times your damage
+115||En cada sala con enemigos, una langosta que frena: 2 veces tu daño|In every room with enemies, a locust that slows: 2 times your damage
+116||En cada sala con enemigos, una langosta que pega fuerte: 4 veces tu daño|In every room with enemies, a locust that hits hard: 4 times your damage
+117||En cada sala con enemigos, de 1 a 4 langostas: 2 veces tu daño cada una|In every room with enemies, 1 to 4 locusts: 2 times your damage each
+118||Uno de cada veinte enemigos muertos te da alas en esa sala|One enemy killed in twenty gives you wings for that room
+119||Cada piso nuevo te cura la mitad de lo que te falta, o medio corazón como mínimo|Every new floor heals half of what you are missing, or half a heart at least
+120||Entras en la sala del jefe con el objeto activo cargado|You enter the boss room with your active item charged
+121||El primer golpe de cada piso no te hace nada|The first hit on each floor does nothing to you
+122||¡Se te cae todo! El objeto activo, cada vez que lo usas; uno pasivo, con algún golpe (2 %)|You drop everything! The active item, each time you use it; a passive one, on the odd hit (2%)
+123||Los ángeles dan un objeto del ángel en vez de media llave|Angels give an angel item instead of half a key
+124||La última puerta que cruzas se queda abierta|The last door you go through stays open
+125||Rayos eléctricos unen a tus compañeros y hieren a quien los cruza (6 de daño)|Electric beams join your companions and hurt whoever crosses them (6 damage)
+126||Cada moneda que coges saca una mosca azul|Each coin you pick up brings out a blue fly
+127||Los disparos de tus compañeros persiguen a los enemigos|Your companions' shots chase enemies
+128||Algún golpe que recibas (4 %) te da un corazón de hueso|The odd hit you take (4%) gives you a bone heart
+129||Uno de cada diez disparos es un diente con 3,2 veces tu daño#Con 9 de suerte, todos|One shot in ten is a tooth with 3.2 times your damage#With 9 luck, every one
+130||Una de cada diez lágrimas frena#Con 18 de suerte, todas|One tear in ten slows#With 18 luck, all of them
+131||Una de cada seis monedas que coges da también medio corazón de alma#Más fácil con las de 5 y 10|One coin in six you pick up also gives half a soul heart#Likelier with nickels and dimes
+132||En una de cada cuatro salas, el efecto de una jeringa al azar|In one room in four, the effect of a random syringe
+133||Tus bombas explotan antes|Your bombs go off sooner
+134||Tus pedos llegan más lejos|Your farts reach further
+135||En una de cada cinco salas, algún enemigo empieza ardiendo|In one room in five, some enemies start out on fire
+136||Las explosiones abren puertas, bloques y cofres con llave#También la puerta extraña de Profundidades II|Blasts open locked doors, blocks and chests#The strange door in Depths II as well
+137||Lo que dejaste sin coger en un piso (hasta 4 cosas) te espera al empezar el siguiente|What you left behind on a floor (up to 4 things) waits for you at the start of the next
+138||Cada vez que usas tu objeto activo se convierte en otro|Each time you use your active item it becomes another
+139||Para los efectos de tus lágrimas, cuentas con 4 de suerte más|For your tears' effects, you count as having 4 more luck
+140||La mitad de los corazones rojos que coges se vuelven arañas azules#¡También los que necesitas!|Half the red hearts you pick up turn into blue spiders#Even the ones you need!
+141||Tus compañeros disparan el doble de rápido|Your companions shoot twice as fast
+142||Cada piso nuevo empieza con 4 fuegos fatuos|Every new floor starts with 4 wisps
+143||Tu objeto activo ya no se carga al limpiar salas#A cambio, una de cada cinco deja una pila; con 5 de suerte, una de cada tres|Your active item no longer charges by clearing rooms#Instead one in five leaves a battery; with 5 luck, one in three
+144||Si una lágrima va a fallar, gira de golpe hacia el enemigo|If a tear is about to miss, it turns sharply towards the enemy
+145|L+10|Se rompe al primer golpe que recibas|It breaks with the first hit you take
+146||Las salas del tesoro ofrecen pactos con el diablo|Treasure rooms offer deals with the devil
+147||Una de cada seis monedas que coges da una carga#Más fácil con las de 5 y 10|One coin in six you pick up gives a charge#Likelier with nickels and dimes
+148||Todos tus compañeros giran a tu alrededor|All your companions circle you
+149||Si van a herirte y tienes el objeto activo cargado, se usa solo justo antes|If you are about to be hurt and your active item is charged, it goes off by itself just before
+150||Las puertas con llave se abren gratis, pero antes de entrar pasas por una sala de Hush llena de enemigos|Locked doors open for free, but before going in you pass through one of Hush's rooms, full of enemies
+151||Casi todos los pinchos se esconden, hasta los de las salas malditas y los cofres trampa|Almost all spikes retract, even those of Curse Rooms and mimics
+152|pl+9|Un 15 % más si aún no has entrado en ninguno#También pueden salir en Matriz y en Cadáver|A further 15% if you have not entered one yet#They can also appear in the Womb and the Corpse
+153||En una de cada cuatro salas, el efecto de un objeto de Mamá|In one room in four, the effect of one of Mom's items
+154||En la mitad de las salas nuevas te presta un dado de un solo uso, hasta que salgas#No ocupa el sitio de la carta|In half the new rooms it lends you a single-use die, until you leave#It does not take your card's place
+155||En la Catedral hay sala del tesoro y tienda|The Cathedral has a treasure room and a shop
+156||Un contenedor de corazón más mientras lo lleves|One more heart container while you carry it
+157||Cada 15 disparos sale uno que explota y vuelve como un bumerán#¡No te acerques cuando regrese!|Every 15 shots one comes out that explodes and flies back like a boomerang#Mind yourself when it returns!
+158||Cuando te hieren se te caen 2 monedas, bombas o llaves#Con suerte se vuelven mejores en el suelo|When you are hurt you drop 2 coins, bombs or keys#With luck they turn into better ones on the floor
+159|k+1|Casi todos los cofres son dorados, y traen alguna carta, píldora o baratija más|Almost all chests are golden, with the odd extra card, pill or trinket
+160||Un saco en cada piso nuevo|A sack on every new floor
+161||En Sheol hay sala del tesoro y tienda|Sheol has a treasure room and a shop
+162||Una de cada tres salas limpias te convierte en Azazel#Dura hasta que limpies otra y salgas|One cleared room in three turns you into Azazel#It lasts until you clear another and leave
+163||Las cacas vivas están de tu parte, y cada sala limpia trae otra|Living poops are on your side, and each cleared room brings another
+164||Cada bomba que pones vale por dos|Each bomb you place counts as two
+165||Desde Matriz no salen monedas ni llaves, sino otra cosa: bombas, corazones, píldoras, cartas, baratijas, pilas... o una mosca|From the Womb on, no coins or keys but something else: bombs, hearts, pills, cards, trinkets, batteries... or a fly
+166||En la mitad de las salas, el efecto de un objeto pasivo al azar|In half the rooms, the effect of a random passive item
+167||Una de cada cuatro salas limpias trae un esqueleto amigo|One cleared room in four brings a friendly skeleton
+168||Un corazón de hueso en cada piso nuevo|A bone heart on every new floor
+169||Cuenta como un objeto de Guppy mientras lo lleves|Counts as a Guppy item while you carry it
+170||Una de cada tres salas limpias abre una sala roja al lado#Dentro de las rojas, menos|One cleared room in three opens a red room next to it#Less often inside red rooms
+171||La mitad de los pactos con el diablo se pagan con monedas|Half the deals with the devil are paid in coins
+172||Cada moneda que coges te manda a otra sala, a veces a una secreta|Each coin you pick up sends you to another room, sometimes a secret one
+173||Llévate gratis un pacto con el diablo#Sigue contando como pacto para las salas del Ángel|Take one deal with the devil for free#It still counts as a deal for Angel Rooms
+174||Más salas del Diablo (+10 %), y mejores: más pactos y corazones negros, también más enemigos#Krampus no aparece|More Devil Rooms (+10%), and richer: more deals and black hearts, and more enemies too#Krampus does not turn up
+175||Abre el camino a Hush aunque sea tarde#Con la Caja de Pandora se gasta y salen 6 objetos|Opens the way to Hush even if it is late#With Pandora's Box it is used up and 6 items come out
+176||Un coágulo que se mueve contigo y dispara como tú, con el 35 % de tu daño#Si muere, vuelve en la sala siguiente|A clot that moves with you and shoots like you, with 35% of your damage#If it dies, it is back in the next room
+177||Superar una sala de desafío da un cofre; la de desafío de jefes, un objeto|Beating a challenge room gives a chest; a boss challenge room, an item
+178||La mitad de los golpes que recibes te hacen explotar#Las máquinas de sangre dan su premio sin romperse|Half the hits you take make you explode#Blood machines give their prize without breaking
+179||Tus compañeros se mueven igual que tú#Mantén el botón de soltar para que se queden donde están|Your companions move just as you do#Hold the drop button to keep them where they are
+180||Un alma que se mueve contigo y dispara como tú, con la mitad de tu daño; también usa casi todos tus objetos activos#Muere de un golpe y vuelve en el piso siguiente|A soul that moves with you and shoots like you, with half your damage; it uses most of your active items too#It dies from one hit and is back next floor
+181||Con tu objeto activo se usa también otro, pequeño y al azar|Along with your active item another goes off, small and random
+182||Las salas del Ángel te dan 5 fuegos fatuos#Dar a los mendigos, a veces uno|Angel Rooms give you 5 wisps#Giving to beggars, sometimes one
+183||En la mitad de las salas, uno de tus compañeros sale por duplicado#Si no tienes, te presta un hermano|In half the rooms, one of your companions comes in duplicate#If you have none, it lends you a sibling
+184||Las tiendas venden compañeros a 10 monedas|Shops sell companions for 10 coins
+185||Uno de cada seis enemigos muertos deja una langosta al azar|One enemy killed in six leaves a random locust
+186||Una langosta que ataca contigo|A locust that attacks with you
+187||La mitad de las salas del tesoro añaden un objeto misterioso#En los pisos alternativos puedes ver el que iba tapado|Half the treasure rooms add a mystery item#On the alternate floors you may see the one that was hidden
+188||En una de cada cinco salas, algún enemigo empieza petrificado; si lo matas así, se congela|In one room in five, some enemies start out petrified; kill them like that and they freeze
+189||Matar te hace invencible un segundo, y se va sumando hasta 5|A kill makes you invincible for a second, adding up to 5

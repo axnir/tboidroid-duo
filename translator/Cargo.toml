@@ -1,0 +1,18 @@
+[package]
+name = "trad"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "TboiDroid Duo: translates the player's own isaac-ng.exe (x86-32) into native code on the device"
+[lib]
+crate-type = ["staticlib", "rlib"]
+[dependencies]
+iced-x86 = { version = "1.22", default-features = false, features = ["std", "decoder", "instr_info", "intel"] }
+cranelift-codegen = { version = "0.138", default-features = false, features = ["std", "host-arch", "arm64", "x86", "unwind"] }
+cranelift-frontend = "0.138"
+target-lexicon = "0.13"
+libc = "0.2"
+[profile.release]
+opt-level = 3
+codegen-units = 1
+panic = "unwind"

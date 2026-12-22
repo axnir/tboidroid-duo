@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="70dp" android:height="88dp" android:viewportWidth="70" android:viewportHeight="88">
+<!-- A droid made of two screens, crying from one onto the other. -->
+<group android:translateX="-19" android:translateY="-10">
+<path android:fillColor="#E8705A" android:pathData="M28,10 H80 Q89,10 89,19 V44 Q89,53 80,53 H28 Q19,53 19,44 V19 Q19,10 28,10 Z M28,57 H80 Q89,57 89,66 V89 Q89,98 80,98 H28 Q19,98 19,89 V66 Q19,57 28,57 Z"/>
+<path android:fillColor="#B9493A" android:pathData="M32,50 H44 Q46,50 46,52 V58 Q46,60 44,60 H32 Q30,60 30,58 V52 Q30,50 32,50 Z M64,50 H76 Q78,50 78,52 V58 Q78,60 76,60 H64 Q62,60 62,58 V52 Q62,50 64,50 Z"/>
+<path android:fillColor="#1B1222" android:pathData="M30,17 H78 Q82,17 82,21 V42 Q82,46 78,46 H30 Q26,46 26,42 V21 Q26,17 30,17 Z M30,64 H78 Q82,64 82,68 V87 Q82,91 78,91 H30 Q26,91 26,87 V68 Q26,64 30,64 Z"/>
+<path android:fillColor="#FFF3DC" android:pathData="M38.3,22.5 H42.7 Q46.5,22.5 46.5,26.3 V32.7 Q46.5,36.5 42.7,36.5 H38.3 Q34.5,36.5 34.5,32.7 V26.3 Q34.5,22.5 38.3,22.5 Z M65.3,22.5 H69.7 Q73.5,22.5 73.5,26.3 V32.7 Q73.5,36.5 69.7,36.5 H65.3 Q61.5,36.5 61.5,32.7 V26.3 Q61.5,22.5 65.3,22.5 Z"/>
+<group android:name="lagrimas" android:pivotX="54" android:pivotY="38">
+<path android:fillColor="#6CC5E8" android:pathData="M36.5,38 L44.5,38 L44.5,72 C44.5,74 47,76 47,79.5 C47,83 44.2,85.6 40.5,85.6 C36.8,85.6 34,83 34,79.5 C34,76 36.5,74 36.5,72 Z M63.5,38 L71.5,38 L71.5,72 C71.5,74 74,76 74,79.5 C74,83 71.2,85.6 67.5,85.6 C63.8,85.6 61,83 61,79.5 C61,76 63.5,74 63.5,72 Z"/>
+<path android:fillColor="#B9E6F5" android:pathData="M37.6,77 C37.2,78.6 37.4,80.6 38.6,82 L39.8,81 C39,80 38.9,78.6 39.2,77.4 Z M64.6,77 C64.2,78.6 64.4,80.6 65.6,82 L66.8,81 C66,80 65.9,78.6 66.2,77.4 Z"/>
+</group>
+</group>
+</vector>

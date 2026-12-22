@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>TboiDroid Duo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none;
+               -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: absolute; image-rendering: pixelated; image-rendering: crisp-edges; }
+</style>
+</head>
+<body>
+<canvas id="c" width="310" height="270"></canvas>
+<script src="engine.js"></script>
+<script src="panel.js"></script>
+<script src="texts.js"></script>
+<script src="tell.js"></script>
+<script src="room.js"></script>
+<script src="stuff.js"></script>
+<script src="unlock.js"></script>
+<script src="menu.js"></script>
+<script src="deco.js"></script>
+<script>
+  boot();
+  // Laptop preview only (dev/serve.py): ?dev=<recorded snapshots>&page=stuff&do=<code>
+  (function () {
+    if (window.DuoHost) return;
+    if (Q.get('screen')) { duo.menu(+Q.get('screen'), 1, Q.get('who') ? +Q.get('who') : -1); return; }
+    if (!Q.get('dev')) return;
+    fetch('/dev/' + Q.get('dev')).then(function (r) { return r.text(); }).then(function (t) {
+      var lines = t.split('\n').filter(Boolean), i = 0;
+      duo.mode(1);
+      var at = Q.get('at') ? +Q.get('at') : lines.length - 1;
+      function next() { if (i <= at) { duo.snap(JSON.parse(lines[i++])); setTimeout(next, i <= at ? 120 : 0); } }
+      next();
+      if (Q.get('page')) setTimeout(function () { goPage(Q.get('page')); pageAnim = null; }, 50);
+    });
+  })();
+</script>
+</body>
+</html>

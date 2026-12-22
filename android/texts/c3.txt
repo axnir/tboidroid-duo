@@ -1,0 +1,164 @@
+561|Tx4 Dx0.3|Un chorro de lágrimas diminutas que van cambiando de efecto y de movimiento|A stream of tiny tears that keep changing effect and movement
+562||Desde ahora tus estadísticas ya no pueden bajar|From now on your stats can no longer go down
+563|o+5|Cada bomba explota con un efecto distinto|Each bomb goes off with a different effect
+564|T+0.5 V+0.2||
+565||Un cachorro que muerde. Con 15 muertes se vuelve peligroso, también para ti, y a veces suelta medio corazón#Con 40 es una fiera que rompe rocas. Si le haces bastante daño, vuelve a ser pequeño|A puppy that bites. At 15 kills it becomes dangerous, to you as well, and sometimes drops half a heart#At 40 it is a beast that breaks rocks. Hurt it enough and it is small again
+566||Medio corazón de alma en cada piso nuevo#En el sueño entre pisos ves al próximo jefe y el objeto de la sala del tesoro|Half a soul heart on every new floor#In the dream between floors you see the next boss and the treasure room's item
+567||Cada sala limpia sin un rasguño te da [T+0.4], hasta [T+2]#Un golpe y se apaga|Each room cleared without a scratch gives you [T+0.4], up to [T+2]#One hit and it goes out
+568||Pulsa dos veces un botón de disparo: un escudo de un segundo que devuelve disparos y láseres|Double-tap a fire button for a one-second shield that sends back shots and lasers
+569||En cada piso nuevo te vacía los corazones rojos y te da velocidad y daño por cada uno|On every new floor it drains your red hearts and gives you speed and damage for each
+570||Cada lágrima es de un color y con un efecto distinto|Each tear has its own colour and effect
+571|S+0.3 s+2|Los charcos y los pinchos del suelo no te hieren|Puddles and floor spikes do not hurt you
+572|D+1 R+2 V-0.16|Diriges las lágrimas cuando ya están en el aire|You steer your tears once they are in the air
+573|H+1 hF Dx1.2|Uno de cada cinco disparos añade una lágrima que gira a tu alrededor|One shot in five adds a tear that circles around you
+574||Una nube de incienso te rodea y hiere: cuanto más cerca están, más les duele|A cloud of incense surrounds you and hurts: the closer they are, the worse it is
+575||Una araña vive en tu cabeza y añade 4 lágrimas que frenan (1,5 de daño)#Un golpe puede hacerla salir a cazar|A spider lives in your head and adds 4 tears that slow (1.5 damage)#A hit may send it out hunting
+576||Las cacas vivas están de tu parte, y al romper una caca salen de 1 a 4#Hay más cacas donde había rocas|Living poops are on your side, and breaking a poop brings out 1 to 4#More poops where rocks used to be
+577||Todos los objetos de pedestal salen por dos (los que cuestan algo, no)#Desde el primer golpe que recibas, la espada puede caer y matarte en cualquier momento|All pedestal items come in twos (not those with a price)#After the first hit you take, the sword may fall and kill you at any moment
+578||Un gran charco amarillo: 24 de daño por segundo|A big yellow puddle: 24 damage per second
+579||Una espada en vez de lágrimas: 3 veces tu daño más 3,5, tan rápido como pulses#Cárgala para girar. Con la vida llena, cada tajo lanza un disparo|A sword instead of tears: 3 times your damage plus 3.5, as fast as you press#Charge it to spin. At full health every slash fires a shot
+580||Abre una sala roja nueva donde haya un marco dibujado en la pared; puede ser especial#Si te sales del mapa, acabas en la sala de error|Opens a new red room where a door frame is drawn on the wall; it may be a special one#Go off the map and you end up in the error room
+581||Una mosca que va a por los disparos enemigos (15 de daño por segundo al tocar)|A fly that goes after enemy shots (15 damage per second on touch)
+582|T+0.75 S-0.03|Cada bocado marea más la pantalla y tarda más en recargarse#Se pasa cambiando o limpiando salas|Each bite makes the screen swim more and takes longer to recharge#It wears off as you change or clear rooms
+583|o+5|Pon una bomba mientras disparas y saldrá volando hacia allí|Place a bomb while shooting and it flies off that way
+584|dev+12.5|Un fuego fatuo gira contigo y dispara a través de rocas, pero puede romperse#Con otro objeto activo, salen fuegos especiales#La primera sala del Diablo será del Ángel, y pactar no te cierra las demás|A wisp circles you and shoots through rocks, though it can be destroyed#With a second active item, special wisps appear#The first Devil Room will be an Angel Room, and making deals does not close the others
+585||Se carga con corazones de alma#Llena, da 3 corazones de alma y 2 objetos del ángel; si has pactado con el diablo, 2 y 1|Charges with soul hearts#When full it gives 3 soul hearts and 2 angel items; if you made a deal with the devil, 2 and 1
+586||En la primera sala de cada piso, una escalera sube a una tienda del ángel|In the first room of every floor, a ladder leads up to an angel shop
+588||Ves dónde está el jefe#Al vencerlo, el resto del piso con [D+3 L+1], la carta El Sol, el objeto activo cargado y sin maldiciones|You see where the boss is#Once beaten, the rest of the floor with [D+3 L+1], the Sun card, your active item charged and no curses
+589||Una sala secreta y una supersecreta más por piso, con una ya marcada#Dentro, un rayo de luna da medio corazón de alma y [T+0.5] en el piso; el primero, el doble|One more secret and super secret room per floor, one of them marked#Inside, a moonbeam gives half a soul heart and [T+0.5] for the floor; the first one, double
+590|S+0.4|Casi todas las puertas se quedan abiertas|Almost every door stays open
+591|H+1 h1|Enamoras a los enemigos que se te acercan|You charm enemies who come near you
+592|D+1|Lanzas piedras: su daño varía, empujan más y rompen rocas|You throw stones: their damage varies, they push harder and break rocks
+593||Pulsa dos veces una dirección para embestir, invencible: 4 veces tu daño más 8#Cada 3 segundos|Double-tap a direction to charge, invincible: 4 times your damage plus 8#Every 3 seconds
+594|S-0.3|Dos contenedores de corazón vacíos, y medio corazón de cura#Quieto acumulas velocidad (hasta [S+0.5]); al andar la sueltas en nubes de veneno, que a ti no te afecta|Two empty heart containers, and half a heart of healing#Standing still builds up speed (to [S+0.5]); walking lets it out in clouds of poison, which does nothing to you
+595||En cada sala, 7 lágrimas giran a tu alrededor durante 13 segundos: 1,5 veces tu daño más 5#A veces se suman los disparos enemigos|In every room 7 tears circle you for 13 seconds: 1.5 times your damage plus 5#Enemy shots sometimes join in
+596||Tus lágrimas congelan a quien matan#Empuja la estatua de hielo y reventará en 10 pedazos|Your tears freeze whoever they kill#Push the ice statue and it bursts into 10 shards
+597||Aguanta 3 segundos sin disparar y soltarás un torrente, que se va gastando|Hold back for 3 seconds and a torrent comes out, easing off as you shoot
+598|T+0.7|Eres diminuto: te cuelas entre las rocas y muchos disparos te pasan por encima|You are tiny: you slip between rocks and many shots pass over you
+599||Una sala maldita más por piso, y todas mejores y con una moneda|One more Curse Room per floor, all of them better and with a coin
+600||El ojo izquierdo dispara 1,4 veces más rápido|Your left eye shoots 1.4 times faster
+601|T+0.7 e+1|Pactar con el diablo no te cierra las salas del Ángel#Un golpe en los corazones rojos te quita menos probabilidad de que se abran|Dealing with the devil does not close Angel Rooms to you#A hit to your red hearts costs you less chance of them opening
+602||Cada tienda tiene una trampilla a otra bajo tierra, con baratijas, cartas, runas, corazones raros y objetos de todo tipo|Every shop has a trapdoor to another underground, with trinkets, cards, runes, odd hearts and items of all sorts
+603||Recarga tu objeto activo y deja de 2 a 4 pilas|Recharges your active item and leaves 2 to 4 batteries
+604||Levanta rocas, cacas, barriles y hasta algún enemigo, y lánzalos#Puedes llevarlos a otra sala|Lift rocks, poops, barrels and even the odd enemy, and throw them#You can carry them to another room
+605||Se te sale un ojo en esta sala: 36 de daño por segundo y un rastro de sangre#Mientras, el ojo derecho pega 1,35 veces más|One of your eyes pops out for this room: 36 damage per second and a trail of blood#Meanwhile your right eye hits 1.35 times harder
+606||Una de cada veinte lágrimas abre una grieta que se traga lo que hay cerca: 3 veces tu daño por segundo#Con 15 de suerte, una de cada cinco|One tear in twenty opens a rift that sucks in what is near: 3 times your damage per second#With 15 luck, one in five
+607||Un bebé que llora a lo loco en todas direcciones (de 3,5 a 5,25 de daño)|A baby that cries wildly in all directions (3.5 to 5.25 damage)
+608||Dispara lágrimas de hielo (3,5 de daño): petrifican, y a quien matan lo congelan|Shoots icy tears (3.5 damage): they petrify, and freeze whoever they kill
+609||Cambia los objetos de los pedestales, pero uno de cada cuatro desaparece|Changes the items on pedestals, but one in four vanishes
+610||Un pájaro que salta sobre el primero que te hiere en cada sala: 45 de daño y una onda de rocas#Luego sigue atacando (6,5 por segundo)|A bird that leaps on the first one to hurt you in each room: 45 damage and a wave of rocks#Then it keeps attacking (6.5 per second)
+611||Un grito que hiere y empuja: cuantas más cargas, más fuerte|A scream that hurts and pushes: the more charges, the louder
+612||Un alma que muere de un solo golpe y vuelve en el piso siguiente#Llévala viva hasta allí y te da corazones de alma, eternos o un objeto|A soul that dies from a single hit and is back next floor#Bring it there alive and it gives you soul hearts, eternal hearts or an item
+614|H+1 h4|Sin bombas, puedes pagar una con medio corazón#Dejan charcos de sangre|With no bombs left, you can pay for one with half a heart#They leave puddles of blood
+615||Se tira un pedo que aparta lo que iba a herirte y sale volando#Tócalo para que vuelva a servir|It farts away whatever was about to hurt you and flies off#Touch it to make it ready again
+616||Alguna vez (8 %) escupes una llama roja que quema y para disparos#Con 10 de suerte, la mitad|Now and then (8%) you spit a red flame that burns and stops shots#With 10 luck, half the time
+617||Una de cada seis lágrimas magnetiza: el enemigo atrae premios, disparos y a otros enemigos#Con 5 de suerte, todas|One tear in six magnetizes: the enemy draws pickups, shots and other enemies#With 5 luck, all of them
+618||Una de cada seis lágrimas marca al enemigo, y los demás van a por él#Con 5 de suerte, todas|One tear in six marks its target, and the others go for it#With 5 luck, all of them
+619||Una mejora propia de tu personaje|An upgrade of your character's own
+621|hF|Un empujón enorme, [D+21.6], que se va apagando en 3 minutos#Matar lo alarga|A huge boost, [D+21.6], that fades over 3 minutes#Killing makes it last
+622||Lo dejas todo y vas a un dormitorio con regalos#Por cada objeto que tenías eliges uno entre 3 del mismo tipo; al salir, el piso siguiente|You leave it all behind and go to a bedroom with gifts#For each item you had, choose one of 3 of its kind; the way out leads to the next floor
+623|k+5|Lanza una de tus llaves: hiere, rompe rocas y abre puertas#Quien muere así puede soltar lo que habría en un cofre|Throw one of your keys: it hurts, breaks rocks and opens doors#Whoever dies from it may drop what a chest would hold
+624||Deja 5 cartas|Leaves 5 cards
+625||Gigante e invencible 30 segundos, aplastándolo todo, aunque cambies de sala: [Dx4 R+2 T-1.9]|Giant and invincible for 30 seconds, crushing everything, even between rooms: [Dx4 R+2 T-1.9]
+626||Medio cuchillo. Con la otra mitad se puede lanzar (25 de daño) y abre la puerta de carne|Half a knife. With the other half you can throw it (25 damage) and it opens the door of flesh
+627||Medio cuchillo. Con la otra mitad se puede lanzar (25 de daño) y abre la puerta de carne|Half a knife. With the other half you can throw it (25 damage) and it opens the door of flesh
+628||Te lleva a un lugar donde están todos los objetos del juego#Elige uno y volverás con él|Takes you to a place where every item in the game is#Choose one and you return with it
+629||Un robot que dispara a los disparos enemigos para romperlos (3 por segundo al tocar)|A robot that shoots enemy shots out of the air (3 per second on touch)
+631||Parte en dos a cada enemigo, cada mitad con el 40 % de la vida#Los que no se pueden partir sufren 25 de daño|Splits each enemy in two, each half with 40% of its health#Those that cannot be split take 25 damage
+632|L+2|Ni el fuego, ni el veneno, ni el miedo ni la confusión te afectan|Fire, poison, fear and confusion do nothing to you
+633|D+2 S+0.1 F|Un escudo que para un golpe, una sola vez#Si llegas con poca salud, te la sube hasta 6 corazones|A shield that stops one hit, just once#If you come in short of health, it brings you up to 6 hearts
+634||En las salas con enemigos se abren grietas rojas#Písalas y saldrán fantasmas que persiguen y explotan|Red cracks open in rooms with enemies#Step on them and out come ghosts that chase and explode
+635||Un muñeco va hacia donde disparas#Úsalo y os cambiáis el sitio, invencible un instante; aparecer encima de algo lo rompe|A doll goes where you shoot#Use it to swap places, invincible for an instant; landing on something breaks it
+636||Vuelves al principio de la partida con todo lo que tienes#El reloj sigue corriendo|Back to the start of the run with everything you own#The clock keeps running
+637||Una de cada diez veces lanzas un puño que aturde y manda a volar#Con 9 de suerte, siempre. Estrellarse contra algo duele|One time in ten you throw a fist that stuns and sends flying#With 9 luck, always. Crashing into something hurts
+638||Lanza la goma y borra a un enemigo: no volverá a salir en toda la partida#A los jefes les hace 15 de daño. Un uso por piso|Throw the eraser and rub out an enemy: it will not show up again all run#Bosses take 15 damage. One use per floor
+639||Un corazón podrido más|One more rotten heart
+640||Ábrela y escupe llamas mientras le quede carga#Cada enemigo muerto la llena un poco|Open it and it spits flames while it has charge#Each enemy killed fills it a little
+641||En las salas con enemigos, una cadena de lágrimas te sigue (3,5 de daño)|In rooms with enemies, a chain of tears follows you (3.5 damage)
+642||Un objeto de los de la sala a cambio de un corazón roto, que ya no se llena#Cada uso hace más fácil que los próximos objetos sean otra vez este, si no lo llevas encima|An item of the room's kind in exchange for a broken heart, which never fills again#Each use makes it likelier that coming items are this one again, if you are not holding it
+643|s+2 F|Además de tus lágrimas, carga y suelta un gran rayo sagrado|As well as your tears, charge and release a great holy beam
+644||Sube tu peor estadística#Y te da 3 monedas, una bomba o una llave: lo que menos tengas|Raises your worst stat#And gives you 3 coins, a bomb or a key: whichever you are shortest of
+645||Un tumor gira contigo y para disparos (3,5 por segundo)#Se parte en otros más pequeños, luego en arañas azules, y vuelve a los 5 segundos|A tumour circles you and stops shots (3.5 per second)#It splits into smaller ones, then into blue spiders, and is back in 5 seconds
+646|o+5|Tus bombas sueltan rayos de sangre en cruz, que a ti no te hieren|Your bombs let out a cross of blood beams, which do not hurt you
+647||Tu objeto activo ya no se carga limpiando salas, sino hiriendo enemigos#En cada piso hace falta más daño|Your active item no longer charges by clearing rooms, but by hurting enemies#Each floor takes more damage
+649||Rebota en diagonal y dispara por donde pasa (3 de daño; 6 por segundo al tocar)|She bounces diagonally, shooting as she goes (3 damage; 6 per second on touch)
+650||Baby Plum lucha a tu lado 10 segundos|Baby Plum fights by your side for 10 seconds
+651||Una estrella va despacio desde el principio del piso hasta el jefe#Bajo su luz: [Tx2.5 Dx1.8], lágrimas que persiguen y la mitad de los golpes parados|A star travels slowly from the start of the floor to the boss#In its light: [Tx2.5 Dx1.8], tears that home in and half the hits blocked
+652||Empújalo como un cubito de hielo: frena, hace hasta 17,5 de daño y congela a quien mata|Push him like an ice cube: he slows, deals up to 17.5 damage and freezes whoever he kills
+653||Mientras lo lleves, de los muertos salen fantasmas rojos; úsalo y explotan#También mata a los enemigos fantasma, jefes incluidos, con menos de media vida|While you hold it, red ghosts rise from the dead; use it to blow them up#It also kills ghostly enemies, bosses included, below half health
+654|b+1|Conoces todas las píldoras, y todas son malas#Pero te convienen: las que bajan algo dan [D+0.6], y las demás un corazón negro|You know every pill, and all of them are bad#But they suit you: those that lower a stat give [D+0.6], and the rest a black heart
+655||Una peonza gira contigo y para disparos (10,5 por segundo)#Úsala: [S+0.5], y todo lo que gira contigo va más rápido y pega más|A top circles you and stops shots (10.5 per second)#Use it: [S+0.5], and everything that circles you goes faster and hits harder
+656||Todos los objetos de pedestal salen por dos (los que cuestan algo, no)#Desde el primer golpe que recibas, la espada puede caer y matarte en cualquier momento|All pedestal items come in twos (not those with a price)#After the first hit you take, the sword may fall and kill you at any moment
+657||Los enemigos muertos revientan en lágrimas con tus mismos efectos|Dead enemies burst into tears with your own effects
+658||Cuando te hieren, sale un pequeño Isaac que persigue y dispara|When you are hurt, a little Isaac comes out who chases and shoots
+659|R+2.5|Lágrimas más grandes|Bigger tears
+660||En la primera sala de cada piso, dos portales: rojo al jefe, amarillo al tesoro, azul a la secreta#Si sales de la sala, desaparecen|In the first room of every floor, two portals: red to the boss, yellow to the treasure, blue to the secret room#Leave the room and they are gone
+661||Donde matas a alguien brota un bebé que se queda ahí disparando. Cinco como mucho|Where you kill someone a baby sprouts and stays there shooting. Five at most
+663||Cada 6 segundos eres invencible durante uno#Brillas justo antes|Every 6 seconds you are invincible for one#You flash just before
+664|H+1 hF|Cada pedestal va alternando entre su objeto y comida#La comida cura 2 corazones, sube dos estadísticas y da [D+3.6] que se va pasando, a cambio de [S-0.03]|Each pedestal alternates between its item and food#Food heals 2 hearts, raises two stats and gives a [D+3.6] that wears off, at the cost of [S-0.03]
+665||Ves lo que hay dentro de cofres, sacos, hogueras y tenderos antes de tocarlos|You see what is inside chests, sacks, fires and shopkeepers before touching them
+667|o+1|El Guardián juega contigo como segundo personaje, y el diablo cobra en monedas#Si muere no vuelve: deja arañas azules y se lleva lo que cogió|Keeper plays along as a second character, and the devil charges coins#If he dies he is gone: he leaves blue spiders and takes what he picked up with him
+668||Empieza la subida a casa#Las baratijas que dejaste en salas del tesoro y de jefe son ahora llaves rotas|The climb home begins#Trinkets you left in treasure and boss rooms are now cracked keys
+669|H+1 hF T+0.5 D+0.5 S+0.2 R+2.5 V+0.16 L+1 dev+6.9 pl+6.9||
+670||Al limpiar una sala eliges entre dos premios|On clearing a room you choose between two rewards
+671||Deja un corazón rojo#Desde ahora, curarte con corazones rojos sube tus estadísticas poco a poco|Leaves a red heart#From now on, healing with red hearts slowly raises your stats
+672||El diablo cobra en monedas, y la tienda en corazones#Lo demás de la tienda está rodeado de pinchos|The devil charges coins, and the shop hearts#The shop's other goods are ringed with spikes
+673||Si entras en una sala del Diablo y no coges nada, en el piso siguiente: un corazón de alma y [D+1]|Enter a Devil Room and take nothing, and on the next floor: a soul heart and [D+1]
+674||Un golpe mortal no te mata: sigues como fantasma, encadenado a tu cuerpo, con medio corazón#Aguanta 10 segundos y resucitas. Se recarga con un corazón de alma|A deadly hit does not kill you: you go on as a ghost chained to your body, with half a heart#Last 10 seconds and you revive. It recharges with a soul heart
+675||Cuando te hieren, se abren las puertas con llave, se rompen las rocas marcadas y se enseña una sala del mapa|When you are hurt, locked doors open, tinted rocks break and one room shows on the map
+676||Si empiezas un piso con un corazón rojo o menos, ganas un contenedor vacío|Start a floor with one red heart or less and you gain an empty container
+677||El primer golpe en una pelea te saca del cuerpo: el tiempo se para 2 segundos y tú vas rapidísimo#Hasta el final vuelas, disparas a través de rocas y no te hiere el golpe siguiente|The first hit in a fight throws you out of your body: time stops for 2 seconds and you go like lightning#Until it ends you fly, shoot through rocks and the next hit does nothing
+678||Carga y suelta fetos que persiguen a los enemigos: unas 2,8 veces tu daño por segundo|Charge and release fetuses that chase enemies: some 2.8 times your damage per second
+679||Se carga mientras disparas y se rodea de un anillo negro: 52,5 de daño en un segundo|Charges while you shoot and surrounds himself with a black ring: 52.5 damage in one second
+680||Mientras disparas se te revuelven las tripas: al soltar, un chorro corto y brutal por detrás|As you shoot your guts churn: let go for a short, brutal jet out of your back
+681||Se lanza hacia donde disparas y se traga lo suelto: crece, pega más y te da una mosca azul por cada cosa#Con cuatro, abre un portal a una sala sin explorar|Rushes where you shoot and swallows pickups: it grows, hits harder and gives you a blue fly for each#After four it opens a portal to an unexplored room
+682||A veces sale del suelo y atrapa a un enemigo: 8 de daño por segundo y no puede moverse|Sometimes it bursts from the ground and grabs an enemy: 8 damage per second, and it cannot move
+683||Los enemigos muertos dejan astillas de hueso que hieren y paran disparos|Dead enemies leave bone shards that hurt and stop shots
+684||De uno de cada tres muertos sale un fantasma que persigue enemigos y explota a los 5 segundos, sin herirte|Out of one in three dead comes a ghost that chases enemies and blows up after 5 seconds, without hurting you
+685||Un fuego fatuo al azar que gira contigo#Cada uso da uno más, hasta 12|A random wisp that circles you#Each use gives one more, up to 12
+686||Deja un corazón de alma#Desde ahora, coger corazones de alma sube tus estadísticas poco a poco|Leaves a soul heart#From now on, picking up soul hearts slowly raises your stats
+687||Un monstruo amigo al azar que se mueve y ataca cuando tú|A random friendly monster that moves and attacks when you do
+688||Una vida extra: vuelves en la misma sala, diminuto, con medio corazón y [S+0.2]|One extra life: you come back in the same room, tiny, with half a heart and [S+0.2]
+689||Los pedestales van pasando muy rápido por 5 objetos: cógelo en el momento justo|Pedestals flick very fast through 5 items: grab it at the right moment
+690||Rebotas: la mitad de los choques no te hiere y la mitad de los disparos sale desviada|You bounce: half the bumps do not hurt you and half the shots are turned away
+691||No vuelven a salir objetos de calidad 0 o 1#Los de calidad 2 se cambian a veces por otro (uno de cada tres)|Items of quality 0 or 1 never appear again#Those of quality 2 are sometimes swapped for another (one in three)
+692||Pinchos en la sala del Diablo: cada pinchazo es una apuesta#Puede tocar [D+0.5], 6 monedas, corazones negros, un objeto o ser Leviatán. O nada (35 %)|Spikes in the Devil Room: every prick is a gamble#You may win [D+0.5], 6 coins, black hearts, an item or become Leviathan. Or nothing (35%)
+693||Ocho moscas giran a tu alrededor. Al parar un disparo se van como moscas azules#Cada sala limpia trae otra|Eight flies circle you. When one stops a shot it leaves as a blue fly#Each room cleared brings another
+694||Tres corazones rotos, que ya no se llenan: cada uno da [D+0.25]#Un golpe mortal te rompe 2 más en vez de matarte; con 12, se acabó|Three broken hearts, which never fill again: each gives [D+0.25]#A deadly hit breaks 2 more instead of killing you; at 12 it is over
+695||Cada golpe te acelera hasta el final del piso: hasta [S+1.02 T+3]|Each hit speeds you up until the end of the floor: up to [S+1.02 T+3]
+696||Un halo te rodea: quien se quede dentro recibe una cruz de luz#Cada golpe que recibes lo agranda en ese piso|A halo surrounds you: whoever lingers in it gets a cross of light#Each hit you take makes it bigger on that floor
+697||Los jefes salen con un doble, más lento y con tres cuartos de vida#Véncelo y tendrás un objeto más|Bosses come with a double, slower and with three quarters of the health#Beat it for an extra item
+698||Dos gemelas que disparan como tú, cada una con el 37,5 % de tu daño|Twins who shoot like you, each with 37.5% of your damage
+699||Tras limpiar 4 salas, entras en la siguiente con un rayo enorme de sangre|After clearing 4 rooms, you enter the next with a huge beam of blood
+700||Cada carta, runa o píldora que usas repite también las 3 anteriores|Each card, rune or pill you use also repeats the 3 before it
+701||Cada piso empieza con un cofre antiguo, cerrado con llave#Guarda corazones de alma, baratijas u objetos de Mamá, Papá o del ángel|Each floor starts with an antique chest, locked#It holds soul hearts, trinkets or items from Mom, Dad or the angels
+702||Cada golpe saca un fuego fatuo que gira contigo y dispara hasta el final del piso. Seis como mucho|Each hit brings out a wisp that circles you and shoots until the end of the floor. Six at most
+703||Te cambias por un Esaú con su propia vida y sus propios objetos, tantos como tengas la primera vez#Vuela, con 3 corazones negros y [D+2]. Si muere cualquiera de los dos, se acabó|You swap with an Esau who has his own health and items, as many as you had the first time#He flies, with 3 black hearts and [D+2]. If either dies, it is over
+704||Cinco segundos de furia a golpes: [D+3 T+2 S+0.4]#Tus golpes devuelven disparos, y cada muerte alarga un segundo. Se carga haciendo daño|Five seconds of fury with your bare hands: [D+3 T+2 S+0.4]#Your blows return shots, and each kill adds a second. Charges by dealing damage
+705||Un segundo como sombra: atraviesas enemigos y disparos y los dejas clavados#Al acabar, todos reciben a la vez, más cuantos más hayas tocado|One second as a shadow: you pass through enemies and shots, pinning them#When it ends they all get it at once, harder the more you touched
+706||Se traga los objetos de los pedestales de la sala y de cada uno sale una langosta que ataca contigo#Algunos objetos dan langostas especiales|Swallows the items on the room's pedestals and from each comes a locust that attacks with you#Some items give special locusts
+707|H+1 h1||
+708|D+1|Solo disparas con el ojo derecho|You only shoot from your right eye
+709||Embistes, agarras a un enemigo, jefes incluidos, y lo estrellas contra el suelo#Mientras dura eres invencible|You charge, grab an enemy, bosses included, and slam it into the ground#You are invincible throughout
+710||Mete 8 cosas en la bolsa y úsala para fabricar un objeto#Cuanto mejor sea lo que metes, mejor saldrá|Put 8 things in the bag and use it to craft an item#The better what goes in, the better what comes out
+711||En cada pedestal hay un segundo objeto fantasma; úsalo para darles la vuelta#Coge uno, dale la vuelta y coge el otro. Los fantasmas solos desaparecen al salir|Every pedestal has a second, ghostly item; use this to flip them#Take one, flip and take the other. Ghosts left alone vanish when you leave
+712||Un fuego fatuo que gira contigo y te da el efecto de un objeto al azar mientras viva|A wisp that circles you and gives you a random item's effect while it lives
+713||Medio corazón se convierte en un coágulo que dispara contigo#Cada tipo de corazón da uno distinto|Half a heart becomes a clot that shoots with you#Each kind of heart gives a different one
+714||Llama a tu cuerpo desde cualquier distancia#Mientras vuelve, el alma es invencible|Calls your body back from any distance#While it returns, the soul is invincible
+715||Guarda tu próxima caca para después; úsalo otra vez para sacarla|Saves your next poop for later; use it again to take it out
+716|c+3 k+1|Cada 3 monedas que gastes te mejoran: [S+0.03], [D+0.5] o [R+0.25]|Every 3 coins you spend improve you: [S+0.03], [D+0.5] or [R+0.25]
+717||De cada roca que rompes salen 2 arañas azules#A veces salen solas en las salas con enemigos|From every rock you break come 2 blue spiders#Sometimes they come out by themselves in rooms with enemies
+719||Deja algo de la tienda, con su precio puesto|Leaves something from the shop, price tag and all
+720||Un tarro que da cosas según las cargas que tenga: con pocas, poca cosa#Con 12, un efecto enorme al azar|A jar that gives things according to its charge: a little for a little#At 12, a huge random effect
+721||Desde ahora todos los objetos salen corruptos, con efectos inventados al azar|From now on every item comes out corrupted, with randomly made-up effects
+722||Encadena al enemigo más cercano 5 segundos: ni se mueve ni ataca|Chains the nearest enemy for 5 seconds: it neither moves nor attacks
+723||Cambia cada objeto de la sala por el anterior de la lista del juego|Changes each item in the room for the one before it on the game's list
+724||Cuando te hieren, lo que pierdes sale disparado como corazones rojos#Recógelos antes de segundo y medio|When you are hurt, what you lose flies out as red hearts#Pick them up within a second and a half
+725||Al hacer mucho daño te pones rojo. Suelta el disparo entonces y saldrá algo: una caca, un charco que ayuda, un pedo venenoso o 5 bombas encendidas|Deal enough damage and you flush red. Stop shooting then and something comes out: a poop, a helpful puddle, a poison fart or 5 lit bombs
+726||Pulsa dos veces un botón de disparo para estornudar sangre: 1,5 veces tu daño#A quien salpicas le duele más el rayo de sangre|Double-tap a fire button to sneeze blood: 1.5 times your damage#Whoever you splatter suffers more from blood beams
+727|o+5|De tus bombas sale un fantasma que persigue enemigos (2 veces tu daño por segundo) y explota a los 10 segundos|From your bombs comes a ghost that chases enemies (2 times your damage per second) and blows up after 10 seconds
+728||En esta sala, un demonio atado a ti va a por el enemigo más cercano y dispara como tú, con el 75 % de tu daño|For this room a demon tied to you goes for the nearest enemy and shoots like you, with 75% of your damage
+729||Lanza tu cabeza: hiere al caer y dispara desde ahí#Písala o úsalo otra vez para recuperarla|Throw your head: it hurts where it lands and shoots from there#Step on it or use this again to get it back
+730|D+0.75 L+1||
+731||El ojo derecho pega 1,28 veces más: [R+6.5 V-0.3]|Your right eye hits 1.28 times harder: [R+6.5 V-0.3]
+732|D+1|Deja una runa o una piedra de alma|Leaves a rune or a soul stone

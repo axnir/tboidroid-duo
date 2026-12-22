@@ -1,0 +1,97 @@
+1||Te lleva al principio del piso|Takes you to the start of the floor
+2||En esta sala, tus lágrimas persiguen a los enemigos|For this room, your tears chase enemies
+3||El pie de Mamá pisa a un enemigo#Sin enemigos, te pisa a ti|Mom's foot stomps on an enemy#With no enemies, it stomps on you
+4||En esta sala: [D+1.5 S+0.3]|For this room: [D+1.5 S+0.3]
+5||Te lleva a la sala del jefe|Takes you to the boss room
+6||Deja 2 corazones de alma|Leaves 2 soul hearts
+7||Deja 2 corazones rojos|Leaves 2 red hearts
+8||Durante 6 segundos eres invencible y embistes: 40 por segundo al tocar, sin disparar#[S+0.28]|For 6 seconds you are invincible and ram enemies: 40 per second on touch, no shooting#[S+0.28]
+9||Un poco de todo: moneda, bomba, llave y corazón|A little of everything: coin, bomb, key and heart
+10||Te lleva a la tienda|Takes you to the shop
+11||Deja una tragaperras, o a veces una máquina de la fortuna|Leaves a slot machine, or sometimes a fortune teller
+12||En esta sala, un contenedor de corazón más y [D+0.3 Dx1.5 S+0.3 R+5.25]|For this room, one more heart container and [D+0.3 Dx1.5 S+0.3 R+5.25]
+13||Vuelas durante esta sala|You fly for this room
+14||Golpea a todos los enemigos de la sala con 40 de daño|Hits every enemy in the room for 40 damage
+15||Deja una máquina de donar sangre|Leaves a blood donation machine
+16||En esta sala: [D+2]|For this room: [D+2]
+17||Suelta 6 bombas trol|Drops 6 troll bombs
+18||Te lleva a la sala del tesoro|Takes you to the treasure room
+19||Te lleva a la sala secreta|Takes you to the secret room
+20||Te cura del todo, golpea a todos con 100 de daño y enseña el mapa (menos la supersecreta)|Heals you fully, hits everyone for 100 damage and shows the map (but the super secret room)
+21||Deja un mendigo; uno de cada tres es del diablo|Leaves a beggar; one in three is the devil's
+22||Enseña todo el mapa del piso, menos la sala supersecreta|Shows the floor's whole map, but the super secret room
+23||Tienes el doble de bombas|You have twice the bombs
+24||Tienes el doble de monedas|You have twice the coins
+25||Tienes el doble de llaves|You have twice the keys
+26||Tienes el doble de corazones rojos, sin pasar de los que te caben|You have twice the red hearts, up to what you can hold
+27||Todo lo suelto de la sala se vuelve bombas|Everything lying in the room turns into bombs
+28||Todo lo suelto de la sala se vuelve monedas|Everything lying in the room turns into coins
+29||Todo lo suelto de la sala se vuelve llaves|Everything lying in the room turns into keys
+30||Todo lo suelto de la sala se vuelve corazones|Everything lying in the room turns into hearts
+31||Te lleva a la sala del Diablo o del Ángel|Takes you to the Devil or Angel Room
+32||Rompe todas las rocas de la sala|Breaks every rock in the room
+33||Dobla todo lo suelto de la sala|Doubles everything lying in the room
+34||Abre una trampilla al piso siguiente, o a veces a un sótano|Opens a trapdoor to the next floor, or sometimes to a crawlspace
+35|s+1|Quita las maldiciones de este piso|Lifts this floor's curses
+36||Enseña el mapa entero del piso|Shows the whole map of the floor
+37||Cambia los objetos de los pedestales de la sala por otros|Changes the items on the room's pedestals for others
+38||Salen 3 moscas y 3 arañas azules|3 blue flies and 3 blue spiders come out
+39||Nada te hace daño durante 30 segundos|Nothing can hurt you for 30 seconds
+40||Hace lo que una runa al azar#Una de cada cuatro veces no se gasta|Does what a random rune does#One time in four it is not used up
+41||Golpea a todos con 40 de daño#Los objetos de la sala se vuelven mejoras al azar, y lo suelto, moscas azules|Hits everyone for 40 damage#The room's items become random upgrades, and its pickups blue flies
+42||Se lanza hacia donde te mueves y mata a cualquiera que toque, jefes incluidos#Con Delirio no funciona|It flies the way you move and kills anyone it touches, bosses included#Not Delirium, though
+43||Todo gratis en esta tienda o sala del Diablo|Everything free in this shop or Devil Room
+44||Te da un consejo, más o menos útil|Gives you a tip, more or less useful
+45||Llena la sala de cacas|Fills the room with poop
+46||¡Mueres! A cambio deja 10 cosas en el suelo, objetos incluidos#Tenla solo si te queda una vida extra|You die! In return it leaves 10 things on the floor, items included#Only worth it with a life to spare
+47||Abre todas las puertas de la sala|Opens every door in the room
+48||Usa tu objeto activo sin gastar carga|Uses your active item without spending charge
+49||Cambia los objetos y todo lo suelto de la sala por otras cosas|Changes the items and everything lying in the room for something else
+50||Bajan dos manos de Mamá, y cada una se lleva a un enemigo|Two hands of Mom's reach down, and each takes an enemy away
+51||El próximo golpe de esta sala no te hace nada#Una de cada cuatro veces deja otra igual|The next hit in this room does nothing to you#One time in four it leaves another just like it
+52||En esta sala eres enorme y rompes rocas al andar: [D+7 R+30]|For this room you are huge and break rocks by walking: [D+7 R+30]
+53||Deja 3 cartas|Leaves 3 cards
+54||En esta sala, todos a cámara lenta menos tú: [S+0.5 V-1]|For this room, everyone in slow motion but you: [S+0.5 V-1]
+55||Hace lo que una runa al azar, con menos fuerza|Does what a random rune does, only weaker
+56||Lo sueltas todo al suelo, menos un corazón#Las monedas y las bombas salen juntas en un objeto cuando hay bastantes|You drop everything on the floor but one heart#Coins and bombs come bundled into an item when there are enough
+57||Durante un minuto, un aura aparta a enemigos y disparos|For a minute, an aura keeps enemies and shots away
+58||Durante un minuto, el pie de Mamá intenta pisarte|For a minute, Mom's foot tries to stomp you
+59||Durante un minuto, dos contenedores de corazón más y [T+1.5 S-0.1]|For a minute, two more heart containers and [T+1.5 S-0.1]
+60||Te lleva ante un jefe de dos pisos más abajo#Véncelo y te llevas un objeto|Takes you to a boss from two floors further down#Beat it and an item is yours
+61||Deja 2 corazones de hueso|Leaves 2 bone hearts
+62||Un objeto de los de esta sala, a cambio de un corazón roto que ya no se llena|An item of this room's kind, in exchange for a broken heart that never fills again
+63||Durante 10 segundos eres una estatua: no te mueves ni te hieren, y disparas 4 veces más rápido|For 10 seconds you are a statue: you cannot move or be hurt, and shoot 4 times faster
+64||Deja de 2 a 4 cofres dorados|Leaves 2 to 4 golden chests
+65||Vende todo lo de la sala, objetos incluidos, por lo que valdría en la tienda#Si no hay nada, una moneda|Sells everything in the room, items included, for what the shop would charge#If there is nothing, one coin
+66||El efecto de una sala de los dados al azar|The effect of a random Dice Room
+67||Durante 30 segundos los enemigos van lentos y reciben el doble de daño|For 30 seconds enemies are slow and take double damage
+68||Durante 30 segundos disparas de tres en tres y los muertos sueltan monedas#[S-0.1]|For 30 seconds you shoot in threes and the dead drop coins#[S-0.1]
+69||Los enemigos muertos en esta sala vuelven como esqueletos de tu parte|Enemies killed in this room return as skeletons on your side
+70||Te tragas 5 píldoras al azar, te gusten o no|You swallow 5 random pills, like it or not
+71||Durante 30 segundos vuelas y un ángel dispara contigo#Mata al Pie y al Corazón de Mamá. ¡Con Satán delante, mueres tú!|For 30 seconds you fly and an angel shoots with you#Kills Mom's Foot and Mom's Heart. In front of Satan, you die!
+72||Brotan 7 montones de rocas, y suele haber alguna marcada|7 clumps of rocks spring up, often with a tinted one among them
+73||Pierdes tu objeto pasivo más antiguo (no los de inicio) y salen 2 de los de esta sala|You lose your oldest passive item (not the starting ones) and 2 of this room's kind appear
+74||Te lleva a la sala ultrasecreta; a la vuelta, un camino de salas rojas|Takes you to the ultra secret room; the way back is a path of red rooms
+75||Hasta el final del piso, a oscuras: [D+1.5], vuelas y disparas a través de rocas#Mientras tanto, tus corazones son de hueso|Until the end of the floor, in the dark: [D+1.5], you fly and shoot through rocks#Meanwhile your hearts are made of bone
+76||Deja una máquina para cambiar los objetos de la sala|Leaves a machine to change the room's items
+77||Abre una trampilla a un sótano|Opens a trapdoor to a crawlspace
+78||Abre una sala roja donde haya un marco dibujado en la pared#Se rompe al usarla|Opens a red room where a door frame is drawn on the wall#It breaks when used
+79||Deja de 1 a 20 corazones rojos|Leaves 1 to 20 red hearts
+80||Repite lo último que usaste: carta, runa, píldora u objeto activo|Repeats the last thing you used: card, rune, pill or active item
+81||Cada pedestal de la sala va alternando entre dos objetos: elige|Each pedestal in the room alternates between two items: choose
+82||En esta sala, los muertos sueltan medio corazón rojo#Cógelo antes de 2 segundos|For this room, the dead drop half a red heart#Pick it up within 2 seconds
+83||Abre todas las puertas de la sala y una sala roja en cada pared libre|Opens every door in the room and a red room on each free wall
+84||Tres segundos como sombra: atraviesas enemigos y disparos, y sales con más daño por cada uno|Three seconds as a shadow: you pass through enemies and shots, and come out with more damage for each
+85||Ocho pedos venenosos y una ristra de 7 bombas de caca#Sobre el charco que dejan: [T+1.5 D+1]|Eight poison farts and a string of 7 butt bombs#On the puddle they leave: [T+1.5 D+1]
+86||En esta sala, 14 pájaros atacan por ti|For this room, 14 birds attack for you
+87||Diez segundos de furia a golpes, y uno más por cada muerte|Ten seconds of fury with your bare hands, and one more for each kill
+88||Un rayo de sangre gigantesco durante 7,5 segundos|A gigantic beam of blood for 7.5 seconds
+89||Mueres y te levantas al momento con medio corazón#Si la llevas al morir, se usa sola: es una vida extra|You die and get up at once with half a heart#If you carry it when you die it is used by itself: it is an extra life
+90||Cambia los objetos y todo lo suelto de la sala: puede salir cualquiera del juego|Changes the items and everything lying in the room: anything in the game may come up
+91||En esta sala eres El Perdido: un pacto con el diablo te sale gratis#También entras gratis en Mausoleo o Gehena|For this room you are The Lost: one deal with the devil is free#You also get into the Mausoleum or Gehenna for free
+92||Un compañero al azar, para siempre|A random companion, for good
+93||Deja de 1 a 25 monedas|Leaves 1 to 25 coins
+94||Salen 15 langostas de todo tipo|15 locusts of all kinds come out
+95||En esta sala, El Olvidado lucha contigo como segundo personaje|For this room, The Forgotten fights with you as a second character
+96||Salen 6 fuegos fatuos al azar|6 random wisps come out
+97||En esta sala, Esaú lucha contigo con tantos objetos como los que llevas tú|For this room, Esau fights with you, with as many items as you carry
