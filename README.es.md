@@ -13,6 +13,8 @@ lleva Isaac, dibujado con el arte del propio juego.
 > os encontráis solos; a distancia, os pasáis un código una vez. Todos necesitan esta app y su propia copia del juego: no conecta
 > con gente que esté en Steam. [Cómo se hace](#jugar-con-otros)
 
+<img src="docs/duo/together.webp" alt="La misma partida en un móvil y en una AYN Thor: uno crea una sala, el otro entra y los dos luchan en la misma habitación del sótano" width="880">
+
 > **No hacen falta dos pantallas.** Un móvil Android normal, una tableta o una consola de una sola pantalla, como una AYN Odin,
 > también pueden jugarlo. La segunda es solo un extra para los aparatos que la tienen: sin ella está el juego entero, se ve como
 > siempre, no falta nada y no hay que ajustar nada. ¿Sin mando? Hay botones táctiles.
@@ -22,7 +24,7 @@ el juego a Android. Sin ese trabajo, y los proyectos que hay detrás, este no ex
 
 <img src="docs/duo/two-screens.webp" alt="Las dos pantallas en marcha: fichas de objetos, el mapa, una tienda, un jefe, My Stuff, dibujar en el mapa, los archivos de guardado y la elección de personaje" width="880">
 
-[Vídeo, 60 segundos](https://github.com/espi0207/tboidroid-duo/releases/latest/download/tboidroid-duo.mp4)
+[Vídeo, 80 segundos](https://github.com/espi0207/tboidroid-duo/releases/latest/download/tboidroid-duo.mp4)
 
 ## Qué añade TboiDroid Duo
 

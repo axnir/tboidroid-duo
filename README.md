@@ -13,6 +13,8 @@ boss and everything Isaac carries, drawn with the game's own art.
 > wifi you find each other by yourselves; far away, you swap a code once. Everyone needs this app and their own copy of the
 > game: it does not connect with players on Steam. [How to](#play-together)
 
+<img src="docs/duo/together.webp" alt="The same run on a phone and on an AYN Thor: one creates a room, the other joins it, and both fight in the same room of the basement" width="880">
+
 > **You do not need two screens.** An ordinary Android phone, a tablet or a single-screen handheld, such as an AYN Odin, can
 > play it too. The second screen is only an extra for devices that have one: without it the whole game is there, looking as it
 > always has, nothing is missing and nothing needs setting up. No controller? There are touch buttons.
@@ -22,7 +24,7 @@ Android. Without that work, and the projects behind it, this one would not exist
 
 <img src="docs/duo/two-screens.webp" alt="Two screens at work: item cards, the map, a shop, a boss, My Stuff, drawing on the map, the save files and choosing a character" width="880">
 
-[Video, 60 seconds](https://github.com/espi0207/tboidroid-duo/releases/latest/download/tboidroid-duo.mp4)
+[Video, 80 seconds](https://github.com/espi0207/tboidroid-duo/releases/latest/download/tboidroid-duo.mp4)
 
 ## What TboiDroid Duo adds
 
