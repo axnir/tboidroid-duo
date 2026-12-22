@@ -100,11 +100,11 @@ local function eid(p, who, variant, id)
   return v or nil
 end
 
--- panel: the lower screen is up; view: which player it shows, from 0; open: only the port's own mods are on, and then
+-- panel: the lower screen is up; view: which player it shows, from 0, or -1, who holds this device (their controller: mine); open: only the port's own mods are on, and then
 -- achievements are not held back (isaac_duo_only_bundled_mods, android_jni.c); ask: something of Isaac's the player has
 -- touched on the panel, to say all about: "c118" (collectible), "t5" (trinket), "k3" (card), "p2" (pill colour).
 -- Returns the snapshot, and what the top screen leaves to the lower one: 1 the things in hand, 2 the boss's bar.
-return function(panel, view, open, ask)
+return function(panel, view, open, ask, mine)
   local g = Game()
   -- the players there are to look at: Jacob and Esau, or people playing together. Not the ones that only follow
   -- (they have a parent), co-op babies, or the Tainted Forgotten's soul, who carries nothing of its own.
@@ -116,7 +116,9 @@ return function(panel, view, open, ask)
     end
   end
   if #ps == 0 then return nil end
-  local vi = math.min(math.max(view or 0, 0), #ps - 1)
+  local own = 0
+  for i, q in ipairs(ps) do if q.ControllerIndex == mine then own = i - 1 break end end
+  local vi = view and view >= 0 and math.min(view, #ps - 1) or own
   local p = ps[vi + 1]
   local cfg = Isaac.GetItemConfig()
   local lv = g:GetLevel()
@@ -134,7 +136,7 @@ return function(panel, view, open, ask)
 
   -- run: seed, time (frames at 30/s), paused, difficulty, character
   add('G', seed, num(g.TimeCounter), g:IsPaused() and '1' or '0', num(g.Difficulty),
-      num(p:GetPlayerType()), str(p:GetName()), lang, num(#ps), num(vi))
+      num(p:GetPlayerType()), str(p:GetName()), lang, num(#ps), num(vi), num(own))
   -- stats, as the pause screen shows them
   local room = g:GetRoom()
   add('S', num(p.MoveSpeed), num(30 / (p.MaxFireDelay + 1)), num(p.Damage), num(p.TearRange / 40),

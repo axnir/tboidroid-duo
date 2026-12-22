@@ -29,6 +29,8 @@ el juego a Android. Sin ese trabajo, y los proyectos que hay detrás, este no ex
 - **El jefe, cara a cara.** Su retrato y su vida, cada jefe con su barra.
 - **Se puede tocar.** Usa el objeto activo o la carta del bolsillo, lee qué hace cualquier cosa que lleves, pregunta qué es una
   sala o dibuja en el mapa con el dedo: tus notas se quedan en sus salas.
+- **Juega con amigos, cerca o lejos.** Hasta cuatro, desde el menú Online del propio juego: en la misma wifi se encuentran solos,
+  y por internet, con un código. Sin Steam y sin cuentas.
 - **No solo en partida.** Las marcas de cada archivo de guardado mientras lo eliges, lo que le falta por vencer a cada
   personaje, cómo desbloquear los que no tienes y un diario con tus últimas partidas.
 - **Los logros siguen activos** con los dos mods con los que se entiende: Enhanced Boss Bars, que la app te descarga si quieres,
@@ -73,16 +75,18 @@ logros, mods, guardar al salir y Continuar, jugar solo con la pantalla táctil y
 | Aparato | GPU | Resultado |
 |---|---|---|
 | AYN Thor (Android 13), con dos pantallas y con una | Adreno 740 | 60 fps, también con unos sesenta enemigos en la sala |
+| Samsung Galaxy S24 Ultra (Android 17), con el dedo y con mando | Adreno 750 | 60 fps |
 
-Aún no se ha probado en móviles ni en otras consolas: también está hecho para ellos, y si juegas en uno, cuenta cómo ha ido en un aviso: *Más opciones*, *Exportar el registro*.
+Aún no se ha probado en otros móviles ni consolas: si juegas en uno, cuenta cómo ha ido en un aviso: *Más opciones*, *Exportar el registro*.
 
 Requisitos: cualquier aparato arm64 con Android 11 o posterior, con una pantalla o dos, 1,2 GB libres y Repentance+ **v1.9.7.20** de Steam.
 
 Conviene saber:
 
-- El juego en línea no funciona.
+- Se juega entre aparatos con esta app; con la gente que está en Steam no se puede. Todos necesitáis la misma versión, y sin más mods
+  que Enhanced Boss Bars y External Item Descriptions. A distancia depende de la red: si uno de los dos usa datos móviles, funciona; si los usáis los dos, lo normal es que no.
 - Con otros mods, el juego bloquea los logros hasta que venzas a Mamá, como en PC.
-- Con muchísimos mods activados (unos treinta) el juego puede cerrarse al cargar.
+- Muchos mods a la vez lo hacen más lento: con unos treinta, unos 45 fps en una sala corriente en una AYN Thor.
 - En otros idiomas, parte del menú principal sigue en inglés.
 - Lo que hace cada cosa está contrastado con los datos del juego y otras fuentes, pero son unos 1.050 textos en cinco idiomas:
   si alguno está mal, abre un aviso.
@@ -100,6 +104,16 @@ Conviene saber:
 Para traer tu progreso, copia `rep+persistentgamedata1.dat` de *Documentos\My Games\Binding of Isaac Repentance+* e impórtalo en
 **Más opciones**. Activa **Abrir el juego directamente** para saltarte el menú de inicio; toca la pantalla o pulsa un botón mientras
 se abre para volver a él.
+
+### Jugar con otros
+
+- **Cerca:** conectaos a la misma wifi, o a la que comparta uno de vosotros. Uno entra en *Online*, *Public match* y crea una sala; a
+  los demás les sale en la lista.
+- **Lejos:** en el menú de inicio, *Jugar con otros*, activa *Jugar con amigos lejanos* y mándale tu código a tu amigo; añade también
+  el suyo. Después, igual que cerca. Si la sala aún no sale, espera unos segundos y actualiza la lista.
+
+Para encontrarse, los dos aparatos dicen su dirección de internet a un pequeño servidor ([`meet/`](meet/worker.js)), que la guarda unos
+segundos en memoria; después jugáis directamente, y cada uno puede ver la dirección del otro. Está apagado hasta que lo actives.
 
 External Item Descriptions no hace falta: lo que hace cada cosa ya viene escrito en la app. Si estás suscrito a
 [él](https://steamcommunity.com/sharedfiles/filedetails/?id=836319872), la importación lo trae de la carpeta del juego, para tener

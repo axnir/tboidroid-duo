@@ -16,7 +16,7 @@ TBOI Recomp.
   into code that stays there (`translator/`, `android/jit/`). What the app knows of the program are addresses: where it
   steps in to draw the second screen or to replace a Windows function.
 - **Third parties in the APK:** National Park, the start menu's letters (SIL Open Font License, `android/assets/fonts/`); OpenAL Soft (LGPL);
-  Cranelift (Apache 2.0 with the LLVM exception) and iced-x86 (MIT), inside the translator.
+  Cranelift (Apache 2.0 with the LLVM exception) and iced-x86 (MIT), inside the translator; part of musl's libm (MIT, `android/libm/`).
 - **Pictures:** the ones in `docs/` show the game running and remain the property of its owners. The icon is this
   project's own.
 - **Rights holders** may open an issue to request a change or a removal.

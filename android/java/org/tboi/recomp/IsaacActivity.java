@@ -46,11 +46,16 @@ public class IsaacActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
                 | WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
+        // the whole screen, camera and all: the picture in the middle of it and not beside
+        WindowManager.LayoutParams wide = getWindow().getAttributes();
+        wide.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        getWindow().setAttributes(wide);
         FrameLayout root = new FrameLayout(this);
         surfaceView = new SurfaceView(this);
         root.addView(surfaceView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         controls = new ControlsView(this);
+        controls.setPicture(surfaceView);
         controls.setDefaultFocusHighlightEnabled(false);      // Android's own focus frame, round the whole picture
         final android.content.SharedPreferences prefs = getSharedPreferences(Launcher.PREFS, MODE_PRIVATE);
         controls.setTouchMode(prefs.getInt(Launcher.PREF_TOUCH, Launcher.TOUCH_AUTO));
@@ -82,6 +87,7 @@ public class IsaacActivity extends Activity {
                             String lang = GameLanguage.current(IsaacActivity.this);
                             android.util.Log.i("IsaacDuo", "language: " + lang);
                             NativeBridge.setLanguage(GameLanguage.id(lang));
+                            Together.start(IsaacActivity.this);
                             int rc = NativeBridge.start(internal, external);
                             runOnUiThread(new Runnable() {
                                 @Override
@@ -139,6 +145,7 @@ public class IsaacActivity extends Activity {
         super.onResume();
         ControlsView.readPadLayout(this);
         NativeBridge.setPaused(0);
+        Together.awake(true);
         showPanel();
     }
 
@@ -189,6 +196,7 @@ public class IsaacActivity extends Activity {
     protected void onPause() {
         super.onPause();
         NativeBridge.setPaused(1);
+        Together.awake(false);
         controls.releaseAll();
     }
 

@@ -75,14 +75,17 @@ INC = (["-I", str(AND / "jit")] if JIT else []) + ["-I", str(AND),
        "-I", str(LUA),
        "-I", str(OPENAL_DIR / "include")]
 
-HOST_FLAGS = ["-std=gnu11", "-O2", "-fPIC", "-DNDEBUG", "-DISAAC_NATIVE_GL=1",
+HOST_FLAGS = ["-std=gnu11", "-O2", "-ffp-contract=off", "-fPIC", "-DNDEBUG", "-DISAAC_NATIVE_GL=1",
               "-DISAAC_NO_STEAM=1", "-D_REENTRANT", "-D_GNU_SOURCE",
               "-Wall", "-Wno-unused-parameter", "-Wno-unused-function"] + COMMON + INC
 # Steam Cloud transport (CM websocket + sync engine): same flags, but without
 # ISAAC_NO_STEAM so the files are compiled as the real transport.
 STEAM_FLAGS = [f for f in HOST_FLAGS if not f.startswith("-DISAAC_NO_STEAM")]
 LUA_FLAGS = ["-std=gnu99", "-DLUA_USE_POSIX", "-DLUA_USE_LONGJMP", "-w", "-O2", "-fPIC"] + COMMON
-LIFT_FLAGS = ["-std=gnu11", "-w", "-O2", "-DNDEBUG", "-fPIC"] + COMMON + INC
+# musl's sines and logarithms, the same to the last bit on every device (android/libm)
+LIBM = ("sin", "cos", "tan", "atan", "atan2", "asin", "acos", "exp", "log", "log10", "pow") if JIT else ()
+LIBM_FLAGS = ["-std=gnu11", "-O2", "-ffp-contract=off", "-fno-builtin", "-U__FP_FAST_FMA", "-fPIC", "-w", "-include", AND / "libm/duo_libm.h", "-I", AND / "libm"]
+LIFT_FLAGS = ["-std=gnu11", "-w", "-O2", "-ffp-contract=off", "-DNDEBUG", "-fPIC"] + COMMON + INC
 
 
 def run(cmd, **kw):
@@ -177,6 +180,73 @@ DUO_LIFT_PATCHES = {
 DUO_HOST_PATCHES = {
     "host_shims_fs.c": [("    fs_hash_rebuild();                        /* deletes are rare; keep the index exact */\n",
                          "    { static unsigned dead; if (++dead >= FS_HASH / 16u) { dead = 0; fs_hash_rebuild(); } }\n")],
+    # one of the game's threads keeps its place between turns (duo_co.c)
+    "host_shims_module.c": [
+        ("static void slice_job(unsigned i, CpuState *restrict cpu) {\n",
+         "static void slice_job(unsigned i, CpuState *restrict cpu) {\n"
+         "    { extern int duo_co_is(uint32_t), duo_co_slice(CpuState *, uint32_t, uint32_t);\n"
+         "      if (duo_co_is(g_thr[i].entry_arg)) {\n"
+         "        g_slicing = 1; g_slice_cur = i; g_slice_cs_last = 0u; g_slice_cs_repeat = 0u; ++g_thr[i].slices;\n"
+         "        int done = duo_co_slice(cpu, g_thr[i].entry, g_thr[i].entry_arg); g_slicing = 0;\n"
+         "        if (done) { g_thr[i].retired = 1; if (g_thr[i].tobj && isaac_is_guest_va(g_thr[i].tobj + 0x20u)) *(uint8_t *)isaac_g(g_thr[i].tobj + 0x20u) = 1; }\n"
+         "        return; } }\n"),
+        ("        ++g_thr[g_slice_cur].yields;\n",
+         "        ++g_thr[g_slice_cur].yields;\n        { extern int duo_co_in(void); extern void duo_co_yield(void); if (duo_co_in()) { g_slice_cs_last = 0u; g_slice_cs_repeat = 0u; duo_co_yield(); return; } }\n"),
+        ("    isaac_threads_yield();\n    isaac_log(\"[isaac][k32] WaitForSingleObject(0x%08x, %s) on an unsignalled \"",
+         "    { extern int duo_co_in(void); if (duo_co_in()) { for (uint32_t t = 0; ms == INFINITE || t < ms; t += 16u) { isaac_threads_yield(); o = obj_of(h); if (!o) { cpu->EAX = WAIT_FAILED; return; }\n"
+         "        if (o->signaled) { if (!o->manual_reset) o->signaled = 0; cpu->EAX = WAIT_OBJECT_0; return; } } cpu->EAX = WAIT_TIMEOUT; return; } }\n"
+         "    isaac_threads_yield();\n    isaac_log(\"[isaac][k32] WaitForSingleObject(0x%08x, %s) on an unsignalled \""),
+        # what waits in the game's own thread for something that one holds gives it its turns
+        ("void isaac_threads_yield(void) {\n",
+         "static void slice_job(unsigned i, CpuState *restrict cpu);\n"
+         "void duo_co_turn(CpuState *restrict cpu) { extern int duo_co_is(uint32_t); if (g_slicing || !cpu) return;\n"
+         "    for (unsigned i = 0; i < g_thr_n; ++i) if (!g_thr[i].retired && duo_co_is(g_thr[i].entry_arg)) slice_job(i, cpu); }\n"
+         "void isaac_threads_yield(void) {\n"),
+    ] if JIT else [],
+    # the game's functions that Lua calls run on the game's stack, under whoever called Lua, as on Windows: with a fixed place
+    # for each, one that came back into itself through a mod wrote over its own frame (and a big one, over its neighbour's)
+    "host_lua.c": [
+        ("static int call_guest_cfunction(lua_State *L, unsigned slot) {\n",
+         "static uint32_t g_lua_esp;                     /* the game's stack at the Lua call that is running; 0: none is */\n"
+         "#include \"duo_lua.h\"\n"
+         "extern void isaac_guest_jmp_save(void *dst), isaac_guest_jmp_restore(const void *src); extern uint32_t g_guest_call_esp;\n"
+         "void duo_place_keep(duo_place *p) { isaac_guest_jmp_save(p->jmp); p->call_esp = g_guest_call_esp; p->lua_esp = g_lua_esp; p->seh = isaac_r32(ISAAC_TEB_VA); }\n"
+         "void duo_place_back(const duo_place *p) { isaac_guest_jmp_restore(p->jmp); g_guest_call_esp = p->call_esp; g_lua_esp = p->lua_esp; isaac_w32(ISAAC_TEB_VA, p->seh); }\n"
+         "static int call_guest_cfunction(lua_State *L, unsigned slot) {\n"),
+        ("    cpu.ESP = ISAAC_STACK_TOP_VA - 0x8000 - slot * 0x400;\n",
+         "    cpu.ESP = g_lua_esp ? (g_lua_esp - 0x40u) & ~15u : ISAAC_STACK_TOP_VA - 0x60000u;\n"
+         "    if (cpu.ESP < ISAAC_STACK_TOP_VA - ISAAC_STACK_SIZE + 0x8000u) return luaL_error(L, \"stack overflow\");\n"),
+        ("#define LUA_SHIM(name) void imp_lua5_3_3r__##name(CpuState *restrict cpu)\n",
+         "#define LUA_SHIM(name) static void duo_##name(CpuState *restrict cpu); \\\n"
+         "    void imp_lua5_3_3r__##name(CpuState *restrict cpu) { uint32_t was = g_lua_esp; g_lua_esp = cpu->ESP; duo_##name(cpu); g_lua_esp = was; } \\\n"
+         "    static void duo_##name(CpuState *restrict cpu)\n"),
+    ] if JIT else [],
+    # a mod's screen effect written for a newer desktop GLSL: its words are changed for the ones here; and one that still is
+    # no good leaves the picture as it was, instead of drawing it with whatever program came before
+    "host_gl_webgl.c": [("    glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);\n    if (!ok) {\n        char buf[512];\n",
+        "    glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);\n    if (!ok) {\n"
+        "        static const char words[] = \"#define texture texture2D\\n#define textureLod(s, p, l) texture2D(s, p)\\n#define round(x) floor((x) + 0.5)\\n#define trunc(x) (sign(x) * floor(abs(x)))\\n\";\n"
+        "        char *again = (char *)malloc(strlen(body) + sizeof words + sizeof header); const GLchar *a = again;\n"
+        "        if (again) {\n"
+        "            strcpy(again, words); if (frag && body != src) strcat(again, header);\n"
+        "            strcat(again, body); glShaderSource(shader, 1, &a, NULL); glCompileShader(shader); glGetShaderiv(shader, GL_COMPILE_STATUS, &ok); free(again);\n"
+        "            if (ok) isaac_log(\"[isaac][gl] shader %u (%s): written for a desktop, put in order\", shader, frag ? \"fragment\" : \"vertex\");\n"
+        "        }\n"
+        "    }\n"
+        "    if (!ok) {\n        char buf[512];\n"),
+        ("        isaac_log(\"[isaac][gl]   source head: %.300s\", body);\n",
+         "        isaac_log(\"[isaac][gl]   source head: %.300s\", body);\n"
+         "        const GLchar *plain = frag ? \"precision highp float;\\nvarying lowp vec4 Color0;\\nvarying mediump vec2 TexCoord0;\\nuniform sampler2D Texture0;\\nvoid main(void) { gl_FragColor = Color0 * texture2D(Texture0, TexCoord0); }\\n\"\n"
+         "            : \"attribute vec3 Position;\\nattribute vec4 Color;\\nattribute vec2 TexCoord;\\nvarying vec4 Color0;\\nvarying vec2 TexCoord0;\\nuniform mat4 Transform;\\nvoid main(void) { Color0 = Color; TexCoord0 = TexCoord; gl_Position = Transform * vec4(Position.xyz, 1.0); }\\n\";\n"
+         "        glShaderSource(shader, 1, &plain, NULL); glCompileShader(shader);\n"),
+    ] if JIT else [],
+    "host_shims_forward.c": [("    sleep_yield_web(ms);                     /* interactive pacing (round 25) */\n",
+                              "    sleep_yield_web(ms);                     /* interactive pacing (round 25) */\n    { extern void duo_co_turn(CpuState *restrict cpu); duo_co_turn(cpu); }\n")] if JIT else [],
+    # playing together (duo_net.c): some of Steam's interfaces, and its callbacks, are answered there
+    "host_shims_steam.c": [("    steam_build_context();\n    if (steam_slot_is_fake(slot)) {",
+                            "    steam_build_context();\n    { extern uint32_t duo_net_interface(uint32_t); uint32_t o = duo_net_interface(slot); if (o) { isaac_w32(slot, o); cpu->EAX = slot; return; } }\n    if (steam_slot_is_fake(slot)) {")] if JIT else [],
+    "host_shims_misc.c": [("void imp_steam_api__%s(CpuState *restrict cpu) {" % n, "void imp_steam_api_old_%s(CpuState *restrict cpu) {" % n)
+                          for n in ("SteamAPI_RegisterCallback", "SteamAPI_UnregisterCallback", "SteamAPI_RunCallbacks")] if JIT else [],
 }
 
 
@@ -263,7 +333,7 @@ def main() -> int:
 
     # Lua 5.3.3 with the game DLL's ABI (LUA_EXTRASPACE 4)
     for name in LUA_CORE:
-        units.append((LUA / (name + ".c"), LUA_FLAGS, "lua_"))
+        units.append((LUA / (name + ".c"), LUA_FLAGS + (["-include", AND / "duo_lua.h"] if JIT and name == "ldo" else []), "lua_"))
 
     # lifted TUs + dispatch table + stubs (hooked copies from the M2 build)
     hooked = {}
@@ -302,6 +372,9 @@ def main() -> int:
               AND / "native_window_android.c", AND / "android_input.c", AND / "android_jni.c",
               AND / "android_steam_jni.c", AND / "android_isaac_gaps.c")[:5 if JIT else 6]:
         units.append((s, HOST_FLAGS, "android_"))
+    if JIT:
+        units += [(AND / n, HOST_FLAGS, "android_") for n in ("duo_net.c", "duo_co.c")]
+        units += [(s, LIBM_FLAGS, "libm_") for s in sorted((AND / "libm").glob("*.c"))]
 
     if args.only:
         units = [u for u in units if args.only in u[0].name]
@@ -341,7 +414,7 @@ def main() -> int:
         "-L", OPENAL_BUILD, "-lopenal",
         "-lEGL", "-lGLESv3", "-landroid", "-llog", "-lm", "-ldl", "-lz",
         "-Wl,-soname,libisaac.so", "-Wl,-z,max-page-size=16384",
-        "-Wl,--no-undefined",
+        "-Wl,--no-undefined", *["-Wl,--wrap=" + f for f in LIBM],
     ])
     if r.returncode:
         print(r.stdout[-3000:])

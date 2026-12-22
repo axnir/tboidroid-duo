@@ -29,6 +29,8 @@ Android. Without that work, and the projects behind it, this one would not exist
 - **The boss, face to face.** Its portrait and its health, each boss with its own bar.
 - **You can touch it.** Use the active item or the card in your pocket, read what anything you carry does, ask what a room
   is, or draw on the map with a finger: your notes stay on their rooms.
+- **Play with friends, near or far.** Up to four, from the game's own Online menu: by themselves on the same wifi, or with a
+  code over the internet. No Steam and no account.
 - **More than runs.** The completion marks of each save file while you choose it, what every character has left to beat, how
   to unlock the ones you do not have, and a diary of your last runs.
 - **Achievements stay on** with the two mods it gets along with: Enhanced Boss Bars, which the app can download for you, and
@@ -72,16 +74,19 @@ saving on leaving and Continue, playing with touch only and with one screen.
 | Device | GPU | Result |
 |---|---|---|
 | AYN Thor (Android 13), with two screens and with one | Adreno 740 | 60 fps, also with some sixty enemies in the room |
+| Samsung Galaxy S24 Ultra (Android 17), with a finger and with a controller | Adreno 750 | 60 fps |
 
-Phones and other handheld consoles have not been tried yet: it is made for them too, and if you play on one, tell how it went in an issue: *More options*, *Export the log*.
+Other phones and handheld consoles have not been tried yet: if you play on one, tell how it went in an issue: *More options*, *Export the log*.
 
 Requirements: any arm64 device with Android 11 or later, one screen or two, 1.2 GB free, and Repentance+ **v1.9.7.20** from Steam.
 
 Good to know:
 
-- Online play does not work.
+- Playing together is between devices with this app; the players on Steam cannot be reached. Everyone needs the same version, and
+  no mods but Enhanced Boss Bars and External Item Descriptions. Far friends depend on the network: with one of you on
+  mobile data it works; with both, usually not.
 - With other mods, the game holds achievements back until you beat Mom, as it does on PC.
-- With a great many mods on (around thirty) the game may close while loading.
+- Many mods at once make it slower: with some thirty, about 45 fps in an ordinary room on an AYN Thor.
 - With a language other than English, part of the main menu stays in English.
 - What things do was checked against the game's data and other sources, but it is some 1,050 texts in five languages: if one
   is wrong, open an issue.
@@ -98,6 +103,16 @@ Good to know:
 To bring your progress, copy `rep+persistentgamedata1.dat` from *Documents\My Games\Binding of Isaac Repentance+* and import it
 in **More options**. Turn on **Open the game directly** to skip the start menu; tap the screen or press a button while it
 opens to get it back.
+
+### Play together
+
+- **Nearby:** join the same wifi, or the hotspot of one of you. One goes to *Online*, *Public match* and creates a room; the others
+  see it in the list.
+- **Far away:** in the start menu, *Play together*, turn on *Play with far friends* and send your code to your friend; add theirs
+  too. Then the same as nearby. If the room is not in the list yet, wait a few seconds and refresh it.
+
+To find each other, both devices tell a small server ([`meet/`](meet/worker.js)) their internet address. It keeps it for a few
+seconds, in memory; after that they play directly, and each one can see the other's address. It is off until you turn it on.
 
 You do not need External Item Descriptions: what each thing does is written into the app. If you are subscribed to
 [it](https://steamcommunity.com/sharedfiles/filedetails/?id=836319872), the import brings it along from the game's folder, for
@@ -118,6 +133,8 @@ its descriptions in other languages and over the game when you play on one scree
   code. All of them before the first start, anything else on demand, and kept in a file on the device.
 - **Windows layer:** what the game asks of Windows, OpenGL and Steam, answered on Android. It comes from the projects this one
   is built on.
+- **Playing together** (`android/duo_net.c`, `Together.java`, `meet/`): the answers the game expects from Steam for its rooms and
+  packets, over the local network or straight between two homes.
 - **Second screen** (`android/assets/panel/`): a page drawn with the art of your copy. What it tells comes from the running game,
   through its own mod language, and from your save files, which it only reads.
 - **Descriptions** (`android/texts/`): this project's own words, one file per language.
@@ -134,6 +151,7 @@ What changed in each version: [`CHANGELOG.md`](CHANGELOG.md).
   the player asks for it.
 - Where the completion marks live in a save file:
   [isaac-save-edit-script](https://github.com/jamesthejellyfish/isaac-save-edit-script) (MIT).
+- Sines and logarithms that are the same on every device, for playing together: [musl](https://musl.libc.org) (MIT).
 - The start menu's letters: [National Park](https://github.com/benhoepner/National-Park) (SIL Open Font License).
 
 ## License

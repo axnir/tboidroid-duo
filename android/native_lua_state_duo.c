@@ -94,7 +94,8 @@ volatile int isaac_duo_hide_hands = 0, isaac_duo_hide_boss = 0;
 static char g_panel_ask[16];               /* guarded by g_panel_lock */
 
 /* Which player the panel shows (Jacob or Esau, co-op): set by the page. */
-volatile int isaac_duo_panel_player = 0;
+volatile int isaac_duo_panel_player = -1;          /* -1: who holds this device */
+extern volatile int isaac_duo_mine;                /* their controller, as the game numbers them (jit_dispatch.c) */
 
 #define PANEL_EVERY 15
 #define PANEL_MAX   32768
@@ -193,7 +194,8 @@ void isaac_duo_panel_tick(void) {
     lua_pushinteger(L, isaac_duo_panel_player);
     lua_pushboolean(L, isaac_duo_only_bundled_mods());
     lua_pushstring(L, ask);
-    int rc = guarded_pcall(L, 4, 2);
+    lua_pushinteger(L, isaac_duo_mine);
+    int rc = guarded_pcall(L, 5, 2);
     double ms = now_ms() - t0;
     size_t n = 0;
     const int at = rc == LUA_OK ? -2 : -1;             /* text and flags; or the error */

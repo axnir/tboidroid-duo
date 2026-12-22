@@ -94,4 +94,26 @@
     <string name="imp_missing">A la carpeta del juego le falta %1$s. En Steam, usa «Verificar integridad de los archivos» y vuelve a copiarla.</string>
     <string name="opening">Abriendo el juego…</string>
     <string name="opening_menu">Toca la pantalla o pulsa un botón para ir al menú</string>
+    <string name="row_together">Jugar con otros</string>
+    <string name="row_together_help">Hasta cuatro, cerca o a distancia.</string>
+    <string name="tog_name">Tu nombre</string>
+    <string name="tog_near">Cerca: conectaos a la misma wifi, o a la que comparta uno de vosotros. En el juego, uno entra en Online, Public match y crea una sala; a los demás les saldrá en la lista.</string>
+    <string name="tog_same">Todos necesitáis la misma versión del juego, y sin mods, salvo Enhanced Boss Bars y External Item Descriptions: el juego no los permite en línea. No se puede jugar con gente que esté en Steam.</string>
+    <string name="tog_far">Amigos lejanos</string>
+    <string name="tog_far_on">Jugar con amigos lejanos</string>
+    <string name="tog_far_help">Por internet, con códigos. Quien tenga tu código puede ver tus salas y entrar.</string>
+    <string name="tog_code">Tu código</string>
+    <string name="tog_code_help">Tócalo para mandárselo a un amigo.</string>
+    <string name="tog_add">Añadir a un amigo</string>
+    <string name="tog_friend_code">Su código</string>
+    <string name="tog_friend_name">Su nombre</string>
+    <string name="tog_code_bad">Un código tiene 8 letras y números, como ABCD-2345.</string>
+    <string name="tog_code_own">Ese es tu propio código.</string>
+    <string name="tog_forget">Quitar</string>
+    <string name="tog_forget_sure">¿Quitar a este amigo? Código %1$s.</string>
+    <string name="tog_share">Añádeme en TboiDroid Duo: %1$s</string>
+    <string name="tog_private">Para encontraros, las dos consolas dicen su dirección de internet a un pequeño servidor, que la guarda unos segundos; después jugáis directamente, y cada uno puede ver la dirección del otro. Algunas redes, sobre todo los datos móviles, no lo permiten.</string>
+    <string name="save">Guardar</string>
+    <string name="tog_refresh">Si la sala de un amigo aún no sale en la lista, espera unos segundos y actualízala.</string>
+    <string name="tog_closed">Tu red y la de tu amigo no se pueden unir. Si uno de los dos cambia a otra, como la wifi de casa, funcionará.</string>
 </resources>

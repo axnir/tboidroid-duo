@@ -71,6 +71,14 @@ public final class NativeBridge {
     /** Isaac Duo: which player the lower screen shows (0 = the first). */
     public static native void panelPlayer(int index);
 
+    /** Playing together (duo_net.h): where the player's number is kept and their name; what is going on; and, for friends who
+     *  are far, who tells us our address outside, where they are and who wants to come in ("a.b.c.d:port ..."). */
+    public static native void netSetup(String dir, String name);
+    public static native String netStatus();
+    public static native void netStun(String servers);
+    public static native void netFar(String places);
+    public static native void netPunch(String places);
+
     /** Isaac Duo: enlarge the picture with its pixels' edges, instead of smoothing them. */
     public static native void setSharp(boolean on);
 
@@ -94,7 +102,11 @@ public final class NativeBridge {
      *  [9] second pocket kind[10] trinket 0 id      [11] trinket 1 id
      * [12] bombs             [13] golden bomb flag  [14] player pointer
      * [15] player count      [16] active2 charge   [17] active2 max charge
-     * [18] pocket2 active id [19] pocket2 active charge
+     * [18] the pause menu: 0 no, 1 open, more: inside it
      */
     public static native int readGameState(int[] out);
+    /** The entry under the cursor in the menu on screen, from 0; -1 if not known. While it asks whether to delete a save file: 16 on Yes, 17 on No. */
+    public static native int menuCursor();
+    /** Whether the game's menu is asking "are you sure?". */
+    public static native boolean menuAsks();
 }

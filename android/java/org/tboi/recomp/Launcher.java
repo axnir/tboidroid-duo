@@ -71,7 +71,7 @@ public final class Launcher extends Activity {
     static final String ACTION_OPTIONS = "io.github.espi0207.tboidroidduo.OPTIONS";
 
     private static final int PICK_GAME = 1, PICK_MOD = 2, PICK_SAVE_IN = 3, PICK_SAVE_OUT = 4, PICK_LOG = 5;
-    private static final int MAIN = 0, LANGUAGE = 1, MODS = 2, MORE = 3;
+    private static final int MAIN = 0, LANGUAGE = 1, MODS = 2, MORE = 3, TOGETHER = 4;
 
     // the console's case, its screens, its coral shell, the light of its eyes and its tears
     private static final int CASE = 0xFF33283A, DROP = 0xFF3D3146, SCREEN_TOP = 0xFF231829, SCREEN_LOW = 0xFF150D1A,
@@ -114,6 +114,11 @@ public final class Launcher extends Activity {
         plain = Typeface.createFromAsset(getAssets(), "fonts/NationalPark-Regular.ttf");
         bold = Typeface.createFromAsset(getAssets(), "fonts/NationalPark-Bold.ttf");
 
+        // the background beside the camera too; what is in front keeps away from it (the padding below)
+        android.view.WindowManager.LayoutParams wide = getWindow().getAttributes();
+        wide.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        getWindow().setAttributes(wide);
+        getWindow().setDecorFitsSystemWindows(false);
         LinearLayout root = new LinearLayout(this);
         root.setBackground(new Shell());
         root.setOnApplyWindowInsetsListener((v, in) -> {
@@ -228,13 +233,16 @@ public final class Launcher extends Activity {
 
     // ---- left: the mark and Play ---------------------------------------------------------------------
 
+    private ImageView mark;
+    /** A phone lying down: Play has to fit. */
+    private boolean low() { return getResources().getConfiguration().screenHeightDp < 420; }
     private View left(boolean open) {
-        boolean low = getResources().getConfiguration().screenHeightDp < 420;       // a phone lying down: Play has to fit
+        boolean low = low();
         LinearLayout col = column();
         col.setGravity(Gravity.CENTER_VERTICAL);
         col.setPadding(dp(38), dp(low ? 10 : 16), dp(34), dp(low ? 10 : 16));
 
-        ImageView mark = new ImageView(this);
+        mark = new ImageView(this);
         mark.setImageResource(R.drawable.marca_anim);
         mark.setScaleType(ImageView.ScaleType.FIT_START);
         col.addView(mark, new LinearLayout.LayoutParams(dp(low ? 62 : 86), dp(low ? 78 : 108)));
@@ -301,6 +309,7 @@ public final class Launcher extends Activity {
         play.setFocusable(ok);
         play.setAlpha(ok && !busy ? 1f : 0.4f);
         importBtn.setVisibility(ok || busy ? View.GONE : View.VISIBLE);
+        mark.setVisibility(importBtn.getVisibility() == View.VISIBLE && low() ? View.GONE : View.VISIBLE);       // that button matters more
         if (!ok) { say(getString(R.string.no_data), true); return; }
         // crash.txt is written when the game falls over; newer than the last start, it is news
         long at = prefs().getLong(PREF_PLAYED, 0);
@@ -318,7 +327,7 @@ public final class Launcher extends Activity {
     private void show(int which) {
         int from = page;
         page = which;
-        LinearLayout p = which == LANGUAGE ? languagePage() : which == MODS ? modsPage() : which == MORE ? morePage() : mainPage();
+        LinearLayout p = which == LANGUAGE ? languagePage() : which == MODS ? modsPage() : which == MORE ? morePage() : which == TOGETHER ? togetherPage() : mainPage();
         pages.removeAllViews();
         pages.addView(p);
         pages.scrollTo(0, 0);
@@ -334,6 +343,8 @@ public final class Launcher extends Activity {
         boolean second = DuoPanel.findSecondDisplay(this) != null;
         p.addView(toggle(getString(R.string.row_panel), getString(second ? R.string.row_panel_help : R.string.row_panel_none),
                 second && prefs().getBoolean(PREF_PANEL, true), second, on -> keep(PREF_PANEL, on)));
+        p.addView(line());
+        p.addView(tag(row(getString(R.string.row_together), getString(R.string.row_together_help), arrow(0), v -> show(TOGETHER)), TOGETHER));
         p.addView(line());
         List<Files.Mod> mods = Files.mods(this);
         int on = 0;
@@ -367,6 +378,73 @@ public final class Launcher extends Activity {
         }
         if (have.size() < GameLanguage.all().size()) p.addView(note(getString(R.string.lang_help)));
         return p;
+    }
+
+    private LinearLayout togetherPage() {
+        LinearLayout p = subPage(R.string.row_together);
+        p.addView(row(getString(R.string.tog_name), null, value(Together.name(this)), v -> askName()));
+        p.addView(note(getString(R.string.tog_near)));
+        p.addView(note(getString(R.string.tog_same)));
+        p.addView(heading(R.string.tog_far));
+        boolean far = Together.far(this);
+        p.addView(toggle(getString(R.string.tog_far_on), getString(R.string.tog_far_help), far, true, on -> { Together.far(this, on); show(TOGETHER); }));
+        if (!far) return p;
+        p.addView(row(getString(R.string.tog_code), getString(R.string.tog_code_help), value(Together.code(this)), v -> shareCode()));
+        java.util.Map<String, String> friends = Together.friends(this);
+        for (java.util.Map.Entry<String, String> f : friends.entrySet())
+            p.addView(row(f.getValue(), f.getKey(), arrow(0), v -> askForget(f.getKey(), f.getValue())));
+        if (friends.size() < Together.FRIENDS_MAX) p.addView(buttons(button(R.string.tog_add, v -> askFriend())));
+        p.addView(note(getString(R.string.tog_refresh)));
+        p.addView(note(getString(R.string.tog_private)));
+        return p;
+    }
+
+    private android.widget.EditText field(String hint, String now, int type, int max) {
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setHint(hint);
+        e.setSingleLine(true);
+        e.setInputType(type);
+        e.setFilters(new android.text.InputFilter[] { new android.text.InputFilter.LengthFilter(max) });
+        if (now != null) { e.setText(now); e.setSelection(e.length()); }
+        return e;
+    }
+
+    private AlertDialog.Builder ask(int title, android.widget.EditText... fields) {
+        LinearLayout l = column();
+        l.setPadding(dp(22), dp(8), dp(22), 0);
+        for (android.widget.EditText e : fields) l.addView(e);
+        return new AlertDialog.Builder(this).setTitle(title).setView(l).setNegativeButton(R.string.cancel, null);
+    }
+
+    private static final int WORDS = android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
+            CODES = android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD;
+
+    private void askName() {
+        android.widget.EditText e = field(getString(R.string.tog_name), Together.name(this), WORDS, 16);
+        ask(R.string.tog_name, e).setPositiveButton(R.string.save, (d, i) -> { Together.name(this, e.getText().toString()); show(TOGETHER); }).show();
+    }
+
+    private void askFriend() {
+        android.widget.EditText code = field(getString(R.string.tog_friend_code), null, CODES, 12), name = field(getString(R.string.tog_friend_name), null, WORDS, 24);
+        AlertDialog d = ask(R.string.tog_add, code, name).setPositiveButton(R.string.save, null).show();
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {         // it stays open until the code is good
+            String c = Together.readCode(code.getText().toString());
+            if (c == null || c.equals(Together.code(this))) { code.setError(getString(c == null ? R.string.tog_code_bad : R.string.tog_code_own)); code.requestFocus(); return; }
+            String n = name.getText().toString().trim();
+            Together.friend(this, c, n.isEmpty() ? c : n);
+            d.dismiss();
+            show(TOGETHER);
+        });
+    }
+
+    private void askForget(String code, String name) {
+        new AlertDialog.Builder(this).setTitle(name).setMessage(getString(R.string.tog_forget_sure, code)).setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.tog_forget, (d, i) -> { Together.friend(this, code, null); show(TOGETHER); }).show();
+    }
+
+    private void shareCode() {
+        Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, getString(R.string.tog_share, Together.code(this)));
+        startActivity(Intent.createChooser(i, getString(R.string.tog_code)));
     }
 
     private LinearLayout modsPage() {

@@ -94,4 +94,26 @@
     <string name="imp_missing">Der Spielordner ist unvollständig: %1$s fehlt. Nutze in Steam „Dateien auf Fehler überprüfen“ und kopiere ihn noch einmal.</string>
     <string name="opening">Spiel wird geöffnet…</string>
     <string name="opening_menu">Für das Menü tippen oder eine Taste drücken</string>
+    <string name="row_together">Zusammen spielen</string>
+    <string name="row_together_help">Bis zu vier, in der Nähe oder weit weg.</string>
+    <string name="tog_name">Dein Name</string>
+    <string name="tog_near">In der Nähe: Geht ins selbe WLAN oder in den Hotspot von einem von euch. Im Spiel geht einer auf Online, Public match und macht einen Raum auf; die anderen sehen ihn in der Liste.</string>
+    <string name="tog_same">Ihr braucht alle dieselbe Spielversion und keine Mods, außer Enhanced Boss Bars und External Item Descriptions: Online erlaubt das Spiel sie nicht. Mit Leuten auf Steam geht es nicht.</string>
+    <string name="tog_far">Freunde weit weg</string>
+    <string name="tog_far_on">Mit fernen Freunden spielen</string>
+    <string name="tog_far_help">Über das Internet, mit Codes. Wer deinen Code hat, sieht deine Räume und kann beitreten.</string>
+    <string name="tog_code">Dein Code</string>
+    <string name="tog_code_help">Tippe darauf, um ihn zu schicken.</string>
+    <string name="tog_add">Freund hinzufügen</string>
+    <string name="tog_friend_code">Sein Code</string>
+    <string name="tog_friend_name">Sein Name</string>
+    <string name="tog_code_bad">Ein Code hat 8 Buchstaben und Zahlen, etwa ABCD-2345.</string>
+    <string name="tog_code_own">Das ist dein eigener Code.</string>
+    <string name="tog_forget">Entfernen</string>
+    <string name="tog_forget_sure">Diesen Freund entfernen? Code %1$s.</string>
+    <string name="tog_share">Füg mich in TboiDroid Duo hinzu: %1$s</string>
+    <string name="tog_private">Um sich zu finden, nennen beide Konsolen einem kleinen Server ihre Internetadresse. Er behält sie ein paar Sekunden; danach spielt ihr direkt, und jeder kann die Adresse des anderen sehen. Manche Netze, vor allem Mobilfunk, lassen das nicht zu.</string>
+    <string name="save">Speichern</string>
+    <string name="tog_refresh">Wenn der Raum eines Freundes noch nicht in der Liste steht, warte ein paar Sekunden und aktualisiere sie.</string>
+    <string name="tog_closed">Dein Netz und das deines Freundes lassen sich nicht verbinden. Wechselt einer von euch, etwa ins WLAN zu Hause, klappt es.</string>
 </resources>

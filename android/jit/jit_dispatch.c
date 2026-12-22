@@ -67,6 +67,14 @@ SKIP(h_handc, isaac_duo_hide_hands, 0x9be740u, 0x9bf16fu, 0xcu)
 static int h_text(CpuState *s) { s->ESI = isaac_duo_text(s->EAX, s->ESI); return 0; }
 static int h_old_file(CpuState *s) { if (!isaac_duo_old_file(s->ECX)) return 0; s->EAX = 0xd00dd00du; return ret(s, 0); }
 static int h_mods_ok(CpuState *s) { (void)s; return isaac_duo_only_bundled_mods(); }
+/* Playing together (duo_net.c): always as with Steam, never through Epic's servers, and so without asking about them. */
+static int h_service(CpuState *s) { if (ARG(0) == 3u) ARG(0) = 2u; return 0; }
+/* It does not let anyone with mods in. The two the port gets along with only draw: they are let in. */
+static int h_online_mods(CpuState *s) { if (!isaac_duo_only_bundled_mods()) return 0; s->EAX &= ~0xffu; return ret(s, 0); }
+static int h_cross(CpuState *s) { uint32_t m = R32(0xc9b194u); (void)s; if (m && !R32(m + 0x2a6ccu)) R32(m + 0x2a6ccu) = 1u; return 0; }
+/* The game gives each player a place on the screen: the first is who holds this device, also when playing with others. */
+volatile int isaac_duo_mine = -1;
+static int h_place(CpuState *s) { if (!s->ESI) isaac_duo_mine = (int)R32(s->EDI + 0x161cu); return 0; }
 static int h_language(CpuState *s) { isaac_duo_set_language(s->ESI); return 0; }
 
 /* The port's own, from before Duo: what each does is told in lift_patches.py. */
@@ -100,6 +108,7 @@ static const struct hook { uint32_t va, to; int (*f)(CpuState *); } HOOKS[] = {
   {0x40b2f0u, 0, h_pick_c}, {0x40b390u, 0, h_pick_c}, {0xa34d10u, 0, h_pick_font}, {0x9a5b90u, 0, h_map}, {0x9a2c60u, 0, h_boss},
   {0x84de60u, 0, h_hand18}, {0x84fa90u, 0, h_hand14}, {0x84fc60u, 0, h_handc},
   {0xa40b86u, 0, h_text}, {0xa40df1u, 0, h_text}, {0xa2f730u, 0, h_old_file}, {0x96f5f9u, 0x96f654u, h_mods_ok}, {0x96a400u, 0, h_language},
+  {0xa432f0u, 0, h_service}, {0x998901u, 0, h_cross}, {0x9215e0u, 0, h_online_mods}, {0x9c0024u, 0, h_place},
   {0x93ee74u, 0x93ee77u, h_read_only}, {0x946971u, 0x946976u, h_render}, {0xa30d88u, 0, h_mod_path}, {0xa3190du, 0xa319e1u, h_verify},
   {0x410043u, 0, h_anm2}, {0xa314c0u, 0, h_stream},
   {0xaa6890u, 0, h_tinfl}, {0xafc8e0u, 0, h_inflate}, {0xac42f0u, 0, h_imdct_loop}, {0xac4920u, 0, h_imdct}, {0xacecf0u, 0, h_adler},
@@ -233,4 +242,3 @@ void isaac_guest_call(uint32_t va, CpuState *restrict cpu) {
   memcpy(g_guest_jmp, saved, sizeof(jmp_buf));
   g_guest_call_esp = esp;
 }
-int isaac_android_gap_call(uint32_t target, CpuState *restrict s) { (void)target; (void)s; return 0; }

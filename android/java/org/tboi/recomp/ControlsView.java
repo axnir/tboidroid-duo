@@ -43,6 +43,7 @@ public class ControlsView extends View {
     /* Key-buttons (index >= 8) forward a keyboard event instead of a pad bit. */
     private final int[] keyCode = {0, 0, 0, 0, 0, 0, 0, 0,
                                    KeyEvent.KEYCODE_R, KeyEvent.KEYCODE_CTRL_LEFT};
+    private boolean ctl;                          /* the CTL button: RT, to drop */
     private final float[] bx = new float[NB], by = new float[NB], br = new float[NB];
 
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -82,7 +83,7 @@ public class ControlsView extends View {
     private int stInRun, stScreen = -1;
     private int stActiveId, stActiveCharge, stActiveMax, stActive2Id, stActive2Charge, stActive2Max;
     private int stPocketId, stPocketKind, stPocket2Id, stPocket2Kind;
-    private int stTrinket0, stTrinket1, stBombs, stGolden;
+    private int stTrinket0, stTrinket1, stBombs, stGolden, stPause;
     private long stateFingerprint = Long.MIN_VALUE;
 
     private final Runnable statePoll = new Runnable() {
@@ -131,10 +132,10 @@ public class ControlsView extends View {
             int kind = pHot[i];
             if (kind == HOT_POCKET || kind == HOT_TRINKET || kind == HOT_TRINKET2) {
                 pHeld[i] = 1;
-                NativeBridge.keyEvent(KeyEvent.KEYCODE_CTRL_LEFT, 1);
+                hold(0, 0, 255, true);
             } else if (kind == HOT_MAP) {
                 pHeld[i] = 1;
-                NativeBridge.keyEvent(KeyEvent.KEYCODE_TAB, 1);
+                hold(BTN_SELECT, 0, 0, true);
             }
             invalidate();
         }
@@ -205,13 +206,13 @@ public class ControlsView extends View {
         if (w <= 0 || h <= 0) return;
         float r = h * 0.058f;
         float off = h * 0.105f;
-        float cx = w * 0.855f, cy = h * 0.60f;
+        float cx = Math.max(w * 0.855f, w - off - r * 1.25f), cy = h * 0.60f;
         setBtn(0, cx, cy + off, r);      /* A (bottom, Xbox position) */
         setBtn(1, cx + off, cy, r);      /* B (right) */
         setBtn(2, cx - off, cy, r);      /* X (left) */
         setBtn(3, cx, cy - off, r);      /* Y (top) */
         setBtn(4, w * 0.65f, h * 0.17f, r * 0.80f);   /* L1 */
-        setBtn(5, w * 0.93f, h * 0.17f, r * 0.80f);   /* R1 */
+        setBtn(5, Math.max(w * 0.93f, w - r), h * 0.17f, r * 0.80f);   /* R1 */
         setBtn(6, w * 0.535f, h * 0.085f, r * 0.72f); /* START */
         setBtn(7, w * 0.45f, h * 0.085f, r * 0.72f);  /* SELECT */
         setBtn(8, w * 0.365f, h * 0.085f, r * 0.72f); /* R (restart) */
@@ -265,7 +266,9 @@ public class ControlsView extends View {
         fp = fp * 31 + t1;
         fp = fp * 31 + bombs;
         fp = fp * 31 + golden;
+        fp = fp * 31 + stateBuf[18];
         int prevRun = stInRun, prevScreen = stScreen;
+        if (stateBuf[18] != stPause) { stPause = stateBuf[18]; clearTouch(); }
         stInRun = inRun;
         stScreen = screen;
         stActiveId = aId; stActiveCharge = aCh; stActiveMax = aMax;
@@ -298,7 +301,7 @@ public class ControlsView extends View {
 
     private void layoutBar() {
         barCount = 0;
-        if (stInRun == 0) return;
+        if (stInRun == 0 || stPause != 0) return;
         if (stActiveId > 0) addSlot(SLOT_ACTIVE, stActiveId, stActiveCharge, stActiveMax, 0, 0, false);
         if (stActive2Id > 0) addSlot(SLOT_SWAP_A, stActive2Id, stActive2Charge, stActive2Max, 0, 0, false);
         if (stPocketId > 0 || stPocketKind == 2) addSlot(SLOT_POCKET, stPocketId, 0, 0, stPocketKind, 0, false);
@@ -346,6 +349,7 @@ public class ControlsView extends View {
     }
 
     private int hitButton(float x, float y) {
+        if (tapMenu()) return -1;
         for (int i = 0; i < NB; i++) {
             float dx = x - bx[i], dy = y - by[i];
             if (dx * dx + dy * dy <= (br[i] * 1.25f) * (br[i] * 1.25f)) return i;
@@ -397,12 +401,13 @@ public class ControlsView extends View {
         if (b >= 0) {
             pRole[i] = ROLE_BUTTON;
             pBtn[i] = b;
-            if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 1);
+            if (keyCode[b] == KeyEvent.KEYCODE_CTRL_LEFT) ctl = true;
+            else if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 1);
             else pressedBits |= bit[b];
             return;
         }
         layoutBar();
-        if (stInRun != 0) {
+        if (stInRun != 0 && stPause == 0) {
             int slot = barHit(x, y);
             int hot = slot >= 0 ? hotForSlot(slot) : hudHit(toGameX(x), toGameY(y));
             if (hot != HOT_NONE) {
@@ -455,18 +460,21 @@ public class ControlsView extends View {
             return;
         }
         if (pRole[i] == ROLE_MENU) {
+            if (NativeBridge.menuAsks()) return;
             float slop = Math.max(14f, viewW * 0.020f);
             if (Math.hypot(x - pStartX[i], y - pStartY[i]) > slop) pMoved[i] = true;
-            if (pSwiped[i] == 0) {
+            {                                                  /* the list goes with the finger, a row at a time */
                 float dx = x - pAnchorX[i], dy = y - pAnchorY[i];
-                float step = Math.max(28f, viewW * 0.065f);
-                if (Math.max(Math.abs(dx), Math.abs(dy)) >= step) {
+                boolean across = Math.abs(dx) > Math.abs(dy);
+                float step = across ? Math.max(28f, viewW * 0.065f) : Math.max(24f, gamePh(20f));
+                if (Math.max(Math.abs(dx), Math.abs(dy)) >= step && keyQueue.size() < 3) {
                     pSwiped[i] = 1;
                     int key = Math.abs(dx) > Math.abs(dy)
                             ? (dx < 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT)
                             : (dy < 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
-                    pulseKey(key);
-                    pAnchorX[i] = x; pAnchorY[i] = y;
+                    queueKey(key);
+                    if (across) { pAnchorX[i] += Math.signum(dx) * step; pAnchorY[i] = y; }
+                    else { pAnchorY[i] += Math.signum(dy) * step; pAnchorX[i] = x; }
                 }
             }
             return;
@@ -487,15 +495,16 @@ public class ControlsView extends View {
                 rx = 0; ry = 0; rightActive = false;
             } else if (role == ROLE_BUTTON) {
                 int b = pBtn[i];
-                if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 0);
+                if (keyCode[b] == KeyEvent.KEYCODE_CTRL_LEFT) ctl = false;
+                else if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 0);
                 else pressedBits &= ~bit[b];
             } else if (role == ROLE_HOT) {
                 int kind = pHot[i];
                 if (pHeld[i] != 0) {
                     if (kind == HOT_POCKET || kind == HOT_TRINKET || kind == HOT_TRINKET2)
-                        NativeBridge.keyEvent(KeyEvent.KEYCODE_CTRL_LEFT, 0);
+                        hold(0, 0, 255, false);
                     else if (kind == HOT_MAP)
-                        NativeBridge.keyEvent(KeyEvent.KEYCODE_TAB, 0);
+                        hold(BTN_SELECT, 0, 0, false);
                 } else if (!pMoved[i]) {
                     hotTap(kind);
                 }
@@ -510,16 +519,16 @@ public class ControlsView extends View {
 
     private void hotTap(int kind) {
         switch (kind) {
-            case HOT_ACTIVE: pulseKey(KeyEvent.KEYCODE_SPACE); break;
-            case HOT_POCKET: pulseKey(KeyEvent.KEYCODE_Q); break;
+            case HOT_ACTIVE: pulse(0, 255, 0); break;                 /* the game's own layout: LT the item, RB the pocket, */
+            case HOT_POCKET: pulse(BTN_R1, 0, 0); break;              /* LB a bomb, RT to drop, Select the map */
             case HOT_TRINKET:
             case HOT_TRINKET2:
             case HOT_SWAP_A:
-            case HOT_SWAP_P: pulseKey(KeyEvent.KEYCODE_CTRL_LEFT); break;
-            case HOT_BOMB: pulseKey(KeyEvent.KEYCODE_E); break;
-            case HOT_MAP: pulseKey(KeyEvent.KEYCODE_TAB); break;
-            case HOT_PAUSE:
-            case HOT_BACK: pulseKey(KeyEvent.KEYCODE_ESCAPE); break;
+            case HOT_SWAP_P: pulse(0, 0, 255); break;
+            case HOT_BOMB: pulse(BTN_L1, 0, 0); break;
+            case HOT_MAP: pulse(BTN_SELECT, 0, 0); break;
+            case HOT_PAUSE: pulse(BTN_START, 0, 0); break;
+            case HOT_BACK: pulse(BTN_B, 0, 0); break;
             default: break;
         }
     }
@@ -556,12 +565,12 @@ public class ControlsView extends View {
     }
 
     private void pushTouch() {
-        int mask = pressedBits;
+        int mask = pressedBits | tapBits;
         if (ly > 10922) mask |= DP_UP;
         if (ly < -10922) mask |= DP_DOWN;
         if (lx < -10922) mask |= DP_LEFT;
         if (lx > 10922) mask |= DP_RIGHT;
-        NativeBridge.setTouch(lx, ly, rx, ry, mask, 0, 0);
+        NativeBridge.setTouch(lx, ly, rx, ry, mask, tapLt, tapRt | (ctl ? 255 : 0));
         checkQuit(mask | padButtons);
     }
 
@@ -581,13 +590,14 @@ public class ControlsView extends View {
         for (int i = 0; i < MAXP; i++) {
             if (pId[i] >= 0 && pRole[i] == ROLE_BUTTON) {
                 int b = pBtn[i];
-                if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 0);
+                if (keyCode[b] == KeyEvent.KEYCODE_CTRL_LEFT) ctl = false;
+                else if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 0);
             } else if (pId[i] >= 0 && pRole[i] == ROLE_HOT && pHeld[i] != 0) {
                 int kind = pHot[i];
                 if (kind == HOT_POCKET || kind == HOT_TRINKET || kind == HOT_TRINKET2)
-                    NativeBridge.keyEvent(KeyEvent.KEYCODE_CTRL_LEFT, 0);
+                    hold(0, 0, 255, false);
                 else if (kind == HOT_MAP)
-                    NativeBridge.keyEvent(KeyEvent.KEYCODE_TAB, 0);
+                    hold(BTN_SELECT, 0, 0, false);
             }
             pId[i] = -1; pRole[i] = ROLE_FREE; pBtn[i] = 0; pHot[i] = HOT_NONE;
             pHeld[i] = 0; pSwiped[i] = 0; pMoved[i] = false;
@@ -599,11 +609,34 @@ public class ControlsView extends View {
 
     /* ---------------- menu key injection ---------------- */
 
-    private void pulseKey(final int code) {
-        NativeBridge.keyEvent(code, 1);
+    /* Everything a finger does is done as a controller: the game only listens to the device a run was started with, so with
+     * keys here and sticks there, one of the two would do nothing. */
+    private int tapBits, tapLt, tapRt;
+    private void hold(int bits, int lt, int rt, boolean down) {
+        if (down) { tapBits |= bits; tapLt |= lt; tapRt |= rt; } else { tapBits &= ~bits; tapLt &= ~lt; tapRt &= ~rt; }
+        pushTouch();
+    }
+    private void pulse(final int bits, final int lt, final int rt) {
+        hold(bits, lt, rt, true);
         handler.postDelayed(new Runnable() {
-            @Override public void run() { NativeBridge.keyEvent(code, 0); }
-        }, 45L);
+            @Override public void run() { hold(bits, lt, rt, false); }
+        }, 60L);
+    }
+    /** What the game's menus call Enter, Tab... , on a controller. */
+    private void pulseKey(int code) {
+        switch (code) {
+            case KeyEvent.KEYCODE_ENTER: pulse(BTN_A, 0, 0); break;
+            case KeyEvent.KEYCODE_ESCAPE: pulse(BTN_B, 0, 0); break;
+            case KeyEvent.KEYCODE_TAB: pulse(BTN_Y, 0, 0); break;
+            case KeyEvent.KEYCODE_CTRL_LEFT: pulse(BTN_X, 0, 0); break;
+            case KeyEvent.KEYCODE_Q: pulse(BTN_L1, 0, 0); break;
+            case KeyEvent.KEYCODE_E: pulse(BTN_R1, 0, 0); break;
+            case KeyEvent.KEYCODE_DPAD_UP: pulse(DP_UP, 0, 0); break;
+            case KeyEvent.KEYCODE_DPAD_DOWN: pulse(DP_DOWN, 0, 0); break;
+            case KeyEvent.KEYCODE_DPAD_LEFT: pulse(DP_LEFT, 0, 0); break;
+            case KeyEvent.KEYCODE_DPAD_RIGHT: pulse(DP_RIGHT, 0, 0); break;
+            default: break;
+        }
     }
 
     private void queueKey(int code) {
@@ -614,87 +647,181 @@ public class ControlsView extends View {
         }
     }
 
-    private void queueRepeat(int code, int n) {
-        for (int i = 0; i < n; i++) queueKey(code);
-    }
-
+    /** The online menus have a Back of their own, where ours would cover them. */
+    private boolean backShown() { return stPause != 0 || stScreen >= 2 && stScreen != 17 && stScreen != 18 && stScreen != 19 && stScreen != 21; }
     private boolean menuBackHit(float gx, float gy) {
-        return stScreen >= 2 && gx >= 0f && gx < 62f && gy >= 0f && gy < 42f;
+        return backShown() && gx >= 0f && gx < 62f && gy >= 0f && gy < 42f;
     }
 
+    /* Going to an entry: the game says where its cursor is (NativeBridge.menuCursor), and it is moved until it is where the
+     * finger was. Lists go round and skip what cannot be chosen, so counting key presses does not do. */
+    private static final int CYCLE = -1;                      /* "change" and "that one": what a paper with little arrows wants */
+    private int seekTo = -1, seekKey, seekLeft, seekTurns, seekSide, seekScreen;
+    private boolean seekGrid;
+    private final Runnable seekStep = new Runnable() {
+        @Override public void run() {
+            int at = NativeBridge.menuCursor();
+            if (seekTo < 0) return;
+            if (at < 0 || stScreen != seekScreen || seekLeft-- <= 0) { seekTo = -1; return; }
+            if (at == seekTo) {
+                seekTo = -1;
+                if (seekKey == CYCLE) { queueKey(KeyEvent.KEYCODE_ENTER); queueKey(KeyEvent.KEYCODE_DPAD_RIGHT); queueKey(KeyEvent.KEYCODE_ENTER); }
+                else if (seekKey != 0) queueKey(seekKey);
+                return;
+            }
+            int side, key;
+            if (seekGrid && at / 3 != seekTo / 3) { side = 0; key = seekTo > at ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP; }
+            else {
+                side = seekTo > at ? 1 : -1;
+                key = seekGrid ? (side > 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT)
+                        : seekScreen == 2 ? (side > 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT)
+                        : (side > 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
+            }
+            if (side != 0 && seekSide != 0 && side != seekSide && ++seekTurns > 1) { seekTo = -1; return; }   /* it jumps over it: not to be chosen */
+            if (side != 0) seekSide = side;
+            pulseKey(key);
+            handler.postDelayed(this, 110L);
+        }
+    };
+    /** The cursor to entry n, and then a key (0: none). */
+    private void seek(int n, int then, boolean grid) {
+        handler.removeCallbacks(seekStep);
+        seekTo = n; seekKey = then; seekGrid = grid; seekLeft = 24; seekTurns = 0; seekSide = 0; seekScreen = stScreen;
+        handler.post(seekStep);
+    }
+    /* A question: some open on Yes and some on No, and where its cursor is could not be found in the game's memory, so it is
+     * read where the player reads it, in the picture: the two rows of letters, and beside which of them the arrow is. */
+    private android.view.SurfaceView picture;
+    void setPicture(android.view.SurfaceView v) { picture = v; }
+    private void answer(final float gy, final int left) {
+        if (left == 0 || picture == null || !NativeBridge.menuAsks() || !picture.getHolder().getSurface().isValid()) return;
+        final int x0 = 203, y0 = 134, w = 56, h = 60, arrow = 18;                /* the arrow is in the first 18 columns, the words after */
+        android.graphics.Rect f = picture.getHolder().getSurfaceFrame();
+        float k = Math.min(f.width() / 480f, f.height() / 270f), ox = (f.width() - 480f * k) / 2f, oy = (f.height() - 270f * k) / 2f;
+        final android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+        android.view.PixelCopy.request(picture, new android.graphics.Rect(Math.round(ox + x0 * k), Math.round(oy + y0 * k), Math.round(ox + (x0 + w) * k), Math.round(oy + (y0 + h) * k)), b, r -> {
+            if (r != android.view.PixelCopy.SUCCESS) return;
+            float[] rows = new float[2];
+            int n = 0, from = -1, ys = 0, dots = 0;
+            for (int y = 0; y <= h; y++) {
+                int ink = 0;
+                for (int x = 0; x < w && y < h; x++) {
+                    int c = b.getPixel(x, y);
+                    if (Color.red(c) + Color.green(c) + Color.blue(c) >= 330) continue;
+                    if (x < arrow) { ys += y; dots++; } else ink++;
+                }
+                if (ink > 0 && from < 0) from = y;
+                else if (ink == 0 && from >= 0) { if (y - from >= 4 && n < 2) rows[n++] = (from + y - 1) / 2f; from = -1; }
+            }
+            if (n < 2 || dots == 0) { Log.i("IsaacRecomp", "[touch] question: " + n + " rows, " + dots + " of the arrow"); return; }
+            float at = (float) ys / dots, want = gy - y0;
+            boolean onYes = Math.abs(at - rows[0]) < Math.abs(at - rows[1]), yes = Math.abs(want - rows[0]) < Math.abs(want - rows[1]);
+            if (onYes == yes) { pulseKey(KeyEvent.KEYCODE_ENTER); return; }
+            pulseKey(KeyEvent.KEYCODE_DPAD_UP);
+            handler.postDelayed(() -> answer(gy, left - 1), 160L);
+        }, handler);
+    }
+    /** The row nearest to y, or -1. */
+    private static int row(float gy, float reach, float... rows) {
+        int best = -1;
+        for (int i = 0; i < rows.length; i++) if (Math.abs(gy - rows[i]) <= reach && (best < 0 || Math.abs(gy - rows[i]) < Math.abs(gy - rows[best]))) best = i;
+        return best;
+    }
+    private static boolean in(float gx, float gy, float x0, float y0, float x1, float y1) { return gx >= x0 && gx < x1 && gy >= y0 && gy < y1; }
+
+    /** Menus where everything can be reached with a tap: the round buttons would only be in the way. */
+    private boolean tapMenu() {
+        if (stPause != 0) return true;
+        switch (stInRun != 0 ? 0 : stScreen) { case 1: case 2: case 3: case 5: case 7: case 9: case 10: case 17: case 18: case 19: case 21: return true; default: return false; }
+    }
+
+    /* Places are in the game's 480x270, measured on its screens. */
     private void menuTap(float x, float y) {
         float gx = toGameX(x), gy = toGameY(y);
-        int screen = stScreen;
-        if (screen == -1 || screen == 1) {
-            queueKey(KeyEvent.KEYCODE_ENTER);
+        final int enter = KeyEvent.KEYCODE_ENTER, tab = KeyEvent.KEYCODE_TAB, esc = KeyEvent.KEYCODE_ESCAPE;
+        if (stPause != 0) {
+            if (menuBackHit(gx, gy)) queueKey(esc);
+            else if (stPause != 1) queueKey(gx < 240f ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);     /* options, my stuff */
+            else { int n = row(gy, 10f, 191f, 210f, 228f, 246f); if (n >= 0 && gx >= 170f && gx < 335f) seek(n, enter, false); }
             return;
         }
-        if (menuBackHit(gx, gy) || gx < 0f || gx >= 480f || gy < 0f || gy >= 270f) {
-            queueKey(KeyEvent.KEYCODE_ESCAPE);
+        if (stScreen == -1 || stScreen == 0 || stScreen == 1) { queueKey(enter); return; }
+        if (NativeBridge.menuAsks()) {                                        /* yes or no */
+            if (in(gx, gy, 190f, 134f, 290f, 194f)) answer(gy, 4);
             return;
         }
-        if (screen == 2) {
-            /* file select: three files plus EDIT FILE strip along the bottom */
-            if (gy >= 25f && gy < 220f) {
-                int idx = gx < 160f ? 0 : (gx < 320f ? 1 : 2);
-                queueRepeat(KeyEvent.KEYCODE_DPAD_LEFT, 3);
-                queueRepeat(KeyEvent.KEYCODE_DPAD_RIGHT, idx);
-                queueKey(KeyEvent.KEYCODE_ENTER);
-            }
-            return;
-        }
-        if (screen == 3) {
-            /* main menu paper: OPTIONS etc rows, and the MODS paper on the right */
-            if (gx >= 330f && gx < 465f && gy >= 150f && gy < 210f) {
-                queueKey(KeyEvent.KEYCODE_TAB);
+        if (menuBackHit(gx, gy)) { queueKey(esc); return; }
+        if (gx < 0f || gx >= 480f || gy < 0f || gy >= 270f) return;           /* the black sides: only a thumb resting */
+        int i;
+        switch (stScreen) {
+            case 2:                                                           /* the three files */
+                if (NativeBridge.menuCursor() >= 16) {                        /* delete this file? Yes on the left, No on the right */
+                    if (in(gx, gy, 150f, 144f, 220f, 186f)) seek(16, enter, false);
+                    else if (in(gx, gy, 228f, 144f, 306f, 186f)) queueKey(esc);
+                } else if (gy >= 222f && gx >= 105f && gx < 365f) { queueKey(KeyEvent.KEYCODE_DPAD_DOWN); queueKey(enter); }       /* the strip under them */
+                else if (gy >= 20f && gy < 220f) seek(gx < 160f ? 0 : gx < 320f ? 1 : 2, enter, false);
                 return;
-            }
-            float[] rows = {68f, 90f, 113f, 136f, 158f, 180f};
-            int best = -1;
-            float dist = 1e9f;
-            for (int i = 0; i < rows.length; i++) {
-                float d = Math.abs(gy - rows[i]);
-                if (d < dist) { dist = d; best = i; }
-            }
-            if (best >= 0 && dist <= 16f && gx >= 120f && gx < 350f) {
-                queueRepeat(KeyEvent.KEYCODE_DPAD_UP, 6);
-                queueRepeat(KeyEvent.KEYCODE_DPAD_DOWN, best);
-                queueKey(KeyEvent.KEYCODE_ENTER);
-            }
-            return;
-        }
-        if (screen == 5) {
-            /* character select: seed paper, difficulty, arrows and confirm */
-            if (gx >= 340f && gx < 475f && gy >= 30f && gy < 105f) {
-                queueKey(KeyEvent.KEYCODE_TAB);
+            case 3:                                                           /* the main menu, and the paper of the mods */
+                if (in(gx, gy, 338f, 136f, 474f, 214f)) { queueKey(tab); return; }
+                i = row(gy, 16f, 57f, 85f, 113f, 142f, 173f, 202f);
+                if (i >= 0 && gx >= 140f && gx < 338f) seek(i, enter, false);
                 return;
-            }
-            if (gx >= 350f && gx < 480f && gy >= 110f && gy < 202f) {
-                int target = Math.max(0, Math.min(3, Math.round((gy - 136f) / 21f)));
-                queueRepeat(KeyEvent.KEYCODE_DPAD_UP, 4);
-                queueRepeat(KeyEvent.KEYCODE_DPAD_DOWN, target);
+            case 5:                                                           /* who am I: the seed, how hard, the arrows, and go */
+                if (in(gx, gy, 340f, 28f, 475f, 108f)) queueKey(tab);
+                else if (in(gx, gy, 345f, 108f, 460f, 202f)) { i = Math.max(0, Math.round((gy - 137f) / 20f)); if (i < 4) seek(i, 0, false); }
+                else if (in(gx, gy, 200f, 60f, 280f, 200f)) queueKey(enter);
+                else if (in(gx, gy, 125f, 40f, 200f, 200f)) queueKey(KeyEvent.KEYCODE_DPAD_LEFT);
+                else if (in(gx, gy, 280f, 40f, 345f, 200f)) queueKey(KeyEvent.KEYCODE_DPAD_RIGHT);
                 return;
-            }
-            if (gx >= 205f && gx < 275f && gy >= 60f && gy < 175f) {
-                queueKey(KeyEvent.KEYCODE_ENTER);
-            } else if (gx >= 120f && gx < 205f && gy >= 40f && gy < 200f) {
-                queueKey(KeyEvent.KEYCODE_DPAD_LEFT);
-            } else if (gx >= 275f && gx < 350f && gy >= 40f && gy < 200f) {
-                queueKey(KeyEvent.KEYCODE_DPAD_RIGHT);
-            } else {
-                queueKey(KeyEvent.KEYCODE_ESCAPE);
-            }
-            return;
+            case 7:                                                           /* the challenges, and those of the mods */
+                i = NativeBridge.menuCursor();
+                if (i >= 0 && i < 3 && in(gx, gy, 0f, 42f, 138f, 86f)) queueKey(tab);
+                else if (gx >= 130f && gx < 385f) {
+                    int to = i < 0 || i >= 18 ? i : Math.max(0, i + Math.round((gy - Math.min(73f + 20f * i, 96f)) / 20f));
+                    if (to == i) queueKey(enter); else seek(to, 0, false);     /* the rows are not even: see where it lands before going in */
+                }
+                return;
+            case 9:                                                           /* stats */
+                i = row(gy, 16f, 76f, 105f, 135f, 162f, 189f);
+                if (i >= 0 && gx >= 260f && gx < 440f) seek(i, enter, false);
+                return;
+            case 10: {                                                        /* options: a tap goes to one, or changes the one it is on; the first opens */
+                int at = NativeBridge.menuCursor();
+                if (at < 0 || gx < 130f || gx >= 360f) return;
+                float here = at < 19 ? Math.min(71f + 20f * at, 131f) : 136f + 20f * (at - 19);        /* the paper stops at its end */
+                i = Math.max(0, at + Math.round((gy - here) / 20f));
+                int key = i == 0 ? enter : gx < 250f ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT;
+                seek(i, i == at || i == 0 ? key : 0, false);
+                return; }
+            case 17:                                                          /* the room: who to be, and ready */
+                if (in(gx, gy, 398f, 212f, 472f, 270f)) queueKey(esc);
+                else if (in(gx, gy, 20f, 158f, 190f, 198f)) queueKey(tab);
+                else if (in(gx, gy, 20f, 40f, 82f, 158f)) queueKey(KeyEvent.KEYCODE_DPAD_LEFT);
+                else if (in(gx, gy, 126f, 40f, 190f, 158f)) queueKey(KeyEvent.KEYCODE_DPAD_RIGHT);
+                return;
+            case 18:                                                          /* the rooms there are */
+                if (in(gx, gy, 374f, 198f, 444f, 256f)) queueKey(esc);
+                else if (in(gx, gy, 14f, 48f, 128f, 77f)) queueKey(KeyEvent.KEYCODE_Q);
+                else if (in(gx, gy, 14f, 77f, 128f, 103f)) queueKey(tab);
+                else if (in(gx, gy, 14f, 103f, 128f, 138f)) queueKey(KeyEvent.KEYCODE_E);
+                else if (in(gx, gy, 14f, 146f, 128f, 224f)) queueKey(KeyEvent.KEYCODE_CTRL_LEFT);
+                else if (in(gx, gy, 150f, 60f, 336f, 250f)) seek(Math.max(0, Math.round((gy - 71f) / 20f)), enter, false);
+                return;
+            case 19:                                                          /* online */
+                if (in(gx, gy, 408f, 206f, 472f, 268f)) { queueKey(esc); return; }
+                i = row(gy, 18f, 75f, 107f, 138f, 174f, 205f);
+                if (i >= 0 && gx >= 40f && gx < 230f) seek(i, enter, false);
+                return;
+            case 21:                                                          /* a new room: six papers */
+                if (in(gx, gy, 30f, 176f, 96f, 238f)) { queueKey(esc); return; }
+                i = gy >= 40f && gy < 148f ? (gx >= 30f && gx < 156f ? 0 : gx >= 158f && gx < 284f ? 1 : gx >= 288f && gx < 414f ? 2 : -1)
+                        : gy >= 152f && gy < 264f ? (gx >= 100f && gx < 226f ? 3 : gx >= 232f && gx < 358f ? 4 : gx >= 360f && gx < 472f ? 5 : -1) : -1;
+                if (i == 0 || i == 1) seek(i, CYCLE, true);
+                else if (i >= 0) seek(i, enter, true);
+                return;
+            default:                                                          /* the other papers: a tap accepts */
+                queueKey(enter);
         }
-        if (screen == 10) {
-            /* Options: swipe moves; a tap steps the selected row left/right. */
-            if (gy >= 70f && gy <= 240f) {
-                queueKey(gx < 262f ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
-            }
-            return;
-        }
-        /* other papers (challenges, stats, mods, online): tap confirms */
-        queueKey(KeyEvent.KEYCODE_ENTER);
     }
 
     /* ---------------- physical gamepad + keyboard ---------------- */
@@ -827,8 +954,10 @@ public class ControlsView extends View {
     public void releaseAll() {
         keyQueue.clear();
         queueRunning = false;
+        seekTo = -1;
         handler.removeCallbacks(queueStep);
         clearTouch();
+        tapBits = tapLt = tapRt = 0;
         held.clear();
         padLx = padLy = padRx = padRy = 0;
         padButtons = 0; padLt = padRt = 0;
@@ -854,17 +983,17 @@ public class ControlsView extends View {
         if (leftActive) drawStick(c, anchorLX, anchorLY, lx, ly);
         if (rightActive) drawStick(c, anchorRX, anchorRY, rx, ry);
 
-        for (int i = 0; i < NB; i++) {
+        for (int i = 0; i < NB && !tapMenu(); i++) {
             boolean pressed = false;
             for (int k = 0; k < MAXP; k++)
                 if (pRole[k] == ROLE_BUTTON && pBtn[k] == i) pressed = true;
             paintedCircle(c, bx[i], by[i], br[i], pressed, labels[i], r * 0.85f);
         }
 
-        if (stInRun != 0) {
+        if (stInRun != 0 && stPause == 0) {
             drawHud(c);
             drawBar(c);
-        } else if (stScreen >= 2) {
+        } else if (backShown()) {
             drawBack(c);
         }
     }

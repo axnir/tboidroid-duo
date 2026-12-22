@@ -45,7 +45,7 @@ function parseSnap(t) {
   const G = out.G || [], S = out.S || [], C = out.C || [], Fl = out.F || [], B = out.B || [], R = out.R || [], K = out.K || [], D = out.D;
   return {
     seed: G[0] || '', time: n(G[1]), paused: G[2] === '1', difficulty: n(G[3]), ptype: n(G[4]), pname: G[5] || '', lang: G[6] || 'en',
-    players: n(G[7]) || 1, view: n(G[8]),
+    players: n(G[7]) || 1, view: n(G[8]), own: n(G[9]),
     stats: S.slice(0, 6).map(n), deals: S.slice(6, 9).map(n),
     coins: n(C[0]), bombs: n(C[1]), keys: n(C[2]), goldKey: C[3] === '1' || C[3] === 'true', goldBomb: C[4] === '1' || C[4] === 'true',
     floor: { stage: n(Fl[0]), stype: n(Fl[1]), name: Fl[2] || '', curses: n(Fl[3]), room: n(Fl[5]), roomType: n(Fl[6]),
@@ -275,6 +275,15 @@ function plainLines(desc) {
 }
 const plainName = s => plainLines(Strings.get(s)).join(' ');
 
+/** A name in capitals, in as many lines as it takes: the game's big letters, or its small ones when a word is wider than
+ * the place or it would take more than `most` lines. {f, lh, lines}, to draw line by line. */
+function nameLines(name, w, most = 2) {
+  const big = F.up.wrap(name, w);
+  if (!(F.tmx || F.pf) || (big.length <= most && !name.split(/\s+/).some(t => F.up.width(t) > w))) return { f: F.up, lh: 14, lines: big };
+  const f = F.tmx || F.pf;
+  return { f, lh: 11, lines: f.wrap(name, w) };
+}
+
 /* A text on paper, a page at a time when it is longer than its place: `set` first, softer (what it counts towards), then
  * each line with a dot before it. Returns the number of pages; turnPage(key) goes to the next one. */
 const turned = { key: '', n: 0 };
@@ -405,7 +414,7 @@ function drawWall() {
 /* Things in hand. A tap does what the controller's button does (DuoHost.press -> the panel's own pad buttons). */
 let pressFx = null;        // {what, at}
 function use(what) {
-  if (snap && snap.view > 0 && what !== 'pause') return;      // the buttons are the first player's
+  if (snap && snap.view !== snap.own && what !== 'pause') return;      // the buttons are those of who holds the device
   host.press(what);
   host.buzz(18);
   pressFx = { what, at: performance.now() };

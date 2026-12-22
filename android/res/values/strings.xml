@@ -94,4 +94,26 @@
     <string name="imp_missing">The game’s folder is not complete: %1$s is missing. In Steam, use “Verify integrity of game files” and copy it again.</string>
     <string name="opening">Opening the game…</string>
     <string name="opening_menu">Touch the screen or press a button for the menu</string>
+    <string name="row_together">Play together</string>
+    <string name="row_together_help">Up to four, nearby or far away.</string>
+    <string name="tog_name">Your name</string>
+    <string name="tog_near">Nearby: join the same wifi, or the hotspot of one of you. In the game, one goes to Online, Public match and creates a room; the others will see it in the list.</string>
+    <string name="tog_same">You all need the same version of the game. No mods either, except Enhanced Boss Bars and External Item Descriptions: the game does not allow them online. Players on Steam cannot join.</string>
+    <string name="tog_far">Friends far away</string>
+    <string name="tog_far_on">Play with far friends</string>
+    <string name="tog_far_help">Over the internet, with codes. Whoever has your code can see your rooms and join them.</string>
+    <string name="tog_code">Your code</string>
+    <string name="tog_code_help">Tap it to send it to a friend.</string>
+    <string name="tog_add">Add a friend</string>
+    <string name="tog_friend_code">Their code</string>
+    <string name="tog_friend_name">Their name</string>
+    <string name="tog_code_bad">A code has 8 letters and numbers, such as ABCD-2345.</string>
+    <string name="tog_code_own">That is your own code.</string>
+    <string name="tog_forget">Remove</string>
+    <string name="tog_forget_sure">Remove this friend? Code %1$s.</string>
+    <string name="tog_share">Add me in TboiDroid Duo: %1$s</string>
+    <string name="tog_private">To find each other, both consoles tell a small server their internet address. It keeps it for a few seconds; then you play directly, and each can see the other’s address. Some networks, mobile data above all, do not allow it.</string>
+    <string name="save">Save</string>
+    <string name="tog_refresh">If a friend’s room is not in the list yet, wait a few seconds and refresh it.</string>
+    <string name="tog_closed">Your network and your friend’s cannot be joined. If one of you changes to another, such as a home wifi, it will work.</string>
 </resources>

@@ -94,4 +94,26 @@
     <string name="imp_missing">Le dossier du jeu n’est pas complet : il manque %1$s. Dans Steam, utilise « Vérifier l’intégrité des fichiers du jeu » et copie-le à nouveau.</string>
     <string name="opening">Ouverture du jeu…</string>
     <string name="opening_menu">Touche l’écran ou appuie sur un bouton pour le menu</string>
+    <string name="row_together">Jouer ensemble</string>
+    <string name="row_together_help">Jusqu’à quatre, tout près ou à distance.</string>
+    <string name="tog_name">Ton nom</string>
+    <string name="tog_near">Tout près : connectez-vous au même wifi, ou au partage de connexion de l’un de vous. Dans le jeu, l’un va dans Online, Public match et crée un salon ; les autres le verront dans la liste.</string>
+    <string name="tog_same">Il vous faut à tous la même version du jeu, et pas de mods, sauf Enhanced Boss Bars et External Item Descriptions : le jeu ne les permet pas en ligne. On ne peut pas jouer avec des joueurs sur Steam.</string>
+    <string name="tog_far">Amis éloignés</string>
+    <string name="tog_far_on">Jouer avec des amis éloignés</string>
+    <string name="tog_far_help">Par internet, avec des codes. Ceux qui ont ton code voient tes salons et peuvent y entrer.</string>
+    <string name="tog_code">Ton code</string>
+    <string name="tog_code_help">Touche-le pour l’envoyer à un ami.</string>
+    <string name="tog_add">Ajouter un ami</string>
+    <string name="tog_friend_code">Son code</string>
+    <string name="tog_friend_name">Son nom</string>
+    <string name="tog_code_bad">Un code a 8 lettres et chiffres, comme ABCD-2345.</string>
+    <string name="tog_code_own">C’est ton propre code.</string>
+    <string name="tog_forget">Retirer</string>
+    <string name="tog_forget_sure">Retirer cet ami ? Code %1$s.</string>
+    <string name="tog_share">Ajoute-moi dans TboiDroid Duo : %1$s</string>
+    <string name="tog_private">Pour se trouver, les deux consoles donnent leur adresse internet à un petit serveur, qui la garde quelques secondes ; ensuite vous jouez directement, et chacun peut voir l’adresse de l’autre. Certains réseaux, surtout mobiles, ne le permettent pas.</string>
+    <string name="save">Enregistrer</string>
+    <string name="tog_refresh">Si le salon d’un ami n’est pas encore dans la liste, attends quelques secondes et actualise-la.</string>
+    <string name="tog_closed">Ton réseau et celui de ton ami ne peuvent pas se joindre. Si l’un de vous en change, par exemple pour le wifi de la maison, ça marchera.</string>
 </resources>

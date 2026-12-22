@@ -124,7 +124,7 @@ const Journal = (() => {
       }
       const before = cur.floor + cur.items + cur.dead;
       Object.assign(cur, { time: s.time, floor: s.floor.name, items: s.items.length, dead: s.dead, hard: s.difficulty % 2 === 1 });
-      if (s.view === 0) cur.who = s.ptype;
+      if (s.view === s.own) cur.who = s.ptype;
       if (before !== cur.floor + cur.items + cur.dead || performance.now() - saved > 10000) store();
     },
     leave() { cur = null; store(); },
@@ -227,7 +227,8 @@ const Menu = (() => {
     const locked = !Save.achieved(pl.achievement);              // no marks then: the words take their place
     if (!locked) paper(m, x + 6, y0 + 9);
     let y = y0 + (locked ? 14 : 106);
-    for (const l of F.up.wrap(plainName(pl.name).toUpperCase(), w).slice(0, 2)) { F.up.draw(ctx, l, x + w / 2, y, { align: 0.5, color: INK }); y += 14; }
+    const n = nameLines(plainName(pl.name).toUpperCase(), w);
+    for (const l of n.lines) { n.f.draw(ctx, l, x + w / 2, y, { align: 0.5, color: INK }); y += n.lh; }
     if (locked) toUnlock(picked, pl, x, y + 5, w);
     else toBeat(m, x, y + 5, w, y0 + 228 - y - 5);
   }
@@ -274,7 +275,8 @@ const Menu = (() => {
     }
     const im = Res.image(pl.portrait);
     if (im) ctx.drawImage(im, 0, 0, Math.min(144, im.width), Math.min(144, im.height), x0 - 3, y0 + 46, Math.min(144, im.width), Math.min(144, im.height));
-    F.up.wrap(plainName(pl.name).toUpperCase(), 136).slice(0, 2).forEach((l, i) => F.up.draw(ctx, l, x0 + 69, y0 + 24 + i * 14, { align: 0.5, color: INK }));
+    const n = nameLines(plainName(pl.name).toUpperCase(), 136);
+    n.lines.forEach((l, i) => n.f.draw(ctx, l, x0 + 69, y0 + 24 + i * n.lh, { align: 0.5, color: INK }));
     sheet(x0 + 138, y0 + 12, 167, 214);
     const x = x0 + 152, w = 140;
     let y = y0 + 28;

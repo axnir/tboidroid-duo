@@ -7,6 +7,10 @@
         android:targetSdkVersion="34" />
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- playing together: the wifi awake and quick, and hearing the consoles nearby -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- TboiDroid Duo: gives the buttons back to the game after opening the black screen under the panel (PanelBack) -->
     <uses-permission android:name="android.permission.REORDER_TASKS" />
 

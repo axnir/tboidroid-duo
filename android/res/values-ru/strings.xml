@@ -94,4 +94,26 @@
     <string name="imp_missing">Папка игры неполная: не хватает %1$s. В Steam выбери «Проверить целостность файлов игры» и скопируй её снова.</string>
     <string name="opening">Игра открывается…</string>
     <string name="opening_menu">Для меню коснись экрана или нажми кнопку</string>
+    <string name="row_together">Играть вместе</string>
+    <string name="row_together_help">До четырёх человек, рядом или на расстоянии.</string>
+    <string name="tog_name">Твоё имя</string>
+    <string name="tog_near">Рядом: подключитесь к одной сети Wi-Fi или к точке доступа одного из вас. В игре один заходит в Online, Public match и создаёт комнату; остальные увидят её в списке.</string>
+    <string name="tog_same">Всем нужна одна и та же версия игры, и без модов, кроме Enhanced Boss Bars и External Item Descriptions: в сетевой игре они запрещены. С игроками в Steam играть нельзя.</string>
+    <string name="tog_far">Далёкие друзья</string>
+    <string name="tog_far_on">Играть с далёкими друзьями</string>
+    <string name="tog_far_help">Через интернет, по кодам. Кто знает твой код, видит твои комнаты и может войти.</string>
+    <string name="tog_code">Твой код</string>
+    <string name="tog_code_help">Нажми, чтобы отправить его другу.</string>
+    <string name="tog_add">Добавить друга</string>
+    <string name="tog_friend_code">Код друга</string>
+    <string name="tog_friend_name">Имя друга</string>
+    <string name="tog_code_bad">В коде 8 букв и цифр, например ABCD-2345.</string>
+    <string name="tog_code_own">Это твой собственный код.</string>
+    <string name="tog_forget">Удалить</string>
+    <string name="tog_forget_sure">Удалить этого друга? Код %1$s.</string>
+    <string name="tog_share">Добавь меня в TboiDroid Duo: %1$s</string>
+    <string name="tog_private">Чтобы найти друг друга, обе консоли сообщают свой интернет-адрес маленькому серверу. Он хранит его несколько секунд, а дальше вы играете напрямую, и каждый может видеть адрес другого. Некоторые сети, прежде всего мобильные, этого не позволяют.</string>
+    <string name="save">Сохранить</string>
+    <string name="tog_refresh">Если комнаты друга ещё нет в списке, подожди несколько секунд и обнови его.</string>
+    <string name="tog_closed">Твою сеть и сеть друга нельзя соединить. Если кто-то из вас перейдёт в другую, например в домашний Wi-Fi, всё получится.</string>
 </resources>

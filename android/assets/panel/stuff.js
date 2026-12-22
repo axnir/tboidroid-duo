@@ -31,12 +31,12 @@ const Stuff = (() => {
     const { desc, set, quality } = describe(s, About.of(s.key) || {});
     // the name beside the picture, with its quality; one with a word too long for that goes below, on the whole width
     const name = plainName(s.name).toUpperCase(), nx = x + 68, nw = w - 68, beside = F.up.wrap(name, nw);
-    const wide = beside.length > 3 || name.split(/\s+/).some(t => F.up.width(t) > nw), lines = wide ? F.up.wrap(name, w).slice(0, 3) : beside;
+    const wide = beside.length > 3 || name.split(/\s+/).some(t => F.up.width(t) > nw), { f, lh, lines } = wide ? nameLines(name, w) : { f: F.up, lh: 14, lines: beside };
     const im = s.gfx && Res.image(s.gfx), b = im && bbox(s.gfx, im, 0, 0, 32, 32), up = b ? b.y * 2 : 0, tall = b ? b.h * 2 : 56;
     if (s.gfx) sprite(s.gfx, x + 4, y - 4 - (wide ? up : 0), { s: 2 });
     else if (s.pocket) drawPocketIcon(s.pocket, x + 36, y + 28, 2);
     let yy = wide ? y - 2 + tall : y + 22 - lines.length * 7;
-    for (const line of lines) { F.up.draw(ctx, line, wide ? x + w / 2 : nx + nw / 2, yy, { align: 0.5, color: INK }); yy += 14; }
+    for (const line of lines) { f.draw(ctx, line, wide ? x + w / 2 : nx + nw / 2, yy, { align: 0.5, color: INK }); yy += lh; }
     drawQuality(quality, nx + nw / 2, wide ? y - 8 + tall / 2 : yy + 3);
     if (!wide) yy = y + 62;
     const n = drawPages(s.key, set, desc, x, yy + 2, w, h - (yy + 2 - y));
