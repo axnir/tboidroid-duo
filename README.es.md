@@ -2,12 +2,16 @@
 
 # TboiDroid Duo: The Binding of Isaac para Android
 
-**Un port no oficial de Repentance+ para cualquier móvil, tableta o consola, con segunda pantalla opcional. Trae tu propia copia del juego.**
+**Un port no oficial de Repentance+ para cualquier móvil, tableta o consola, con cooperativo en línea de hasta cuatro y segunda pantalla opcional. Trae tu propia copia del juego.**
 <br clear="left">
 
 TboiDroid Duo ejecuta la versión de PC de **The Binding of Isaac: Repentance+** en Android (arm64), sin emulador, sin Wine y sin
 Box86. En aparatos con dos pantallas, como la AYN Thor, la otra enseña el mapa, lo que hace cada objeto, el jefe y todo lo que
 lleva Isaac, dibujado con el arte del propio juego.
+
+> **Jugad juntos, cerca o lejos.** Hasta cuatro, cada uno en su aparato, desde el menú Online del propio juego. En la misma wifi
+> os encontráis solos; a distancia, os pasáis un código una vez. Todos necesitan esta app y su propia copia del juego: no conecta
+> con gente que esté en Steam. [Cómo se hace](#jugar-con-otros)
 
 > **No hacen falta dos pantallas.** Un móvil Android normal, una tableta o una consola de una sola pantalla, como una AYN Odin,
 > también pueden jugarlo. La segunda es solo un extra para los aparatos que la tienen: sin ella está el juego entero, se ve como
