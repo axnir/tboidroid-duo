@@ -24,3 +24,19 @@ TBOI Recomp.
   kind. Use at your own risk.
 - **Do not sell** the APK or otherwise commercially exploit this project or
   Nicalis-owned content. If you enjoy the game, buy it on Steam.
+
+## If you share your own version
+
+Please do, that is what the license is for. The GPL asks you to publish the complete source code of what you share (an APK
+included) under the GPL too, to keep the copyright and license notices, and to say that you changed it, and when.
+
+Additional terms (GPL section 7), only for the parts by espi0207, © 2026 espi0207 (the second screen, the start menu, the
+translator, the item texts and playing together):
+
+- **7(b):** keep the attribution "Based on TboiDroid Duo by espi0207, https://github.com/espi0207/tboidroid-duo" in the README and,
+  if the app has an "About" text or similar, there too.
+- **7(c):** do not misrepresent where it comes from. A modified version has to be marked as different from the original.
+- **7(e):** the license gives no right to use the name "TboiDroid Duo" or its logo as the name or logo of another app.
+
+And a request, so that both apps can be installed and nobody mixes them up: use your own name, icon and application id, not
+`io.github.espi0207.tboidroidduo`.

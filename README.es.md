@@ -131,5 +131,7 @@ Están en el [README en inglés](README.md#build).
 
 ## Licencia
 
-El código de este repositorio es GPL-3.0 (mira [`LICENSE`](LICENSE)), como los proyectos de los que viene. Los componentes de
+El código de este repositorio es GPL-3.0 (mira [`LICENSE`](LICENSE)), como los proyectos de los que viene. Puedes
+hacer tu propia versión: publica su código con la misma licencia, conserva los créditos y ponle su propio nombre, icono e
+identificador. Los componentes de
 terceros y sus licencias: [`NOTICE.md`](NOTICE.md). El juego, su código y sus datos no entran ahí y son de sus dueños.

@@ -162,6 +162,7 @@ What changed in each version: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## License
 
-The code in this repository is GPL-3.0 (see [`LICENSE`](LICENSE)), like the projects it comes from. Third-party components and
+The code in this repository is GPL-3.0 (see [`LICENSE`](LICENSE)), like the projects it comes from. You can make
+your own version: publish its source code under the same license, keep the credits, and give it its own name, icon and app id. Third-party components and
 their licenses: [`NOTICE.md`](NOTICE.md). The game, its code and its data are not covered and remain the property of their
 owners.
