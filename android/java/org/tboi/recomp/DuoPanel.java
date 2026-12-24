@@ -59,7 +59,7 @@ final class DuoPanel extends Presentation {
             if (!running) return;
             frame();
             devScript();
-            ui.postDelayed(this, 100);
+            ui.postDelayed(this, 150);
         }
     };
 
@@ -197,6 +197,7 @@ final class DuoPanel extends Presentation {
                     }
                     data = set.read(res);
                     if (data == null) return notFound();
+                    if (cache.size() >= 512) cache.clear();
                     cache.put(res.toLowerCase(Locale.ROOT), data);
                 }
                 return response(mime(res), new ByteArrayInputStream(data));

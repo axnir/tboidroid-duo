@@ -529,15 +529,18 @@ function busy() {
 
 let lastDraw = 0;
 function loop(now) {
-  requestAnimationFrame(loop);
   const b = busy();
-  if (!dirty && !b && !ambient()) return;
-  if (!dirty && now - lastDraw < (b ? 32 : 66)) return;   // 30 a second while something happens, else 15
+  if (!dirty) {
+    if (!b && !ambient()) { setTimeout(() => loop(performance.now()), 66); return; }
+    const gap = (b ? 32 : 66) - (now - lastDraw);
+    if (gap > 0) { setTimeout(() => loop(performance.now()), gap); return; }
+  }
   lastDraw = now;
   // only the room's air moves: lay the floor and the air, then the rest of the panel as it was last drawn
   if (!dirty && !b && uiCv && mode === 1 && snap && page !== 'stuff') {
     layRoom();
     present();
+    requestAnimationFrame(loop);
     return;
   }
   dirty = false;
@@ -554,6 +557,7 @@ function loop(now) {
   }
   drawTip();
   present();
+  requestAnimationFrame(loop);
 }
 
 /* ---- boot ---------------------------------------------------------------------------------------- */
