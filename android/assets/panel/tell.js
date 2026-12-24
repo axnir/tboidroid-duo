@@ -74,7 +74,7 @@ const Tell = (() => {
     }).join(', ');
   }
 
-  const OURS = ['en', 'es', 'fr', 'de', 'ru'];                      // in the order of texts.js
+  const OURS = ['en', 'es', 'fr', 'de', 'ru', 'zh'];                // in the order of texts.js
   const SETS = { guppy: 'GUPPY', fly: 'BEELZEBUB', mushroom: 'FUN_GUY', angel: 'SERAPHIM', bob: 'BOB', syringe: 'SPUN', mom: 'YES_MOTHER',
     baby: 'CONJOINED', devil: 'LEVIATHAN', poop: 'OH_CRAP', book: 'BOOK_WORM', spider: 'SPIDER_BABY' };
   const meta = { c: new Map(), t: new Map() };
