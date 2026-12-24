@@ -103,10 +103,17 @@ public final class NativeBridge {
      * [12] bombs             [13] golden bomb flag  [14] player pointer
      * [15] player count      [16] active2 charge   [17] active2 max charge
      * [18] the pause menu: 0 no, 1 open, more: inside it
+     * [19] the tainted characters' own item, in the pocket  [20] its charge  [21] its max charge
+     * [22] not 0: it is over, and the game asks whether to exit or start again
      */
     public static native int readGameState(int[] out);
     /** The entry under the cursor in the menu on screen, from 0; -1 if not known. While it asks whether to delete a save file: 16 on Yes, 17 on No. */
     public static native int menuCursor();
     /** Whether the game's menu is asking "are you sure?". */
     public static native boolean menuAsks();
+
+    /** What the game is waiting to have typed: 0 nothing, 1 a seed, 2 a room's password, 3 a new room's seed, 4 the chat; +8, there is a chat. */
+    public static native int typing();
+    /** Types it, a key at a time; only ASCII. */
+    public static native void type(String line);
 }

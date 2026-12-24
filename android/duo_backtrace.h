@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 /* TboiDroid Duo: Android has backtrace() only from 13 on (API 33). A library that asks for it does not load at all before
  * that, and the app is for Android 11 and up: this is the port's own, for the crash reports. */
 #ifndef DUO_BACKTRACE_H

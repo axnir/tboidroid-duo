@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 'use strict';
 /* TboiDroid Duo: what a thing does. The words are texts.js; quality and what a thing counts towards, the game's own
  * (items_metadata.xml, stringtable.sta). In a language texts.js does not speak, External Item Descriptions' translation

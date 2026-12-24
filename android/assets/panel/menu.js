@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 'use strict';
 /* TboiDroid Duo: the lower screen out of a run, on the main menu's wall of doodles.
  *   title    nothing of anyone's: no file has been chosen yet
@@ -315,7 +317,7 @@ const Menu = (() => {
       if (!F.tmx && !F.pf) return;
       const x0 = Math.floor((LW - MINW) / 2), y0 = Math.floor((LH - MINH) / 2);
       if (screen === 5 && who !== -1) { drawChoosing(x0, y0); return; }
-      const y = y0 + 240, out = () => link(ui('options'), x0 + 300, y, 1, false, () => host.menu());
+      const y = y0 + 240, out = () => { if (host.menu) link(ui('options'), x0 + 300, y, 1, false, () => host.menu()); };
       if (screen <= TITLE) { drawTitle(x0, y0); out(); return; }
       const marks = tab === 'marks' && Save.ok;
       if (marks) drawMarks(x0, y0); else drawDiary(x0, y0);

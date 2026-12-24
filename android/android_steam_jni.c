@@ -18,7 +18,9 @@
 #include <string.h>
 
 #define TAG "IsaacRecomp"
+#ifndef TLS_CLASS
 #define TLS_CLASS "org/tboi/recomp/SteamTls"
+#endif
 
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static JavaVM *g_vm;
@@ -33,9 +35,6 @@ static void set_err(char *err, size_t cap, const char *fmt, ...) {
     va_end(ap);
 }
 
-void android_steam_jni_init(void *vm) {
-    g_vm = (JavaVM *)vm;
-}
 
 static JNIEnv *get_env(int *attached) {
     *attached = 0;
@@ -69,6 +68,14 @@ static int ensure_class(JNIEnv *env) {
         return -1;
     }
     return 0;
+}
+
+/* Now, from the thread that loads the library: on one of the native side's own, Android does not find the app's classes. */
+void android_steam_jni_init(void *vm) {
+    int attached;
+    g_vm = (JavaVM *)vm;
+    JNIEnv *env = get_env(&attached);
+    if (env) ensure_class(env);
 }
 
 static void read_last_error(JNIEnv *env, char *err, size_t errcap) {

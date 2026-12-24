@@ -1,3 +1,5 @@
+// TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+// SPDX-License-Identifier: GPL-3.0-only
 //! The whole game: translated once, on several threads, and kept in a file; anything else, when it is first needed.
 use super::*;
 use std::collections::HashSet;

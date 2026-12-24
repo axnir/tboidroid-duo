@@ -1,3 +1,5 @@
+// TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+// SPDX-License-Identifier: GPL-3.0-only
 //! x86-32 -> native, one function at a time, with the contract of the port's recompiled code:
 //! `extern "C" fn(*mut CpuState)`, guest registers in the state at every call and return, the return address on the
 //! guest stack. Guest memory is `base + address`.

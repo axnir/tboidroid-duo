@@ -28,6 +28,7 @@ import android.widget.FrameLayout;
 public class IsaacActivity extends Activity {
     private SurfaceView surfaceView;
     private ControlsView controls;
+    private TypeBox typing;
     private boolean started;
     private DuoPanel panel;
     private boolean wantPanel, over;
@@ -64,6 +65,7 @@ public class IsaacActivity extends Activity {
         wantPanel = prefs.getBoolean(Launcher.PREF_PANEL, true);
         root.addView(controls, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        typing = new TypeBox(this, root, controls);
         setContentView(root);
         DuoPanel.installScript(this);   // Isaac Duo: the second screen's data source
         // WindowInsetsController needs the DecorView installed by setContentView.
@@ -84,10 +86,13 @@ public class IsaacActivity extends Activity {
                             java.io.File game = BundledMods.gameRoot(internal, external);
                             BundledMods.setUp(getAssets(), game);
                             BundledMods.keepRuns(game);
+                            Files.putAwayOlder(IsaacActivity.this);
+                            Progress.keep(IsaacActivity.this);
                             String lang = GameLanguage.current(IsaacActivity.this);
                             android.util.Log.i("IsaacDuo", "language: " + lang);
                             NativeBridge.setLanguage(GameLanguage.id(lang));
                             Together.start(IsaacActivity.this);
+                            SteamAccount.play(IsaacActivity.this);
                             int rc = NativeBridge.start(internal, external);
                             runOnUiThread(new Runnable() {
                                 @Override
@@ -137,7 +142,7 @@ public class IsaacActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) hideSystemBars();
+        if (hasFocus && (typing == null || !typing.open())) hideSystemBars();
     }
 
     @Override
@@ -145,6 +150,7 @@ public class IsaacActivity extends Activity {
         super.onResume();
         ControlsView.readPadLayout(this);
         NativeBridge.setPaused(0);
+        if (typing != null) typing.resume();
         Together.awake(true);
         showPanel();
     }
@@ -196,13 +202,16 @@ public class IsaacActivity extends Activity {
     protected void onPause() {
         super.onPause();
         NativeBridge.setPaused(1);
+        if (typing != null) typing.pause();
         Together.awake(false);
+        SteamAccount.pause(this);
         controls.releaseAll();
     }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN || event.getAction() == KeyEvent.ACTION_UP) {
+            if (typing != null && typing.open()) return typing.key(event) || super.dispatchKeyEvent(event);
             if (controls.handleKey(event)) return true;
         }
         return super.dispatchKeyEvent(event);
@@ -210,6 +219,7 @@ public class IsaacActivity extends Activity {
 
     @Override
     public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (typing != null && typing.open()) return super.dispatchGenericMotionEvent(event);
         if (controls.handleMotion(event)) return true;
         return super.dispatchGenericMotionEvent(event);
     }

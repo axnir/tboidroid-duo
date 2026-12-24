@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 /* TboiDroid Duo: runs the player's own isaac-ng.exe, translated on the device (traductor/, libtrad.a).
  *
  * This file has none of the game's code: it is the table of what has been translated, by address, the way in and out of

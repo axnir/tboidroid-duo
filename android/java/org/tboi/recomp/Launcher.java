@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 package org.tboi.recomp;
 
 import android.animation.ValueAnimator;
@@ -70,8 +72,8 @@ public final class Launcher extends Activity {
     /** The long-press shortcut "Options": always shows the menu. */
     static final String ACTION_OPTIONS = "io.github.espi0207.tboidroidduo.OPTIONS";
 
-    private static final int PICK_GAME = 1, PICK_MOD = 2, PICK_SAVE_IN = 3, PICK_SAVE_OUT = 4, PICK_LOG = 5;
-    private static final int MAIN = 0, LANGUAGE = 1, MODS = 2, MORE = 3, TOGETHER = 4;
+    private static final int PICK_GAME = 1, PICK_MOD = 2, PICK_SAVE_IN = 3, PICK_SAVE_OUT = 4, PICK_LOG = 5, PICK_MOD_ZIP = 6;
+    private static final int MAIN = 0, LANGUAGE = 1, MODS = 2, MORE = 3, TOGETHER = 4, STEAM = 5, LIBRARY = 6, COPIES = 7, LICENSES = 8;
 
     // the console's case, its screens, its coral shell, the light of its eyes and its tears
     private static final int CASE = 0xFF33283A, DROP = 0xFF3D3146, SCREEN_TOP = 0xFF231829, SCREEN_LOW = 0xFF150D1A,
@@ -170,8 +172,10 @@ public final class Launcher extends Activity {
         if (play != null && !busy) refresh();
     }
 
+    @Override protected void onDestroy() { stopAsking(); web.shutdownNow(); super.onDestroy(); }
+
     @Override public void onBackPressed() {
-        if (page != MAIN) show(MAIN); else super.onBackPressed();
+        if (page != MAIN) show(page == LIBRARY ? MODS : page == COPIES || page == LICENSES ? MORE : MAIN); else super.onBackPressed();
     }
 
     // ---- opening straight into the game: a moment to change your mind -----------------------------------------------
@@ -327,12 +331,13 @@ public final class Launcher extends Activity {
     private void show(int which) {
         int from = page;
         page = which;
-        LinearLayout p = which == LANGUAGE ? languagePage() : which == MODS ? modsPage() : which == MORE ? morePage() : which == TOGETHER ? togetherPage() : mainPage();
+        if (which != STEAM) stopAsking();
+        LinearLayout p = which == LANGUAGE ? languagePage() : which == MODS ? modsPage() : which == MORE ? morePage() : which == TOGETHER ? togetherPage() : which == STEAM ? steamPage() : which == LIBRARY ? libraryPage() : which == COPIES ? copiesPage() : which == LICENSES ? licensesPage() : mainPage();
         pages.removeAllViews();
         pages.addView(p);
         pages.scrollTo(0, 0);
         if (which != MAIN) p.getChildAt(0).requestFocus();
-        else if (from != MAIN) { View row = p.findViewWithTag(from); if (row != null) row.requestFocus(); }     // back where it was opened from
+        if (from != MAIN && which != from) { View row = p.findViewWithTag(from); if (row != null) row.requestFocus(); }     // back where it was opened from
     }
 
     private LinearLayout mainPage() {
@@ -345,6 +350,8 @@ public final class Launcher extends Activity {
                 second && prefs().getBoolean(PREF_PANEL, true), second, on -> keep(PREF_PANEL, on)));
         p.addView(line());
         p.addView(tag(row(getString(R.string.row_together), getString(R.string.row_together_help), arrow(0), v -> show(TOGETHER)), TOGETHER));
+        p.addView(line());
+        p.addView(tag(row(getString(R.string.row_steam), getString(SteamAccount.in(this) ? R.string.row_steam_in : R.string.row_steam_help), SteamAccount.in(this) ? value(SteamAccount.name(this)) : arrow(0), v -> show(STEAM)), STEAM));
         p.addView(line());
         List<Files.Mod> mods = Files.mods(this);
         int on = 0;
@@ -402,11 +409,23 @@ public final class Launcher extends Activity {
     private android.widget.EditText field(String hint, String now, int type, int max) {
         android.widget.EditText e = new android.widget.EditText(this);
         e.setHint(hint);
+        e.setTypeface(plain);
+        e.setTextColor(CHALK);
+        e.setHintTextColor(DUST);
+        e.setBackgroundTintList(ColorStateList.valueOf(DUST));
         e.setSingleLine(true);
         e.setInputType(type);
         e.setFilters(new android.text.InputFilter[] { new android.text.InputFilter.LengthFilter(max) });
         if (now != null) { e.setText(now); e.setSelection(e.length()); }
         return e;
+    }
+
+    /** A question, dressed like the rest of the menu. */
+    private AlertDialog ask(AlertDialog.Builder b) {
+        Dress.Look k = new Dress.Look();
+        k.title = k.strong = bold; k.body = plain; k.round = 14;
+        k.back = SCREEN_TOP; k.line = BEZEL; k.words = CHALK; k.soft = DUST; k.call = SHELL; k.onCall = INK;
+        return Dress.on(b.show(), k);
     }
 
     private AlertDialog.Builder ask(int title, android.widget.EditText... fields) {
@@ -421,12 +440,12 @@ public final class Launcher extends Activity {
 
     private void askName() {
         android.widget.EditText e = field(getString(R.string.tog_name), Together.name(this), WORDS, 16);
-        ask(R.string.tog_name, e).setPositiveButton(R.string.save, (d, i) -> { Together.name(this, e.getText().toString()); show(TOGETHER); }).show();
+        ask(ask(R.string.tog_name, e).setPositiveButton(R.string.save, (d, i) -> { Together.name(this, e.getText().toString()); show(TOGETHER); }));
     }
 
     private void askFriend() {
         android.widget.EditText code = field(getString(R.string.tog_friend_code), null, CODES, 12), name = field(getString(R.string.tog_friend_name), null, WORDS, 24);
-        AlertDialog d = ask(R.string.tog_add, code, name).setPositiveButton(R.string.save, null).show();
+        AlertDialog d = ask(ask(R.string.tog_add, code, name).setPositiveButton(R.string.save, null));
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {         // it stays open until the code is good
             String c = Together.readCode(code.getText().toString());
             if (c == null || c.equals(Together.code(this))) { code.setError(getString(c == null ? R.string.tog_code_bad : R.string.tog_code_own)); code.requestFocus(); return; }
@@ -438,13 +457,118 @@ public final class Launcher extends Activity {
     }
 
     private void askForget(String code, String name) {
-        new AlertDialog.Builder(this).setTitle(name).setMessage(getString(R.string.tog_forget_sure, code)).setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.tog_forget, (d, i) -> { Together.friend(this, code, null); show(TOGETHER); }).show();
+        ask(new AlertDialog.Builder(this).setTitle(name).setMessage(getString(R.string.tog_forget_sure, code)).setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.tog_forget, (d, i) -> { Together.friend(this, code, null); show(TOGETHER); }));
     }
 
     private void shareCode() {
         Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, getString(R.string.tog_share, Together.code(this)));
         startActivity(Intent.createChooser(i, getString(R.string.tog_code)));
+    }
+
+    // ---- the Steam account ---------------------------------------------------------------------------------------------
+
+    private volatile int asking;                                // which of the sign-ins is the one on the screen; 0, none
+    private static int asked;
+    private void stopAsking() { if (asking != 0) { asking = 0; new Thread(() -> { try { SteamAccount.forget(); } catch (UnsatisfiedLinkError e) { /* then there is nothing to forget */ } }).start(); } }
+
+    private LinearLayout steamPage() {
+        LinearLayout p = subPage(R.string.row_steam);
+        if (SteamAccount.in(this)) {
+            int last = SteamAccount.last(this), n = SteamAccount.waiting(this);
+            p.addView(row(SteamAccount.name(this), getString(last == SteamAccount.SIGN_IN_AGAIN ? R.string.steam_again : last == SteamAccount.NOT_OWNED ? R.string.steam_not_owned : R.string.steam_on), null, null));
+            if (n > 0) p.addView(note(getResources().getQuantityString(R.plurals.steam_waiting, n, n)));
+            p.addView(note(getString(R.string.steam_rules)));
+            p.addView(buttons(button(R.string.steam_out, v -> work(x -> {
+                boolean told = SteamAccount.leave(getApplicationContext());
+                return new Files.Result(told, getString(told ? R.string.steam_out_done : R.string.steam_out_half));
+            }))));
+            return p;
+        }
+        p.addView(note(getString(R.string.steam_what)));
+        p.addView(note(getString(R.string.steam_without)));
+        p.addView(note(getString(R.string.steam_safe)));
+        p.addView(buttons(button(R.string.steam_enter, v -> askSteam(p))));
+        return p;
+    }
+
+    private void askSteam(LinearLayout p) {
+        final int me = asking = ++asked;
+        p.removeViews(1, p.getChildCount() - 1);
+        ImageView code = new ImageView(this);
+        code.setContentDescription(getString(R.string.steam_scan));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(190), dp(190));
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        lp.setMargins(0, dp(6), 0, dp(6));
+        p.addView(code, lp);
+        TextView words = note(getString(R.string.steam_asking));
+        p.addView(words);
+        TextView here = button(R.string.steam_same, null);
+        View same = buttons(here);
+        same.setVisibility(View.GONE);
+        p.addView(same);
+        new Thread(() -> {
+            try {
+                GameCode.load();
+                String url = SteamAccount.begin(SteamAccount.device());
+                int misses = 0;
+                String fail = getString(R.string.steam_no_net);
+                while (url != null && asking == me) {
+                    if (!url.startsWith("https://s.team/")) { url = null; break; }         // only Steam's own
+                    byte[] s = SteamAccount.squares(url);
+                    final String now = url;
+                    ui.post(() -> {
+                        if (asking != me || s == null) return;
+                        code.setImageDrawable(new Squares(s));
+                        words.setText(R.string.steam_scan);
+                        same.setVisibility(View.VISIBLE);
+                        here.setOnClickListener(v -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(now))); } catch (android.content.ActivityNotFoundException e) { say(getString(R.string.steam_no_app), true); } });
+                    });
+                    String next = null;
+                    while (next == null && asking == me) {
+                        Thread.sleep(5000);
+                        if (asking != me) return;
+                        String[] r = SteamAccount.poll();
+                        if (r[0].equals("in")) {
+                            int how = SteamAccount.welcome(getApplicationContext(), r[1], r[2], r[3]);
+                            String what = getString(how == SteamAccount.KEPT ? R.string.steam_done : how == SteamAccount.NOT_KEPT ? R.string.steam_cannot_keep : R.string.steam_no_game)
+                                    + (how == SteamAccount.WITHOUT_GAME_UNTOLD ? " " + getString(R.string.steam_out_half) : "");
+                            ui.post(() -> { if (isDestroyed()) return; asking = 0; show(STEAM); say(what, how != SteamAccount.KEPT); });
+                            return;
+                        }
+                        if (r[0].equals("code")) next = r[1];
+                        else if (r[0].equals("over")) next = SteamAccount.begin(SteamAccount.device());
+                        misses = r[0].equals("none") ? misses + 1 : 0;
+                        if (misses > 6 || (r[0].equals("over") && next == null)) break;
+                    }
+                    url = next;
+                }
+                if (asking == me) ui.post(() -> { if (!isDestroyed() && asking == me) { show(STEAM); say(fail, true); } });
+            } catch (InterruptedException e) { /* over */
+            } catch (UnsatisfiedLinkError e) {
+                android.util.Log.w("IsaacDuo", "steam: " + e.getMessage());
+                ui.post(() -> { if (!isDestroyed() && asking == me) { show(STEAM); say(getString(R.string.steam_no_net), true); } });
+            }
+        }, "steam-sign-in").start();
+    }
+
+    /** A QR code: dark on light with its margin, whatever the menu's colours are, or cameras do not see it. */
+    private static final class Squares extends Drawable {
+        private final byte[] m;
+        private final int n;
+        private final Paint ink = new Paint();
+        Squares(byte[] m) { this.m = m; n = (int) Math.round(Math.sqrt(m.length)); }
+        @Override public void draw(Canvas c) {
+            Rect b = getBounds();
+            int s = Math.max(1, Math.min(b.width(), b.height()) / (n + 8)), x = b.left + (b.width() - s * n) / 2, y = b.top + (b.height() - s * n) / 2;
+            ink.setColor(0xFFFFFFFF);
+            c.drawRect(x - 4 * s, y - 4 * s, x + (n + 4) * s, y + (n + 4) * s, ink);
+            ink.setColor(0xFF000000);
+            for (int i = 0; i < m.length; i++) if (m[i] != 0) c.drawRect(x + i % n * s, y + i / n * s, x + (i % n + 1) * s, y + (i / n + 1) * s, ink);
+        }
+        @Override public void setAlpha(int a) { }
+        @Override public void setColorFilter(ColorFilter f) { }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
     private LinearLayout modsPage() {
@@ -459,19 +583,104 @@ public final class Launcher extends Activity {
         };
         if (mods.isEmpty()) p.addView(note(getString(R.string.mods_none)));
         for (Files.Mod m : mods)
-            p.addView(toggle(m.name, getString(m.ours ? R.string.mods_ours : R.string.mods_own), m.on, true, on -> {
+            p.addView(toggle(m.name, getString(m.ours ? R.string.mods_ours : ModZip.needsMore(m.dir) ? R.string.mods_windows : R.string.mods_own), m.on, true, on -> {
                 try { Files.turn(m, on); } catch (IOException e) { say(getString(R.string.imp_failed, m.name), true); }
                 tell.run();
             }));
         if (!mods.isEmpty()) { tell.run(); p.addView(achievements); p.addView(note(getString(R.string.mods_run))); }
+        List<Files.Mod> own = new java.util.ArrayList<>();
+        for (Files.Mod m : mods) if (!m.ours) own.add(m);
+        if (!own.isEmpty()) p.addView(row(getString(R.string.mods_remove), getString(R.string.mods_remove_help), arrow(0), v -> askRemove(own)));
         boolean eid = false, bars = false;
         for (Files.Mod m : mods) { eid |= m.dir.getName().equalsIgnoreCase(BundledMods.EID); bars |= m.dir.getName().equalsIgnoreCase(BundledMods.BARS); }
         if (!bars && Files.installed(this))
             p.addView(row(getString(R.string.mods_bars), getString(R.string.mods_bars_help), arrow(0), v -> work(x -> Files.downloadBars(this, x))));
         if (!eid) p.addView(note(getString(R.string.mods_eid)));
-        if (Files.installed(this)) p.addView(buttons(button(R.string.btn_add_mod, v -> pickFolder(PICK_MOD))));
+        if (Files.installed(this)) {
+            p.addView(tag(row(getString(R.string.lib_title), getString(R.string.lib_help), arrow(0), v -> show(LIBRARY)), LIBRARY), 1);
+            p.addView(buttons(button(R.string.btn_add_mod, v -> pickFolder(PICK_MOD)), button(R.string.btn_add_zip, v -> { if (!busy) pick(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), PICK_MOD_ZIP); })));
+        }
         return p;
     }
+
+    private void askRemove(List<Files.Mod> own) {
+        if (busy) return;
+        String[] names = new String[own.size()];
+        for (int i = 0; i < names.length; i++) names[i] = own.get(i).name;
+        ask(new AlertDialog.Builder(this).setTitle(R.string.mods_remove).setNegativeButton(R.string.cancel, null).setItems(names, (d, i) ->
+                ask(new AlertDialog.Builder(this).setTitle(names[i]).setMessage(R.string.mods_remove_sure).setNegativeButton(R.string.cancel, null)
+                        .setPositiveButton(R.string.mods_remove_yes, (e, w) -> work(q -> Files.remove(this, own.get(i)))))));
+    }
+
+    private static List<ModLibrary.Item> shelf;                // as it came the last time, while the menu lives
+    private static long shelfAt;
+    private final java.util.concurrent.ExecutorService web = java.util.concurrent.Executors.newFixedThreadPool(3);
+
+    /** What there is on GameBanana for this game, each with its picture and its author. */
+    private LinearLayout libraryPage() {
+        LinearLayout p = subPage(R.string.lib_title);
+        p.addView(note(getString(R.string.lib_from)));
+        LinearLayout in = column();
+        p.addView(in);
+        if (shelf != null && System.currentTimeMillis() - shelfAt < 15 * 60000L) { fill(in, shelf); return p; }
+        in.addView(note(getString(R.string.lib_loading)));
+        web.execute(() -> {
+            List<ModLibrary.Item> l = null;
+            try { l = ModLibrary.list(); } catch (IOException | org.json.JSONException | RuntimeException e) { android.util.Log.w("IsaacDuo", "library: " + e); }
+            final List<ModLibrary.Item> got = l;
+            ui.post(() -> {
+                if (isDestroyed() || in.getParent() != p) return;
+                in.removeAllViews();
+                if (got != null) { shelf = got; shelfAt = System.currentTimeMillis(); }
+                if (got == null) { in.addView(note(getString(R.string.mod_no_net))); in.addView(buttons(button(R.string.lib_again, v -> show(LIBRARY)))); }
+                else if (got.isEmpty()) in.addView(note(getString(R.string.lib_empty)));
+                else fill(in, got);
+            });
+        });
+        return p;
+    }
+
+    private void fill(LinearLayout in, List<ModLibrary.Item> items) {
+        java.util.Set<String> have = new java.util.HashSet<>();
+        for (Files.Mod m : Files.mods(this)) have.add(m.dir.getName().replaceFirst("^.*_", ""));
+        for (ModLibrary.Item x : items) {
+            boolean mine = have.contains("gb" + x.id);
+            LinearLayout r = row(x.name, x.author.isEmpty() ? null : getString(R.string.lib_by, x.author), mine ? value(getString(R.string.lib_have)) : arrow(0), v -> askMod(x, mine));
+            ImageView pic = new ImageView(this);
+            pic.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            pic.setBackground(shape(KEY, 0, 0));
+            pic.setClipToOutline(true);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(64), dp(48));
+            lp.rightMargin = dp(14);
+            r.addView(pic, 0, lp);
+            in.addView(r);
+            web.execute(() -> { android.graphics.Bitmap b = isDestroyed() ? null : ModLibrary.picture(x); if (b != null) ui.post(() -> pic.setImageBitmap(b)); });
+        }
+    }
+
+    private void askMod(ModLibrary.Item x, boolean mine) {
+        if (busy || looking) return;
+        looking = true;
+        say(getString(R.string.lib_loading), false);
+        web.execute(() -> {
+            ModLibrary.Offer o = null;
+            try { o = ModLibrary.offer(x); } catch (IOException | org.json.JSONException | RuntimeException e) { android.util.Log.w("IsaacDuo", "library: " + e); }
+            final ModLibrary.Offer got = o;
+            ui.post(() -> {
+                looking = false;
+                if (isDestroyed() || page != LIBRARY) return;
+                say(got == null ? getString(R.string.mod_no_net) : "", got == null);
+                if (got == null) return;
+                String what = (got.text.isEmpty() ? "" : got.text + "\n\n") + (got.file != null ? getString(R.string.lib_what, x.author, android.text.format.Formatter.formatShortFileSize(this, got.size)) : getString(got.otherKind ? R.string.lib_other_kind : R.string.lib_none)) + (got.windows ? "\n\n" + getString(R.string.lib_windows) : "");
+                AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(x.name).setMessage(what)
+                        .setNegativeButton(R.string.cancel, null)
+                        .setNeutralButton(R.string.lib_page, (d, w) -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(x.page))); } catch (android.content.ActivityNotFoundException e) { say(x.page, false); } });
+                if (got.file != null) b.setPositiveButton(mine ? R.string.lib_update : R.string.lib_install, (d, w) -> work(q -> Files.fromLibrary(this, x, got, q)));
+                ask(b);
+            });
+        });
+    }
+    private boolean looking;
 
     private LinearLayout morePage() {
         LinearLayout p = subPage(R.string.row_more);
@@ -482,6 +691,9 @@ public final class Launcher extends Activity {
         choice(p, new int[] { R.string.touch_auto, R.string.touch_always, R.string.touch_never },
                 new int[] { R.string.touch_auto_help, R.string.touch_always_help, R.string.touch_never_help },
                 prefs().getInt(PREF_TOUCH, TOUCH_AUTO), i -> prefs().edit().putInt(PREF_TOUCH, i).apply());
+        p.addView(row(getString(R.string.touch_place), getString(R.string.touch_place_help), arrow(0), v -> startActivity(new Intent(this, TouchEditor.class))));
+        p.addView(toggle(getString(R.string.touch_follow), getString(R.string.touch_follow_help), !prefs().getBoolean(TouchLayout.PREF_FIXED, false), true, x -> keep(TouchLayout.PREF_FIXED, !x)));
+        p.addView(toggle(getString(R.string.touch_buzz), getString(R.string.touch_buzz_help), prefs().getBoolean(TouchLayout.PREF_BUZZ, true), true, x -> keep(TouchLayout.PREF_BUZZ, x)));
 
         p.addView(heading(R.string.hdr_saves));
         p.addView(toggle(getString(R.string.save_leave), getString(R.string.save_leave_help), prefs().getBoolean(PREF_SAVE_LEAVE, true), true, x -> keep(PREF_SAVE_LEAVE, x)));
@@ -489,6 +701,7 @@ public final class Launcher extends Activity {
             p.addView(note(Files.describe(this, 1) + "\n" + Files.describe(this, 2) + "\n" + Files.describe(this, 3)));
             p.addView(buttons(button(R.string.btn_import_save, v -> pickFile()), button(R.string.btn_export_save, v -> askExport())));
             p.addView(buttons(button(R.string.btn_restore_run, v -> askRestore())));
+            p.addView(tag(row(getString(R.string.copies_title), getString(R.string.copies_help), arrow(0), v -> show(COPIES)), COPIES));
             p.addView(note(getString(R.string.save_help)));
         }
 
@@ -505,8 +718,85 @@ public final class Launcher extends Activity {
         p.addView(heading(R.string.hdr_problem));
         p.addView(buttons(button(R.string.btn_copy_log, v -> copyLog()), button(R.string.btn_export_log, v -> askLog())));
         p.addView(heading(R.string.hdr_about));
+        p.addView(note(getString(Origin.ours(this) ? R.string.origin_ours : R.string.origin_other)));
         p.addView(note(getString(R.string.about, version())));
+        p.addView(tag(row(getString(R.string.licenses_title), getString(R.string.licenses_help), arrow(0), v -> show(LICENSES)), LICENSES));
         return p;
+    }
+
+    /** What others wrote and is in the app, each with its license (assets/licenses.txt, made by android/licenses.py). */
+    private LinearLayout licensesPage() {
+        LinearLayout p = subPage(R.string.licenses_title);
+        p.addView(note(getString(R.string.licenses_note)));
+        StringBuilder all = new StringBuilder();
+        try (java.io.Reader r = new java.io.InputStreamReader(getAssets().open("licenses.txt"), java.nio.charset.StandardCharsets.UTF_8)) {
+            char[] b = new char[8192];
+            for (int n; (n = r.read(b)) > 0; ) all.append(b, 0, n);
+        } catch (java.io.IOException e) { return p; }
+        for (String one : all.toString().split("\f")) {
+            String[] part = one.split("\n", 3);
+            if (part.length < 3) continue;
+            TextView[] words = { null };                          // only made if somebody wants to read it
+            LinearLayout box = column();
+            box.addView(row(part[0], part[1], null, v -> {
+                if (words[0] == null) { words[0] = note(part[2]); words[0].setTextIsSelectable(true); box.addView(words[0]); }
+                else words[0].setVisibility(words[0].getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+            }));
+            p.addView(box);
+        }
+        return p;
+    }
+
+    /** The copies of the progress of each save. */
+    private LinearLayout copiesPage() {
+        LinearLayout p = subPage(R.string.copies_title), in = column();
+        p.addView(note(getString(R.string.copies_note)));
+        p.addView(in);
+        web.execute(() -> {
+            List<List<Progress.Copy>> l = new ArrayList<>();
+            for (int s = 1; s <= 3; s++) l.add(Progress.all(this, s));
+            ui.post(() -> {
+                if (isDestroyed() || in.getParent() != p) return;
+                boolean none = true;
+                for (int s = 1; s <= 3; s++) {
+                    if (l.get(s - 1).isEmpty()) continue;
+                    none = false;
+                    in.addView(heading(getString(R.string.copies_slot, s)));
+                    for (Progress.Copy c : l.get(s - 1)) {
+                        LinearLayout r = row(when(c), what(c), arrow(0), v -> askCopy(c));
+                        if (c.secrets < 0) { r.setOnClickListener(null); r.setClickable(false); r.setFocusable(false); r.setAlpha(0.5f); }
+                        in.addView(r);
+                    }
+                }
+                if (none) in.addView(note(getString(R.string.copies_none)));
+            });
+        });
+        return p;
+    }
+
+    private String when(Progress.Copy c) {
+        return android.text.format.DateUtils.formatDateTime(this, c.when, android.text.format.DateUtils.FORMAT_SHOW_DATE | android.text.format.DateUtils.FORMAT_SHOW_TIME
+                | android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY | android.text.format.DateUtils.FORMAT_ABBREV_ALL);
+    }
+
+    private String what(Progress.Copy c) { return c.secrets < 0 ? getString(R.string.copy_bad) : getString(R.string.copy_what, c.secrets, c.deaths); }
+
+    private void askCopy(Progress.Copy c) {
+        ask(new AlertDialog.Builder(this).setTitle(getString(R.string.copy_ask, c.slot, when(c))).setMessage(what(c) + "\n\n" + getString(R.string.copy_ask_more))
+                .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.copy_yes, (d, w) -> withGameClosed(() -> done(Progress.restore(this, c)))));
+    }
+
+    /** The game keeps its progress in memory and would write it over whatever is put in its place. */
+    private void withGameClosed(Runnable then) {
+        List<Integer> open = new ArrayList<>();
+        List<android.app.ActivityManager.RunningAppProcessInfo> l = getSystemService(android.app.ActivityManager.class).getRunningAppProcesses();
+        if (l != null) for (android.app.ActivityManager.RunningAppProcessInfo q : l) if (q.processName.endsWith(":game")) open.add(q.pid);
+        if (open.isEmpty()) { then.run(); return; }
+        ask(new AlertDialog.Builder(this).setTitle(R.string.close_game).setMessage(R.string.close_game_more).setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.close_game_yes, (d, w) -> {
+                    for (int pid : open) android.os.Process.killProcess(pid);
+                    ui.postDelayed(then, 400);
+                }));
     }
 
     private String version() {
@@ -561,7 +851,7 @@ public final class Launcher extends Activity {
     private interface Slot { void picked(int slot); }
 
     private void askSlot(String title, String[] items, Slot then) {
-        new AlertDialog.Builder(this).setTitle(title).setItems(items, (d, i) -> then.picked(i + 1)).setNegativeButton(R.string.cancel, null).show();
+        ask(new AlertDialog.Builder(this).setTitle(title).setItems(items, (d, i) -> then.picked(i + 1)).setNegativeButton(R.string.cancel, null));
     }
 
     private String[] slots() { return new String[] { Files.describe(this, 1), Files.describe(this, 2), Files.describe(this, 3) }; }
@@ -583,7 +873,7 @@ public final class Launcher extends Activity {
             if (f.isFile()) { there.add(s); names.add(getString(R.string.run_from, s, Files.when(this, f))); }
         }
         if (there.isEmpty()) { say(getString(R.string.run_none), false); return; }
-        askSlot(getString(R.string.dlg_restore), names.toArray(new String[0]), i -> done(Files.restoreRun(this, there.get(i - 1))));
+        askSlot(getString(R.string.dlg_restore), names.toArray(new String[0]), i -> withGameClosed(() -> done(Files.restoreRun(this, there.get(i - 1)))));
     }
 
     private void done(Files.Result r) {
@@ -622,12 +912,13 @@ public final class Launcher extends Activity {
                 return r;
             }); break;
             case PICK_MOD: work(p -> Files.addMods(this, u, p)); break;
+            case PICK_MOD_ZIP: work(p -> Files.addZip(this, u, p)); break;
             case PICK_SAVE_IN: {
                 String name = Files.name(getContentResolver(), u);
                 String[] s = slots();
                 int guess = Files.guessSlot(name);
                 s[guess - 1] += "  \u2190";
-                askSlot(getString(R.string.dlg_import, name), s, i -> done(Files.importSave(this, u, i)));
+                askSlot(getString(R.string.dlg_import, name), s, i -> withGameClosed(() -> done(Files.importSave(this, u, i))));
                 break;
             }
             case PICK_SAVE_OUT: done(Files.exportSave(this, exportSlot, u)); break;
@@ -668,7 +959,7 @@ public final class Launcher extends Activity {
         back.setBackground(rowStates());
         back.setFocusable(true);
         back.setContentDescription(getString(R.string.back_from, getString(title)));
-        back.setOnClickListener(v -> show(MAIN));
+        back.setOnClickListener(v -> show(title == R.string.lib_title ? MODS : title == R.string.copies_title || title == R.string.licenses_title ? MORE : MAIN));
         back.addView(arrow(180));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.leftMargin = dp(8);
@@ -687,7 +978,7 @@ public final class Launcher extends Activity {
         r.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.leftMargin = dp(18);
-        r.addView(control, lp);
+        if (control != null) r.addView(control, lp);
         if (click != null) {
             r.setBackground(rowStates());
             r.setFocusable(true);
@@ -755,8 +1046,10 @@ public final class Launcher extends Activity {
         return v;
     }
 
-    private TextView heading(int s) {
-        TextView t = text(getString(s), 19, bold, LIGHT);
+    private TextView heading(int s) { return heading(getString(s)); }
+
+    private TextView heading(String s) {
+        TextView t = text(s, 19, bold, LIGHT);
         t.setPadding(dp(14), dp(24), dp(14), dp(2));
         t.setAccessibilityHeading(true);
         return t;

@@ -20,6 +20,7 @@
 #include <unistd.h>
 
 #include "android_input.h"
+#include "duo_net.h"
 #include "android_steam_tls.h"
 #include "native_steamcm.h"
 #include "native_steamsync.h"
@@ -220,6 +221,18 @@ Java_org_tboi_recomp_NativeBridge_keyEvent(JNIEnv *env, jclass cls, jint keycode
     android_input_keycode((int)keycode, (int)down);
 }
 
+/* TboiDroid Duo: what TypeBox.java has for the game, in plain ASCII. */
+JNIEXPORT void JNICALL
+Java_org_tboi_recomp_NativeBridge_type(JNIEnv *env, jclass cls, jstring line) {
+    (void)cls;
+    char b[256];
+    jsize n = line ? (*env)->GetStringUTFLength(env, line) : 0;
+    if (n <= 0 || n >= (jsize)sizeof b) return;
+    (*env)->GetStringUTFRegion(env, line, 0, (*env)->GetStringLength(env, line), b);
+    b[n] = 0;
+    android_input_text(b);
+}
+
 /* Isaac Duo: the lower-screen panel presses controller buttons (source 2), so it works for a player who joined
  * with a controller, which the game does not let the keyboard drive. */
 JNIEXPORT void JNICALL
@@ -296,6 +309,7 @@ extern uint8_t *recomp_mem_base;
 #define ANDROID_MENU_MGR_PTR  0x00c9b9a4u
 #define ANDROID_GAME_PTR      0x00c9a5f8u
 #define ANDROID_GAME_PAUSE    0x23a7cu        /* TboiDroid Duo: 0 playing, 1 the pause menu, more inside it; its cursor 8 bytes later */
+#define ANDROID_GAME_OVER     0x1d520u        /* TboiDroid Duo: 2 with the last page of the diary on screen (exit, start again), 0 if not */
 #define ANDROID_MGR_PTR       0x00c9b194u
 #define ANDROID_GUEST_LIMIT   0x4c100000u
 #define ANDROID_GAME_PLAYERS  0x1baa8u
@@ -352,9 +366,9 @@ Java_org_tboi_recomp_NativeBridge_menuScreen(JNIEnv *env, jclass cls) {
 JNIEXPORT jint JNICALL
 Java_org_tboi_recomp_NativeBridge_readGameState(JNIEnv *env, jclass cls, jintArray out) {
     (void)cls;
-    jint v[20];
+    jint v[23];
     int i;
-    for (i = 0; i < 20; ++i) v[i] = 0;
+    for (i = 0; i < 23; ++i) v[i] = 0;
     int screen = android_menu_screen();
     v[1] = screen;
     int in_run = 0;
@@ -385,6 +399,12 @@ Java_org_tboi_recomp_NativeBridge_readGameState(JNIEnv *env, jclass cls, jintArr
                         v[17] = (jint)android_rd16(a0 + ANDROID_ACTIVE_STRIDE + ANDROID_ACTIVE_MAX);
                     }
                 }
+                uint32_t own = a0 + 2u * ANDROID_ACTIVE_STRIDE;      /* the tainted characters' own, in the pocket */
+                if (android_rd32s(own) > 0) {
+                    v[19] = android_rd32s(own);
+                    v[20] = android_rd32s(own + ANDROID_ACTIVE_CHARGE);
+                    v[21] = (jint)android_rd16(own + ANDROID_ACTIVE_MAX);
+                }
                 for (i = 0; i < 2; ++i) {
                     uint32_t pk = player + ANDROID_P_POCKETS + (uint32_t)i * 8u;
                     int32_t pid = android_rd32s(pk);
@@ -402,7 +422,9 @@ Java_org_tboi_recomp_NativeBridge_readGameState(JNIEnv *env, jclass cls, jintArr
         }
     }
     if (in_run) v[18] = android_rd32s(game + ANDROID_GAME_PAUSE);
-    (*env)->SetIntArrayRegion(env, out, 0, 20, v);
+    if (in_run) v[22] = android_rd32s(game + ANDROID_GAME_OVER);
+    jsize room = (*env)->GetArrayLength(env, out);
+    (*env)->SetIntArrayRegion(env, out, 0, room < 23 ? room : 23, v);
     return (jint)in_run;
 }
 
@@ -461,8 +483,24 @@ Java_org_tboi_recomp_NativeBridge_menuCursor(JNIEnv *env, jclass cls) {
     if (!mm && game && android_rd32(game + ANDROID_GAME_PAUSE) == 1u) return android_rd32s(game + ANDROID_GAME_PAUSE + 8u) & 7;
     if (mm && screen == 2 && android_rd32(mm + 0x2f4u) == 2u) return 16 + (android_rd8(mm + 0x2fcu) ? 1 : 0);     /* "are you sure?", to delete a file: 16 yes, 17 no */
     for (unsigned i = 0; mm && i < sizeof where / sizeof *where; ++i)
-        if (where[i].screen == screen) { int32_t v = android_rd32s(mm + where[i].at); return v >= 0 && v < 128 ? v : -1; }
+        if (where[i].screen == screen) { int32_t v = android_rd32s(mm + where[i].at);
+            if (screen == 21 && v >= 0 && v < 6 && android_rd32(mm + 0xdcc8u) == 2u) return 32 + v;      /* a room for friends has other papers */
+            return v >= 0 && v < 128 ? v : -1; }
     return -1;
+}
+
+/* TboiDroid Duo: is the game waiting for something to be typed? 0 no, 1 a seed, 2 a room's password, 3 a new room's seed, 4 the chat;
+ * and 8 more if there is a chat to write in. Where it keeps each one was found by going in and out and looking at what changed. */
+JNIEXPORT jint JNICALL
+Java_org_tboi_recomp_NativeBridge_typing(JNIEnv *env, jclass cls) {
+    (void)env; (void)cls;
+    uint32_t mm = android_rd32(ANDROID_MENU_MGR_PTR), mgr = android_rd32(ANDROID_MGR_PTR);
+    int screen = android_menu_screen(), talk = duo_net_in_room() && (screen == 17 || (!mm && android_rd32(ANDROID_GAME_PTR))) ? 8 : 0;
+    if (mm && screen == 5 && android_rd32(mm + 0x1534u) == 1u) return 1;
+    if (mm && screen == 18 && android_rd8(mm + 0xeb50u) == 1u) return 2;
+    if (mm && screen == 21 && android_rd8(mm + 0xf5c4u) == 1u) return 3;
+    if (talk && mgr && android_rd32(mgr + 0x4c9a8u)) return talk | 4;
+    return talk;
 }
 
 /* TboiDroid Duo: is the game's menu asking "are you sure?" (Manager+0x4d444)? */
@@ -481,7 +519,7 @@ JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_netSetup(JNIEnv *env, j
     (*env)->ReleaseStringUTFChars(env, dir, d); (*env)->ReleaseStringUTFChars(env, who, n);
 }
 JNIEXPORT jstring JNICALL Java_org_tboi_recomp_NativeBridge_netStatus(JNIEnv *env, jclass cls) {
-    (void)cls; char b[128]; duo_net_status(b, sizeof b); return (*env)->NewStringUTF(env, b);
+    (void)cls; char b[256]; duo_net_status(b, sizeof b); return (*env)->NewStringUTF(env, b);
 }
 #define NET_PLACES(java, native) JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_##java(JNIEnv *env, jclass cls, jstring s) { (void)cls; NET_TEXT(t, s); native(t); (*env)->ReleaseStringUTFChars(env, s, t); }
 NET_PLACES(netStun, duo_net_stun)

@@ -20,7 +20,9 @@ Relevant areas include:
 
 - the Android application and its JNI/native platform layer;
 - build, install and synchronization scripts;
-- data handling in the Steam Cloud token flow;
+- the Steam sign-in and its key;
+- playing together: the messages between players, the meeting server (`meet/`) and TboiDroid Link (`pc-link/`);
+- the mod library and how mods are opened;
 - repository configuration and release artifacts.
 
 The upstream game, Steam client and third-party projects are outside this
@@ -30,7 +32,7 @@ respective maintainers.
 ## Handling sensitive information
 
 - Never commit Steam tokens, account identifiers, save files or personal logs.
-- The Android app stores its Steam token only in app-private storage.
+- The Android app keeps its Steam key encrypted with the device's Keystore, in app-private storage that backups leave out.
 - Issues and pull requests should use sanitized excerpts and synthetic paths.
 - Suspected token exposure should be treated as compromised: revoke/regenerate
   the token and remove it from the affected device or service.

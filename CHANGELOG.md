@@ -2,6 +2,54 @@
 
 What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-changelog.md](docs/tboi-recomp-changelog.md).
 
+## 0.3.0
+
+- **Security, playing together:** in 0.2.x, somebody on your own network could read what the players sent each other and throw them out of the
+  room. Now it is encrypted between the players, nobody can speak for another, and what is not from the room is ignored. That is why
+  0.3.0 cannot play with 0.2.x: everyone in a room has to update. If somebody nearby has another version, the game says so.
+- **Rooms nearby are not missed.** The game listened for less than a second and then said there were none; on a dozing Wi-Fi, or a slow one, the answer
+  came later. Now, if nobody has answered, it goes on asking for two and a half.
+- **Far friends, right after going from Wi-Fi to mobile data:** the device could miss one of the two answers that tell it what network it is on, and then nobody
+  found its room. Now it asks again until it has both.
+- **A friend on a PC can join**, with TboiDroid Link (`pc-link/`), one file next to their game, with a step by step guide. Tried from Steam itself on
+  Windows 11 and on Linux with Proton, and four in a room with an AYN Thor and a phone,
+  and far away with a phone on mobile data.
+- **Steam account: the achievements you earn reach it.** You approve a code in the Steam app; no password. The key is encrypted with the
+  device's Keystore, left out of backups and only sent to Steam. Achievements are only ever added.
+  Only for an account that has the game: any other is signed out at once and nothing of it is kept. Nobody needs it to play, or to play online.
+- **Mod library** in the start menu, with what is on GameBanana. Downloads come over https from its own servers, have to be the file
+  the list describes, and are opened without trusting them. Mods in a ZIP, and removing the ones you added.
+- **Saves of any version of Isaac.** Those of Rebirth, Afterbirth, Afterbirth+ and Repentance can be imported too: the game has a
+  converter for each, and now it is given them where it looks. Before, one of Rebirth or Afterbirth left the save unusable. And
+  the menu says where the saves really are on a PC with Steam Cloud: *Steam\userdata\\<a number>\250900\remote*.
+- **Copies of your progress.** Everything a save has unlocked is in one small file, and the game keeps no copy of it. Now the app does, each
+  time the game opens and there is something new: the last five, and before them one for each day. *More options > Earlier progress* puts
+  one back, and what was there is kept too.
+- Importing or going back asks to close the game first if it is still open. It would have written over what you brought.
+- Mods that need REPENTOGON, which only exists for Windows, say so in the menu.
+- **Daily Run works.** In 0.2.x, going into it closed the game. Now there is the run of the day, alone or in a group, with its practice and
+  its page of leaderboards. Those hold only your own runs, kept on the device: nothing is sent to Steam's.
+- **Seeds, passwords and the chat can be written** without a keyboard: a line comes up when the game waits for one, with Android's own keyboard
+  (on two screens, on the lower one). Seeds can be pasted. In a room, touch the paper of the chat; in a run with others, the button beside the map.
+- Touching the papers of a new room for friends chose the wrong one.
+- The game took today to be 1 January 1970 wherever it asks Steam for the time. It has the right date now.
+- `rand()` and the checks for "is this a number" answer as on the PC, so that games on both sides stay the same.
+- **Cooler, with less battery:** the game kept going over all the memory of its scripts, three times a second, to free next to nothing. Now it
+  does it when there is something to free, a little in each frame. On an AYN Thor the app takes 14% less processor, and the game's own thread 22% less.
+- *About* says whether the app is the one published here, and *Licenses* has the text of the license of everything that others wrote and is in the app.
+
+Playing with your fingers, made again from the start:
+
+- **You no longer have to lift your thumb.** Slide it to shoot the other way, from any side to any other, without a gap in between
+  (a charged shot is not let go on the way). The sticks follow your thumbs wherever you put them.
+- **Walking goes where you point.** It was eight directions at full speed; now it is any angle, and slower with a gentle push.
+- **Buttons with what you carry on them**: the item and how charged it is, the bombs you have, the card or pill, in the game's own art,
+  read from your files. The old letters are gone, except in the few menus that need them.
+- **Put them where you want** (More options > Place the controls): move, resize, fade or hide each one, or swap sides if you are left-handed.
+  Also there: fixed sticks and vibration.
+- The page after dying can be tapped: Exit and Restart. The endings no longer have buttons drawn over them.
+- Sizes are those of a thumb, not of the screen, and the controls keep clear of the camera.
+
 ## 0.2.1
 
 - **Android 11, 12 and 12L:** the game could not be prepared after importing it ("The game could not be prepared"), whatever

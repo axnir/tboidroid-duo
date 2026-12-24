@@ -52,6 +52,8 @@ int isaac_native_lua_running(void) {
 
 #include "isaac_host.h"
 
+#include "duo_lua_gc.h"                               /* how much of the scripts' garbage to collect in each frame */
+
 /* ---- Isaac Duo: second-screen panel snapshot -------------------------------
  *
  * Replaces the upstream native_lua_state.c in the Android build (same three

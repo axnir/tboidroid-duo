@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 'use strict';
 /* TboiDroid Duo: the lower screen while you play: the New 3DS version's layout, in the room you are in.
  *   - behind: the room's own floor and walls (deco.js), the same room as the top screen;
