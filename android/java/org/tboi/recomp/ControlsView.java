@@ -80,6 +80,7 @@ public class ControlsView extends View {
 
     /* Read-only run state from NativeBridge.readGameState. */
     private final int[] stateBuf = new int[20];
+    private boolean snapPaused, snapDead;   /* from the game's own Lua state via snapshot.lua */
     private int stInRun, stScreen = -1;
     private int stActiveId, stActiveCharge, stActiveMax, stActive2Id, stActive2Charge, stActive2Max;
     private int stPocketId, stPocketKind, stPocket2Id, stPocket2Kind;
@@ -143,7 +144,7 @@ public class ControlsView extends View {
 
     /* gamepad state (source 1) */
     private final java.util.HashMap<Integer, Integer> held = new java.util.HashMap<Integer, Integer>();
-    private int padLx, padLy, padRx, padRy, padButtons, padLt, padRt;
+    private int padLx, padLy, padRx, padRy, padButtons, padHat, padLt, padRt;
 
     /* item bar slots, laid out in display pixels for drawing + hit testing */
     private static final int SLOT_ACTIVE = 0, SLOT_POCKET = 1, SLOT_TRINKET = 2, SLOT_BOMB = 3,
@@ -245,11 +246,36 @@ public class ControlsView extends View {
 
     /* ---------------- state polling ---------------- */
 
+    /** Read g:IsPaused() / p:IsDead() from the game's own Lua snapshot (cached in native, null when unchanged). */
+    private void readLuaModal(boolean inRun) {
+        if (!inRun) {
+            snapPaused = false;
+            snapDead = false;
+            return;
+        }
+        String snap = NativeBridge.panelState();
+        if (snap == null) return;
+        snapPaused = false;
+        snapDead = false;
+        for (String line : snap.split("\n")) {
+            if (line.startsWith("G\u0001")) {
+                String[] f = line.split("\u0001", 4);
+                snapPaused = f.length > 3 && "1".equals(f[3]);
+            } else if (line.startsWith("K\u0001")) {
+                String[] f = line.split("\u0001", 4);
+                snapDead = f.length > 3 && "1".equals(f[3]);
+            }
+        }
+    }
+
     private void pollState() {
         int inRun = NativeBridge.readGameState(stateBuf);
-        /* stateBuf[18] is ANDROID_GAME_PAUSE: 0 while playing, non-zero in the pause menu or an in-game popup.
-         * Menus and popups use the game's A=confirm binding, so fall back to label mapping there. */
-        inGame = inRun != 0 && stateBuf[18] == 0;
+        readLuaModal(inRun != 0);
+        /* stateBuf[18] is ANDROID_GAME_PAUSE (pause menu / in-game popup), while the death screen keeps it at 0.
+         * The game's own Lua state is authoritative for both pause and death, and snapshot.lua is installed
+         * unconditionally by IsaacActivity, so this works even with the second screen turned off. */
+        int pauseSignal = stateBuf[18] != 0 ? 1 : (snapPaused ? 2 : (snapDead ? 3 : 0));
+        inGame = inRun != 0 && pauseSignal == 0;
         int screen = stateBuf[1];
         int aId = stateBuf[2], aCh = stateBuf[3], aMax = stateBuf[4], a2Id = stateBuf[5];
         int a2Ch = stateBuf[16], a2Max = stateBuf[17];
@@ -269,9 +295,9 @@ public class ControlsView extends View {
         fp = fp * 31 + t1;
         fp = fp * 31 + bombs;
         fp = fp * 31 + golden;
-        fp = fp * 31 + stateBuf[18];
+        fp = fp * 31 + pauseSignal;
         int prevRun = stInRun, prevScreen = stScreen;
-        if (stateBuf[18] != stPause) { stPause = stateBuf[18]; clearTouch(); }
+        if (pauseSignal != stPause) { stPause = pauseSignal; clearTouch(); }
         stInRun = inRun;
         stScreen = screen;
         stActiveId = aId; stActiveCharge = aCh; stActiveMax = aMax;
@@ -899,7 +925,7 @@ public class ControlsView extends View {
             else if (b == -1) lt = 255;
             else if (b == -2) rt = 255;
         }
-        padButtons = bits;
+        padButtons = bits | padHat;
         padLt = lt;
         padRt = rt;
     }
@@ -961,9 +987,10 @@ public class ControlsView extends View {
         if (hy > 0.5f) hat |= DP_DOWN;
         if (hx < -0.5f) hat |= DP_LEFT;
         if (hx > 0.5f) hat |= DP_RIGHT;
+        padHat = hat;
         int bits = 0;
         for (Integer v : held.values()) if (v > 0) bits |= v;
-        padButtons = bits | hat;
+        padButtons = bits | padHat;
         pushPad();
         return true;
     }
@@ -978,7 +1005,7 @@ public class ControlsView extends View {
         tapBits = tapLt = tapRt = 0;
         held.clear();
         padLx = padLy = padRx = padRy = 0;
-        padButtons = 0; padLt = padRt = 0;
+        padButtons = 0; padHat = 0; padLt = padRt = 0;
         NativeBridge.setTouch(0, 0, 0, 0, 0, 0, 0);
         NativeBridge.setPad(0, 0, 0, 0, 0, 0, 0);
         invalidate();
