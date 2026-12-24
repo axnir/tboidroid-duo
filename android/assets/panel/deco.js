@@ -178,5 +178,5 @@ const Deco = (() => {
   }
   /** The page has another size. */
   function resize() { W = LW; H = LH; HW = W / 2; HH = H / 2; cache.clear(); }
-  return { draw, over, resize };
+  return { draw, over, resize, reset() { cache.clear(); } };
 })();

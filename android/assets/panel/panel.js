@@ -73,6 +73,7 @@ window.duo = {
     if (m === mode) return;
     mode = m;
     if (m === 0) {
+      Deco.reset();
       Journal.leave();
       snap = null; rawSnap = ''; lastStats = null; lastItemIds = null; focus = null;
       if (page === 'stuff') page = 'map';
@@ -87,6 +88,7 @@ window.duo = {
     const s = parseSnap(t);
     const now = performance.now();
     if (snap && s.view !== snap.view) { lastStats = null; lastItemIds = null; colScroll = 0; focus = null; }     // another player: nothing is "new"
+    if (snap && s.seed !== snap.seed) Deco.reset();
     if (snap && (s.floor.room !== snap.floor.room || s.seed !== snap.seed)) focus = null;
     if (snap && s.card && (!snap.card || snap.card.id !== s.card.id || snap.card.kind !== s.card.kind)) focus = null;   // something new to read
     if (lastStats) {

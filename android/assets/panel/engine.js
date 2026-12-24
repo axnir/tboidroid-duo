@@ -7,9 +7,18 @@
  * Nothing here is invented art: when a file is missing, the thing is simply not drawn. */
 
 const Res = (() => {
-  const images = new Map();      // lower-case path -> {img, ok, wait}
+  const MAX_IMAGE_BYTES = 48 << 20;
+  const images = new Map();      // lower-case path -> {img, ok, failed}, in LRU order
   const texts = new Map();
-  let onLoad = () => {};
+  let imageBytes = 0, onLoad = () => {};
+  const sizeOf = im => im && im.width && im.height ? im.width * im.height * 4 : 0;
+  function trimImages() {
+    while (images.size > 24 && imageBytes > MAX_IMAGE_BYTES) {
+      const k = images.keys().next().value, e = images.get(k);
+      imageBytes -= sizeOf(e.img);
+      images.delete(k);
+    }
+  }
   const norm = p => p.replace(/\\/g, '/').replace(/^\.?\//, '').replace(/^resources\//i, '');
   // the game's files; "mods/..." are the files of the mods Isaac Duo brings (from the APK)
   const url = p => (norm(p).startsWith('mods/') ? '/' : '/game/') + norm(p).split('/').map(encodeURIComponent).join('/');
@@ -21,9 +30,11 @@ const Res = (() => {
       if (!path) return null;
       const k = norm(path).toLowerCase();
       let e = images.get(k);
-      if (!e) {
+      if (e) {
+        images.delete(k); images.set(k, e);                  // most recently used
+      } else {
         e = { img: new Image(), ok: false, failed: false };
-        e.img.onload = () => { e.ok = true; onLoad(); };
+        e.img.onload = () => { e.ok = true; imageBytes += sizeOf(e.img); trimImages(); onLoad(); };
         e.img.onerror = () => { e.failed = true; };
         e.img.src = url(path);
         images.set(k, e);
@@ -49,11 +60,15 @@ const Res = (() => {
       const g = c.getContext('2d');
       g.drawImage(im, 0, 0);
       fn(g);
-      images.get(norm(path).toLowerCase()).img = c;
+      const e = images.get(norm(path).toLowerCase());
+      if (!e) return;
+      imageBytes += sizeOf(c) - sizeOf(e.img);
+      e.img = c;
+      trimImages();
       onLoad();
     },
     /** Lets go of an image that is no longer needed (a big sheet a smaller copy was made from). */
-    forget(path) { images.delete(norm(path).toLowerCase()); },
+    forget(path) { const k = norm(path).toLowerCase(), e = images.get(k); if (e) { imageBytes -= sizeOf(e.img); images.delete(k); } },
     failed(path) { const e = images.get(norm(path).toLowerCase()); return !!(e && e.failed); },
     async text(path) {
       const k = norm(path).toLowerCase();

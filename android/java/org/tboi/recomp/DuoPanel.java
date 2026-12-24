@@ -29,9 +29,10 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Isaac Duo: the second screen. A Presentation on the other display (the AYN Thor's lower screen)
@@ -52,7 +53,9 @@ final class DuoPanel extends Presentation {
     private boolean ready, running;
     private int lastMode = -99, lastMenu = -1;
     private static volatile GameArchive.Set archives;
-    private static final Map<String, byte[]> cache = new ConcurrentHashMap<>();
+    private static final int CACHE_MAX_BYTES = 24 << 20, CACHE_MAX_ITEMS = 512;
+    private static final Map<String, byte[]> cache = new LinkedHashMap<>(64, 0.75f, true);
+    private static long cacheBytes;
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -185,8 +188,9 @@ final class DuoPanel extends Presentation {
                 return response(mime(path), in);
             }
             if (path.startsWith("game/")) {
-                String res = path.substring(5);
-                byte[] data = cache.get(res.toLowerCase(Locale.ROOT));
+                String res = path.substring(5), key = res.toLowerCase(Locale.ROOT);
+                byte[] data;
+                synchronized (cache) { data = cache.get(key); }      // access-order LRU
                 if (data == null) {
                     GameArchive.Set set = archives;
                     if (set == null) {
@@ -197,8 +201,15 @@ final class DuoPanel extends Presentation {
                     }
                     data = set.read(res);
                     if (data == null) return notFound();
-                    if (cache.size() >= 512) cache.clear();
-                    cache.put(res.toLowerCase(Locale.ROOT), data);
+                    synchronized (cache) {
+                        byte[] old = cache.put(key, data);
+                        cacheBytes += data.length - (old == null ? 0 : old.length);
+                        while (!cache.isEmpty() && (cache.size() > CACHE_MAX_ITEMS || cacheBytes > CACHE_MAX_BYTES)) {
+                            Iterator<Map.Entry<String, byte[]>> it = cache.entrySet().iterator();
+                            cacheBytes -= it.next().getValue().length;
+                            it.remove();
+                        }
+                    }
                 }
                 return response(mime(res), new ByteArrayInputStream(data));
             }
