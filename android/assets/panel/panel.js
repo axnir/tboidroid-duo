@@ -356,7 +356,7 @@ const WORDS = {
         lastRun: 'Последний забег', untainted: 'Обычные', birthright: 'Право первородства', locked: 'Ещё не открыто', hard: 'сложный', normal: 'обычный' },
   zh: { current: '你在这里', unexplored: '未探索', cleared: '已清除', none: '暂无', unknownPill: '未知药丸',
         file: '存档', tapAgain: '再点一次\n即可使用', pause: '暂停', items: '道具', drop: '丢弃', erase: '抹除',
-        marks: '完成标记', tainted: '堕落', diary: '记录', options: '移植版选项', left: '尚待击败', allDone: '已全部击败',
+        marks: '完成标记', tainted: '堕落', diary: '记录', options: 'TboiDroid Duo 选项', left: '尚待击败', allDone: '已全部击败',
         noRuns: '你的游戏记录会写在这里。', died: '死亡', won: '通关', quit: '退出', secrets: '秘密', deaths: '死亡次数', streak: '最佳连胜',
         lastRun: '上一局', untainted: '普通角色', birthright: '长子权', locked: '尚未解锁', hard: '困难', normal: '普通' },
 };
