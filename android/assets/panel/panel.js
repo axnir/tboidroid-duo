@@ -354,6 +354,11 @@ const WORDS = {
         marks: 'Отметки', tainted: 'Порченые', diary: 'Забеги', options: 'Настройки порта', left: 'Осталось победить', allDone: 'Побеждены все',
         noRuns: 'Здесь будут записаны твои забеги.', died: 'Смерть', won: 'Пройден', quit: 'Брошен', secrets: 'Секреты', deaths: 'Смерти', streak: 'Лучшая серия',
         lastRun: 'Последний забег', untainted: 'Обычные', birthright: 'Право первородства', locked: 'Ещё не открыто', hard: 'сложный', normal: 'обычный' },
+  zh: { current: '你在这里', unexplored: '未探索', cleared: '已清除', none: '暂无', unknownPill: '未知药丸',
+        file: '存档', tapAgain: '再点一次\n即可使用', pause: '暂停', items: '道具', drop: '丢弃', erase: '抹除',
+        marks: '完成标记', tainted: '堕落', diary: '记录', options: '移植版选项', left: '尚待击败', allDone: '已全部击败',
+        noRuns: '你的游戏记录会写在这里。', died: '死亡', won: '通关', quit: '退出', secrets: '秘密', deaths: '死亡次数', streak: '最佳连胜',
+        lastRun: '上一局', untainted: '普通角色', birthright: '长子权', locked: '尚未解锁', hard: '困难', normal: '普通' },
 };
 const ui = k => (WORDS[Strings.lang] || WORDS.en)[k] || WORDS.en[k];
 
@@ -381,6 +386,10 @@ const ROOM_NAME = {
         13: 'Комната жертвоприношений', 14: 'Комната Дьявола', 15: 'Комната Ангела', 16: 'Лаз', 17: 'Boss Rush', 18: 'Спальня Айзека',
         19: 'Пустая спальня', 20: 'Хранилище', 21: 'Комната с кубиками', 22: 'Чёрный рынок', 24: 'Планетарий', 25: 'Телепорт',
         29: 'Ультрасекретная комната' },
+  zh: { 1: '房间', 2: '商店', 4: '宝箱房', 5: 'Boss 房', 6: '小 Boss 房', 7: '隐藏房', 8: '超级隐藏房',
+        9: '街机房', 10: '诅咒房', 11: '挑战房', 12: '图书馆', 13: '献祭房', 14: '恶魔房', 15: '天使房',
+        16: '地下通道', 17: 'Boss Rush', 18: '以撒的卧室', 19: '空卧室', 20: '金库', 21: '骰子房',
+        22: '黑市', 24: '星象馆', 25: '传送房', 29: '超级隐藏房' },
 };
 const roomName = t => { const n = ROOM_NAME[Strings.lang] || ROOM_NAME.en; return n[t] || n[1]; };
 

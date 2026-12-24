@@ -247,6 +247,9 @@ public class ControlsView extends View {
 
     private void pollState() {
         int inRun = NativeBridge.readGameState(stateBuf);
+        /* stateBuf[18] is ANDROID_GAME_PAUSE: 0 while playing, non-zero in the pause menu or an in-game popup.
+         * Menus and popups use the game's A=confirm binding, so fall back to label mapping there. */
+        inGame = inRun != 0 && stateBuf[18] == 0;
         int screen = stateBuf[1];
         int aId = stateBuf[2], aCh = stateBuf[3], aMax = stateBuf[4], a2Id = stateBuf[5];
         int a2Ch = stateBuf[16], a2Max = stateBuf[17];
@@ -833,18 +836,33 @@ public class ControlsView extends View {
      * position. Measured on an AYN Thor: before this, top fired left, right
      * fired down, bottom fired right and left fired up. */
     private static boolean abxyByPosition;
+    /* RP Duo Lite: true only while actually playing (not in the title page, pause menu or an in-game popup). */
+    private static volatile boolean inGame;
+
+    /** GammaOS Next Lite on the Retroid Pocket Duo Lite. */
+    private static boolean isDuoLite(Context ctx) {
+        try {
+            ctx.getPackageManager().getPackageInfo("com.gammaos.rpduolite.frameworkres.overlay", 0);
+            return true;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
 
     static void readPadLayout(Context ctx) {
         String v = null;
         try {
             v = android.provider.Settings.System.getString(ctx.getContentResolver(), "temp_abxy_layout_mode");
         } catch (RuntimeException ignored) { }
-        abxyByPosition = "1".equals(v);
-        Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " abxyByPosition=" + abxyByPosition);
+        if ("1".equals(v)) abxyByPosition = true;
+        else if ("0".equals(v)) abxyByPosition = false;
+        else abxyByPosition = isDuoLite(ctx);
+        Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " abxyByPosition=" + abxyByPosition
+                + " duoLite=" + isDuoLite(ctx));
     }
 
     private static int padKeyBit(int code) {
-        if (abxyByPosition) {
+        if (abxyByPosition && inGame) {
             switch (code) {
                 case KeyEvent.KEYCODE_BUTTON_A: return BTN_B;   /* right  -> fire right */
                 case KeyEvent.KEYCODE_BUTTON_B: return BTN_A;   /* bottom -> fire down, confirm */
