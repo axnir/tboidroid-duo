@@ -1,6 +1,6 @@
 # Retroid Pocket Duo Lite 适配说明
 
-本分支在 TboiDroid Duo v0.2.1（上游 `cd04d66`）基础上，针对 **Retroid Pocket Duo Lite + GammaOS Next Lite** 做了三项适配：双屏显示、ABXY 按键、简体中文界面。改动全部位于 Android 层（清单 / Java / 资源 / 面板脚本），不涉及 native 代码。
+本分支已同步 TboiDroid Duo v0.3.0（上游 `3b38d1c`），并在此基础上针对 **Retroid Pocket Duo Lite + GammaOS Next Lite** 做了三项适配：双屏显示、ABXY 按键、简体中文界面。本地适配改动全部位于 Android 层（清单 / Java / 资源 / 面板脚本），不涉及 native 代码。
 
 ---
 
@@ -70,7 +70,7 @@ RP Duo Lite 是任天堂排布（右 A、下 B、上 X、左 Y），GammaPad 默
 
 - `isDuoLite(Context)`：通过 `com.gammaos.rpduolite.frameworkres.overlay` 包识别 RP Duo Lite；
 - `readPadLayout()`：`temp_abxy_layout_mode` 显式 `1` → 按位置、`0` → 按标签；未设置时 Duo Lite 默认按位置；
-- `inGame`：由 `pollState()` 每帧更新，条件为 `inRun != 0 && stateBuf[18] == 0`。`stateBuf[18]` 对应原生 `ANDROID_GAME_PAUSE`（`0` = 正常游玩，非 0 = 暂停菜单或游戏内弹出层），因此标题页、暂停菜单、弹窗都会被正确识别为菜单态；
+- `inGame`：由 `pollState()` 每帧更新。上游 v0.3.0 的 `stateBuf[18]`（`ANDROID_GAME_PAUSE`，暂停菜单/弹窗）与 `stateBuf[22]`（`ANDROID_GAME_OVER`，死亡结算页，换算为 `OVER`）负责原生状态判断；本地再叠加 `snapshot.lua` 的 `g:IsPaused()` / `p:IsDead()`，仅当 `inRun != 0 && stateBuf[18] == 0 && !snapPaused && !snapDead` 时为游玩态，因此标题页、暂停菜单、弹窗、死亡页都会被正确识别为菜单态；
 - `padKeyBit()`：仅当 `abxyByPosition && inGame` 时使用按位置映射，其余情况使用标签映射。
 
 | 场景 | A（右） | B（下） | X（上） | Y（左） |
@@ -88,10 +88,11 @@ RP Duo Lite 是任天堂排布（右 A、下 B、上 X、左 Y），GammaPad 默
 
 | 文件 | 内容 |
 |---|---|
-| `android/res/values-zh-rCN/strings.xml` | 主菜单、导入、存档、模组、联机、提示等全部 116 条 |
+| `android/res/values-zh-rCN/strings.xml` | 主菜单、导入、存档、模组、联机、Steam 账号、Mod 库、触控布局等全部 216 条，含 `steam_waiting` 复数形式 |
 | `android/assets/panel/panel.js` | `WORDS`（28 项）与 `ROOM_NAME`（24 项）的 `zh` 条目 |
 | `android/assets/panel/unlock.js` | `UNLOCK`（16 条角色解锁条件）的 `zh` 条目 |
-| `android/assets/panel/tell.js` | `STAT`（属性变化词）的 `zh` 条目 |
+| `android/assets/panel/tell.js` | `STAT`（属性变化词）的 `zh` 条目；`OURS` 加入 `'zh'` |
+| `android/assets/panel/texts.js` | 道具、饰品、卡牌、药丸效果说明新增第 7 列中文（见提交 `e422fa9`） |
 
 副屏面板根据游戏语言 `Strings.lang` 自动选择 `zh`。系统语言或游戏语言为简体中文时生效。
 
@@ -100,25 +101,25 @@ RP Duo Lite 是任天堂排布（右 A、下 B、上 X、左 Y），GammaPad 默
 ## 4. 改动文件一览
 
 ```
-M  android/AndroidManifest.xml
-M  android/java/org/tboi/recomp/ControlsView.java
-M  android/assets/panel/panel.js
-M  android/assets/panel/unlock.js
-M  android/assets/panel/tell.js
-A  android/res/values-zh-rCN/strings.xml
+M  android/AndroidManifest.xml                  (Launcher 移入 :game 进程)
+M  android/java/org/tboi/recomp/ControlsView.java (isDuoLite / readPadLayout / inGame / padHat)
+M  android/assets/panel/panel.js                 (zh 词条)
+M  android/assets/panel/unlock.js                (zh 词条)
+M  android/assets/panel/tell.js                  (zh 词条、OURS 加入 'zh')
+M  android/assets/panel/texts.js                 (第 7 列中文道具说明)
+A  android/res/values-zh-rCN/strings.xml         (216 条中文界面文本)
 ```
 
 ## 5. 构建与验证
 
-- 全量 Java 源码 `javac` 编译通过（仅 deprecated API 警告）；
-- 三个面板 JS 通过 `node --check`；
-- 中文字符串 116/116 条与英文一一对应，格式化占位符一致；
-- 用相同补丁构建的 APK 已在 RP Duo Lite 上通过 `apksigner verify` 与 `cmd package compile -m verify -f`。
+- `aapt2` 资源编译与链接通过（含 `values-zh-rCN`）；全量 Java 源码 `javac` 编译通过（仅 deprecated API 警告）；
+- 全部面板 JS 通过 `node --check`；
+- 中文字符串 216/216 条与上游英文一一对应，格式化占位符一致；
+- 同步 v0.2.1 之前的同补丁构建 APK 已在 RP Duo Lite 上通过 `apksigner verify` 与 `cmd package compile -m verify -f`；v0.3.0 尚未在实机上复测。
 
 构建沿用本仓库原有脚本（`android/build_android.py` / `android/package_duo.sh`），无需修改 native 层。
 
 ## 6. 已知限制
 
-- `assets/panel/texts.js`（数百条道具效果说明）仍为上游的英/西/法/德/俄五语。中文游戏下会显示「中文属性词 + 英文道具描述」；如需全中文道具说明需另行翻译该表。
 - 副屏文字使用游戏自带位图字体绘制，中文能否正常显示取决于游戏包内的中文字形。
 - 本适配仅针对 RP Duo Lite（GammaOS Next Lite）验证；其他机型仍按上游默认行为运行（`isDuoLite()` 返回 false）。
