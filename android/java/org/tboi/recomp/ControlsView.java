@@ -192,10 +192,10 @@ public class ControlsView extends View {
         snapDead = false;
         for (String line : snap.split("\n")) {
             if (line.startsWith("G\u0001")) {
-                String[] f = line.split("\u0001", 4);
+                String[] f = line.split("\u0001");
                 snapPaused = f.length > 3 && "1".equals(f[3]);
             } else if (line.startsWith("K\u0001")) {
-                String[] f = line.split("\u0001", 4);
+                String[] f = line.split("\u0001");
                 snapDead = f.length > 3 && "1".equals(f[3]);
             }
         }

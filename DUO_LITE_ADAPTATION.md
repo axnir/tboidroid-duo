@@ -70,7 +70,7 @@ RP Duo Lite 是任天堂排布（右 A、下 B、上 X、左 Y），GammaPad 默
 
 - `isDuoLite(Context)`：通过 `com.gammaos.rpduolite.frameworkres.overlay` 包识别 RP Duo Lite；
 - `readPadLayout()`：`temp_abxy_layout_mode` 显式 `1` → 按位置、`0` → 按标签；未设置时 Duo Lite 默认按位置；
-- `inGame`：由 `pollState()` 每帧更新。上游 v0.3.0 的 `stateBuf[18]`（`ANDROID_GAME_PAUSE`，暂停菜单/弹窗）与 `stateBuf[22]`（`ANDROID_GAME_OVER`，死亡结算页，换算为 `OVER`）负责原生状态判断；本地再叠加 `snapshot.lua` 的 `g:IsPaused()` / `p:IsDead()`，仅当 `inRun != 0 && stateBuf[18] == 0 && !snapPaused && !snapDead` 时为游玩态，因此标题页、暂停菜单、弹窗、死亡页都会被正确识别为菜单态；
+- `inGame`：由 `pollState()` 每帧更新。上游 v0.3.0 的 `stateBuf[18]`（`ANDROID_GAME_PAUSE`，暂停菜单/弹窗）与 `stateBuf[22]`（`ANDROID_GAME_OVER`，死亡结算页，换算为 `OVER`）负责原生状态判断；本地再叠加 `snapshot.lua` 的 `g:IsPaused()` / `p:IsDead()`，仅当 `inRun != 0 && stateBuf[18] == 0 && !snapPaused && !snapDead` 时为游玩态，因此标题页、暂停菜单、弹窗、Boss 与新楼层提示画面、房间过渡、死亡页都会被正确识别为菜单态（`readLuaModal()` 用不带 limit 的 `split` 解析 G/K 行，避免 `g:IsPaused()` 被后续字段遮蔽）；
 - `padKeyBit()`：仅当 `abxyByPosition && inGame` 时使用按位置映射，其余情况使用标签映射；
 - `padSays()`（TypeBox 文本输入的确认/取消）：始终走 `padKeyBitByLabel()` 按标签语义判断，避免文本输入界面在游玩态下被位置映射对调。
 
