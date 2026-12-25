@@ -730,8 +730,9 @@ public class ControlsView extends View {
                 + " duoLite=" + isDuoLite(ctx));
     }
 
-    /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest. */
-    static int padSays(int code) { int b = padKeyBit(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
+    /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest.
+     *  TypeBox is a menu, so judge by the button's label even when the game is still running. */
+    static int padSays(int code) { int b = padKeyBitByLabel(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
 
     private static int padKeyBit(int code) {
         if (abxyByPosition && inGame) {
@@ -742,6 +743,10 @@ public class ControlsView extends View {
                 case KeyEvent.KEYCODE_BUTTON_Y: return BTN_X;   /* left   -> fire left */
             }
         }
+        return padKeyBitByLabel(code);
+    }
+
+    private static int padKeyBitByLabel(int code) {
         switch (code) {
             case KeyEvent.KEYCODE_BUTTON_A: return BTN_A;
             case KeyEvent.KEYCODE_BUTTON_B: return BTN_B;
