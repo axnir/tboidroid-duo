@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 'use strict';
 /* TboiDroid Duo: the lower screen, drawn with the game's own art, letters and words.
  *   room.js   in a run: the floor's map in the room you are in, what you carry, the boss, what you are standing by

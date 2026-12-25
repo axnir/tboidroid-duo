@@ -82,10 +82,11 @@ int isaac_native_pad_state(int slot, uint8_t *out) {
 
     uint16_t w = (uint16_t)(s0.buttons | s1.buttons | s2.buttons);
     int16_t ax[4];
-    ax[0] = dz(pick(s0.lx, s1.lx));
-    ax[1] = dz(pick(s0.ly, s1.ly));
-    ax[2] = dz(pick(s0.rx, s1.rx));
-    ax[3] = dz(pick(s0.ry, s1.ry));
+    /* the pad's own dead zone only: a thumb's (ThumbStick) is round, and cut axis by axis it would lose the gentle angles */
+    ax[0] = pick(s0.lx, dz(s1.lx));
+    ax[1] = pick(s0.ly, dz(s1.ly));
+    ax[2] = pick(s0.rx, dz(s1.rx));
+    ax[3] = pick(s0.ry, dz(s1.ry));
     uint8_t lt = s0.lt > s1.lt ? s0.lt : s1.lt;
     uint8_t rt = s0.rt > s1.rt ? s0.rt : s1.rt;
     if (s2.lt > lt) lt = s2.lt;
@@ -172,8 +173,67 @@ void android_input_keycode(int keycode, int down) {
     }
 }
 
+/* TboiDroid Duo: a line of text (TypeBox.java), typed for the player: a key down in one frame and up in the next. Letters come out as
+ * written, with shift. '\n' is Enter and '\b' backspace; the game does not get those as letters but by looking, not every frame,
+ * whether the key is down, so they are held for longer and with room before them. */
+static char g_text[256];
+static unsigned g_text_at, g_text_n;
+static const char *const PUNCT = "`-=[]\\;',./", *const PUNCT_UP = "~_+{}|:\"<>?", *const DIGIT_UP = ")!@#$%^&*(";
+
+static int key_of(char c, kev *e, int *shift) {
+    int code = 0;
+    const char *p;
+    *shift = 0;
+    if (c == '\n') code = 0x0D;
+    else if (c == '\b') code = 0x08;
+    else if (c == ' ') code = 0x20;
+    else if (c >= '0' && c <= '9') code = c;
+    else if (c >= 'a' && c <= 'z') code = c - 32;
+    else if (c >= 'A' && c <= 'Z') { code = c; *shift = 1; }
+    else if (c && (p = strchr(DIGIT_UP, c))) { code = '0' + (int)(p - DIGIT_UP); *shift = 1; }
+    else if (c && ((p = strchr(PUNCT, c)) || (p = strchr(PUNCT_UP, c)))) {
+        static const uint8_t VK[] = {0xC0, 0xBD, 0xBB, 0xDB, 0xDD, 0xDC, 0xBA, 0xDE, 0xBC, 0xBE, 0xBF};
+        *shift = !strchr(PUNCT, c);
+        code = VK[p - (*shift ? PUNCT_UP : PUNCT)];
+    }
+    for (size_t i = 0; code && i < sizeof KEYMAP / sizeof KEYMAP[0]; ++i)
+        if (KEYMAP[i].vk == code && !KEYMAP[i].ext) { e->vk = KEYMAP[i].vk; e->sc = KEYMAP[i].sc; e->ext = 0; return 1; }
+    return 0;
+}
+
+void android_input_text(const char *s) {
+    pthread_mutex_lock(&g_lock);
+    g_text_n = (unsigned)strnlen(s, sizeof g_text - 1);
+    memcpy(g_text, s, g_text_n);
+    g_text_at = 0;
+    pthread_mutex_unlock(&g_lock);
+}
+
+static void pump_text(void) {
+    static kev held;
+    static int holding, shifted, room;
+    if (holding > 1) { --holding; return; }
+    if (holding) {
+        isaac_input_key(held.vk, held.sc, held.ext, 0);
+        if (shifted) isaac_input_key(0x10, 0x2A, 0, 0);
+        holding = 0;
+        return;
+    }
+    char c = 0;
+    pthread_mutex_lock(&g_lock);
+    if (g_text_at < g_text_n) c = g_text[g_text_at];
+    if (c && c < ' ' && room < 6) { ++room; c = 0; }
+    else if (c) { ++g_text_at; room = 0; }
+    pthread_mutex_unlock(&g_lock);
+    if (!c || !key_of(c, &held, &shifted)) return;
+    if (shifted) isaac_input_key(0x10, 0x2A, 0, 1);
+    isaac_input_key(held.vk, held.sc, held.ext, 1);
+    holding = c < ' ' ? 5 : 1;
+}
+
 /* Delivered on the game thread, once per presented frame, in order. */
 void android_input_pump(void) {
+    pump_text();
     for (;;) {
         kev e;
         int have = 0;

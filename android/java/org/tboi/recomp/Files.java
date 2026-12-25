@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 package org.tboi.recomp;
 
 import android.content.ContentResolver;
@@ -328,7 +330,7 @@ final class Files {
                 if (x.find()) m.name = x.group(1).replace("&amp;", "&").replace("&apos;", "'").replace("&quot;", "\"");
             } catch (IOException ignored) { }
             // authors put signs in front ("!!~", "'") to choose where the game's list shows them: not part of the name
-            String clean = m.name.replaceFirst("^[^\\p{L}\\p{N}]+", "");
+            String clean = m.name.replaceFirst("^[^\\p{L}\\p{N}\\[(]+", "");
             if (!clean.isEmpty()) m.name = clean;
             m.on = !new File(d, "disable.it").exists();
             m.ours = new File(d, BundledMods.MARK).exists();
@@ -369,10 +371,63 @@ final class Files {
                 k.copy(d, new File(root(c), "mods/" + d.name));
                 names.append(names.length() > 0 ? ", " : "").append(d.name.replaceFirst("_\\d+$", ""));
             }
-            return new Result(true, c.getString(R.string.mod_added, names));
+            return added(c, names.toString(), found.size() == 1 ? new File(root(c), "mods/" + found.get(0).name) : null);
         } catch (IOException | RuntimeException e) {
             return new Result(false, c.getString(R.string.imp_failed, String.valueOf(e.getMessage())));
         }
+    }
+
+    private static Result fault(Context c, IOException e) {
+        android.util.Log.w("IsaacDuo", "mod: " + e);
+        if (!(e instanceof ModZip.Bad)) return new Result(false, c.getString(R.string.mod_no_net));
+        switch (((ModZip.Bad) e).why) {
+            case NAME: return new Result(false, c.getString(R.string.mod_unsafe));
+            case BIG: return new Result(false, c.getString(R.string.mod_big));
+            case NOT_A_MOD: return new Result(false, c.getString(R.string.mod_zip_bad));
+            default: return new Result(false, c.getString(R.string.mod_broken));
+        }
+    }
+
+    /** It is in; and if it can do nothing here, that is said now and not left to find out in the game. */
+    private static Result added(Context c, String name, File mod) {
+        boolean windows = mod != null && ModZip.needsMore(mod);
+        return new Result(!windows, c.getString(R.string.mod_added, name) + (windows ? ". " + c.getString(R.string.mods_windows) : ""));
+    }
+
+    static Result fromLibrary(Context c, ModLibrary.Item x, ModLibrary.Offer o, Progress p) {
+        try {
+            File mods = new File(root(c), "mods");
+            return added(c, x.name, new File(mods, ModLibrary.install(mods, x, o, pct -> p.at(x.name, pct))));
+        } catch (IOException e) { return fault(c, e); }
+    }
+
+    /** One the player added, folder and all. First out of the way in one move, so that a mod is never left by halves. */
+    static Result remove(Context c, Mod m) {
+        File mods = new File(root(c), "mods"), gone = new File(root(c), ".mod-gone");
+        ModZip.wipe(gone);
+        if (m.ours || !mods.equals(m.dir.getParentFile()) || !m.dir.renameTo(gone)) return new Result(false, c.getString(R.string.imp_failed, m.name));
+        ModZip.wipe(gone);
+        return new Result(true, c.getString(R.string.mod_removed, m.name));
+    }
+
+    /** A mod in a ZIP of the player's own. */
+    static Result addZip(Context c, Uri from, Progress p) {
+        File work = new File(root(c), ".mod-zip");
+        ModZip.wipe(work);
+        try (InputStream in = c.getContentResolver().openInputStream(from)) {
+            if (in == null || !work.mkdirs()) return new Result(false, c.getString(R.string.mod_broken));
+            String name = name(c.getContentResolver(), from).replaceFirst("(?i)\\.zip$", "");
+            File zip = new File(work, "mod.zip");
+            try (OutputStream o = new FileOutputStream(zip)) {
+                byte[] b = new byte[1 << 16];
+                long n = 0;
+                for (int k; (k = in.read(b)) > 0; ) { if ((n += k) > ModLibrary.MAX_FILE) throw new ModZip.Bad(ModZip.Bad.Why.BIG, "too much"); o.write(b, 0, k); }
+            }
+            File mods = new File(root(c), "mods");
+            return added(c, name, new File(mods, ModLibrary.place(mods, zip, name, "zip", (d, all) -> p.at(name, all > 0 ? (int) (d * 99 / all) : 0))));
+        } catch (ModZip.Bad e) { return fault(c, e);
+        } catch (IOException | RuntimeException e) { android.util.Log.w("IsaacDuo", "zip", e); return new Result(false, c.getString(R.string.mod_broken));
+        } finally { ModZip.wipe(work); }
     }
 
     // ---- saves: persistentgamedataN.dat is all the progress, gamestateN.dat the run in progress ------------
@@ -388,13 +443,47 @@ final class Files {
 
     static String describe(Context c, int slot) {
         File f = save(c, slot);
-        if (!f.isFile() || f.length() == 0) return c.getString(R.string.save_empty, slot);
+        if (!f.isFile() || f.length() == 0) return c.getString(waiting(c, slot) ? R.string.save_waiting : R.string.save_empty, slot);
         return c.getString(run(c, slot).isFile() ? R.string.save_info_run : R.string.save_info, slot, when(c, f));
     }
 
     static int guessSlot(String name) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("([123])\\.dat").matcher(name.toLowerCase(Locale.ROOT));
         return m.find() ? m.group(1).charAt(0) - '0' : 1;
+    }
+
+    // The saves of the versions before Repentance+. The game has a converter for each and looks for them in the folder that version
+    // had in Documents, slot by slot, when its own folder has none. Put in the slot as they are, the older ones are not read.
+    private static final String[] OLDER = { "rebirth", "afterbirth", "afterbirth+", "repentance" };
+    private static File olderDir(Context c, String version) { return new File(saves(c).getParentFile(), "binding of isaac " + version); }
+
+    /** Whose a save is, by its header and how many achievements it lists; null for Repentance+ and for what is not known. */
+    static String older(byte[] h) {
+        String head = new String(h, 0, 14, StandardCharsets.US_ASCII);
+        int achievements = java.nio.ByteBuffer.wrap(h).order(java.nio.ByteOrder.LITTLE_ENDIAN).getInt(28);
+        switch (head) {
+            case "ISAACNGSAVE06R": return "rebirth";
+            case "ISAACNGSAVE07R": case "ISAACNGSAVE08R": return "afterbirth";
+            case "ISAACNGSAVE09R": return achievements <= 404 ? "afterbirth+" : achievements <= 638 ? "repentance" : null;
+            default: return null;
+        }
+    }
+
+    /** The older saves that the game has converted by now leave their folder, or they would come back if the slot was emptied. */
+    static void putAwayOlder(Context c) {
+        for (String v : OLDER) for (int s = 1; s <= 3; s++) {
+            File f = new File(olderDir(c, v), save(c, s).getName()), now = save(c, s);
+            if (!f.isFile() || !now.isFile() || now.length() == 0) continue;
+            File to = new File(root(c), "isaacduo-copias/convertidas/" + System.currentTimeMillis() + "-" + v + "-" + f.getName());
+            to.getParentFile().mkdirs();
+            if (!f.renameTo(to)) android.util.Log.w("IsaacDuo", "older save still there: " + f);
+        }
+    }
+
+    /** One is waiting for the game to open. */
+    private static boolean waiting(Context c, int slot) {
+        for (String v : OLDER) if (new File(olderDir(c, v), save(c, slot).getName()).isFile()) return true;
+        return false;
     }
 
     static Result importSave(Context c, Uri from, int slot) {
@@ -404,13 +493,19 @@ final class Files {
                 if (in == null) return new Result(false, c.getString(R.string.save_bad));
                 copy(in, tmp);
             }
-            byte[] h = new byte[11];
+            byte[] h = new byte[32];
             try (InputStream in = new FileInputStream(tmp)) { if (in.read(h) < h.length) return new Result(false, c.getString(R.string.save_bad)); }
-            String head = new String(h, StandardCharsets.US_ASCII);
+            String head = new String(h, 0, 11, StandardCharsets.US_ASCII), older = older(h);
             File to = head.equals("ISAACNGSAVE") ? save(c, slot) : head.equals("ISAACNG_GSR") ? run(c, slot) : null;
             if (to == null) return new Result(false, c.getString(R.string.save_bad));
             if (to.isFile()) try (InputStream in = new FileInputStream(to)) {
                 copy(in, new File(root(c), "isaacduo-copias/antes-de-importar/" + System.currentTimeMillis() + "-" + to.getName()));
+            }
+            for (String v : OLDER) new File(olderDir(c, v), save(c, slot).getName()).delete();   // one that waited for the game, from another import
+            if (older != null) {                             // the game converts it when it opens, if the slot is empty
+                try (InputStream in = new FileInputStream(tmp)) { copy(in, new File(olderDir(c, older), to.getName())); }
+                if (to.exists() && !to.delete()) throw new IOException(to.getName());
+                return new Result(true, c.getString(R.string.save_done_older, slot));
             }
             try (InputStream in = new FileInputStream(tmp)) { copy(in, to); }
             return new Result(true, c.getString(R.string.save_done_in, slot));

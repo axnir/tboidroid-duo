@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 /* TboiDroid Duo: a thread of the game that keeps its place.
  *
  * The port gives each of the game's worker threads a turn per frame, begun from its first line every time: good for the
@@ -50,3 +52,5 @@ int duo_co_slice(CpuState *cpu, uint32_t entry, uint32_t arg) {
   return g.state == 2;
 }
 void duo_co_yield(void) { keep(&g.its); sem_post(&g.done); while (sem_wait(&g.go)) ; }
+
+uint32_t duo_rand_seed = 1;                                /* rand(), as on the PC: build_android.py */

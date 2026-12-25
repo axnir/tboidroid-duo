@@ -11,5 +11,6 @@
 void android_input_set(int src, int lx, int ly, int rx, int ry,
                        int buttons, int lt, int rt);
 void android_input_keycode(int keycode, int down);
+void android_input_text(const char *line);                    /* typed for the player, a key at a time */
 void android_input_pump(void);
 #endif

@@ -1,3 +1,5 @@
+// TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+// SPDX-License-Identifier: GPL-3.0-only
 //! todo <isaac.segs.bin> <inicios.txt> [triple]: el juego entero, para contar fallos, tiempo y tamaño
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::{collections::{HashMap, HashSet}, sync::Mutex, time::Instant};

@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 /* TboiDroid Duo: the lower screen's backdrop: the floor you are on, seen from the same place as the top screen.
  *
  * Floor and walls are the game's own backdrop art, joined the way the game joins a room (one corner quarter per

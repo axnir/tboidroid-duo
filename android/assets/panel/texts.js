@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 'use strict';
 /* TboiDroid Duo: what every collectible (c), trinket (t), card or rune (k) and pill effect (p) does, in this project's own
  * words: [stat changes, English, Spanish, French, German, Russian, Chinese]. "#" starts a line; stat changes are written T+0.7 and

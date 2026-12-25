@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 'use strict';
 /* TboiDroid Duo: "My Stuff", the pause screen's inventory page (PauseScreen_MyStuff.anm2), live and to the touch. On the
  * left everything Isaac has; on the right the thing touched, with its quality and what it does (tell.js); below, trinkets, active items and what is in the pocket. */

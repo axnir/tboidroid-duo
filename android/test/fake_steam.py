@@ -1,0 +1,76 @@
+# TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+# SPDX-License-Identifier: GPL-3.0-only
+"""fake_steam.py <port> <schema.bin> <app> [how]: Steam's side, on 127.0.0.1. how: ok, notowned, refused, stale, silent, evilhost, evilonly, noise:<seed>"""
+import gzip,json,random,socket,struct,sys
+def v(x):
+    o=b''
+    while x>127: o+=bytes([x&127|128]); x>>=7
+    return o+bytes([x])
+f64=lambda f,x: v(f<<3|1)+struct.pack('<Q',x)
+num=lambda f,x: v(f<<3)+v(x)
+lb=lambda f,b: v(f<<3|2)+v(len(b))+b
+def parse(b):
+    i=0; o=[]
+    def rv():
+        nonlocal i; r=s=0
+        while True:
+            c=b[i]; i+=1; r|=(c&127)<<s; s+=7
+            if c<128: return r
+    while i<len(b):
+        t=rv(); w=t&7
+        if w==0: x=rv()
+        elif w==1: x=struct.unpack_from('<Q',b,i)[0]; i+=8
+        elif w==5: x=struct.unpack_from('<I',b,i)[0]; i+=4
+        else: n=rv(); x=b[i:i+n]; i+=n
+        o.append((t>>3,x))
+    return o
+port,schema,app=int(sys.argv[1]),open(sys.argv[2],'rb').read(),int(sys.argv[3]); how=sys.argv[4] if len(sys.argv)>4 else 'ok'
+rnd=random.Random(how); have={1:0b1011}; crc=5; stale=[how=='stale']
+def say(*a): print(*a,flush=True)
+def msg(e,h,b): return struct.pack('<II',e|0x80000000,len(h))+h+b
+def spoil(d):
+    d=bytearray(d)
+    if not how.startswith('noise') or not d: return bytes(d)
+    k=rnd.random()
+    if k<.25: return bytes(d[:rnd.randrange(len(d))])
+    for _ in range(rnd.randrange(0,5)): d[rnd.randrange(min(len(d),rnd.choice([12,60,len(d)])))]=rnd.choice([0,255,rnd.randrange(256)])
+    return bytes(d)
+def frame(d): n=len(d); return bytes([0x82])+(bytes([n]) if n<126 else b'\x7e'+struct.pack('>H',n) if n<65536 else b'\x7f'+struct.pack('>Q',n))+d
+def send(c,e,b,h=b''): d=msg(e,h,b); z=gzip.compress(struct.pack('<I',len(d))+d); c.sendall(frame(spoil(msg(1,b'',num(1,len(d)+4)+lb(2,z)) if rnd.random()<.7 or how=='ok' else d)))
+def exact(f,n):
+    d=f.read(n)
+    if len(d)<n: raise EOFError
+    return d
+def serve(c):
+    global crc
+    c.settimeout(6); f=c.makefile('rb'); name=f.readline().decode().strip(); first=f.readline()
+    while f.readline() not in (b'\r\n',b''): pass
+    if b'GetCMList' in first:
+        L=['1.2.3.4:443','steamserver.net.evil.example:443','evil.example/.steamserver.net:443'] if how.startswith('evil') else []
+        if how!='evilonly': L+=['cm1.steamserver.net:443']
+        b=json.dumps({'response':{'serverlist':[{'endpoint':x} for x in L]}},separators=(',',':')).encode()
+        if rnd.random()<.5: d=b'HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n%x\r\n%s\r\n0\r\n\r\n'%(rnd.choice([len(b),len(b),2**64-1,2**63,70000]) if how.startswith('noise') else len(b),b)
+        else: d=b'HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n'%len(b)+b
+        c.sendall(spoil(d) if rnd.random()<.3 else d); return
+    say('session with',name); c.sendall(b'HTTP/1.1 101 Switching Protocols\r\n\r\n')
+    while True:
+        h=exact(f,2); n=h[1]&127
+        if h[0]&15==8: return
+        if n==126: n=struct.unpack('>H',exact(f,2))[0]
+        elif n==127: n=struct.unpack('>Q',exact(f,8))[0]
+        m=exact(f,4); d=bytes(x^m[i&3] for i,x in enumerate(exact(f,n))); e,hl=struct.unpack_from('<II',d); e&=0x7fffffff; b=parse(d[8+hl:])
+        if e==5514: say('token to',name,dict(b)[108].decode(),'|',dict(b)[96].decode()); send(c,751,num(1,5 if how=='refused' else 1)+num(3,9),num(2,77))
+        elif e==857: send(c,858,num(1,15 if how=='notowned' else 1)+num(2,app))
+        elif e==818:
+            if how=='silent': continue
+            send(c,819,f64(1,app)+num(2,1)+num(3,crc)+lb(4,schema)+b''.join(lb(5,num(1,k)+num(2,x)) for k,x in have.items()))
+        elif e==5466:
+            q=dict(x for x in b if x[0]!=6); S={dict(parse(x))[1]:dict(parse(x))[2] for k,x in b if k==6}; say('store',S,'crc',q[4])
+            if stale[0]: stale[0]=False; crc+=1; have[1]|=1<<30; send(c,821,f64(1,app)+num(2,1)+num(5,1)); continue
+            have.update(S); crc+=1; send(c,821,f64(1,app)+num(2,1)+num(3,crc))
+s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(('127.0.0.1',port)); s.listen(8); say('ready')
+while True:
+    c,_=s.accept()
+    try: serve(c)
+    except (EOFError,OSError,IndexError,struct.error,KeyError): pass
+    finally: c.close()

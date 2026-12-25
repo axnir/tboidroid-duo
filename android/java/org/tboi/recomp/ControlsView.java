@@ -3,33 +3,29 @@ package org.tboi.recomp;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Typeface;
+import android.graphics.Rect;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
+import android.view.HapticFeedbackConstants;
 import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowInsets;
+
+import java.util.Arrays;
 
 /**
  * On-screen touch controls + physical gamepad/keyboard routing.
  *
- * Browsing-of-isaac-style touch model on Android:
- *  - left/right floating sticks appear where the thumb lands in the lower
- *    halves and disappear on release (no permanent idle circles);
- *  - the game's own HUD is tappable: minimap, pause mark, active item,
- *    trinket and pocket item;
- *  - a bottom-centre item bar shows active item + charge, pocket/card/pill,
- *    trinket and bombs, and is tappable (tap use, hold drop/swap);
- *  - menus are driven by direct taps and swipes rather than sticks;
- *  - the compact face/bumper/STR/SEL/R/CTL buttons remain available for
- *    anyone who prefers them.
+ * In a run: one half of the screen walks and the other shoots, wherever the thumb lands (ThumbStick), and round the pad there
+ * is a button for what Isaac carries, with its own drawing (TouchSkin), where the player wants it (TouchLayout, TouchEditor).
+ * The game's own HUD is tappable too: the minimap and the active item. Menus go by direct taps and swipes.
  *
- * Touch (source 0) and a physical gamepad (source 1) are packed into the same
- * XInput state the recompiled game reads in isaac_native_pad_state. Menu/HUD
- * actions that are keyboard keys are delivered through NativeBridge.keyEvent.
+ * Touch (source 0) and a physical gamepad (source 1) are packed into the same XInput state the recompiled game reads in
+ * isaac_native_pad_state. What is a keyboard key goes through NativeBridge.keyEvent.
  */
 public class ControlsView extends View {
     private static final int BTN_A = 0x1000, BTN_B = 0x2000, BTN_X = 0x4000, BTN_Y = 0x8000;
@@ -37,31 +33,22 @@ public class ControlsView extends View {
     private static final int BTN_START = 0x0010, BTN_SELECT = 0x0020;
     private static final int DP_UP = 0x0001, DP_DOWN = 0x0002, DP_LEFT = 0x0004, DP_RIGHT = 0x0008;
 
-    private static final int NB = 10;
-    private final String[] labels = {"A", "B", "X", "Y", "L1", "R1", "STR", "SEL", "R", "CTL"};
-    private final int[] bit = {BTN_A, BTN_B, BTN_X, BTN_Y, BTN_L1, BTN_R1, BTN_START, BTN_SELECT, 0, 0};
-    /* Key-buttons (index >= 8) forward a keyboard event instead of a pad bit. */
-    private final int[] keyCode = {0, 0, 0, 0, 0, 0, 0, 0,
-                                   KeyEvent.KEYCODE_R, KeyEvent.KEYCODE_CTRL_LEFT};
-    private boolean ctl;                          /* the CTL button: RT, to drop */
-    private final float[] bx = new float[NB], by = new float[NB], br = new float[NB];
-
-    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint panelFill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint panelStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint panelText = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint barFill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint barStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint barText = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /* The menus that cannot be done with taps alone keep a controller's buttons. */
+    private static final String[] LETTERS = {"A", "B", "X", "Y", "L", "R"};
+    private static final int[] LETTER_BIT = {BTN_A, BTN_B, BTN_X, BTN_Y, BTN_L1, BTN_R1};
+    private final float[] lxAt = new float[6], lyAt = new float[6];
+    private float letterR;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final TouchSkin skin;
+    private TouchLayout places;
+    private int insetL, insetR;
 
     /* Isaac Duo: the touch overlay shows at start and hides on the first
      * gamepad input (button, d-pad or either stick); touching the screen
      * brings it back, as most recomps do. */
     private boolean padMode;
+    private boolean keyboard;                    /* the last key came from a real one, with letters */
     private int touchMode;                        // Launcher.TOUCH_AUTO, _ALWAYS or _NEVER
 
     void setTouchMode(int m) {
@@ -79,13 +66,11 @@ public class ControlsView extends View {
     }
 
     /* Read-only run state from NativeBridge.readGameState. */
-    private final int[] stateBuf = new int[20];
+    private final int[] stateBuf = new int[23], stateWas = new int[23];
     private boolean snapPaused, snapDead;   /* from the game's own Lua state via snapshot.lua */
-    private int stInRun, stScreen = -1;
-    private int stActiveId, stActiveCharge, stActiveMax, stActive2Id, stActive2Charge, stActive2Max;
-    private int stPocketId, stPocketKind, stPocket2Id, stPocket2Kind;
-    private int stTrinket0, stTrinket1, stBombs, stGolden, stPause;
-    private long stateFingerprint = Long.MIN_VALUE;
+    private int stInRun, stScreen = -1, stPause;
+    private static final int OVER = 100;          /* for stPause: the page Isaac leaves behind, with Exit and Restart */
+    private final TouchSkin.Held has = new TouchSkin.Held();
 
     private final Runnable statePoll = new Runnable() {
         @Override
@@ -95,68 +80,31 @@ public class ControlsView extends View {
         }
     };
 
-    private float stickR;
-    private float stickDrawR;
     /* game viewport inside the drawable (the FBO is 960x540 letterboxed) */
     private float viewX, viewY, viewW, viewH;
 
     /* touch state (source 0) */
     private static final int MAXP = 12;
-    private static final int ROLE_FREE = 0, ROLE_LEFT = 1, ROLE_RIGHT = 2, ROLE_BUTTON = 3,
-                             ROLE_HOT = 4, ROLE_MENU = 5;
-    private static final int HOT_NONE = 0, HOT_ACTIVE = 1, HOT_POCKET = 2, HOT_TRINKET = 3,
-                             HOT_BOMB = 4, HOT_MAP = 5, HOT_PAUSE = 6, HOT_SWAP_A = 7,
-                             HOT_SWAP_P = 8, HOT_BACK = 9, HOT_TRINKET2 = 10;
-    private static final long HOLD_MS = 450L;
+    private static final int ROLE_FREE = 0, ROLE_WALK = 1, ROLE_SHOOT = 2, ROLE_BUTTON = 3, ROLE_LETTER = 4, ROLE_MENU = 5;
     private final int[] pId = new int[MAXP];
-    private final int[] pRole = new int[MAXP];   /* 0 free, 1 left stick, 2 right stick, 3 button, 4 hot, 5 menu */
-    private final int[] pBtn = new int[MAXP];
-    private final int[] pHot = new int[MAXP];
-    private final int[] pHeld = new int[MAXP];
+    private final int[] pRole = new int[MAXP];
+    private final int[] pBtn = new int[MAXP];    /* which button (TouchLayout's, or LETTERS') */
     private final int[] pSwiped = new int[MAXP];
     private final float[] pStartX = new float[MAXP], pStartY = new float[MAXP];
     private final float[] pAnchorX = new float[MAXP], pAnchorY = new float[MAXP];
     private final boolean[] pMoved = new boolean[MAXP];
-    private int lx, ly, rx, ry;                   /* XInput orientation: Y up positive */
-    private boolean leftActive, rightActive;
-    private float anchorLX, anchorLY, anchorRX, anchorRY;
-    private int pressedBits;
+    private final ThumbStick walk = new ThumbStick(false), shoot = new ThumbStick(true);
+    private float padX, padY;                     /* where the shooting pad is drawn while a thumb is on it */
+    private final int[] btnFingers = new int[TouchLayout.N];
+    private final boolean[] btnDown = new boolean[TouchLayout.N];
+    private final long[] btnSince = new long[TouchLayout.N];
+    private static final long SEEN_MS = 70L;      /* the game looks 30 times a second: a quick tap lasts at least this */
+    private int letterBits;
     private boolean quitSent;
-    private int holdPid = -1;
-
-    private final Runnable holdRun = new Runnable() {
-        @Override
-        public void run() {
-            int i = slotForPointer(holdPid);
-            holdPid = -1;
-            if (i < 0 || pRole[i] != ROLE_HOT || pMoved[i]) return;
-            int kind = pHot[i];
-            if (kind == HOT_POCKET || kind == HOT_TRINKET || kind == HOT_TRINKET2) {
-                pHeld[i] = 1;
-                hold(0, 0, 255, true);
-            } else if (kind == HOT_MAP) {
-                pHeld[i] = 1;
-                hold(BTN_SELECT, 0, 0, true);
-            }
-            invalidate();
-        }
-    };
 
     /* gamepad state (source 1) */
     private final java.util.HashMap<Integer, Integer> held = new java.util.HashMap<Integer, Integer>();
     private int padLx, padLy, padRx, padRy, padButtons, padHat, padLt, padRt;
-
-    /* item bar slots, laid out in display pixels for drawing + hit testing */
-    private static final int SLOT_ACTIVE = 0, SLOT_POCKET = 1, SLOT_TRINKET = 2, SLOT_BOMB = 3,
-                             SLOT_SWAP_A = 4, SLOT_SWAP_P = 5, SLOT_TRINKET2 = 6;
-    private static final int MAX_SLOTS = 8;
-    private static final class Slot {
-        int kind, id, charge, max, pkind, count;
-        boolean golden;
-        float x, y, w, h;
-    }
-    private final Slot[] barSlots = new Slot[MAX_SLOTS];
-    private int barCount;
 
     /* menu key sequence queue (direct tap -> key steps) */
     private final java.util.ArrayDeque<Integer> keyQueue = new java.util.ArrayDeque<Integer>();
@@ -178,48 +126,35 @@ public class ControlsView extends View {
         super(c);
         setFocusable(true);
         setFocusableInTouchMode(true);
-        fill.setColor(0x66FFFFFF);
-        ring.setColor(0xAAFFFFFF);
-        ring.setStyle(Paint.Style.STROKE);
-        ring.setStrokeWidth(3f);
-        text.setColor(Color.WHITE);
-        text.setTextAlign(Paint.Align.CENTER);
-        panelFill.setColor(0x55000000);
-        panelStroke.setColor(0x99FFFFFF);
-        panelStroke.setStyle(Paint.Style.STROKE);
-        panelStroke.setStrokeWidth(2f);
-        panelText.setColor(0xFFFFFFFF);
-        panelText.setTextAlign(Paint.Align.CENTER);
-        panelText.setTypeface(Typeface.DEFAULT_BOLD);
-        barFill.setColor(0x77000000);
-        barStroke.setColor(0xCCFFFFFF);
-        barStroke.setStyle(Paint.Style.STROKE);
-        barStroke.setStrokeWidth(2f);
-        barText.setColor(Color.WHITE);
-        barText.setTextAlign(Paint.Align.CENTER);
-        barText.setTypeface(Typeface.DEFAULT_BOLD);
+        skin = new TouchSkin(this);
         for (int i = 0; i < MAXP; i++) pId[i] = -1;
-        for (int i = 0; i < MAX_SLOTS; i++) barSlots[i] = new Slot();
+    }
+
+    /* The camera and the round corners: the controls keep out of them. */
+    @Override
+    public WindowInsets onApplyWindowInsets(WindowInsets in) {
+        android.view.DisplayCutout cut = in.getDisplayCutout();
+        int l = cut == null ? 0 : cut.getSafeInsetLeft(), r = cut == null ? 0 : cut.getSafeInsetRight();
+        if (l != insetL || r != insetR) { insetL = l; insetR = r; layout(getWidth(), getHeight()); }
+        return super.onApplyWindowInsets(in);
     }
 
     @Override
-    protected void onSizeChanged(int w, int h, int ow, int oh) {
+    protected void onSizeChanged(int w, int h, int ow, int oh) { layout(w, h); }
+
+    private void layout(int w, int h) {
         if (w <= 0 || h <= 0) return;
-        float r = h * 0.058f;
-        float off = h * 0.105f;
-        float cx = Math.max(w * 0.855f, w - off - r * 1.25f), cy = h * 0.60f;
-        setBtn(0, cx, cy + off, r);      /* A (bottom, Xbox position) */
-        setBtn(1, cx + off, cy, r);      /* B (right) */
-        setBtn(2, cx - off, cy, r);      /* X (left) */
-        setBtn(3, cx, cy - off, r);      /* Y (top) */
-        setBtn(4, w * 0.65f, h * 0.17f, r * 0.80f);   /* L1 */
-        setBtn(5, Math.max(w * 0.93f, w - r), h * 0.17f, r * 0.80f);   /* R1 */
-        setBtn(6, w * 0.535f, h * 0.085f, r * 0.72f); /* START */
-        setBtn(7, w * 0.45f, h * 0.085f, r * 0.72f);  /* SELECT */
-        setBtn(8, w * 0.365f, h * 0.085f, r * 0.72f); /* R (restart) */
-        setBtn(9, w * 0.28f, h * 0.085f, r * 0.72f);  /* CTL */
-        stickR = h * 0.11f;
-        stickDrawR = h * 0.095f;
+        clearTouch();
+        pushTouch();
+        places = TouchLayout.load(getContext(), w, h, insetL, insetR);
+        float dp = places.dp, kw = places.scale[TouchLayout.MOVE], ks = places.scale[TouchLayout.FIRE];
+        if (places.fixed) { walk.size(places.r[TouchLayout.MOVE] * 0.95f, 8 * dp, true); shoot.size(places.r[TouchLayout.FIRE], places.r[TouchLayout.FIRE] * 0.2f, true); }
+        else { walk.size(38 * dp * kw, 6 * dp, false); shoot.size(30 * dp * ks, 9 * dp, false); }
+
+        letterR = 25 * dp;
+        float cx = w - insetR - 92 * dp, cy = h - 88 * dp, off = 44 * dp;
+        float[][] at = { { cx, cy + off }, { cx + off, cy }, { cx - off, cy }, { cx, cy - off }, { insetL + 44 * dp, h - 40 * dp }, { insetL + 104 * dp, h - 40 * dp } };
+        for (int i = 0; i < 6; i++) { lxAt[i] = at[i][0]; lyAt[i] = at[i][1]; }
 
         /* 960x540 frame aspect-scaled into the drawable with bars. Touch HUD
          * geometry is authored in the game's 480x270 logical coordinates and
@@ -236,12 +171,10 @@ public class ControlsView extends View {
             viewX = 0f;
             viewY = (h - viewH) * 0.5f;
         }
-
-        layoutBar();
-    }
-
-    private void setBtn(int i, float x, float y, float r) {
-        bx[i] = x; by[i] = y; br[i] = r;
+        /* a thumb that starts at the very edge is playing, not asking Android to go back */
+        int edge = Math.round(48 * dp);
+        setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, edge, h), new Rect(w - edge, 0, w, h)));
+        invalidate();
     }
 
     /* ---------------- state polling ---------------- */
@@ -270,50 +203,27 @@ public class ControlsView extends View {
 
     private void pollState() {
         int inRun = NativeBridge.readGameState(stateBuf);
-        readLuaModal(inRun != 0);
-        /* stateBuf[18] is ANDROID_GAME_PAUSE (pause menu / in-game popup), while the death screen keeps it at 0.
-         * The game's own Lua state is authoritative for both pause and death, and snapshot.lua is installed
+        int[] v = stateBuf;
+        v[0] = inRun;
+        if (inRun != 0 && v[22] != 0) v[18] = OVER;
+        /* The game's own Lua state is authoritative for pause and death too, and snapshot.lua is installed
          * unconditionally by IsaacActivity, so this works even with the second screen turned off. */
-        int pauseSignal = stateBuf[18] != 0 ? 1 : (snapPaused ? 2 : (snapDead ? 3 : 0));
-        inGame = inRun != 0 && pauseSignal == 0;
-        int screen = stateBuf[1];
-        int aId = stateBuf[2], aCh = stateBuf[3], aMax = stateBuf[4], a2Id = stateBuf[5];
-        int a2Ch = stateBuf[16], a2Max = stateBuf[17];
-        int pId0 = stateBuf[6], pKind0 = stateBuf[7], pId1 = stateBuf[8], pKind1 = stateBuf[9];
-        int t0 = stateBuf[10], t1 = stateBuf[11], bombs = stateBuf[12], golden = stateBuf[13];
-        long fp = inRun;
-        fp = fp * 31 + screen;
-        fp = fp * 31 + aId;
-        fp = fp * 31 + aCh;
-        fp = fp * 31 + aMax;
-        fp = fp * 31 + a2Id;
-        fp = fp * 31 + pId0;
-        fp = fp * 31 + pKind0;
-        fp = fp * 31 + pId1;
-        fp = fp * 31 + pKind1;
-        fp = fp * 31 + t0;
-        fp = fp * 31 + t1;
-        fp = fp * 31 + bombs;
-        fp = fp * 31 + golden;
-        fp = fp * 31 + pauseSignal;
-        int prevRun = stInRun, prevScreen = stScreen;
-        if (pauseSignal != stPause) { stPause = pauseSignal; clearTouch(); }
+        readLuaModal(inRun != 0);
+        boolean nowInGame = inRun != 0 && v[18] == 0 && !snapPaused && !snapDead;
+        boolean modalChanged = nowInGame != inGame;
+        if (Arrays.equals(v, stateWas) && !modalChanged) return;
+        System.arraycopy(v, 0, stateWas, 0, v.length);
+        boolean run = inRun != stInRun, screen = v[1] != stScreen, pause = v[18] != stPause;
+        inGame = nowInGame;
         stInRun = inRun;
-        stScreen = screen;
-        stActiveId = aId; stActiveCharge = aCh; stActiveMax = aMax;
-        stActive2Id = a2Id; stActive2Charge = a2Ch; stActive2Max = a2Max;
-        stPocketId = pId0; stPocketKind = pKind0;
-        stPocket2Id = pId1; stPocket2Kind = pKind1;
-        stTrinket0 = t0; stTrinket1 = t1; stBombs = bombs; stGolden = golden;
-        if (inRun != prevRun || screen != prevScreen) {
-            Log.i("IsaacRecomp", "[touch] run=" + inRun + " screen=" + screen);
-            if (prevRun != inRun) clearTouch();
-        }
-        if (fp != stateFingerprint) {
-            stateFingerprint = fp;
-            layoutBar();
-            invalidate();
-        }
+        stScreen = v[1];
+        stPause = v[18];
+        has.active = v[2]; has.charge = v[3]; has.active2 = v[5];
+        has.pocketKind = v[7]; has.pocket = v[7] == 2 ? v[19] : v[6]; has.pocketCharge = v[20];
+        has.bombs = v[12]; has.golden = v[13] != 0;
+        if (run || screen) Log.i("IsaacRecomp", "[touch] run=" + stInRun + " screen=" + stScreen);
+        if (run || pause) { clearTouch(); pushTouch(); }
+        invalidate();
     }
 
     /* ---------------- geometry helpers ---------------- */
@@ -322,245 +232,152 @@ public class ControlsView extends View {
     private float toGameY(float y) { return viewH > 0f ? (y - viewY) / viewH * 270f : 0f; }
     private float gamePx(float gx) { return viewX + gx / 480f * viewW; }
     private float gamePy(float gy) { return viewY + gy / 270f * viewH; }
-    private float gamePw(float gw) { return gw / 480f * viewW; }
     private float gamePh(float gh) { return gh / 270f * viewH; }
-    private boolean inGameBox(float gx, float gy, float x, float y, float w, float h) {
-        return gx >= x && gx < x + w && gy >= y && gy < y + h;
-    }
-
-    private void layoutBar() {
-        barCount = 0;
-        if (stInRun == 0 || stPause != 0) return;
-        if (stActiveId > 0) addSlot(SLOT_ACTIVE, stActiveId, stActiveCharge, stActiveMax, 0, 0, false);
-        if (stActive2Id > 0) addSlot(SLOT_SWAP_A, stActive2Id, stActive2Charge, stActive2Max, 0, 0, false);
-        if (stPocketId > 0 || stPocketKind == 2) addSlot(SLOT_POCKET, stPocketId, 0, 0, stPocketKind, 0, false);
-        if (stPocket2Id > 0 || stPocket2Kind == 2) addSlot(SLOT_SWAP_P, stPocket2Id, 0, 0, stPocket2Kind, 0, false);
-        if (stTrinket0 > 0) addSlot(SLOT_TRINKET, stTrinket0, 0, 0, 0, 0, false);
-        if (stTrinket1 > 0) addSlot(SLOT_TRINKET2, stTrinket1, 0, 0, 0, 0, false);
-        if (stBombs > 0 || stGolden != 0) addSlot(SLOT_BOMB, 0, 0, 0, 0, stBombs, stGolden != 0);
-        if (barCount == 0 || viewW <= 0f) return;
-        float sw = Math.max(54f, viewH * 0.125f);
-        float sh = sw * 0.78f;
-        float gap = Math.max(4f, sw * 0.07f);
-        float total = barCount * sw + (barCount - 1) * gap;
-        float x = viewX + (viewW - total) * 0.5f;
-        float y = viewY + viewH - sh - viewH * 0.012f;
-        for (int i = 0; i < barCount; i++) {
-            Slot s = barSlots[i];
-            s.x = x; s.y = y; s.w = sw; s.h = sh;
-            x += sw + gap;
-        }
-    }
-
-    private void addSlot(int kind, int id, int charge, int max, int pkind, int count, boolean golden) {
-        if (barCount >= MAX_SLOTS) return;
-        Slot s = barSlots[barCount++];
-        s.kind = kind; s.id = id; s.charge = charge; s.max = max;
-        s.pkind = pkind; s.count = count; s.golden = golden;
-    }
 
     /* ---------------- touch ---------------- */
 
-    private int slotFor(int id) {
-        for (int i = 0; i < MAXP; i++) if (pId[i] == id) return i;
-        for (int i = 0; i < MAXP; i++) if (pId[i] < 0) {
-            pId[i] = id; pRole[i] = ROLE_FREE; pBtn[i] = 0; pHot[i] = HOT_NONE;
-            pHeld[i] = 0; pSwiped[i] = 0; pMoved[i] = false;
-            return i;
-        }
-        return -1;
-    }
+    private boolean playing() { return stInRun != 0 && stPause == 0; }
 
-    private int slotForPointer(int id) {
-        if (id < 0) return -1;
+    private int slotOf(int id) {
         for (int i = 0; i < MAXP; i++) if (pId[i] == id) return i;
         return -1;
     }
 
-    private int hitButton(float x, float y) {
+    private int letterAt(float x, float y) {
         if (tapMenu()) return -1;
-        for (int i = 0; i < NB; i++) {
-            float dx = x - bx[i], dy = y - by[i];
-            if (dx * dx + dy * dy <= (br[i] * 1.25f) * (br[i] * 1.25f)) return i;
-        }
+        for (int i = 0; i < 6; i++) if (Math.hypot(x - lxAt[i], y - lyAt[i]) <= letterR * 1.2f) return i;
         return -1;
     }
 
-    private int barHit(float x, float y) {
-        for (int i = 0; i < barCount; i++) {
-            Slot s = barSlots[i];
-            if (x >= s.x - 4f && x <= s.x + s.w + 4f && y >= s.y - 4f && y <= s.y + s.h + 4f)
-                return i;
-        }
+    /** What the game itself shows and can be tapped. */
+    private int hudAt(float x, float y) {
+        float gx = toGameX(x), gy = toGameY(y);
+        if (in(gx, gy, 400f, 0f, 480f, 50f)) return TouchLayout.MAP;
+        if (has.active > 0 && in(gx, gy, 0f, 0f, 44f, 40f)) return TouchLayout.ACTIVE;
         return -1;
-    }
-
-    private int hudHit(float gx, float gy) {
-        if (stInRun == 0) return HOT_NONE;
-        if (inGameBox(gx, gy, 362f, 4f, 36f, 40f)) return HOT_PAUSE;
-        if (inGameBox(gx, gy, 400f, 4f, 76f, 48f)) return HOT_MAP;
-        if (stActiveId > 0 && inGameBox(gx, gy, 4f, 4f, 62f, 44f)) return HOT_ACTIVE;
-        if ((stTrinket0 > 0 || stTrinket1 > 0) && inGameBox(gx, gy, 4f, 224f, 62f, 42f))
-            return HOT_TRINKET;
-        if ((stPocketId > 0 || stPocketKind == 2) && inGameBox(gx, gy, 414f, 224f, 62f, 42f))
-            return HOT_POCKET;
-        return HOT_NONE;
-    }
-
-    private int hotForSlot(int idx) {
-        Slot s = barSlots[idx];
-        switch (s.kind) {
-            case SLOT_ACTIVE: return HOT_ACTIVE;
-            case SLOT_SWAP_A: return HOT_SWAP_A;
-            case SLOT_POCKET: return HOT_POCKET;
-            case SLOT_SWAP_P: return HOT_SWAP_P;
-            case SLOT_TRINKET: return HOT_TRINKET;
-            case SLOT_TRINKET2: return HOT_TRINKET2;
-            case SLOT_BOMB: return HOT_BOMB;
-            default: return HOT_NONE;
-        }
     }
 
     private void pointerDown(int id, float x, float y) {
-        int i = slotFor(id);
-        if (i < 0) return;
+        int i = slotOf(id);
+        if (i < 0) i = slotOf(-1);
+        if (i < 0 || places == null) return;
+        pId[i] = id; pRole[i] = ROLE_FREE; pBtn[i] = 0; pSwiped[i] = 0; pMoved[i] = false;
         pStartX[i] = x; pStartY[i] = y; pAnchorX[i] = x; pAnchorY[i] = y;
-        pMoved[i] = false; pSwiped[i] = 0; pHeld[i] = 0; pHot[i] = HOT_NONE;
-        int b = hitButton(x, y);
-        if (b >= 0) {
-            pRole[i] = ROLE_BUTTON;
-            pBtn[i] = b;
-            if (keyCode[b] == KeyEvent.KEYCODE_CTRL_LEFT) ctl = true;
-            else if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 1);
-            else pressedBits |= bit[b];
+        if (playing()) {
+            int b = places.hit(x, y);
+            if (b >= 0 && !TouchSkin.there(b, has)) b = -1;
+            if (b < 0) b = hudAt(x, y);
+            if (b >= 0) { pRole[i] = ROLE_BUTTON; pBtn[i] = b; press(b); }
+            else takeStick(i, x, y, true);
             return;
         }
-        layoutBar();
-        if (stInRun != 0 && stPause == 0) {
-            int slot = barHit(x, y);
-            int hot = slot >= 0 ? hotForSlot(slot) : hudHit(toGameX(x), toGameY(y));
-            if (hot != HOT_NONE) {
-                pRole[i] = ROLE_HOT;
-                pHot[i] = hot;
-                if (hot == HOT_POCKET || hot == HOT_TRINKET || hot == HOT_TRINKET2 || hot == HOT_MAP) {
-                    holdPid = id;
-                    handler.removeCallbacks(holdRun);
-                    handler.postDelayed(holdRun, HOLD_MS);
-                }
-                return;
-            }
-            if (x < getWidth() * 0.42f && y > getHeight() * 0.30f) {
-                pRole[i] = ROLE_LEFT;
-                leftActive = true;
-                anchorLX = x; anchorLY = y;
-                lx = 0; ly = 0;
-                return;
-            }
-            if (x > getWidth() * 0.45f && y > getHeight() * 0.35f) {
-                pRole[i] = ROLE_RIGHT;
-                rightActive = true;
-                anchorRX = x; anchorRY = y;
-                rx = 0; ry = 0;
-                return;
-            }
-            pRole[i] = ROLE_FREE;
-            return;
+        if (stInRun == 0 || stPause != 0) {
+            int b = letterAt(x, y);
+            if (b >= 0) { pRole[i] = ROLE_LETTER; pBtn[i] = b; letterBits |= LETTER_BIT[b]; buzz(HapticFeedbackConstants.KEYBOARD_TAP); return; }
         }
         /* menus: a tap or swipe, no sticks */
         pRole[i] = ROLE_MENU;
     }
 
+    /** Gives finger i the stick of its half of the screen. A new thumb takes it from the one that was there. */
+    private void takeStick(int i, float x, float y, boolean anew) {
+        if (y < getHeight() * 0.16f) return;                                   /* up there is the game's own HUD */
+        boolean walks = x < getWidth() * 0.5f != places.leftHanded();
+        ThumbStick s = walks ? walk : shoot;
+        if (s.on && !anew) return;
+        int role = walks ? ROLE_WALK : ROLE_SHOOT;
+        for (int k = 0; k < MAXP; k++) if (k != i && pRole[k] == role) pRole[k] = ROLE_FREE;
+        pRole[i] = role;
+        int e = walks ? TouchLayout.MOVE : TouchLayout.FIRE;
+        /* on the pad itself, the side it lands on is shot at once; a walk starts from where the thumb is */
+        boolean here = places.fixed || !walks && Math.hypot(x - places.x[e], y - places.y[e]) <= places.r[e] * 1.25f;
+        float ox = here ? places.x[e] : x, oy = here ? places.y[e] : y;
+        if (!walks) { padX = ox; padY = oy; }
+        s.down(ox, oy, x, y);
+        if (s.dir != ThumbStick.NONE) buzz(HapticFeedbackConstants.CLOCK_TICK);
+    }
+
     private void pointerMove(int id, float x, float y) {
-        int i = slotFor(id);
-        if (i < 0) return;
-        if (pRole[i] == ROLE_LEFT) {
-            float dx = clamp((x - anchorLX) / stickR), dy = clamp((y - anchorLY) / stickR);
-            lx = (int) (dx * 32767); ly = (int) (-dy * 32767);
-            return;
+        int i = slotOf(id);
+        if (i < 0) {
+            /* a finger from before a pause or a new room: it goes on without having to be lifted */
+            if (!playing() || (i = slotOf(-1)) < 0) return;
+            pId[i] = id; pRole[i] = ROLE_FREE; pSwiped[i] = 0; pMoved[i] = false; pStartX[i] = pAnchorX[i] = x; pStartY[i] = pAnchorY[i] = y;
         }
-        if (pRole[i] == ROLE_RIGHT) {
-            float dx = clamp((x - anchorRX) / stickR), dy = clamp((y - anchorRY) / stickR);
-            rx = (int) (dx * 32767); ry = (int) (-dy * 32767);
-            return;
-        }
-        if (pRole[i] == ROLE_HOT) {
-            float slop = Math.max(12f, viewW * 0.015f);
-            if (Math.hypot(x - pStartX[i], y - pStartY[i]) > slop) pMoved[i] = true;
-            return;
-        }
-        if (pRole[i] == ROLE_MENU) {
-            if (NativeBridge.menuAsks()) return;
-            float slop = Math.max(14f, viewW * 0.020f);
-            if (Math.hypot(x - pStartX[i], y - pStartY[i]) > slop) pMoved[i] = true;
-            {                                                  /* the list goes with the finger, a row at a time */
+        switch (pRole[i]) {
+            case ROLE_FREE:
+                if (playing()) takeStick(i, x, y, false);
+                return;
+            case ROLE_WALK:
+                walk.move(x, y);
+                return;
+            case ROLE_SHOOT: {
+                int was = shoot.dir;
+                shoot.move(x, y);
+                if (shoot.dir != was) buzz(HapticFeedbackConstants.CLOCK_TICK);
+                if (!places.fixed) {                                          /* the pad goes along when the thumb leaves it */
+                    float dx = x - padX, dy = y - padY, d = (float) Math.hypot(dx, dy), far = places.r[TouchLayout.FIRE] * 1.1f;
+                    if (d > far) { padX = x - dx / d * far; padY = y - dy / d * far; }
+                }
+                return; }
+            case ROLE_LETTER: {                                               /* from one to another without lifting */
+                int b = letterAt(x, y);
+                if (b >= 0 && b != pBtn[i]) { letterBits = letterBits & ~LETTER_BIT[pBtn[i]] | LETTER_BIT[b]; pBtn[i] = b; buzz(HapticFeedbackConstants.KEYBOARD_TAP); }
+                return; }
+            case ROLE_MENU: {
+                if (NativeBridge.menuAsks()) return;
+                float slop = Math.max(14f, viewW * 0.020f);
+                if (Math.hypot(x - pStartX[i], y - pStartY[i]) > slop) pMoved[i] = true;
+                /* the list goes with the finger, a row at a time */
                 float dx = x - pAnchorX[i], dy = y - pAnchorY[i];
                 boolean across = Math.abs(dx) > Math.abs(dy);
                 float step = across ? Math.max(28f, viewW * 0.065f) : Math.max(24f, gamePh(20f));
                 if (Math.max(Math.abs(dx), Math.abs(dy)) >= step && keyQueue.size() < 3) {
                     pSwiped[i] = 1;
-                    int key = Math.abs(dx) > Math.abs(dy)
-                            ? (dx < 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT)
-                            : (dy < 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
-                    queueKey(key);
+                    queueKey(across ? (dx < 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT)
+                            : (dy < 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP));
                     if (across) { pAnchorX[i] += Math.signum(dx) * step; pAnchorY[i] = y; }
                     else { pAnchorY[i] += Math.signum(dy) * step; pAnchorX[i] = x; }
                 }
-            }
-            return;
+                return; }
+            default:
         }
     }
 
     private void pointerUp(int id) {
-        for (int i = 0; i < MAXP; i++) {
-            if (pId[i] != id) continue;
-            int role = pRole[i];
-            if (holdPid == id) {
-                handler.removeCallbacks(holdRun);
-                holdPid = -1;
-            }
-            if (role == ROLE_LEFT) {
-                lx = 0; ly = 0; leftActive = false;
-            } else if (role == ROLE_RIGHT) {
-                rx = 0; ry = 0; rightActive = false;
-            } else if (role == ROLE_BUTTON) {
-                int b = pBtn[i];
-                if (keyCode[b] == KeyEvent.KEYCODE_CTRL_LEFT) ctl = false;
-                else if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 0);
-                else pressedBits &= ~bit[b];
-            } else if (role == ROLE_HOT) {
-                int kind = pHot[i];
-                if (pHeld[i] != 0) {
-                    if (kind == HOT_POCKET || kind == HOT_TRINKET || kind == HOT_TRINKET2)
-                        hold(0, 0, 255, false);
-                    else if (kind == HOT_MAP)
-                        hold(BTN_SELECT, 0, 0, false);
-                } else if (!pMoved[i]) {
-                    hotTap(kind);
-                }
-            } else if (role == ROLE_MENU) {
-                if (pSwiped[i] == 0 && !pMoved[i]) menuTap(pStartX[i], pStartY[i]);
-            }
-            pId[i] = -1; pRole[i] = ROLE_FREE; pBtn[i] = 0; pHot[i] = HOT_NONE;
-            pHeld[i] = 0; pSwiped[i] = 0; pMoved[i] = false;
-            return;
-        }
+        int i = slotOf(id);
+        if (i < 0 || id < 0) return;
+        int role = pRole[i];
+        pId[i] = -1; pRole[i] = ROLE_FREE;
+        if (role == ROLE_WALK) walk.up();
+        else if (role == ROLE_SHOOT) shoot.up();
+        else if (role == ROLE_BUTTON) release(pBtn[i]);
+        else if (role == ROLE_LETTER) { final int bit = LETTER_BIT[pBtn[i]]; letterBits &= ~bit; pulse(bit, 0, 0); }
+        else if (role == ROLE_MENU && pSwiped[i] == 0 && !pMoved[i]) menuTap(pStartX[i], pStartY[i]);
     }
 
-    private void hotTap(int kind) {
-        switch (kind) {
-            case HOT_ACTIVE: pulse(0, 255, 0); break;                 /* the game's own layout: LT the item, RB the pocket, */
-            case HOT_POCKET: pulse(BTN_R1, 0, 0); break;              /* LB a bomb, RT to drop, Select the map */
-            case HOT_TRINKET:
-            case HOT_TRINKET2:
-            case HOT_SWAP_A:
-            case HOT_SWAP_P: pulse(0, 0, 255); break;
-            case HOT_BOMB: pulse(BTN_L1, 0, 0); break;
-            case HOT_MAP: pulse(BTN_SELECT, 0, 0); break;
-            case HOT_PAUSE: pulse(BTN_START, 0, 0); break;
-            case HOT_BACK: pulse(BTN_B, 0, 0); break;
-            default: break;
-        }
+    /* A button is down from the moment it is touched, and for as long as the finger stays: holding does what holding does in the
+     * game (dropping, starting again, the big map). */
+    private void press(int b) {
+        btnFingers[b]++;
+        btnSince[b] = SystemClock.uptimeMillis();
+        if (!btnDown[b]) { btnDown[b] = true; if (b == TouchLayout.RESTART) NativeBridge.keyEvent(KeyEvent.KEYCODE_R, 1); }
+        buzz(HapticFeedbackConstants.KEYBOARD_TAP);
     }
+    private void release(final int b) {
+        if (--btnFingers[b] > 0) return;
+        btnFingers[b] = 0;
+        long left = btnSince[b] + SEEN_MS - SystemClock.uptimeMillis();
+        if (left > 0) handler.postDelayed(() -> { if (btnFingers[b] == 0) { letGo(b); pushTouch(); invalidate(); } }, left);
+        else letGo(b);
+    }
+    private void letGo(int b) {
+        if (!btnDown[b]) return;
+        btnDown[b] = false;
+        if (b == TouchLayout.RESTART) NativeBridge.keyEvent(KeyEvent.KEYCODE_R, 0);
+    }
+
+    private void buzz(int how) { if (places != null && places.buzz) performHapticFeedback(how); }
 
     private static float clamp(float v) {
         return v > 1f ? 1f : (v < -1f ? -1f : v);
@@ -571,7 +388,9 @@ public class ControlsView extends View {
         int action = ev.getActionMasked();
         if (touchMode == Launcher.TOUCH_NEVER) return true;
         if (padMode && action == MotionEvent.ACTION_DOWN) padMode = false;
+        if (action == MotionEvent.ACTION_DOWN) keyboard = false;
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+            if (action == MotionEvent.ACTION_DOWN) requestUnbufferedDispatch(ev);          /* as they come, not once a frame */
             int idx = ev.getActionIndex();
             pointerDown(ev.getPointerId(idx), ev.getX(idx), ev.getY(idx));
         } else if (action == MotionEvent.ACTION_MOVE) {
@@ -594,15 +413,21 @@ public class ControlsView extends View {
     }
 
     private void pushTouch() {
-        int mask = pressedBits | tapBits;
-        if (ly > 10922) mask |= DP_UP;
-        if (ly < -10922) mask |= DP_DOWN;
-        if (lx < -10922) mask |= DP_LEFT;
-        if (lx > 10922) mask |= DP_RIGHT;
-        NativeBridge.setTouch(lx, ly, rx, ry, mask, tapLt, tapRt | (ctl ? 255 : 0));
-        checkQuit(mask | padButtons);
+        int mask = letterBits | tapBits, lt = tapLt, rt = tapRt;
+        if (btnDown[TouchLayout.ACTIVE]) lt = 255;                 /* the game's own layout: LT the item, RB the pocket, */
+        if (btnDown[TouchLayout.DROP]) rt = 255;                   /* LB a bomb, RT to drop, Select the map */
+        if (btnDown[TouchLayout.POCKET]) mask |= BTN_R1;
+        if (btnDown[TouchLayout.BOMB]) mask |= BTN_L1;
+        if (btnDown[TouchLayout.MAP]) mask |= BTN_SELECT;
+        if (btnDown[TouchLayout.PAUSE]) mask |= BTN_START;
+        NativeBridge.setTouch(axis(walk.x), axis(walk.y), axis(shoot.x), axis(shoot.y), mask, lt, rt);
     }
 
+    /* The game takes the first fifth off each axis for itself and stretches the rest (measured: 0.94, 0.34 comes out as 0.92,
+     * 0.18), which bends gentle angles towards the straight ones. It is given back here, so what the thumb says is what it gets. */
+    private static int axis(float v) { return v == 0 ? 0 : Math.round(Math.signum(v) * (0.2f + 0.8f * Math.abs(v)) * 32767); }
+
+    /* Start and Select together, on a controller; two fingers landing on the map and the pause are not that. */
     private void checkQuit(int mask) {
         boolean combo = (mask & (BTN_START | BTN_SELECT)) == (BTN_START | BTN_SELECT);
         if (combo && !quitSent) {
@@ -614,26 +439,11 @@ public class ControlsView extends View {
     }
 
     private void clearTouch() {
-        handler.removeCallbacks(holdRun);
-        holdPid = -1;
-        for (int i = 0; i < MAXP; i++) {
-            if (pId[i] >= 0 && pRole[i] == ROLE_BUTTON) {
-                int b = pBtn[i];
-                if (keyCode[b] == KeyEvent.KEYCODE_CTRL_LEFT) ctl = false;
-                else if (keyCode[b] != 0) NativeBridge.keyEvent(keyCode[b], 0);
-            } else if (pId[i] >= 0 && pRole[i] == ROLE_HOT && pHeld[i] != 0) {
-                int kind = pHot[i];
-                if (kind == HOT_POCKET || kind == HOT_TRINKET || kind == HOT_TRINKET2)
-                    hold(0, 0, 255, false);
-                else if (kind == HOT_MAP)
-                    hold(BTN_SELECT, 0, 0, false);
-            }
-            pId[i] = -1; pRole[i] = ROLE_FREE; pBtn[i] = 0; pHot[i] = HOT_NONE;
-            pHeld[i] = 0; pSwiped[i] = 0; pMoved[i] = false;
-        }
-        lx = ly = rx = ry = 0;
-        leftActive = rightActive = false;
-        pressedBits = 0;
+        for (int i = 0; i < MAXP; i++) { pId[i] = -1; pRole[i] = ROLE_FREE; }
+        for (int b = 0; b < TouchLayout.N; b++) { btnFingers[b] = 0; letGo(b); }
+        walk.up();
+        shoot.up();
+        letterBits = 0;
     }
 
     /* ---------------- menu key injection ---------------- */
@@ -677,7 +487,7 @@ public class ControlsView extends View {
     }
 
     /** The online menus have a Back of their own, where ours would cover them. */
-    private boolean backShown() { return stPause != 0 || stScreen >= 2 && stScreen != 17 && stScreen != 18 && stScreen != 19 && stScreen != 21; }
+    private boolean backShown() { return stPause == OVER ? false : stPause != 0 || stScreen >= 2 && stScreen != 17 && stScreen != 18 && stScreen != 19 && stScreen != 21; }
     private boolean menuBackHit(float gx, float gy) {
         return backShown() && gx >= 0f && gx < 62f && gy >= 0f && gy < 42f;
     }
@@ -699,7 +509,13 @@ public class ControlsView extends View {
                 return;
             }
             int side, key;
-            if (seekGrid && at / 3 != seekTo / 3) { side = 0; key = seekTo > at ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP; }
+            if (seekGrid && at >= 32) {                       /* a room for friends: two and two, and Create at the end of the second row */
+                int a = at - 32, t = seekTo - 32;
+                side = 0;
+                key = t < 2 && a >= 2 ? a == 5 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_UP : t >= 2 && a < 2 ? KeyEvent.KEYCODE_DPAD_DOWN
+                        : t > a ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT;
+            }
+            else if (seekGrid && at / 3 != seekTo / 3) { side = 0; key = seekTo > at ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP; }
             else {
                 side = seekTo > at ? 1 : -1;
                 key = seekGrid ? (side > 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT)
@@ -761,13 +577,18 @@ public class ControlsView extends View {
     /** Menus where everything can be reached with a tap: the round buttons would only be in the way. */
     private boolean tapMenu() {
         if (stPause != 0) return true;
-        switch (stInRun != 0 ? 0 : stScreen) { case 1: case 2: case 3: case 5: case 7: case 9: case 10: case 17: case 18: case 19: case 21: return true; default: return false; }
+        switch (stInRun != 0 ? 0 : Math.max(1, stScreen)) { case 1: case 2: case 3: case 5: case 7: case 9: case 10: case 17: case 18: case 19: case 21: return true; default: return false; }
     }
 
     /* Places are in the game's 480x270, measured on its screens. */
     private void menuTap(float x, float y) {
         float gx = toGameX(x), gy = toGameY(y);
         final int enter = KeyEvent.KEYCODE_ENTER, tab = KeyEvent.KEYCODE_TAB, esc = KeyEvent.KEYCODE_ESCAPE;
+        if (stPause == OVER) {                                                /* exit on the left, start again on the right */
+            if (gy >= 185f && gx < 120f) queueKey(esc);
+            else if (gy >= 185f && gx > 360f) queueKey(enter);
+            return;
+        }
         if (stPause != 0) {
             if (menuBackHit(gx, gy)) queueKey(esc);
             else if (stPause != 1) queueKey(gx < 240f ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);     /* options, my stuff */
@@ -827,6 +648,7 @@ public class ControlsView extends View {
                 else if (in(gx, gy, 20f, 158f, 190f, 198f)) queueKey(tab);
                 else if (in(gx, gy, 20f, 40f, 82f, 158f)) queueKey(KeyEvent.KEYCODE_DPAD_LEFT);
                 else if (in(gx, gy, 126f, 40f, 190f, 158f)) queueKey(KeyEvent.KEYCODE_DPAD_RIGHT);
+                else if (in(gx, gy, 196f, 128f, 462f, 210f)) NativeBridge.type("\n");      /* the chat: Enter opens it, and TypeBox sees it open */
                 return;
             case 18:                                                          /* the rooms there are */
                 if (in(gx, gy, 374f, 198f, 444f, 256f)) queueKey(esc);
@@ -845,6 +667,11 @@ public class ControlsView extends View {
                 if (in(gx, gy, 30f, 176f, 96f, 238f)) { queueKey(esc); return; }
                 i = gy >= 40f && gy < 148f ? (gx >= 30f && gx < 156f ? 0 : gx >= 158f && gx < 284f ? 1 : gx >= 288f && gx < 414f ? 2 : -1)
                         : gy >= 152f && gy < 264f ? (gx >= 100f && gx < 226f ? 3 : gx >= 232f && gx < 358f ? 4 : gx >= 360f && gx < 472f ? 5 : -1) : -1;
+                if (NativeBridge.menuCursor() >= 32) {                        /* for friends, five: no password */
+                    i = in(gx, gy, 100f, 40f, 226f, 148f) ? 0 : in(gx, gy, 232f, 40f, 358f, 148f) ? 1 : in(gx, gy, 100f, 152f, 226f, 264f) ? 2 : in(gx, gy, 232f, 152f, 358f, 264f) ? 3 : in(gx, gy, 360f, 152f, 472f, 264f) ? 5 : -1;
+                    if (i >= 0) seek(32 + i, i < 2 ? CYCLE : enter, true);
+                    return;
+                }
                 if (i == 0 || i == 1) seek(i, CYCLE, true);
                 else if (i >= 0) seek(i, enter, true);
                 return;
@@ -852,6 +679,22 @@ public class ControlsView extends View {
                 queueKey(enter);
         }
     }
+
+    /** Where the chat's button goes: the corner of its paper in the room; in a run, beside the map. */
+    void chatPlace(android.graphics.PointF p) {
+        if (stInRun == 0 || places == null) p.set(viewX + 446f / 480f * viewW, gamePy(142f));
+        else p.set(places.x[TouchLayout.MAP] - 2.7f * places.r[TouchLayout.MAP], places.y[TouchLayout.MAP]);
+    }
+    /** Draws it like the rest of the buttons, if there are any: in a run. */
+    boolean drawChat(Canvas c, float x, float y) {
+        if (stInRun == 0 || places == null) return false;
+        skin.chat(c, places, x, y);
+        return true;
+    }
+
+    /** Whether the player is on the screen, and whether they are on a keyboard (TypeBox). */
+    boolean fingers() { return !padMode || stInRun == 0; }
+    boolean byKeyboard() { return keyboard; }
 
     /* ---------------- physical gamepad + keyboard ---------------- */
 
@@ -886,6 +729,9 @@ public class ControlsView extends View {
         Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " abxyByPosition=" + abxyByPosition
                 + " duoLite=" + isDuoLite(ctx));
     }
+
+    /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest. */
+    static int padSays(int code) { int b = padKeyBit(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
 
     private static int padKeyBit(int code) {
         if (abxyByPosition && inGame) {
@@ -932,7 +778,7 @@ public class ControlsView extends View {
 
     private void pushPad() {
         NativeBridge.setPad(padLx, padLy, padRx, padRy, padButtons, padLt, padRt);
-        checkQuit(pressedBits | padButtons);
+        checkQuit(padButtons);
     }
 
     public boolean handleKey(KeyEvent e) {
@@ -944,6 +790,7 @@ public class ControlsView extends View {
         boolean down = action == KeyEvent.ACTION_DOWN;
         int b = padKeyBit(code);
         if (down && (e.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) usePad();
+        if (down) keyboard = b == 0 && e.getDevice() != null && !e.getDevice().isVirtual() && e.getDevice().getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
         if (b != 0) {
             if (down) {
                 if (e.getRepeatCount() == 0) held.put(code, b);
@@ -1015,123 +862,17 @@ public class ControlsView extends View {
 
     @Override
     protected void onDraw(Canvas c) {
-        float r = getHeight() * 0.058f;
-        ring.setStrokeWidth(Math.max(2f, r * 0.06f));
-        text.setTextSize(r * 0.85f);
-        layoutBar();
-
-        if (!padMode) drawTouch(c, r);
-    }
-
-    private void drawTouch(Canvas c, float r) {
-        /* Floating sticks: drawn only while a thumb is down (no idle circles). */
-        if (leftActive) drawStick(c, anchorLX, anchorLY, lx, ly);
-        if (rightActive) drawStick(c, anchorRX, anchorRY, rx, ry);
-
-        for (int i = 0; i < NB && !tapMenu(); i++) {
-            boolean pressed = false;
-            for (int k = 0; k < MAXP; k++)
-                if (pRole[k] == ROLE_BUTTON && pBtn[k] == i) pressed = true;
-            paintedCircle(c, bx[i], by[i], br[i], pressed, labels[i], r * 0.85f);
+        if (padMode || places == null) return;
+        if (playing()) {
+            int m = TouchLayout.MOVE, f = TouchLayout.FIRE;
+            if (walk.on) skin.walk(c, places, walk.cx, walk.cy, true, walk.x, walk.y);
+            else skin.walk(c, places, places.x[m], places.y[m], false, 0, 0);
+            skin.shoot(c, places, shoot.on ? padX : places.x[f], shoot.on ? padY : places.y[f], shoot.on, shoot.dir);
+            for (int i = TouchLayout.ACTIVE; i < TouchLayout.N; i++) if (!places.off[i] && TouchSkin.there(i, has)) skin.button(c, places, i, btnDown[i], has);
+            return;
         }
-
-        if (stInRun != 0 && stPause == 0) {
-            drawHud(c);
-            drawBar(c);
-        } else if (backShown()) {
-            drawBack(c);
-        }
-    }
-
-    private void drawStick(Canvas c, float ax, float ay, int nx, int ny) {
-        c.drawCircle(ax, ay, stickDrawR, ring);
-        float kx = ax + (nx / 32767f) * stickDrawR;
-        float ky = ay - (ny / 32767f) * stickDrawR;
-        c.drawCircle(kx, ky, stickDrawR * 0.42f, fill);
-    }
-
-    private void drawPanel(Canvas c, float gx, float gy, float gw, float gh, String label) {
-        float x = gamePx(gx), y = gamePy(gy), w = gamePw(gw), h = gamePh(gh);
-        c.drawRoundRect(x, y, x + w, y + h, h * 0.28f, h * 0.28f, panelFill);
-        c.drawRoundRect(x, y, x + w, y + h, h * 0.28f, h * 0.28f, panelStroke);
-        panelText.setTextSize(h * 0.42f);
-        Paint.FontMetrics fm = panelText.getFontMetrics();
-        c.drawText(label, x + w * 0.5f, y + h * 0.5f - (fm.ascent + fm.descent) * 0.5f, panelText);
-    }
-
-    private void drawHud(Canvas c) {
-        drawPanel(c, 404f, 8f, 68f, 36f, "MAP");
-        drawPanel(c, 366f, 8f, 32f, 32f, "II");
-        if (stActiveId > 0) drawPanel(c, 6f, 8f, 56f, 36f, "ACT");
-        if (stTrinket0 > 0 || stTrinket1 > 0) drawPanel(c, 6f, 230f, 56f, 32f, "TRK");
-        if (stPocketId > 0 || stPocketKind == 2) {
-            String label = stPocketKind == 2 ? "ACT" : (stPocketKind == 1 ? "CARD" : "PILL");
-            drawPanel(c, 418f, 230f, 56f, 32f, label);
-        }
-    }
-
-    private void drawBack(Canvas c) {
-        float x = gamePx(4f), y = gamePy(6f), w = gamePw(56f), h = gamePh(32f);
-        c.drawRoundRect(x, y, x + w, y + h, h * 0.28f, h * 0.28f, panelFill);
-        c.drawRoundRect(x, y, x + w, y + h, h * 0.28f, h * 0.28f, panelStroke);
-        panelText.setTextSize(h * 0.46f);
-        Paint.FontMetrics fm = panelText.getFontMetrics();
-        c.drawText("< BACK", x + w * 0.5f, y + h * 0.5f - (fm.ascent + fm.descent) * 0.5f, panelText);
-    }
-
-    private void drawBar(Canvas c) {
-        if (barCount == 0) return;
-        for (int i = 0; i < barCount; i++) {
-            Slot s = barSlots[i];
-            c.drawRoundRect(s.x, s.y, s.x + s.w, s.y + s.h, s.h * 0.22f, s.h * 0.22f, barFill);
-            c.drawRoundRect(s.x, s.y, s.x + s.w, s.y + s.h, s.h * 0.22f, s.h * 0.22f, barStroke);
-            String top, bottom;
-            switch (s.kind) {
-                case SLOT_ACTIVE:
-                    top = "ITEM";
-                    bottom = "#" + s.id + (s.max > 0 ? "  " + s.charge + "/" + s.max : "  " + s.charge);
-                    break;
-                case SLOT_SWAP_A:
-                    top = "ITEM2";
-                    bottom = "#" + s.id;
-                    break;
-                case SLOT_POCKET:
-                case SLOT_SWAP_P:
-                    top = s.pkind == 2 ? "ACT" : (s.pkind == 1 ? "CARD" : "PILL");
-                    if (s.kind == SLOT_SWAP_P) top = "2 " + top;
-                    bottom = "#" + s.id;
-                    break;
-                case SLOT_TRINKET:
-                    top = "TRK";
-                    bottom = "#" + s.id;
-                    break;
-                case SLOT_TRINKET2:
-                    top = "TRK2";
-                    bottom = "#" + s.id;
-                    break;
-                case SLOT_BOMB:
-                    top = s.golden ? "GOLD" : "BOMB";
-                    bottom = "x" + Math.min(99, s.count);
-                    break;
-                default:
-                    top = ""; bottom = "";
-            }
-            barText.setTextSize(s.h * 0.22f);
-            Paint.FontMetrics fm = barText.getFontMetrics();
-            float baseline = s.y + s.h * 0.30f - (fm.ascent + fm.descent) * 0.5f;
-            c.drawText(top, s.x + s.w * 0.5f, baseline, barText);
-            barText.setTextSize(s.h * 0.28f);
-            fm = barText.getFontMetrics();
-            baseline = s.y + s.h * 0.62f - (fm.ascent + fm.descent) * 0.5f;
-            c.drawText(bottom, s.x + s.w * 0.5f, baseline, barText);
-            if (s.kind == SLOT_ACTIVE && s.max > 0) {
-                float frac = Math.max(0f, Math.min(1f, (float) s.charge / (float) s.max));
-                float bx0 = s.x + s.w * 0.12f, bx1 = s.x + s.w * 0.88f;
-                float by0 = s.y + s.h * 0.84f, by1 = s.y + s.h * 0.93f;
-                c.drawRect(bx0, by0, bx1, by1, panelStroke);
-                if (frac > 0f) c.drawRect(bx0, by0, bx0 + (bx1 - bx0) * frac, by1, panelText);
-            }
-        }
+        if (!tapMenu()) for (int i = 0; i < 6; i++) skin.letter(c, places, LETTERS[i], lxAt[i], lyAt[i], letterR, (letterBits & LETTER_BIT[i]) != 0);
+        if (backShown()) skin.back(c, places, gamePx(25f), gamePy(22f), gamePh(15f));
     }
 
     @Override
@@ -1144,18 +885,10 @@ public class ControlsView extends View {
     @Override
     protected void onDetachedFromWindow() {
         handler.removeCallbacks(statePoll);
-        handler.removeCallbacks(holdRun);
         handler.removeCallbacks(queueStep);
         keyQueue.clear();
         queueRunning = false;
+        skin.close();
         super.onDetachedFromWindow();
-    }
-
-    private void paintedCircle(Canvas c, float x, float y, float r, boolean pressed,
-                               String label, float textSize) {
-        c.drawCircle(x, y, r, pressed ? fill : ring);
-        text.setTextSize(textSize * 0.9f);
-        Paint.FontMetrics fm = text.getFontMetrics();
-        c.drawText(label, x, y - (fm.ascent + fm.descent) / 2f, text);
     }
 }

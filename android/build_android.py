@@ -63,7 +63,7 @@ STEAM_SOURCES = {"native_steamcm.c", "native_steamproto.c", "native_steamsync.c"
 SKIP_NATIVE = {"native_window.c", "native_window_sdl.c", "native_lua_state.c"} | STEAM_SOURCES
 
 COMMON = ["-fno-strict-aliasing", "-fwrapv", "-DRECOMP_MEM_IDENTITY=0",
-          "-DRECOMP_MEM_CHECK=0", "-DISAAC_NATIVE=1"] + (["-DDUO_JIT=1", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden"] if JIT else [])
+          "-DRECOMP_MEM_CHECK=0", "-DISAAC_NATIVE=1"] + (["-DDUO_JIT=1", "-DDUO_STEAM=1", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden"] if JIT else [])
 
 INC = (["-I", str(AND / "jit")] if JIT else []) + ["-I", str(AND),
        "-I", str(HOST / "native/compat"),
@@ -178,6 +178,15 @@ DUO_LIFT_PATCHES = {
 # the game deletes, and with many mods it deletes thousands at boot. A dead entry can stay in the index: fs_find skips
 # entries that are not live and compares the whole name. It is rebuilt once enough of them pile up.
 DUO_HOST_PATCHES = {
+    # Windows' own answers. The game asks "_fdclass(x) <= 0" for "is it a number like any other"; with 8 for zero, zero was
+    # not one. And rand() gives the PC's numbers.
+    "host_shims_forward.c": [
+        ("    /* MSVC _FPCLASS-ish: 0 finite, 1 inf, 2 nan, 4 subnormal, 8 zero. */\n"
+         "    cpu->EAX = (c == FP_NAN) ? 2u : (c == FP_INFINITE) ? 1u :\n               (c == FP_ZERO) ? 8u : (c == FP_SUBNORMAL) ? 4u : 0u;\n",
+         "    cpu->EAX = (c == FP_NAN) ? 2u : (c == FP_INFINITE) ? 1u : (c == FP_ZERO) ? 0u : (c == FP_SUBNORMAL) ? 0xfffffffeu : 0xffffffffu;\n"),
+        ("    cpu->EAX = (uint32_t)(rand() & 0x7FFF);   /* MSVC RAND_MAX is 0x7FFF */\n",
+         "    extern uint32_t duo_rand_seed; duo_rand_seed = duo_rand_seed * 214013u + 2531011u; cpu->EAX = duo_rand_seed >> 16 & 0x7fffu;\n"),
+        ("    srand(isaac_arg(cpu, 0));\n", "    { extern uint32_t duo_rand_seed; duo_rand_seed = isaac_arg(cpu, 0); }\n")],
     "host_shims_fs.c": [("    fs_hash_rebuild();                        /* deletes are rare; keep the index exact */\n",
                          "    { static unsigned dead; if (++dead >= FS_HASH / 16u) { dead = 0; fs_hash_rebuild(); } }\n")],
     # one of the game's threads keeps its place between turns (duo_co.c)
@@ -206,6 +215,8 @@ DUO_HOST_PATCHES = {
     # the game's functions that Lua calls run on the game's stack, under whoever called Lua, as on Windows: with a fixed place
     # for each, one that came back into itself through a mod wrote over its own frame (and a big one, over its neighbour's)
     "host_lua.c": [
+        # the game asks for far more collecting than there is garbage (duo_lua_gc.h)
+        ("LUA_SHIM(lua_gc)      { cpu->EAX = (uint32_t)lua_gc(", "extern int isaac_duo_lua_gc(lua_State *L, int what, int data);\nLUA_SHIM(lua_gc)      { cpu->EAX = (uint32_t)isaac_duo_lua_gc("),
         ("static int call_guest_cfunction(lua_State *L, unsigned slot) {\n",
          "static uint32_t g_lua_esp;                     /* the game's stack at the Lua call that is running; 0: none is */\n"
          "#include \"duo_lua.h\"\n"
@@ -244,7 +255,10 @@ DUO_HOST_PATCHES = {
                               "    sleep_yield_web(ms);                     /* interactive pacing (round 25) */\n    { extern void duo_co_turn(CpuState *restrict cpu); duo_co_turn(cpu); }\n")] if JIT else [],
     # playing together (duo_net.c): some of Steam's interfaces, and its callbacks, are answered there
     "host_shims_steam.c": [("    steam_build_context();\n    if (steam_slot_is_fake(slot)) {",
-                            "    steam_build_context();\n    { extern uint32_t duo_net_interface(uint32_t); uint32_t o = duo_net_interface(slot); if (o) { isaac_w32(slot, o); cpu->EAX = slot; return; } }\n    if (steam_slot_is_fake(slot)) {")] if JIT else [],
+                            "    steam_build_context();\n"
+                            # the daily run's tables (0xa9bc50 to 0xa9c3f0): the device's own, duo_board.c
+                            "    { extern uint32_t duo_net_boards(uint32_t); uint32_t ra = isaac_r32(cpu->ESP); if (slot == 0x00c213c8u && ra >= 0x00a9bc50u && ra < 0x00a9c3f0u) { isaac_w32(slot, duo_net_boards(slot)); cpu->EAX = slot; return; } }\n"
+                            "    { extern uint32_t duo_net_interface(uint32_t); uint32_t o = duo_net_interface(slot); if (o) { isaac_w32(slot, o); cpu->EAX = slot; return; } }\n    if (steam_slot_is_fake(slot)) {")] if JIT else [],
     "host_shims_misc.c": [("void imp_steam_api__%s(CpuState *restrict cpu) {" % n, "void imp_steam_api_old_%s(CpuState *restrict cpu) {" % n)
                           for n in ("SteamAPI_RegisterCallback", "SteamAPI_UnregisterCallback", "SteamAPI_RunCallbacks")] if JIT else [],
 }
@@ -364,7 +378,7 @@ def main() -> int:
 
     # Steam Cloud transport (CM over TLS, sync engine, QR auth, SHA-1, ZIP)
     for s in sorted((HOST / "native").glob("*.c")):
-        if s.name in STEAM_SOURCES:
+        if s.name in STEAM_SOURCES and not JIT:           # with it, ours: android/steam
             units.append((s, STEAM_FLAGS, "native_"))
 
     # our Android platform layer
@@ -373,7 +387,8 @@ def main() -> int:
               AND / "android_steam_jni.c", AND / "android_isaac_gaps.c")[:5 if JIT else 6]:
         units.append((s, HOST_FLAGS, "android_"))
     if JIT:
-        units += [(AND / n, HOST_FLAGS, "android_") for n in ("duo_net.c", "duo_co.c", "duo_backtrace.c")]
+        units += [(AND / n, HOST_FLAGS, "android_") for n in ("duo_net.c", "duo_board.c", "duo_secure.c", "monocypher/monocypher.c", "steam/steam_stats.c", "steam/steam_game.c", "steam/steam_link.c", "steam/steam_jni.c", "duo_co.c", "duo_backtrace.c")]
+        units += [(AND / "steam/cm" / n, STEAM_FLAGS + ["-I", str(AND / "steam/cm")], "steam_") for n in ("native_steamcm.c", "native_steamproto.c", "native_steamauth.c", "native_steamsync.c", "native_qr.c", "native_sha1.c", "native_zip.c")]
         units += [(s, LIBM_FLAGS, "libm_") for s in sorted((AND / "libm").glob("*.c"))]
 
     if args.only:
@@ -407,7 +422,7 @@ def main() -> int:
     if args.only:
         return 0
 
-    objs = sorted(OBJ.glob("*.o"))
+    objs = sorted({OBJ / (prefix + src.stem + ".o") for src, _, prefix in units})     # these and no others: what an older build left does not go in
     so = OUT / "libisaac.so"
     print(f"link: {len(objs)} objects -> {so}")
     r = run([CC, "-shared", "-o", so] + objs + ([TRAD, "-Wl,--gc-sections", "-Wl,--exclude-libs,ALL"] if JIT else []) + [

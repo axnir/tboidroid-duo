@@ -1,3 +1,5 @@
+-- TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+-- SPDX-License-Identifier: GPL-3.0-only
 -- Isaac Duo: second-screen snapshot. Run by the host (native_lua_state_duo.c) in the game's own
 -- Lua state, a few times a second, between frames. It is not a mod: nothing is registered with
 -- the game. The chunk returns a function; that function returns one text snapshot.

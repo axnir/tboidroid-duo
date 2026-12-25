@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 'use strict';
 /* TboiDroid Duo: how each character is unlocked, by PlayerType, in this project's own words; the names of bosses and
  * things, as the game has them in each language. The game's page says it of a few ("Unlocked by holding 55+ pennies").

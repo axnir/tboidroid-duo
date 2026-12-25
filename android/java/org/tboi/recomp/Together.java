@@ -1,3 +1,5 @@
+/* TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+ * SPDX-License-Identifier: GPL-3.0-only */
 package org.tboi.recomp;
 
 import android.content.Context;
@@ -128,7 +130,7 @@ final class Together {
     }
 
     private static void run(Context c) {
-        boolean far = far(c), told = false, warned = false, hopeless = false;
+        boolean far = far(c), told = false, warned = false, hopeless = false, other = false, late = false;
         String key = far ? key(c) : "";
         JSONArray codes = new JSONArray();
         if (far) for (String f : friends(c).keySet()) codes.put(f.replace("-", ""));
@@ -136,42 +138,54 @@ final class Together {
         WifiManager.WifiLock fast = wm == null ? null : wm.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "tboidroid:game");
         WifiManager.MulticastLock near = wm == null ? null : wm.createMulticastLock("tboidroid:near");
         if (fast != null) { fast.setReferenceCounted(false); near.setReferenceCounted(false); }
-        long asked = 0, wait = 3000;
+        long asked = 0, resolved = 0, wait = 3000;
         String stun = "";
         for (;;) {
             try { Thread.sleep(500); } catch (InterruptedException e) { return; }
             String[] s = NativeBridge.netStatus().split("\t");             // duo_net.h says what each is
-            if (s.length < 6) continue;
+            if (s.length < 7) continue;
             boolean room = !s[0].equals("-"), host = s[0].equals("host"), open = host && s[2].equals("1"), looking = s[3].equals("1");
             boolean busy = awake && (room || looking);
             if (fast != null) try {
                 if (busy && !fast.isHeld()) { fast.acquire(); near.acquire(); }
                 if (!busy && fast.isHeld()) { fast.release(); near.release(); }
             } catch (RuntimeException e) { Log.w(TAG, "wifi: " + e); fast = null; }
+            if (!other && s.length > 7 && s[7].equals("1")) { other = true; say(c, R.string.tog_other); }
             if (!far) continue;
+            if (old && !late) { late = true; say(c, R.string.tog_late); }
             boolean ask = awake && (open || looking && !room && codes.length() > 0);
-            if (ask && stun.isEmpty()) { stun = resolve(); NativeBridge.netStun(stun); }
+            // both are needed to know a hard network (duo_net.c), and right after changing networks a name may not be found: again until it is
+            if (ask && stun.split(" ").length < STUN.length && System.currentTimeMillis() - resolved > 2000) {
+                String now = resolve();
+                resolved = System.currentTimeMillis();
+                if (now.length() > stun.length()) NativeBridge.netStun(stun = now);
+            }
             if (!ask) {
-                if (told) { told = false; post("/1/host", key, "", null); }                // nobody can come in any more
+                if (told) { told = false; post("/2/host", key, "", null, null); }                // nobody can come in any more
                 if (!room && !looking && !stun.isEmpty()) { stun = ""; NativeBridge.netStun(""); }
                 continue;
             }
             if (hopeless && !warned) {
                 warned = true;
-                Context w = c.createConfigurationContext(config(c));
-                new android.os.Handler(c.getMainLooper()).post(() -> android.widget.Toast.makeText(c, w.getString(R.string.tog_closed), android.widget.Toast.LENGTH_LONG).show());
+                say(c, R.string.tog_closed);
             }
             if (s[4].startsWith("-") || System.currentTimeMillis() - asked < wait) continue;     // our own address is not known yet, or it is early
             asked = System.currentTimeMillis();
-            JSONObject a = open ? post("/1/host", key, s[4], null) : post("/1/find", null, s[4], codes);
+            JSONObject a = open ? post("/2/host", key, s[4], s[6], null) : post("/2/find", null, s[4], null, codes);
             wait = a == null ? Math.min(wait * 2, 30000) : 3000;
             if (a == null) continue;
             String they = join(a.optJSONArray(open ? "guests" : "rooms"));
             if (open) { told = true; NativeBridge.netPunch(they); }
             else NativeBridge.netFar(they);
             // a *: that network shows another door to each one (duo_net.c). With one of the two like that it can be done; with both, no
-            hopeless = s[4].endsWith("*") && !they.isEmpty() && they.trim().replaceAll("[^ ]*\\* ?", "").isEmpty();
+            hopeless = s[4].endsWith("*") && !they.isEmpty() && they.trim().replaceAll("[^ ]*\\*(#[0-9a-f]*)? ?", "").isEmpty();
         }
+    }
+
+    private static volatile boolean old;                                     // the meeting place no longer knows this version's way of asking
+    private static void say(Context c, int what) {
+        String t = c.createConfigurationContext(config(c)).getString(what);
+        new android.os.Handler(c.getMainLooper()).post(() -> android.widget.Toast.makeText(c, t, android.widget.Toast.LENGTH_LONG).show());
     }
 
     private static android.content.res.Configuration config(Context c) {
@@ -195,10 +209,11 @@ final class Together {
         return b.toString();
     }
 
-    private static JSONObject post(String path, String key, String at, JSONArray codes) {
+    private static JSONObject post(String path, String key, String at, String pub, JSONArray codes) {
         HttpURLConnection h = null;
         try {
             JSONObject q = new JSONObject().put("at", at);
+            if (pub != null) q.put("pub", pub);
             if (key != null) q.put("key", key); else q.put("codes", codes);
             h = (HttpURLConnection) new URL(MEET + path).openConnection();
             h.setConnectTimeout(6000);
@@ -207,6 +222,7 @@ final class Together {
             h.setRequestProperty("Content-Type", "application/json");
             h.setRequestProperty("User-Agent", "TboiDroidDuo");
             try (OutputStream o = h.getOutputStream()) { o.write(q.toString().getBytes(StandardCharsets.UTF_8)); }
+            if (h.getResponseCode() == 410) old = true;      // only a clear answer: a 404 can be anything
             if (h.getResponseCode() != 200) { Log.i(TAG, "far: the meeting place says " + h.getResponseCode()); return null; }
             try (InputStream in = h.getInputStream()) {
                 ByteArrayOutputStream o = new ByteArrayOutputStream();

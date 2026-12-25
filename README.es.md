@@ -10,21 +10,21 @@ Box86. En aparatos con dos pantallas, como la AYN Thor, la otra enseña el mapa,
 lleva Isaac, dibujado con el arte del propio juego.
 
 > **Jugad juntos, cerca o lejos.** Hasta cuatro, cada uno en su aparato, desde el menú Online del propio juego. En la misma wifi
-> os encontráis solos; a distancia, os pasáis un código una vez. Todos necesitan esta app y su propia copia del juego: no conecta
-> con gente que esté en Steam. [Cómo se hace](#jugar-con-otros)
+> os encontráis solos; a distancia, os pasáis un código una vez. Cada uno necesita su propia copia del juego. También puede
+> entrar un amigo desde el PC, con un archivo pequeño junto a su juego. [Cómo se hace](#jugar-con-otros)
 
-<img src="docs/duo/together.webp" alt="La misma partida en un móvil y en una AYN Thor: uno crea una sala, el otro entra y los dos luchan en la misma habitación del sótano" width="880">
+<img src="docs/duo/together.webp" alt="La misma partida en cuatro aparatos a la vez: un PC con Windows, otro con Linux, una AYN Thor con sus dos pantallas y un Galaxy S24 Ultra" width="880">
 
 > **No hacen falta dos pantallas.** Un móvil Android normal, una tableta o una consola de una sola pantalla, como una AYN Odin,
 > también pueden jugarlo. La segunda es solo un extra para los aparatos que la tienen: sin ella está el juego entero, se ve como
-> siempre, no falta nada y no hay que ajustar nada. ¿Sin mando? Hay botones táctiles.
+> siempre, no falta nada y no hay que ajustar nada. ¿Sin mando? Hay controles táctiles, y los pones donde quieras.
 
 Está construido sobre [tboi-recomp](https://github.com/caos-obliquo/tboi-recomp), de caos-obliquo, que fue quien primero trajo
 el juego a Android. Sin ese trabajo, y los proyectos que hay detrás, este no existiría.
 
 <img src="docs/duo/two-screens.webp" alt="Las dos pantallas en marcha: fichas de objetos, el mapa, una tienda, un jefe, My Stuff, dibujar en el mapa, los archivos de guardado y la elección de personaje" width="880">
 
-[Vídeo, 80 segundos](https://github.com/espi0207/tboidroid-duo/releases/latest/download/tboidroid-duo.mp4)
+[Vídeo, 1:43](https://github.com/espi0207/tboidroid-duo/releases/latest/download/tboidroid-duo.mp4)
 
 ## Qué añade TboiDroid Duo
 
@@ -36,7 +36,11 @@ el juego a Android. Sin ese trabajo, y los proyectos que hay detrás, este no ex
 - **Se puede tocar.** Usa el objeto activo o la carta del bolsillo, lee qué hace cualquier cosa que lleves, pregunta qué es una
   sala o dibuja en el mapa con el dedo: tus notas se quedan en sus salas.
 - **Juega con amigos, cerca o lejos.** Hasta cuatro, desde el menú Online del propio juego: en la misma wifi se encuentran solos,
-  y por internet, con un código. Sin Steam y sin cuentas.
+  y por internet, con un código. No hace falta ninguna cuenta. Lo que os enviáis va cifrado.
+- **Con un amigo en PC** (nuevo): [TboiDroid Link](pc-link/README.es.md), un archivo junto a su juego. Windows y Linux, con una guía paso a paso.
+- **Tus logros, en tu cuenta de Steam**, si quieres y tiene el juego: apruebas un código en la app de Steam y nunca escribes tu contraseña.
+  No hace falta para jugar: sin cuenta basta con la carpeta del juego, y el online funciona igual.
+- **Una biblioteca de mods** en el menú de inicio, con lo publicado en GameBanana y el nombre de cada autor. También mods en ZIP o en carpeta.
 - **No solo en partida.** Las marcas de cada archivo de guardado mientras lo eliges, lo que le falta por vencer a cada
   personaje, cómo desbloquear los que no tienes y un diario con tus últimas partidas.
 - **Los logros siguen activos** con los dos mods con los que se entiende: Enhanced Boss Bars, que la app te descarga si quieres,
@@ -47,7 +51,7 @@ el juego a Android. Sin ese trabajo, y los proyectos que hay detrás, este no ex
 - **Un menú de inicio** con el idioma, los mods, las partidas, la imagen, los botones táctiles y el interruptor de la segunda
   pantalla.
 
-**Aquí no se reparte nada del juego.** La APK (9 MB) no lleva ni código ni archivos suyos: un pequeño traductor convierte **tu**
+**Aquí no se reparte nada del juego.** La APK (10 MB) no lleva ni código ni archivos suyos: un pequeño traductor convierte **tu**
 `isaac-ng.exe` en código ARM64 en tu aparato, una sola vez, en unos segundos. The Binding of Isaac es © Nicalis, Inc. y Edmund
 McMillen; este proyecto no tiene relación con ellos ni cuenta con su respaldo. Si te gusta el juego,
 [cómpralo](https://store.steampowered.com/app/250900/).
@@ -89,9 +93,10 @@ Requisitos: cualquier aparato arm64 con Android 11 o posterior, con una pantalla
 
 Conviene saber:
 
-- Se juega entre aparatos con esta app; con la gente que está en Steam no se puede. Todos necesitáis la misma versión, y sin más mods
+- Se juega entre aparatos con esta app y con PC que tengan [TboiDroid Link](pc-link/README.es.md); con el resto de la gente de Steam no se puede. Todos necesitáis la misma versión, y sin más mods
   que Enhanced Boss Bars y External Item Descriptions. A distancia depende de la red: si uno de los dos usa datos móviles, funciona; si los usáis los dos, lo normal es que no.
 - Con otros mods, el juego bloquea los logros hasta que venzas a Mamá, como en PC.
+- Los mods que necesitan REPENTOGON, que se añade al juego de Windows, aquí hacen poco o nada. El menú te dice cuáles son.
 - Muchos mods a la vez lo hacen más lento: con unos treinta, unos 45 fps en una sala corriente en una AYN Thor.
 - En otros idiomas, parte del menú principal sigue en inglés.
 - Lo que hace cada cosa está contrastado con los datos del juego y otras fuentes, pero son unos 1.050 textos en cinco idiomas:
@@ -107,8 +112,10 @@ Conviene saber:
 4. Toca **Jugar**. La primera vez prepara el juego a partir de tu copia (con una barra de progreso; unos 12 segundos en una AYN
    Thor).
 
-Para traer tu progreso, copia `rep+persistentgamedata1.dat` de *Documentos\My Games\Binding of Isaac Repentance+* e impórtalo en
-**Más opciones**. Activa **Abrir el juego directamente** para saltarte el menú de inicio; toca la pantalla o pulsa un botón mientras
+Para traer tu progreso, copia `rep+persistentgamedata1.dat` de *Steam\userdata\\<un número>\250900\remote* (o, si no usas la nube
+de Steam, de *Documentos\My Games\Binding of Isaac Repentance+*) e impórtalo en **Más opciones**. También vale una partida de
+Rebirth, Afterbirth, Afterbirth+ o Repentance: el juego la convierte. La aplicación guarda copias de tu progreso mientras juegas; **Progreso anterior**, ahí mismo, recupera una.
+Activa **Abrir el juego directamente** para saltarte el menú de inicio; toca la pantalla o pulsa un botón mientras
 se abre para volver a él.
 
 ### Jugar con otros
@@ -117,6 +124,10 @@ se abre para volver a él.
   los demás les sale en la lista.
 - **Lejos:** en el menú de inicio, *Jugar con otros*, activa *Jugar con amigos lejanos* y mándale tu código a tu amigo; añade también
   el suyo. Después, igual que cerca. Si la sala aún no sale, espera unos segundos y actualiza la lista.
+- **Con un amigo en PC:** pone un archivo junto a su juego, una sola vez, y usa el mismo menú. [Paso a paso](pc-link/README.es.md#paso-a-paso).
+- **Las semillas, las contraseñas de las salas y el chat** se escriben con el teclado de Android, que sale solo. Las semillas se pueden pegar.
+- **Daily Run**, solo o en grupo (*Online*, *Daily Run*). Las clasificaciones enseñan solo tus partidas, guardadas en el aparato: no son
+  las de Steam, y allí no se envía nada.
 
 Para encontrarse, los dos aparatos dicen su dirección de internet a un pequeño servidor ([`meet/`](meet/worker.js)), que la guarda unos
 segundos en memoria; después jugáis directamente, y cada uno puede ver la dirección del otro. Está apagado hasta que lo actives.

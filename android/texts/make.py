@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
+# SPDX-License-Identifier: GPL-3.0-only
 """android/texts/*.txt -> android/assets/panel/texts.js.
 c1, c2, c3 (collectibles), t (trinkets), k (cards and runes) and p (pills): a line each, id|stat changes|Spanish|English.
 fr, de, ru: a line each, kind and id|text, only for what has words; decimals with a point, as in the others."""
