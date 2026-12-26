@@ -225,7 +225,7 @@
     <string name="licenses_note">Toca una para leerla.</string>
     <string name="saves_row">Partidas en Steam Cloud</string>
     <string name="saves_help">Las mismas partidas aquí y en tu PC: al jugar llega la más nueva y al salir se envía la tuya.</string>
-    <string name="saves_note">En el PC, cierra el juego y deja que Steam termine antes de jugar aquí. Lo que se reemplaza se guarda en Progreso anterior.</string>
+    <string name="saves_note">En el PC, cierra el juego y deja que Steam termine antes de jugar aquí. Lo que se reemplaza se guarda en Progreso anterior. Una partida a medias solo se abre con los mismos mods en los dos sitios.</string>
     <string name="saves_wait">Mirando tus partidas en Steam…</string>
     <string name="saves_skip">Pulsa Jugar otra vez para empezar sin esperar.</string>
     <string name="saves_same">Tus partidas están igual aquí y en Steam.</string>

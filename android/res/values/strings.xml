@@ -225,7 +225,7 @@
     <string name="licenses_note">Touch one to read it.</string>
     <string name="saves_row">Saves in Steam Cloud</string>
     <string name="saves_help">The same saves here and on your PC: the newest comes when you play, and yours goes when you leave.</string>
-    <string name="saves_note">On the PC, close the game and let Steam finish before playing here. What gets replaced is kept in Earlier progress.</string>
+    <string name="saves_note">On the PC, close the game and let Steam finish before playing here. What gets replaced is kept in Earlier progress. A run in progress opens only with the same mods on both.</string>
     <string name="saves_wait">Checking your saves in Steam…</string>
     <string name="saves_skip">Press Play again to start without waiting.</string>
     <string name="saves_same">Your saves are the same here and in Steam.</string>

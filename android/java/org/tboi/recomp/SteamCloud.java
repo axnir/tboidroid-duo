@@ -59,6 +59,7 @@ final class SteamCloud {
                 if (s == null) return new Result(SIGN_IN_AGAIN, null);
                 if (!online(c)) return new Result(NO_NET, null);
                 try (RandomAccessFile f = new RandomAccessFile(new File(c.getNoBackupFilesDir(), "steam-saves.lock"), "rw"); java.nio.channels.FileLock turn = f.getChannel().lock()) {
+                    BundledMods.runsBack(org.tboi.recomp.Files.root(c));       // before it looks as if they had ended
                     Here here = new Here(c, this);
                     if (leaving && !SaveSync.news(s[0], here)) return new Result(OK, new SaveSync.Outcome());
                     GameCode.load(c);

@@ -57,6 +57,12 @@ public final class TouchEditor extends Activity {
         setContentView(root);
     }
 
+    @Override protected void onResume() { super.onResume(); ControlsView.readPadLayout(this); }
+
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        return MenuPad.key(e, super::dispatchKeyEvent, this::onBackPressed) || super.dispatchKeyEvent(e);
+    }
+
     @Override public void onWindowFocusChanged(boolean has) {
         super.onWindowFocusChanged(has);
         WindowInsetsController c = getWindow().getInsetsController();
@@ -79,7 +85,8 @@ public final class TouchEditor extends Activity {
         GradientDrawable g = new GradientDrawable();
         g.setColor(0xF0231829); g.setCornerRadius(dp(10)); g.setStroke(dp(1.5f), 0xFF4E3B53);
         l.setBackground(g);
-        l.setClickable(true);
+        l.setClickable(true);                                       // the board behind does not get its touches
+        l.setFocusable(false);                                      // nor does it keep a pad from its buttons
         name = text(getString(R.string.tc_hint), 16, bold, LIGHT);
         l.addView(name);
         size = bar(l, R.string.tc_size, 70, v -> { if (board.pick >= 0) { board.t.resize(board.pick, 0.6f + v / 100f); board.invalidate(); } });

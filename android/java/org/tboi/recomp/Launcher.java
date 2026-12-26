@@ -169,6 +169,7 @@ public final class Launcher extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        ControlsView.readPadLayout(this);
         if (play != null && !busy) { refresh(); sendSaves(); }
     }
 
@@ -222,7 +223,7 @@ public final class Launcher extends Activity {
     @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
         // a new press only: the button that opened the app may still be going up
         if (opening) { if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) toMenu(); return true; }
-        return super.dispatchKeyEvent(e);
+        return MenuPad.key(e, super::dispatchKeyEvent, this::onBackPressed) || super.dispatchKeyEvent(e);
     }
 
     @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
@@ -534,7 +535,9 @@ public final class Launcher extends Activity {
         Dress.Look k = new Dress.Look();
         k.title = k.strong = bold; k.body = plain; k.round = 14;
         k.back = SCREEN_TOP; k.line = BEZEL; k.words = CHALK; k.soft = DUST; k.call = SHELL; k.onCall = INK;
-        return Dress.on(b.show(), k);
+        AlertDialog d = b.show();
+        d.setOnKeyListener((x, c, e) -> MenuPad.key(e, d::dispatchKeyEvent, d::onBackPressed));
+        return Dress.on(d, k);
     }
 
     private AlertDialog.Builder ask(int title, android.widget.EditText... fields) {

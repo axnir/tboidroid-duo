@@ -211,6 +211,7 @@ final class SaveSync {
                 if (!sameP && hp != null && h[2] != 0) d.keep(p, hp, chosen);
                 if (!sameR && hr != null) d.keep(r, hr, chosen);
                 if (!sameP) { d.write(p, cp, when(p)); note(p, cps, cps); }
+                if (!sameR && cr != null) d.keep(r, cr, true);          // with other mods the game here does not open it, and a new run would go over it
                 if (!sameR) { if (cr == null) d.delete(r); else d.write(r, cr, when(r)); note(r, crs, crs); }
                 if (sameP) note(p, hps, cps);
                 if (sameR) note(r, hrs, crs);

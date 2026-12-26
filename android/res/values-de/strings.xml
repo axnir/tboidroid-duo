@@ -225,7 +225,7 @@
     <string name="licenses_note">Zum Lesen antippen.</string>
     <string name="saves_row">Spielstände in der Steam Cloud</string>
     <string name="saves_help">Dieselben Spielstände hier und auf deinem PC: Der neueste kommt, wenn du spielst, und deiner geht, wenn du aufhörst.</string>
-    <string name="saves_note">Schließe das Spiel am PC und lass Steam fertig werden, bevor du hier spielst. Was ersetzt wird, bleibt unter „Früherer Fortschritt“.</string>
+    <string name="saves_note">Schließe das Spiel am PC und lass Steam fertig werden, bevor du hier spielst. Was ersetzt wird, bleibt unter „Früherer Fortschritt“. Ein laufender Lauf öffnet sich nur mit denselben Mods auf beiden Geräten.</string>
     <string name="saves_wait">Deine Spielstände in Steam werden geprüft …</string>
     <string name="saves_skip">Drücke noch einmal auf Spielen, um ohne Warten zu starten.</string>
     <string name="saves_same">Deine Spielstände sind hier und in Steam gleich.</string>

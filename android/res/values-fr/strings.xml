@@ -225,7 +225,7 @@
     <string name="licenses_note">Touche-en une pour la lire.</string>
     <string name="saves_row">Sauvegardes sur Steam Cloud</string>
     <string name="saves_help">Les mêmes sauvegardes ici et sur ton PC : la plus récente arrive quand tu joues, la tienne part quand tu quittes.</string>
-    <string name="saves_note">Sur le PC, ferme le jeu et laisse Steam finir avant de jouer ici. Ce qui est remplacé est gardé dans Progression d’avant.</string>
+    <string name="saves_note">Sur le PC, ferme le jeu et laisse Steam finir avant de jouer ici. Ce qui est remplacé est gardé dans Progression d’avant. Une partie en cours ne s’ouvre qu’avec les mêmes mods des deux côtés.</string>
     <string name="saves_wait">Vérification de tes sauvegardes sur Steam…</string>
     <string name="saves_skip">Appuie encore sur Jouer pour commencer sans attendre.</string>
     <string name="saves_same">Tes sauvegardes sont les mêmes ici et sur Steam.</string>

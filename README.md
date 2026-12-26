@@ -117,7 +117,7 @@ Good to know:
 4. Tap **Play**. The first time it prepares the game from your copy (a progress bar; about 12 seconds on an AYN Thor).
 
 To have the same saves as on your PC, sign in under **Steam account** and turn on **Saves in Steam Cloud**. A run goes on only with the same mods, and one of
-v1.9.7.22 needs that version here. This is new in 0.3.2 and has not been tested with real accounts yet: export your saves first.
+v1.9.7.22 needs that version here. It is new: export your saves first.
 
 To bring your progress without an account, copy `rep+persistentgamedata1.dat` from *Steam\userdata\\<a number>\250900\remote* (or, if you do not use
 Steam Cloud, from *Documents\My Games\Binding of Isaac Repentance+*) and import it in **More options**. A save of Rebirth,

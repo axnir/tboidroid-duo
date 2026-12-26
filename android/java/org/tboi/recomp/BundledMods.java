@@ -61,10 +61,18 @@ final class BundledMods {
         try { chargeBarsOnce(root); } catch (Exception e) { Log.w(TAG, "charge bars: " + e); }
     }
 
+    /** Those that the game could not read and threw away: from that copy. */
+    static void runsBack(File root) {
+        if (root == null) return;
+        int n = Runs.back(new File(root, OPTIONS).getParentFile(), new File(root, "isaacduo-copias"));
+        if (n > 0) Log.i(TAG, "runs put back: " + n);
+    }
+
     /** A copy of the runs in progress as they were when the app was opened (game/isaacduo-copias): the port now also
      *  saves when you leave the app, and this keeps the save from before that at hand. */
     static void keepRuns(File root) {
         if (root == null) return;
+        runsBack(root);
         File from = new File(root, OPTIONS).getParentFile(), to = new File(root, "isaacduo-copias");
         for (int i = 1; i <= 3; i++) {
             File f = new File(from, "gamestate" + i + ".dat");

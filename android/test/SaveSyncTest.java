@@ -137,6 +137,8 @@ final class SaveSyncTest {
           s.f.put(CR, newer); SaveSync.leave("1", d, s); d.f.put(P, A); SaveSync.leave("1", d, s); is("  leaving, neither", s.f.get(CR) == newer && s.f.get(CP) == C, true);
           s.f.put(CR, older); d.f.put(P, C); go(d, s, NEVER); is("an older one does", d.f.get(R) == older, true); }
 
+        { Device d = dev(null, null); Steam s = steam(A, run(1)); go(d, s, NEVER); is("a run that comes is kept too: here it may not open", d.has(run(1)), true); }
+
         // accounts, and the other two saves
         { Device d = dev(null, null); Steam s = steam(A, null); go(d, s, NEVER); Steam other = steam(B, null); asked = 0; answer = SaveSync.LATER; SaveSync.run("2", d, other, ASK); is("another account starts again: asks", asked, 1); is("  nothing of one in the other", other.f.get(CP) == B, true); }
         { Device d = new Device(); d.f.put("persistentgamedata2.dat", A); Steam s = new Steam(); s.f.put("rep+persistentgamedata3.dat", B); s.f.put("ab_persistentgamedata1.dat", C); s.f.put("rep_persistentgamedata1.dat", C); go(d, s, NEVER);

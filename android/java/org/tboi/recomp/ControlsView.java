@@ -460,7 +460,8 @@ public class ControlsView extends View {
     /** The online menus have a Back of their own, where ours would cover them. */
     private boolean backShown() { return stPause == OVER ? false : stPause != 0 || stScreen >= 2 && stScreen != 17 && stScreen != 18 && stScreen != 19 && stScreen != 21; }
     private boolean menuBackHit(float gx, float gy) {
-        return backShown() && gx >= 0f && gx < 62f && gy >= 0f && gy < 42f;
+        return backShown() && gx >= 0f && gx < 62f && gy >= 0f && gy < 42f
+                && !(stScreen == 5 && stPause == 0 && gy >= 28f && Math.hypot(gx - 25f, gy - 22f) > 20f);      /* RB's paper (menuTap) begins there */
     }
 
     /* Going to an entry: the game says where its cursor is (NativeBridge.menuCursor), and it is moved until it is where the
@@ -589,6 +590,7 @@ public class ControlsView extends View {
                 return;
             case 5:                                                           /* who am I: the seed, how hard, the arrows, and go */
                 if (in(gx, gy, 340f, 28f, 475f, 108f)) queueKey(tab);
+                else if (in(gx, gy, 26f, 28f, 125f, 114f) || in(gx, gy, 268f, 208f, 360f, 264f)) queueKey(KeyEvent.KEYCODE_E);     /* RB's paper, the marks and the bloody corner: the tainted ones */
                 else if (in(gx, gy, 345f, 108f, 460f, 202f)) { i = Math.max(0, Math.round((gy - 137f) / 20f)); if (i < 4) seek(i, 0, false); }
                 else if (in(gx, gy, 200f, 60f, 280f, 200f)) queueKey(enter);
                 else if (in(gx, gy, 125f, 40f, 200f, 200f)) queueKey(KeyEvent.KEYCODE_DPAD_LEFT);
@@ -617,6 +619,7 @@ public class ControlsView extends View {
             case 17:                                                          /* the room: who to be, and ready */
                 if (in(gx, gy, 398f, 212f, 472f, 270f)) queueKey(esc);
                 else if (in(gx, gy, 20f, 158f, 190f, 198f)) queueKey(tab);
+                else if (in(gx, gy, 20f, 22f, 64f, 72f)) queueKey(KeyEvent.KEYCODE_E);     /* RB, on their paper: the tainted ones */
                 else if (in(gx, gy, 20f, 40f, 82f, 158f)) queueKey(KeyEvent.KEYCODE_DPAD_LEFT);
                 else if (in(gx, gy, 126f, 40f, 190f, 158f)) queueKey(KeyEvent.KEYCODE_DPAD_RIGHT);
                 else if (in(gx, gy, 196f, 128f, 462f, 210f)) NativeBridge.type("\n");      /* the chat: Enter opens it, and TypeBox sees it open */
@@ -685,6 +688,8 @@ public class ControlsView extends View {
         abxyByPosition = "1".equals(v);
         Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " abxyByPosition=" + abxyByPosition);
     }
+
+    static boolean byPosition() { return abxyByPosition; }
 
     /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest. */
     static int padSays(int code) { int b = padKeyBit(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
