@@ -110,6 +110,8 @@ Good to know:
    and keep it updated: add `https://github.com/espi0207/tboidroid-duo` as an app.
 2. On the PC, in Steam: right click on the game, *Manage*, *Browse local files*. Copy that whole folder, *The Binding of Isaac
    Rebirth*, to your device.
+   **Repentance+ is a separate free DLC.** Check that it's installed in Steam: without it the folder looks right, but the game can't be imported.
+
    No PC? A launcher that downloads from Steam on Android works too: Repentance+ included (it is a free DLC), and import it before opening the game there.
 3. Open TboiDroid Duo, tap **Import files** and pick the folder. You can delete the copy afterwards.
 4. Tap **Play**. The first time it prepares the game from your copy (a progress bar; about 12 seconds on an AYN Thor).
