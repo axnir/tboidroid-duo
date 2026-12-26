@@ -1,6 +1,6 @@
 # Retroid Pocket Duo Lite 适配说明
 
-本分支已同步 TboiDroid Duo v0.3.0（上游 `3b38d1c`），并在此基础上针对 **Retroid Pocket Duo Lite + GammaOS Next Lite** 做了三项适配：双屏显示、ABXY 按键、简体中文界面。本地适配改动全部位于 Android 层（清单 / Java / 资源 / 面板脚本），不涉及 native 代码。
+本分支已同步 TboiDroid Duo v0.3.1（上游 `4570d33`，支持 Repentance+ v1.9.7.22 与 v1.9.7.20 双版本，APK 需同时打包 `libisaac.so` 与 `libisaac-1.9.7.22.so`），并在此基础上针对 **Retroid Pocket Duo Lite + GammaOS Next Lite** 做了三项适配：双屏显示、ABXY 按键、简体中文界面。本地适配改动全部位于 Android 层（清单 / Java / 资源 / 面板脚本），不涉及 native 代码。
 
 ---
 
@@ -112,7 +112,7 @@ RP Duo Lite 是任天堂排布（右 A、下 B、上 X、左 Y），GammaPad 默
 
 ```
 M  android/AndroidManifest.xml                  (Launcher 移入 :game 进程)
-M  android/java/org/tboi/recomp/ControlsView.java (isDuoLite / readPadLayout / inGame / padHat)
+M  android/java/org/tboi/recomp/ControlsView.java (readPadLayout 诊断日志；面键恒按标签透传，射击绑定由游戏内 KEY CONFIG 管理)
 M  android/assets/panel/panel.js                 (zh 词条)
 M  android/assets/panel/unlock.js                (zh 词条)
 M  android/assets/panel/tell.js                  (zh 词条、OURS 加入 'zh')
@@ -125,9 +125,9 @@ A  android/res/values-zh-rCN/strings.xml         (216 条中文界面文本)
 - `aapt2` 资源编译与链接通过（含 `values-zh-rCN`）；全量 Java 源码 `javac` 编译通过（仅 deprecated API 警告）；
 - 全部面板 JS 通过 `node --check`；
 - 中文字符串 216/216 条与上游英文一一对应，格式化占位符一致；
-- 同步 v0.2.1 之前的同补丁构建 APK 已在 RP Duo Lite 上通过 `apksigner verify` 与 `cmd package compile -m verify -f`；v0.3.0 尚未在实机上复测。
+- 同步 v0.2.1 之前的同补丁构建 APK 已在 RP Duo Lite 上通过 `apksigner verify` 与 `cmd package compile -m verify -f`；v0.3.0 构建的同签名 APK 已在实机确认按键正常；v0.3.1（双版本库）尚未实机复测。
 
-构建沿用本仓库原有脚本（`android/build_android.py` / `android/package_duo.sh`），无需修改 native 层。
+构建沿用本仓库原有脚本（`android/build_android.py` / `android/package_duo.sh`），无需修改 native 层。v0.3.1 起 APK 须同时包含上游 release 的 `libisaac.so`、`libisaac-1.9.7.22.so` 与 `libopenal.so`（前两者分别对应游戏 v1.9.7.20 与 v1.9.7.22，`GameCode` 按 `isaac.segs.bin` 自动选择）。
 
 ## 6. 已知限制
 

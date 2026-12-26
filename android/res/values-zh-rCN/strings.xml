@@ -34,7 +34,7 @@
     <string name="dlg_export">要导出哪个存档？</string>
     <string name="dlg_import">将“%1$s”导入到……</string>
     <string name="dlg_restore">要恢复哪一局？</string>
-    <string name="files_help">请选择游戏的 Steam 文件夹“The Binding of Isaac Rebirth”（在 Steam 中：管理 → 浏览本地文件）。必须是 Repentance+ v1.9.7.20。约需 1.2 GB，导入完成后可删除你带来的这份副本。</string>
+    <string name="files_help">请选择游戏的 Steam 文件夹“The Binding of Isaac Rebirth”（在 Steam 中：管理 → 浏览本地文件）。必须是 Repentance+ v1.9.7.22 或 v1.9.7.20。约需 1.2 GB，导入完成后可删除你带来的这份副本。</string>
     <string name="files_langs">语言：%1$s。</string>
     <string name="files_ok">已就绪：%1$s 已导入本机。</string>
     <string name="hdr_about">关于</string>
