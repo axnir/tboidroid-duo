@@ -64,22 +64,31 @@ RP Duo Lite 是任天堂排布（右 A、下 B、上 X、左 Y），GammaPad 默
 
 上游的 `abxyByPosition` 只认 AYN 掌机的系统设置 `temp_abxy_layout_mode=1`，GammaOS 没有该设置。
 
-### 修复
+### 修复（改用游戏自身键位表）
 
-`android/java/org/tboi/recomp/ControlsView.java`：
+宿主层不再猜「现在算不算游玩态」，也不再做任何 ABXY 位置重映射：
 
-- `isDuoLite(Context)`：通过 `com.gammaos.rpduolite.frameworkres.overlay` 包识别 RP Duo Lite；
-- `readPadLayout()`：`temp_abxy_layout_mode` 显式 `1` → 按位置、`0` → 按标签；未设置时 Duo Lite 默认按位置；
-- `inGame`：由 `pollState()` 每帧更新。上游 v0.3.0 的 `stateBuf[18]`（`ANDROID_GAME_PAUSE`，暂停菜单/弹窗）与 `stateBuf[22]`（`ANDROID_GAME_OVER`，死亡结算页，换算为 `OVER`）负责原生状态判断；本地再叠加 `snapshot.lua` 的 `g:IsPaused()` / `p:IsDead()`，仅当 `inRun != 0 && stateBuf[18] == 0 && !snapPaused && !snapDead` 时为游玩态，因此标题页、暂停菜单、弹窗、Boss 与新楼层提示画面、房间过渡、死亡页都会被正确识别为菜单态（`readLuaModal()` 用不带 limit 的 `split` 解析 G/K 行，避免 `g:IsPaused()` 被后续字段遮蔽）；
-- `padKeyBit()`：仅当 `abxyByPosition && inGame` 时使用按位置映射，其余情况使用标签映射；
-- `padSays()`（TypeBox 文本输入的确认/取消）：始终走 `padKeyBitByLabel()` 按标签语义判断，避免文本输入界面在游玩态下被位置映射对调。
+- `android/java/org/tboi/recomp/ControlsView.java`：
+  - `readPadLayout()` 仅保留 `temp_abxy_layout_mode` / `isDuoLite()` 日志供诊断；
+  - `padKeyBitByLabel()`：所有物理面键恒按标签透传（A→`BTN_A`、B→`BTN_B`、X→`BTN_X`、Y→`BTN_Y`），`padSays()`（TypeBox 确认/取消）同样按标签；
+  - `inGame` 与 Lua 快照（`snapshot.lua` 的 `g:IsPaused()`/`p:IsDead()`）仍保留用于状态轮询，但不再参与按键映射。
+- 游戏侧手动一次性设置：在游戏内 **KEY CONFIG** 页把四个射击动作的按钮槽改成任天堂位置，其余（移动、摇杆、炸弹、菜单确认/取消）保持默认：
+
+| KEY CONFIG 行 | 右列按钮槽改绑为 |
+|---|---|
+| 向上射击 | X（上） |
+| 向下射击 | B（下） |
+| 向左射击 | Y（左） |
+| 向右射击 | A（右） |
+
+绑定由游戏自身配置持久化（实测退出重进后保留；设备上未生成 PC 常见的 `inputconfigs.dat`，存储位置由游戏内部决定）。触控虚拟面键同样按标签发位，自然跟随新绑定。
 
 | 场景 | A（右） | B（下） | X（上） | Y（左） |
 |---|---|---|---|---|
 | 游戏内正常游玩 | 向右射击 | 向下射击 | 向上射击 | 向左射击 |
-| 标题页 / 暂停菜单 / 弹窗 | **确认** | 取消 | 丢弃 | 地图 |
+| 标题页 / 暂停菜单 / 弹窗 / Boss 与楼层提示 / 输入框 | **确认** | 取消 | 丢弃 | 地图 |
 
-不修改 GammaOS 的 `abxy_swap`，所有逻辑在 App 内完成。
+这样宿主没有状态判断、没有 120ms/快照延迟窗，也不存在 Boss/楼层提示、Mod 菜单、输入框等盲区；菜单保持游戏原本的 A 确认、B 取消。若游戏键位被恢复为默认（清数据、重灌游戏数据等），射击方向会回到 Xbox 默认绑定，届时在 KEY CONFIG 重新改一次即可。不修改 GammaOS 的 `abxy_swap`，所有逻辑在 App 内完成。
 
 ---
 

@@ -698,14 +698,17 @@ public class ControlsView extends View {
 
     /* ---------------- physical gamepad + keyboard ---------------- */
 
-    /* Isaac Duo: AYN handhelds (Thor, Odin) in their Nintendo-style ABXY mode
-     * (system setting temp_abxy_layout_mode = 1) send A from the right button,
-     * B from the bottom, X from the top and Y from the left. Isaac fires by
-     * button position (XInput Y up, A down, X left, B right), so read them by
-     * position. Measured on an AYN Thor: before this, top fired left, right
-     * fired down, bottom fired right and left fired up. */
-    private static boolean abxyByPosition;
-    /* RP Duo Lite: true only while actually playing (not in the title page, pause menu or an in-game popup). */
+    /* Isaac Duo: what a face button does is decided by the GAME'S OWN binding
+     * table, not by the host. On handhelds whose buttons are laid out like a
+     * Nintendo pad (Retroid Pocket Duo Lite; AYN Thor/Odin in
+     * temp_abxy_layout_mode=1) the system reports the printed label: A from
+     * the right button, B from the bottom, X from the top, Y from the left.
+     * The player rebinds ShootRight -> A, ShootDown -> B, ShootUp -> X and
+     * ShootLeft -> Y in the in-game KEY CONFIG page, so the host sends every
+     * button by its label. A stays confirm and B stays cancel in every menu,
+     * and shooting follows the physical position while playing: no state
+     * switching between gameplay and menus is needed at all. */
+    /* true while actually playing (not the title page, pause menu or an in-game popup). */
     private static volatile boolean inGame;
 
     /** GammaOS Next Lite on the Retroid Pocket Duo Lite. */
@@ -723,28 +726,12 @@ public class ControlsView extends View {
         try {
             v = android.provider.Settings.System.getString(ctx.getContentResolver(), "temp_abxy_layout_mode");
         } catch (RuntimeException ignored) { }
-        if ("1".equals(v)) abxyByPosition = true;
-        else if ("0".equals(v)) abxyByPosition = false;
-        else abxyByPosition = isDuoLite(ctx);
-        Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " abxyByPosition=" + abxyByPosition
-                + " duoLite=" + isDuoLite(ctx));
+        Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " duoLite=" + isDuoLite(ctx)
+                + " (face buttons go by label; shoot bindings come from the game's KEY CONFIG)");
     }
 
-    /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest.
-     *  TypeBox is a menu, so judge by the button's label even when the game is still running. */
+    /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest. */
     static int padSays(int code) { int b = padKeyBitByLabel(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
-
-    private static int padKeyBit(int code) {
-        if (abxyByPosition && inGame) {
-            switch (code) {
-                case KeyEvent.KEYCODE_BUTTON_A: return BTN_B;   /* right  -> fire right */
-                case KeyEvent.KEYCODE_BUTTON_B: return BTN_A;   /* bottom -> fire down, confirm */
-                case KeyEvent.KEYCODE_BUTTON_X: return BTN_Y;   /* top    -> fire up */
-                case KeyEvent.KEYCODE_BUTTON_Y: return BTN_X;   /* left   -> fire left */
-            }
-        }
-        return padKeyBitByLabel(code);
-    }
 
     private static int padKeyBitByLabel(int code) {
         switch (code) {
@@ -793,7 +780,7 @@ public class ControlsView extends View {
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN)
             return false;
         boolean down = action == KeyEvent.ACTION_DOWN;
-        int b = padKeyBit(code);
+        int b = padKeyBitByLabel(code);
         if (down && (e.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) usePad();
         if (down) keyboard = b == 0 && e.getDevice() != null && !e.getDevice().isVirtual() && e.getDevice().getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
         if (b != 0) {
