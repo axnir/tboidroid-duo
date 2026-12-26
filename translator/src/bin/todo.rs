@@ -15,14 +15,14 @@ fn main() {
         let mut q: Vec<_> = r.difference(&f).copied().collect(); q.sort(); println!("faltan p.ej. {:08x?}", q.iter().step_by(q.len() / 12 + 1).collect::<Vec<_>>());
         let mut q: Vec<_> = f.difference(&r).copied().collect(); q.sort(); println!("de mas p.ej. {:08x?}", q.iter().step_by(q.len() / 12 + 1).collect::<Vec<_>>()); let mut f: Vec<u32> = f.into_iter().collect(); f.sort(); f } else { v };
     let s = H(v.iter().copied().collect());
-    let isa = trad::isa(a.get(3).map(|x| x.as_str()));
+    let x = trad::game::text_of(&img); let isa = trad::isa(a.get(3).map(|x| x.as_str()));
     let (next, bytes, ins, good) = (AtomicUsize::new(0), AtomicUsize::new(0), AtomicUsize::new(0), AtomicUsize::new(0));
     let bad = Mutex::new(HashMap::<String, Vec<u32>>::new());
     let t = Instant::now(); let slow = Mutex::new(vec![]);
     let n = std::env::var("HILOS").ok().and_then(|x| x.parse().ok()).unwrap_or(std::thread::available_parallelism().unwrap().get());
     std::thread::scope(|sc| for _ in 0..n { std::thread::Builder::new().stack_size(64 << 20).spawn_scoped(sc, || loop {
         let k = next.fetch_add(1, Relaxed); if k >= v.len() { break; } let t1 = Instant::now();
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| trad::translate(&img, &*isa, v[k], 0x401000, 0xb3a014, &s))).unwrap_or_else(|_| Err("panico".into()));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| trad::translate(&img, &*isa, v[k], x.0, x.1, &s))).unwrap_or_else(|_| Err("panico".into()));
         let d = t1.elapsed().as_secs_f64(); if d > 1.0 { slow.lock().unwrap().push((d, v[k])); }
         match r { Ok(c) => { good.fetch_add(1, Relaxed); bytes.fetch_add(c.bytes.len(), Relaxed); ins.fetch_add(c.insns, Relaxed); for e in c.traps { let (e, a) = e.rsplit_once(" @").unwrap(); let m = e.split(" ").take(3).collect::<Vec<_>>().join(" "); bad.lock().unwrap().entry(m).or_default().push(u32::from_str_radix(a, 16).unwrap()); } } Err(e) => { let e = e.split(" en 0").next().unwrap().to_string(); bad.lock().unwrap().entry(e).or_default().push(v[k]); } }
     }).unwrap(); });

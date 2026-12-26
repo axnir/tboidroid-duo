@@ -221,7 +221,7 @@ final class Files {
     private static Result importSteam(Context c, ContentResolver cr, Uri tree, List<Doc> steam, File dest, Progress p) throws IOException {
         // the .exe first: another version of the game stops here, before a gigabyte is copied
         Doc exe = child(steam, "isaac-ng.exe");
-        if (exe.size > 64 << 20) return new Result(false, c.getString(R.string.imp_version, GameImage.VERSION));
+        if (exe.size > 64 << 20) return new Result(false, c.getString(R.string.imp_version, GameImage.versions()));
         p.at(exe.name, 0);
         byte[] program;
         try (InputStream in = cr.openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree, exe.id))) {
@@ -231,7 +231,7 @@ final class Files {
             for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
             program = o.toByteArray();
         }
-        if (!GameImage.sha256(program).equals(GameImage.EXE_SHA256)) return new Result(false, c.getString(R.string.imp_version, GameImage.VERSION));
+        if (GameImage.of(program) == null) return new Result(false, c.getString(R.string.imp_version, GameImage.versions()));
 
         List<Doc> resources = list(cr, tree, child(steam, "resources").id);
         Doc packedDir = child(resources, "packed"), scripts = child(resources, "scripts");

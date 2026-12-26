@@ -3,7 +3,7 @@
 [English](README.md)
 
 Un solo archivo, `winmm.dll`, para que un amigo que juega a The Binding of Isaac: Repentance+ en PC pueda estar en la misma sala que la gente
-con TboiDroid Duo. Está hecho para la versión **v1.9.7.20** del juego de Steam; con cualquier otra no hace nada.
+con TboiDroid Duo. Está hecho para las versiones **v1.9.7.22** y **v1.9.7.20** del juego de Steam; con cualquier otra no hace nada.
 
 ## Paso a paso
 
@@ -59,10 +59,10 @@ son `tboidroid-link.ini`, `tboidroid-link.log` y `duo-player.txt`; se pueden bor
 
 ### Si algo no va
 
-- **La lista sale vacía:** todos en la misma wifi (no en una de invitados, que separa los aparatos) y con TboiDroid Duo 0.3.0 o posterior.
+- **La lista sale vacía:** todos en la misma wifi (no en una de invitados, que separa los aparatos) y con TboiDroid Duo 0.3.0 o posterior (0.3.1 para la v1.9.7.22).
 - **No te deja entrar en *Online*:** tienes mods puestos. Paso 5.
 - **Es como si el archivo no estuviera:** si no hay un `tboidroid-link.log` en la carpeta, el juego no lo ha abierto. Repasa el paso 2, y el 3 en Linux.
-- **Tu amigo no puede entrar, o la partida se separa:** todos necesitáis la versión v1.9.7.20 del juego y ningún mod que cambie cómo se juega.
+- **Tu amigo no puede entrar, o la partida se separa:** todos necesitáis la misma versión del juego (la v1.9.7.22 es la que hay ahora en Steam) y ningún mod que cambie cómo se juega.
 - Si sigue sin ir, abre un aviso con el `tboidroid-link.log`. Nunca con el `.ini`, que lleva tu clave.
 
 ## Qué hace y qué no

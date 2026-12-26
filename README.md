@@ -88,7 +88,7 @@ saving on leaving and Continue, playing with touch only and with one screen.
 
 Other phones and handheld consoles have not been tried yet: if you play on one, tell how it went in an issue: *More options*, *Export the log*.
 
-Requirements: any arm64 device with Android 11 or later, one screen or two, 1.2 GB free, and Repentance+ **v1.9.7.20** from Steam.
+Requirements: any arm64 device with Android 11 or later, one screen or two, 1.2 GB free, and Repentance+ **v1.9.7.22** (the one Steam has now) or **v1.9.7.20**.
 
 Good to know:
 

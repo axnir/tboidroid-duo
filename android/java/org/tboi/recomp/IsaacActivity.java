@@ -36,7 +36,7 @@ public class IsaacActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        try { GameCode.load(); }
+        try { GameCode.load(this); }
         catch (UnsatisfiedLinkError e) {
             android.util.Log.e("IsaacDuo", "game code", e);
             android.widget.Toast.makeText(this, R.string.code_failed, android.widget.Toast.LENGTH_LONG).show();

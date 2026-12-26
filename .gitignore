@@ -8,7 +8,7 @@ src/
 !translator/src/
 tools/steamless/
 android/build/
-android/build-jit/
+android/build-jit*/
 android/vendor/
 android/debug.keystore
 *.log

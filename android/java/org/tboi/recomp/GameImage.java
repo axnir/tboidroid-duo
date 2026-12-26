@@ -24,9 +24,53 @@ import java.util.Locale;
  * zeros or more are not stored.
  */
 final class GameImage {
-    /** isaac-ng.exe of Repentance+ v1.9.7.20 (Steam build 26934614): the one the recompiled code was made from. */
-    static final String EXE_SHA256 = "c8337b957b7805aee1eac0c49cc7a8ea7ba2e195c7f84a0ab41051406df9426a";
-    static final String VERSION = "1.9.7.20";
+    /** A version of the game this app knows: its isaac-ng.exe, when it was made (in its own headers), and the library with
+     *  the places of that one (android/versions). */
+    static final class Version {
+        final String name, sha256, library; final int made;
+        Version(String name, String sha256, int made, String library) { this.name = name; this.sha256 = sha256; this.made = made; this.library = library; }
+    }
+    /** Repentance+, from the newest: Steam builds 27665785 and 26934614. */
+    static final Version[] KNOWN = {
+        new Version("1.9.7.22", "b45abb39fe9a48eaeb975bc85f44c578c623ed0d555365cf76e4237254e6387e", 0x6b2e00d5, "isaac-1.9.7.22"),
+        new Version("1.9.7.20", "c8337b957b7805aee1eac0c49cc7a8ea7ba2e195c7f84a0ab41051406df9426a", 0x6b0775bf, "isaac"),
+    };
+
+    /** The version an isaac-ng.exe is, or null: another one. */
+    static Version of(byte[] exe) throws IOException {
+        String h = sha256(exe);
+        for (Version v : KNOWN) if (v.sha256.equals(h)) return v;
+        return null;
+    }
+
+    /** The version an isaac.segs.bin was made from, or null: none of these. */
+    static Version of(File segs) {
+        try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(segs, "r")) {
+            byte[] b = new byte[(int) Math.min(f.length(), 1 << 16)];
+            f.readFully(b);
+            ByteBuffer d = ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN);
+            int base = d.getInt(12), made = at(d, base + at(d, base + 0x3c) + 8);
+            for (Version v : KNOWN) if (v.made == made) return v;
+        } catch (IOException | RuntimeException none) { /* not one of ours */ }
+        return null;
+    }
+
+    /** Four bytes of the program's memory; those that are not stored are zeros. */
+    private static int at(ByteBuffer d, int address) {
+        int count = d.getInt(8), from = 16 + 8 * count, v = 0;
+        for (int i = 0; i < count && from < d.limit(); from += d.getInt(20 + 8 * i++)) {
+            int start = d.getInt(16 + 8 * i), length = d.getInt(20 + 8 * i);
+            for (int k = 0; k < 4; k++) if (address + k >= start && address + k < start + length) v |= (d.get(from + address + k - start) & 0xff) << (8 * k);
+        }
+        return v;
+    }
+
+    /** The versions, to say them: "1.9.7.22 / 1.9.7.20". */
+    static String versions() {
+        StringBuilder s = new StringBuilder();
+        for (Version v : KNOWN) s.append(s.length() > 0 ? " / " : "").append(v.name);
+        return s.toString();
+    }
     private static final int ZERO_RUN = 256;
 
     private GameImage() { }
@@ -77,7 +121,9 @@ final class GameImage {
     /** Laptop check: java GameImage.java <exe> <out> */
     public static void main(String[] a) throws IOException {
         byte[] exe = java.nio.file.Files.readAllBytes(new File(a[0]).toPath());
-        System.out.println(sha256(exe).equals(EXE_SHA256) ? "known build" : "another build");
+        Version v = of(exe);
         java.nio.file.Files.write(new File(a[1]).toPath(), segments(exe));
+        Version w = of(new File(a[1]));
+        System.out.println((v == null ? "another build" : v.name) + ", and from its segments " + (w == null ? "another build" : w.name));
     }
 }

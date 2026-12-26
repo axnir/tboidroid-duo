@@ -168,18 +168,33 @@ static DWORD WINAPI together(void *x) {
 }
 
 /* ---- going in ------------------------------------------------------ */
+static uint32_t g_list;
 static int hook(uint32_t at, const void *mine, void *real) {         /* one entry of the game's own list of what it uses */
-  uint32_t *p = (uint32_t *)(uintptr_t)(at + link_moved); DWORD old; if (real) *(uint32_t *)real = *p;
+  uint32_t *p = (uint32_t *)(uintptr_t)(at + g_list + link_moved); DWORD old; if (real) *(uint32_t *)real = *p;
   if (!VirtualProtect(p, 4, PAGE_READWRITE, &old)) return 0;
   *p = (uint32_t)(uintptr_t)mine; VirtualProtect(p, 4, old, &old); return 1;
 }
 /* The places in the game that are written here are for 0x400000, where it was made to be. Wine puts it there; Windows, in a
  * different place each time it starts. */
 uint32_t link_moved;
+/* The versions of the game it is made for, by when their programs were made. In v1.9.7.22 what it uses is somewhere else:
+ * the list of what the game takes from Windows and Steam, all of it 0x8000 further; and of the game's own, these. */
+#define GAME_20 0x6b0775bfu
+#define GAME_22 0x6b2e00d5u
+static uint32_t g_list;
+static int g_22;
+uint32_t link_made_at(uint32_t a) {
+  static const struct { uint32_t here, was, n, wn; } P[] = {{0xc8e104, SLOT_MATCH, 1, 1}, {0xc8e120, SLOT_NET, 1, 1}, {0xc8e114, SLOT_USER, 1, 1}, {0xc8e0ec, SLOT_FRIENDS, 1, 1}, {0xc2a3c8, 0xc213c8, 1, 1}, {0xc8e0f8, 0xc84fcc, 1, 1},
+    {0x9a1d80, 0x99a3f0, 0x2e9, 0x242}};                    /* the last, a function: which part of it does not matter */
+  a -= link_moved; if (!g_22) return a;
+  for (unsigned i = 0; i < sizeof P / sizeof *P; ++i) if (a - P[i].here < P[i].n) { uint32_t d = a - P[i].here; return P[i].was + (d < P[i].wn ? d : P[i].wn - 1); }
+  return 0;                                                 /* none of those it asks about */
+}
 static int the_game(void) {
   const uint8_t *m = (const uint8_t *)GetModuleHandleA(NULL); const IMAGE_NT_HEADERS32 *h = (const IMAGE_NT_HEADERS32 *)(m + ((const IMAGE_DOS_HEADER *)m)->e_lfanew);
   isaac_log("the game: at %p, made %08lx, text %08lx", m, h->FileHeader.TimeDateStamp, h->OptionalHeader.SizeOfCode);
-  link_moved = (uint32_t)(uintptr_t)m - 0x400000u; return h->FileHeader.TimeDateStamp == LINK_GAME;
+  link_moved = (uint32_t)(uintptr_t)m - 0x400000u; uint32_t t = h->FileHeader.TimeDateStamp;
+  g_22 = t == GAME_22; g_list = g_22 ? 0x8000u : 0; return g_22 || t == GAME_20;
 }
 static void write_ini(const char *key) {
   FILE *f = fopen(g_ini, "wb"); if (!f) return;

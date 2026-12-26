@@ -23,7 +23,9 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import hashlib
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -50,7 +52,11 @@ LUA = BN / "lua-5.3.3"
 # --jit: without any of the game's code; the player's own program is translated on the device (android/jit, traductor/)
 JIT = "--jit" in sys.argv
 TRAD = Path(os.environ.get("TRADUCTOR", str(ROOT / "translator"))) / "target/aarch64-linux-android/release/libtrad.a"
-OUT = AND / ("build-jit" if JIT else "build")
+# --game <version> (with --jit): the library for another version of the game. The sources are written with the places of
+# 1.9.7.20; versions/<version>.json says where each of them is in that one.
+GAME = sys.argv[sys.argv.index("--game") + 1] if "--game" in sys.argv else ""
+OUT = AND / (("build-jit" + ("-" + GAME if GAME else "")) if JIT else "build")
+LIB = "isaac" + ("-" + GAME if GAME else "")
 OBJ = OUT / "obj"
 
 LUA_CORE = ("lapi lcode lctype ldebug ldo ldump lfunc lgc llex lmem lobject lopcodes "
@@ -86,6 +92,56 @@ LUA_FLAGS = ["-std=gnu99", "-DLUA_USE_POSIX", "-DLUA_USE_LONGJMP", "-w", "-O2", 
 LIBM = ("sin", "cos", "tan", "atan", "atan2", "asin", "acos", "exp", "log", "log10", "pow") if JIT else ()
 LIBM_FLAGS = ["-std=gnu11", "-O2", "-ffp-contract=off", "-fno-builtin", "-U__FP_FAST_FMA", "-fPIC", "-w", "-include", AND / "libm/duo_libm.h", "-I", AND / "libm"]
 LIFT_FLAGS = ["-std=gnu11", "-w", "-O2", "-ffp-contract=off", "-DNDEBUG", "-fPIC"] + COMMON + INC
+
+
+def retarget(text, name, table):
+    """A source with the places of the game (addresses, and the fields of its structures that moved) of another version."""
+    at, fields = table["addresses"], table["fields"].get(name, {})
+
+    def sub(m):
+        digits = m.group(2).lower()
+        if len(digits) >= 6:
+            new = at.get(digits[-6:]) if not digits[:-6].strip("0") else None
+        else:
+            new = fields.get(digits.lstrip("0"))
+        return m.group(1) + (new.rjust(len(digits), "0") if new else m.group(2)) + m.group(3)
+    text = re.sub(r"\b(0[xX])([0-9a-fA-F]{2,8})([uU]?)\b", sub, text)
+    return re.sub(r"\b(sub_00)([0-9a-f]{6})()\b", sub, text)
+
+
+def for_game(units):
+    """The same units, from copies made for GAME, with their headers."""
+    table = json.loads((AND / "versions" / (GAME + ".json")).read_text())
+    inc, src = OUT / "game-include", OUT / "game-src"
+    for d in (inc, src):
+        d.mkdir(parents=True, exist_ok=True)
+
+    def put(dst, t):
+        if not dst.exists() or dst.read_text() != t:
+            dst.write_text(t)
+    for h in (BN / "src/scripts/recomp/host/include/isaac_host.h", AND / "jit/dispatch_tbl.h"):
+        put(inc / h.name, retarget(h.read_text(), h.name, table))
+    # a place of the game that the table does not know would be a wrong one in this version, and nothing would tell: stop
+    known, unknown = set(table["addresses"]) | set(table["leave"]), []
+    lo, hi = 0x401000, 0xCC3000
+    out = []
+    for s, flags, prefix in units:
+        t = s.read_text(errors="surrogateescape")
+        n = retarget(t, s.name, table) if prefix in ("host_", "native_", "android_", "lift_") and s.name != "native_launcher.c" else t
+        if prefix in ("host_", "native_", "android_", "lift_") and s.name not in ("native_launcher.c", "missing_fns.c"):
+            code = re.sub(r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\\n])*\"", " ", t, flags=re.S)
+            unknown += [f"{s.name}: 0x{a}" for a in re.findall(r"\b(?:0[xX]0*|sub_00)([0-9a-fA-F]{6})[uU]?\b", code)
+                        if lo <= int(a, 16) < hi and a.lower() not in known]
+        if n != t:
+            put(src / (prefix + s.name), n)
+            # the file keeps its name for the object; what it includes from beside it is still found
+            flags = ["-I", str(inc)] + flags + ["-I", str(s.parent)]
+            out.append((src / (prefix + s.name), flags, ""))
+        else:
+            out.append((s, (["-I", str(inc)] + flags) if prefix in ("host_", "native_", "android_", "lift_") else flags, prefix))
+    if unknown:
+        raise SystemExit(f"places of the game that versions/{GAME}.json does not have: " + ", ".join(sorted(set(unknown))))
+    return out
 
 
 def run(cmd, **kw):
@@ -286,6 +342,7 @@ JIT_SKIP = {"missing_fns.c"} if JIT else set()
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--jit", action="store_true")
+    ap.add_argument("--game", default="", help="another version of the game than 1.9.7.20: one of versions/")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--skip-java", action="store_true")
     ap.add_argument("--skip-apk", action="store_true")
@@ -391,6 +448,9 @@ def main() -> int:
         units += [(AND / "steam/cm" / n, STEAM_FLAGS + ["-I", str(AND / "steam/cm")], "steam_") for n in ("native_steamcm.c", "native_steamproto.c", "native_steamauth.c", "native_steamsync.c", "native_qr.c", "native_sha1.c", "native_zip.c")]
         units += [(s, LIBM_FLAGS, "libm_") for s in sorted((AND / "libm").glob("*.c"))]
 
+    if GAME:
+        units = for_game(units)
+
     if args.only:
         units = [u for u in units if args.only in u[0].name]
 
@@ -423,12 +483,12 @@ def main() -> int:
         return 0
 
     objs = sorted({OBJ / (prefix + src.stem + ".o") for src, _, prefix in units})     # these and no others: what an older build left does not go in
-    so = OUT / "libisaac.so"
+    so = OUT / f"lib{LIB}.so"
     print(f"link: {len(objs)} objects -> {so}")
     r = run([CC, "-shared", "-o", so] + objs + ([TRAD, "-Wl,--gc-sections", "-Wl,--exclude-libs,ALL"] if JIT else []) + [
         "-L", OPENAL_BUILD, "-lopenal",
         "-lEGL", "-lGLESv3", "-landroid", "-llog", "-lm", "-ldl", "-lz",
-        "-Wl,-soname,libisaac.so", "-Wl,-z,max-page-size=16384",
+        f"-Wl,-soname,lib{LIB}.so", "-Wl,-z,max-page-size=16384",
         "-Wl,--no-undefined", *["-Wl,--wrap=" + f for f in LIBM],
     ])
     if r.returncode:

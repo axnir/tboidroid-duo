@@ -2,6 +2,14 @@
 
 What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-changelog.md](docs/tboi-recomp-changelog.md).
 
+## 0.3.1
+
+- **Repentance+ v1.9.7.22**, the update Steam put out on 24 December, can be imported. v1.9.7.20 still works: the app has what each one needs and
+  picks it by itself. If you already play with v1.9.7.20 you do not have to do anything.
+- To go to v1.9.7.22, import the new files over the old ones (*More options > Import files*). Saves stay, and so does a run you left halfway.
+- **Playing together:** everybody in a room needs the same version of the game. Rooms of the other one are not in the list.
+- TboiDroid Link, for a friend on a PC, works with both too. It has to be this new one for v1.9.7.22.
+
 ## 0.3.0
 
 - **Security, playing together:** in 0.2.x, somebody on your own network could read what the players sent each other and throw them out of the

@@ -8,17 +8,23 @@ use std::sync::{Mutex, OnceLock};
 
 /// Raise it when the code changes: files made by another version are not used.
 const VERSION: u32 = 3;
-pub const TEXT: (u32, u32) = (0x401000, 0xb3a014);
+/// Where the program's code is, from its own headers (".text"): each version of the game has it a little longer.
+pub fn text_of(img: &Image) -> (u32, u32) {
+    let u = |va: u32, n: usize| img.bytes(va, n).iter().take(n).rev().fold(0u32, |a, b| a << 8 | *b as u32); const BASE: u32 = 0x400000;
+    let pe = BASE + u(BASE + 0x3c, 4); let (n, opt) = (u(pe + 6, 2), u(pe + 20, 2));
+    for i in 0..n { let s = pe + 24 + opt + 40 * i; if img.bytes(s, 8).starts_with(b".text\0") { let at = BASE + u(s + 12, 4); return (at, at + u(s + 8, 4)); } }
+    (0, 0)
+}
 pub const SLOTS: usize = 65536;
 
-pub struct Game { pub img: Image, pub isa: Arc<dyn TargetIsa>, starts: HashSet<u32>, slot: Mutex<HashMap<u32, u32>>, hooks: HashMap<u32, u32> }
+pub struct Game { pub img: Image, pub text: (u32, u32), pub isa: Arc<dyn TargetIsa>, starts: HashSet<u32>, slot: Mutex<HashMap<u32, u32>>, hooks: HashMap<u32, u32> }
 impl Host for Game {
     fn is_start(&self, va: u32) -> bool { self.starts.contains(&va) }
-    fn slot(&self, va: u32) -> Option<u32> { let mut s = self.slot.lock().unwrap(); let n = s.len() as u32; match s.get(&va) { Some(&i) => Some(i), None if (n as usize) < SLOTS && va >= TEXT.0 && va < TEXT.1 => { s.insert(va, n); Some(n) } None => None } }
+    fn slot(&self, va: u32) -> Option<u32> { let mut s = self.slot.lock().unwrap(); let n = s.len() as u32; match s.get(&va) { Some(&i) => Some(i), None if (n as usize) < SLOTS && va >= self.text.0 && va < self.text.1 => { s.insert(va, n); Some(n) } None => None } }
     fn hook(&self, va: u32) -> Option<u32> { self.hooks.get(&va).copied() }
 }
 fn tr(g: &Game, va: u32) -> Result<Code, String> {
-    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| translate(&g.img, &*g.isa, va, TEXT.0, TEXT.1, g))).unwrap_or_else(|_| Err("panic".into()))
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| translate(&g.img, &*g.isa, va, g.text.0, g.text.1, g))).unwrap_or_else(|_| Err("panic".into()))
 }
 
 static G: OnceLock<Game> = OnceLock::new();
@@ -38,6 +44,7 @@ fn hash(g: &Game) -> u64 {                                            // of the 
 /// Where functions start, found in the program itself: what it calls, and the addresses of code kept in its data or its
 /// instructions. One missed or one too many changes nothing: code is translated from any address when it is needed.
 pub fn find_starts(img: &Image) -> HashSet<u32> {
+    #[allow(non_snake_case)] let TEXT = text_of(img);
     let text = img.bytes(TEXT.0, (TEXT.1 - TEXT.0) as usize); let mut out = HashSet::new();
     let at = |va: u32| text.get(va.wrapping_sub(TEXT.0) as usize).copied();
     let good = |va: u32, strict: bool| { let Some(c) = at(va) else { return false }; if matches!(c, 0xcc | 0x00) { return false; } if !strict && c == 0xff && at(va + 1) == Some(0x25) { return true; }
@@ -56,8 +63,8 @@ pub fn find_starts(img: &Image) -> HashSet<u32> {
 pub unsafe extern "C" fn td_init(segs: *const u8, len: usize, hooks: *const u32, nh: usize) {
     std::panic::set_hook(Box::new(|_| {}));
     let h = std::slice::from_raw_parts(hooks, 2 * nh);
-    let img = Image::new(std::slice::from_raw_parts(segs, len).to_vec()); let starts = find_starts(&img);
-    let _ = G.set(Game { img, isa: isa(None), starts, slot: Mutex::default(), hooks: h.chunks(2).map(|x| (x[0], x[1])).collect() });
+    let img = Image::new(std::slice::from_raw_parts(segs, len).to_vec()); let starts = find_starts(&img); let text = text_of(&img);
+    let _ = G.set(Game { img, text, isa: isa(None), starts, slot: Mutex::default(), hooks: h.chunks(2).map(|x| (x[0], x[1])).collect() });
 }
 /// How many functions there are.
 #[no_mangle]
@@ -74,7 +81,7 @@ unsafe fn cstr<'a>(p: *const libc::c_char) -> &'a str { std::ffi::CStr::from_ptr
 pub unsafe extern "C" fn td_make(path: *const libc::c_char, threads: u32) -> i32 {
     let g = G.get().unwrap(); let path = cstr(path); let want = hash(g);
     if let Ok(mut f) = std::fs::File::open(path) { use std::io::Read; let mut h = [0u8; 16]; if f.read_exact(&mut h).is_ok() && &h[..8] == b"TDJIT001" && h[8..] == want.to_le_bytes() { return 0; } }
-    let mut v: Vec<u32> = g.starts.iter().copied().filter(|x| *x >= TEXT.0 && *x < TEXT.1).collect(); v.sort();
+    let mut v: Vec<u32> = g.starts.iter().copied().filter(|x| *x >= g.text.0 && *x < g.text.1).collect(); v.sort();
     let next = AtomicUsize::new(0); let out: Mutex<Vec<(u32, Code)>> = Mutex::default(); let bad = AtomicU32::new(0); DONE.store(0, Relaxed);
     std::thread::scope(|s| for _ in 0..threads.max(1) { let _ = std::thread::Builder::new().stack_size(32 << 20).spawn_scoped(s, || loop {
         let k = next.fetch_add(1, Relaxed); if k >= v.len() { break; }

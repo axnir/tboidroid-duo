@@ -509,7 +509,7 @@ public final class Launcher extends Activity {
         p.addView(same);
         new Thread(() -> {
             try {
-                GameCode.load();
+                GameCode.load(Launcher.this);
                 String url = SteamAccount.begin(SteamAccount.device());
                 int misses = 0;
                 String fail = getString(R.string.steam_no_net);
@@ -808,6 +808,12 @@ public final class Launcher extends Activity {
 
     private interface Work { Files.Result run(Files.Progress p); }
 
+    /** The app from the start, in a new process: with another version of the game, it needs another library. */
+    private void again() {
+        startActivity(Intent.makeRestartActivityTask(getComponentName()));
+        Runtime.getRuntime().exit(0);
+    }
+
     private void work(Work w) {
         if (busy) return;
         busy = true;
@@ -829,6 +835,7 @@ public final class Launcher extends Activity {
                 bar.setVisibility(View.GONE);
                 getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 if (isDestroyed()) return;
+                if (GameCode.stale(this)) { again(); return; }
                 refresh();
                 show(page);
                 say(r.message, !r.ok);

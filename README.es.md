@@ -89,7 +89,7 @@ logros, mods, guardar al salir y Continuar, jugar solo con la pantalla táctil y
 
 Aún no se ha probado en otros móviles ni consolas: si juegas en uno, cuenta cómo ha ido en un aviso: *Más opciones*, *Exportar el registro*.
 
-Requisitos: cualquier aparato arm64 con Android 11 o posterior, con una pantalla o dos, 1,2 GB libres y Repentance+ **v1.9.7.20** de Steam.
+Requisitos: cualquier aparato arm64 con Android 11 o posterior, con una pantalla o dos, 1,2 GB libres y Repentance+ **v1.9.7.22** (la que hay ahora en Steam) o **v1.9.7.20**.
 
 Conviene saber:
 

@@ -86,7 +86,7 @@
     <string name="files_ok">Ready: %1$s in this device.</string>
     <string name="files_langs">Languages: %1$s.</string>
     <string name="btn_import">Import files</string>
-    <string name="files_help">Pick the game’s Steam folder, “The Binding of Isaac Rebirth” (in Steam: Manage, Browse local files). It has to be Repentance+ v1.9.7.20. It takes about 1.2 GB; the copy you brought can be deleted afterwards.</string>
+    <string name="files_help">Pick the game’s Steam folder, “The Binding of Isaac Rebirth” (in Steam: Manage, Browse local files). It has to be Repentance+ v1.9.7.22 or v1.9.7.20. It takes about 1.2 GB; the copy you brought can be deleted afterwards.</string>
     <string name="hdr_problem">If something goes wrong</string>
     <string name="btn_copy_log">Copy the log</string>
     <string name="btn_export_log">Export the log</string>

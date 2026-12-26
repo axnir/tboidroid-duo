@@ -17,17 +17,28 @@ import java.io.IOException;
  * imported and again when a new version of the app translates another way.
  */
 final class GameCode {
-    private static boolean loaded;
+    private static String loaded;
 
     private GameCode() { }
 
-    /** The app's own libraries; before anything of NativeBridge is used. */
-    static synchronized void load() {
-        if (loaded) return;
-        System.loadLibrary("openal");
-        System.loadLibrary("isaac");
-        loaded = true;
+    /** The library for the game that is here: there is one for each version of it. */
+    private static String library(Context c) {
+        GameImage.Version v = GameImage.of(new File(Files.root(c), "isaac.segs.bin"));
+        return v != null ? v.library : "isaac";
     }
+
+    /** The app's own libraries; before anything of NativeBridge is used. */
+    static synchronized void load(Context c) {
+        if (loaded != null) return;
+        String l = library(c);
+        System.loadLibrary("openal");
+        System.loadLibrary(l);
+        loaded = l;
+    }
+
+    /** Whether this process has the library of another version of the game: one was imported over it. A process keeps the
+     *  first it loads, so it has to start again (Launcher.again). */
+    static synchronized boolean stale(Context c) { return loaded != null && !loaded.equals(library(c)); }
 
     private static File code(Context c) { return new File(Files.root(c), "isaac.code"); }
     private static File mark(Context c) { return new File(Files.root(c), "isaac.code.made"); }
@@ -49,8 +60,8 @@ final class GameCode {
 
     /** Translates the game if it has to; it returns when it is done. The native side knows whether what is there will do. */
     static synchronized void prepare(Context c, Files.Progress p) throws IOException {
-        if (ready(c)) return;
-        load();
+        if (ready(c) || stale(c)) return;                   // stale: it is translated when the app is back
+        load(c);
         ActivityManager.MemoryInfo m = new ActivityManager.MemoryInfo();
         ((ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(m);
         // each thread takes up to a hundred-odd MB with the longest functions

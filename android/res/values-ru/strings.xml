@@ -86,7 +86,7 @@
     <string name="files_ok">Готово: %1$s на этом устройстве.</string>
     <string name="files_langs">Языки: %1$s.</string>
     <string name="btn_import">Импортировать файлы</string>
-    <string name="files_help">Выбери папку игры из Steam, «The Binding of Isaac Rebirth» (в Steam: Управление, Просмотреть локальные файлы). Нужна Repentance+ v1.9.7.20. Займёт около 1,2 ГБ; принесённую копию потом можно удалить.</string>
+    <string name="files_help">Выбери папку игры из Steam, «The Binding of Isaac Rebirth» (в Steam: Управление, Просмотреть локальные файлы). Нужна Repentance+ v1.9.7.22 или v1.9.7.20. Займёт около 1,2 ГБ; принесённую копию потом можно удалить.</string>
     <string name="hdr_problem">Если что-то не так</string>
     <string name="btn_copy_log">Скопировать журнал</string>
     <string name="btn_export_log">Экспортировать журнал</string>
