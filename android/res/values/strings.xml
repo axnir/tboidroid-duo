@@ -109,6 +109,9 @@
     <string name="cancel">Cancel</string>
     <string name="imp_whole_folder">That is only part of the game. Pick the whole folder, the one with isaac-ng.exe in it.</string>
     <string name="imp_version">This is another version of the game. TboiDroid Duo needs Repentance+ v%1$s from Steam.</string>
+    <string name="imp_version_is">This folder has %1$s. TboiDroid Duo needs Repentance+ v%2$s from Steam.</string>
+    <string name="imp_no_plus">This folder has %1$s, without Repentance+. It is a free DLC: install it in Steam and copy the folder again.</string>
+    <string name="imp_changed">This is %1$s, but another program has changed its isaac-ng.exe (some launchers do it to open the game). Use “Verify integrity of game files” or download it again, and import it before opening it there.</string>
     <string name="imp_missing">The game’s folder is not complete: %1$s is missing. In Steam, use “Verify integrity of game files” and copy it again.</string>
     <string name="opening">Opening the game…</string>
     <string name="opening_menu">Touch the screen or press a button for the menu</string>
@@ -160,10 +163,10 @@
     <string name="tc_usual">As it was</string>
     <string name="tc_done">Done</string>
     <string name="row_steam">Steam account</string>
-    <string name="row_steam_help">Only if you have the game on Steam: your achievements, on your account.</string>
+    <string name="row_steam_help">Only if you have the game on Steam: your achievements and, if you want, your saves.</string>
     <string name="row_steam_in">Your achievements go to your account.</string>
     <string name="steam_what">Sign in only if this Steam account has the game: the achievements it gives you here will reach the account.</string>
-    <string name="steam_without">You do not need this to play. Without it, the game’s folder is enough and everything works the same, playing online included; only the achievements stay off Steam.</string>
+    <string name="steam_without">You do not need this to play. Without it, the game’s folder is enough and everything works the same, playing online included; only the achievements and Steam Cloud are left out.</string>
     <string name="steam_no_game">This Steam account does not have the game, so it has been signed out and nothing has been kept. You can play just the same, online too.</string>
     <string name="steam_safe">You do not type your password: you approve it in the Steam app on your phone. The key it gives is kept encrypted on this device and only ever sent to Steam. You can take it away in Steam whenever you like.</string>
     <string name="steam_enter">Sign in with Steam</string>
@@ -220,4 +223,23 @@
     <string name="licenses_title">Licenses</string>
     <string name="licenses_help">What others wrote and is in this app</string>
     <string name="licenses_note">Touch one to read it.</string>
+    <string name="saves_row">Saves in Steam Cloud</string>
+    <string name="saves_help">The same saves here and on your PC: the newest comes when you play, and yours goes when you leave.</string>
+    <string name="saves_note">On the PC, close the game and let Steam finish before playing here. What gets replaced is kept in Earlier progress. A run in progress opens only with the same mods on both.</string>
+    <string name="saves_wait">Checking your saves in Steam…</string>
+    <string name="saves_skip">Press Play again to start without waiting.</string>
+    <string name="saves_same">Your saves are the same here and in Steam.</string>
+    <string name="saves_moved">Saves brought from Steam: %1$d. Sent to Steam: %2$d.</string>
+    <string name="saves_later">One is still different here and in Steam. You will be asked again the next time you play.</string>
+    <string name="saves_broken">A save is damaged or from a newer version, and has been left as it was.</string>
+    <string name="saves_no_net">Steam does not answer. Your saves stay as they were here.</string>
+    <string name="saves_ask">Save %1$d is different here and in Steam</string>
+    <string name="saves_ask_here">On this device: %1$s</string>
+    <string name="saves_ask_there">In Steam: %1$s</string>
+    <string name="saves_ask_more">Which one do you want to keep? The other’s progress will be in “%1$s”.</string>
+    <string name="saves_use_here">This device’s</string>
+    <string name="saves_use_there">Steam’s</string>
+    <string name="saves_use_later">Later</string>
+    <string name="saves_run">run in progress</string>
+    <string name="saves_newer">In Steam there is a run from a newer version of the game, which this one cannot open. That save has not moved: finish the run on the PC, or import the new version here.</string>
 </resources>

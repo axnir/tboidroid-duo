@@ -64,7 +64,7 @@ LUA_CORE = ("lapi lcode lctype ldebug ldo ldump lfunc lgc llex lmem lobject lopc
             "lbitlib lcorolib ldblib liolib lmathlib loslib lstrlib ltablib lutf8lib "
             "loadlib linit").split()
 
-STEAM_SOURCES = {"native_steamcm.c", "native_steamproto.c", "native_steamsync.c",
+STEAM_SOURCES = {"native_steamcm.c", "native_steamproto.c",
                  "native_steamauth.c", "native_qr.c", "native_sha1.c", "native_zip.c"}
 SKIP_NATIVE = {"native_window.c", "native_window_sdl.c", "native_lua_state.c"} | STEAM_SOURCES
 
@@ -433,7 +433,7 @@ def main() -> int:
             continue
         units.append((s, HOST_FLAGS, "native_"))
 
-    # Steam Cloud transport (CM over TLS, sync engine, QR auth, SHA-1, ZIP)
+    # Steam Cloud transport (CM over TLS, upstream's sync engine, QR auth, SHA-1, ZIP)
     for s in sorted((HOST / "native").glob("*.c")):
         if s.name in STEAM_SOURCES and not JIT:           # with it, ours: android/steam
             units.append((s, STEAM_FLAGS, "native_"))
@@ -444,8 +444,8 @@ def main() -> int:
               AND / "android_steam_jni.c", AND / "android_isaac_gaps.c")[:5 if JIT else 6]:
         units.append((s, HOST_FLAGS, "android_"))
     if JIT:
-        units += [(AND / n, HOST_FLAGS, "android_") for n in ("duo_net.c", "duo_board.c", "duo_secure.c", "monocypher/monocypher.c", "steam/steam_stats.c", "steam/steam_game.c", "steam/steam_link.c", "steam/steam_jni.c", "duo_co.c", "duo_backtrace.c")]
-        units += [(AND / "steam/cm" / n, STEAM_FLAGS + ["-I", str(AND / "steam/cm")], "steam_") for n in ("native_steamcm.c", "native_steamproto.c", "native_steamauth.c", "native_steamsync.c", "native_qr.c", "native_sha1.c", "native_zip.c")]
+        units += [(AND / n, HOST_FLAGS, "android_") for n in ("duo_net.c", "duo_board.c", "duo_secure.c", "monocypher/monocypher.c", "steam/steam_stats.c", "steam/steam_game.c", "steam/steam_link.c", "steam/steam_cloud.c", "steam/steam_jni.c", "duo_co.c", "duo_backtrace.c")]
+        units += [(AND / "steam/cm" / n, STEAM_FLAGS + ["-I", str(AND / "steam/cm")], "steam_") for n in ("native_steamcm.c", "native_steamproto.c", "native_steamauth.c", "native_qr.c", "native_sha1.c", "native_zip.c")]
         units += [(s, LIBM_FLAGS, "libm_") for s in sorted((AND / "libm").glob("*.c"))]
 
     if GAME:

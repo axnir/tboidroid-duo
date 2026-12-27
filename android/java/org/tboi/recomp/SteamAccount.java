@@ -24,7 +24,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
 /**
- * The player's own Steam account, so that the achievements the game gives reach it. The password is never typed here nor
+ * The player's own Steam account, so that the achievements the game gives reach it, and the saves if they want (SteamCloud). The password is never typed here nor
  * seen: Steam shows a code, the player's Steam app approves it, and what comes back is a key for this device alone, which
  * the player can take away from Steam whenever they like.
  *
@@ -69,7 +69,7 @@ final class SteamAccount {
     }
 
     /** The account's number and its key, or null. One that cannot be read any more (another device, a wiped Keystore) is dropped. */
-    private static String[] session(Context c) {
+    static String[] session(Context c) {
         File f = file(c);
         if (!f.exists()) return null;
         byte[] clear = null;
@@ -139,7 +139,7 @@ final class SteamAccount {
         boolean told = s != null && revoke(s[0], s[1]) == 0;
         file(c).delete();
         try { KeyStore k = KeyStore.getInstance("AndroidKeyStore"); k.load(null); k.deleteEntry(ALIAS); } catch (GeneralSecurityException | IOException e) { Log.w(TAG, "steam: " + e.getClass().getSimpleName()); }
-        prefs(c).edit().remove(NAME).apply();
+        prefs(c).edit().remove(NAME).remove(SteamCloud.PREF).apply();
         state(c).delete();
         return told;
     }

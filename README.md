@@ -39,6 +39,8 @@ Android. Without that work, and the projects behind it, this one would not exist
   code over the internet. No account needed. What you send each other is encrypted.
 - **With a friend on a PC** (new): [TboiDroid Link](pc-link/README.md), one file next to their game. Windows and Linux, with a step by step guide.
 - **Your achievements, on your Steam account**, if you want and it has the game: you approve a code in the Steam app and never type your password.
+- **Your saves in Steam Cloud**, if you turn it on there too: the same ones on your PC and here. If a save has changed on both sides it asks
+  which one to keep, and keeps the progress of the other.
   You do not need it to play: without an account the game's folder is enough, and playing online works the same.
 - **A mod library** in the start menu, with what is published on GameBanana and each author's name. Mods in a ZIP or a folder, too.
 - **More than runs.** The completion marks of each save file while you choose it, what every character has left to beat, how
@@ -108,10 +110,16 @@ Good to know:
    and keep it updated: add `https://github.com/espi0207/tboidroid-duo` as an app.
 2. On the PC, in Steam: right click on the game, *Manage*, *Browse local files*. Copy that whole folder, *The Binding of Isaac
    Rebirth*, to your device.
+   **Repentance+ is a separate free DLC.** Check that it's installed in Steam: without it the folder looks right, but the game can't be imported.
+
+   No PC? A launcher that downloads from Steam on Android works too: Repentance+ included (it is a free DLC), and import it before opening the game there.
 3. Open TboiDroid Duo, tap **Import files** and pick the folder. You can delete the copy afterwards.
 4. Tap **Play**. The first time it prepares the game from your copy (a progress bar; about 12 seconds on an AYN Thor).
 
-To bring your progress, copy `rep+persistentgamedata1.dat` from *Steam\userdata\\<a number>\250900\remote* (or, if you do not use
+To have the same saves as on your PC, sign in under **Steam account** and turn on **Saves in Steam Cloud**. A run goes on only with the same mods, and one of
+v1.9.7.22 needs that version here. It is new: export your saves first.
+
+To bring your progress without an account, copy `rep+persistentgamedata1.dat` from *Steam\userdata\\<a number>\250900\remote* (or, if you do not use
 Steam Cloud, from *Documents\My Games\Binding of Isaac Repentance+*) and import it in **More options**. A save of Rebirth,
 Afterbirth, Afterbirth+ or Repentance works too: the game converts it. The app keeps copies of your progress as you play; **Earlier progress**, there too, puts one back.
 Turn on **Open the game directly** to skip the start menu; tap the screen or press a button while it
@@ -165,7 +173,7 @@ What changed in each version: [`CHANGELOG.md`](CHANGELOG.md).
 - [tboi-recomp](https://github.com/caos-obliquo/tboi-recomp), by caos-obliquo, and the projects behind it:
   [the-browsing-of-isaac](https://github.com/chiikabu/the-browsing-of-isaac) and
   [isaac-repentance-plus-native-aarch64](https://github.com/erofey88/isaac-repentance-plus-native-aarch64).
-- The Steam client that sends the achievements: erofey88's, from the project above, with some changes.
+- The Steam client that sends the achievements and the saves: erofey88's, from the project above, with some changes.
 - The mod library: [GameBanana](https://gamebanana.com), and the authors of each mod.
 - What keeps playing together private: [Monocypher](https://monocypher.org), by Loup Vaillant.
 - [Enhanced Boss Bars](https://github.com/wofsauge/Enhanced-Boss-Bars), by Wofsauge (MIT): the app downloads it from there if

@@ -27,13 +27,13 @@ final class GameImage {
     /** A version of the game this app knows: its isaac-ng.exe, when it was made (in its own headers), and the library with
      *  the places of that one (android/versions). */
     static final class Version {
-        final String name, sha256, library; final int made;
-        Version(String name, String sha256, int made, String library) { this.name = name; this.sha256 = sha256; this.made = made; this.library = library; }
+        final String name, sha256, library; final int made, runs;             // runs: the version its gamestateN.dat have
+        Version(String name, String sha256, int made, int runs, String library) { this.name = name; this.sha256 = sha256; this.made = made; this.runs = runs; this.library = library; }
     }
     /** Repentance+, from the newest: Steam builds 27665785 and 26934614. */
     static final Version[] KNOWN = {
-        new Version("1.9.7.22", "b45abb39fe9a48eaeb975bc85f44c578c623ed0d555365cf76e4237254e6387e", 0x6b2e00d5, "isaac-1.9.7.22"),
-        new Version("1.9.7.20", "c8337b957b7805aee1eac0c49cc7a8ea7ba2e195c7f84a0ab41051406df9426a", 0x6b0775bf, "isaac"),
+        new Version("1.9.7.22", "b45abb39fe9a48eaeb975bc85f44c578c623ed0d555365cf76e4237254e6387e", 0x6b2e00d5, 171, "isaac-1.9.7.22"),
+        new Version("1.9.7.20", "c8337b957b7805aee1eac0c49cc7a8ea7ba2e195c7f84a0ab41051406df9426a", 0x6b0775bf, 170, "isaac"),
     };
 
     /** The version an isaac-ng.exe is, or null: another one. */
@@ -42,6 +42,39 @@ final class GameImage {
         for (Version v : KNOWN) if (v.sha256.equals(h)) return v;
         return null;
     }
+
+    // ---- when it is none of these: why
+
+    static final int OTHER = 0, NO_PLUS = 1, CHANGED = 2;
+
+    /** Which game an isaac-ng.exe says it is, from the title of its window: "Repentance v1.7.9b"; null if it does not say. */
+    static String title(byte[] exe) {
+        byte[] head = "Binding of Isaac: ".getBytes(StandardCharsets.US_ASCII);
+        for (int i = 0; i + head.length < exe.length; i++) {
+            int k = 0;
+            while (k < head.length && exe[i + k] == head[k]) k++;
+            if (k < head.length) continue;
+            int end = i + k;
+            while (end < exe.length && end < i + k + 60 && exe[end] >= 32 && exe[end] < 127) end++;
+            java.util.regex.Matcher m = TITLE.matcher(new String(exe, i + k, end - i - k, StandardCharsets.US_ASCII));
+            if (m.lookingAt()) return m.group(1) + " v" + m.group(2);
+        }
+        return null;
+    }
+    private static final java.util.regex.Pattern TITLE = java.util.regex.Pattern.compile("(\\w+\\+?) v(\\d+(?:\\.\\d+[a-z]?)+)");
+
+    /** Why one is not good: another version; the game without Repentance+; or one of ours that something has changed since
+     *  Steam put it there, as some launchers for Android do. */
+    static int why(byte[] exe) {
+        String t = title(exe);
+        if (t == null) return OTHER;
+        if (!t.startsWith("Repentance+ ")) return NO_PLUS;
+        for (Version v : KNOWN) if (t.equals("Repentance+ v" + v.name)) return CHANGED;
+        return OTHER;
+    }
+
+    /** A file that may be the game's program as Steam left it: those launchers keep it beside theirs, "isaac-ng.exe.original.exe". */
+    static boolean maybe(String name) { return name.toLowerCase(Locale.ROOT).startsWith("isaac-ng."); }
 
     /** The version an isaac.segs.bin was made from, or null: none of these. */
     static Version of(File segs) {

@@ -10,10 +10,12 @@
 
 extern void sec_wipe(void *p, size_t n); extern void isaac_log(const char *f, ...);
 enum { GET = 818, GOT = 819, STORE = 5466, STORED = 821 };
+/* one at a time talks to Steam: the client has one set of buffers */
+pthread_mutex_t steam_one = PTHREAD_MUTEX_INITIALIZER;
 static pthread_mutex_t g_m = PTHREAD_MUTEX_INITIALIZER; static pthread_cond_t g_c = PTHREAD_COND_INITIALIZER; static pthread_t g_t;
 static struct { uint32_t app; uint64_t account; char token[1024]; int run, hurry, state; } g;
 
-int steam_link_once(uint32_t app, uint64_t account, const char *token) {
+static int once(uint32_t app, uint64_t account, const char *token) {
   isaac_steam_transport t; char err[200] = ""; uint8_t b[2048]; const void *r; size_t n, l;
   if (isaac_steamcm_open(account, token, 12000, &t, err, sizeof err)) { isaac_log("[steam] %s", err); return isaac_steamcm_token_refused() ? STEAM_LINK_SIGN_IN_AGAIN : STEAM_LINK_NO_NET; }
   int state = STEAM_LINK_NO_NET, own = t.owns(t.state, app, err, sizeof err);
@@ -28,6 +30,7 @@ int steam_link_once(uint32_t app, uint64_t account, const char *token) {
   if (state == STEAM_LINK_NO_NET) isaac_log("[steam] %s", err[0] ? err : "not the answer that was expected");
   t.close(t.state); return state;
 }
+int steam_link_once(uint32_t app, uint64_t account, const char *token) { pthread_mutex_lock(&steam_one); int s = once(app, account, token); pthread_mutex_unlock(&steam_one); return s; }
 int steam_link_owns(uint32_t app, uint64_t account, const char *token) {
   isaac_steam_transport t; char err[200] = ""; if (isaac_steamcm_open(account, token, 12000, &t, err, sizeof err)) { isaac_log("[steam] %s", err); return -1; }
   int own = t.owns(t.state, app, err, sizeof err); if (own < 0) isaac_log("[steam] %s", err);

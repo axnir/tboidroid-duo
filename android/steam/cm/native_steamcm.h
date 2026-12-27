@@ -81,6 +81,9 @@ void isaac_steamcm_device(const char *name);
 int isaac_steamcm_exchange(unsigned emsg, const void *body, size_t len, unsigned want, int timeout_ms,
                            const void **reply, size_t *reply_len, char *err, size_t errcap);
 
+/* Deletes a file of the account's cloud, in an open session. 0 or -1. */
+int isaac_steamcm_cloud_delete(uint32_t appid, const char *name, char *err, size_t errcap);
+
 /* Largest save the transport accepts, and the buffers it needs. */
 #define ISAAC_STEAMCM_MAX_FILE (1u << 20)
 

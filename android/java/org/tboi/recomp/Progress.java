@@ -8,8 +8,6 @@ import android.util.Log;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -50,7 +48,7 @@ final class Progress {
         }
     }
 
-    private static void keep(Context c, int slot) throws IOException {
+    static void keep(Context c, int slot) throws IOException {
         File now = Files.save(c, slot);
         if (!now.isFile() || now.length() == 0 || now.length() > LARGEST) return;
         byte[] b = java.nio.file.Files.readAllBytes(now.toPath());
@@ -59,6 +57,11 @@ final class Progress {
         if (!l.isEmpty() && l.get(0).file.length() == b.length && Arrays.equals(b, java.nio.file.Files.readAllBytes(l.get(0).file.toPath()))) return;
         Files.copy(new ByteArrayInputStream(b), new File(folder(c), "persistentgamedata" + slot + "." + stamp().format(new Date()) + ".dat"));
         thin(of(c, slot));
+    }
+
+    /** One that is not going to be here nor anywhere else: apart, where they are not thinned out. */
+    static void keepApart(Context c, String name, byte[] b) throws IOException {
+        Files.copy(new ByteArrayInputStream(b), new File(Files.root(c), "isaacduo-copias/antes-de-importar/" + System.currentTimeMillis() + "-" + name));
     }
 
     /** Leaves the last few, and before them one for each day. */
@@ -101,28 +104,13 @@ final class Progress {
 
     private static boolean isSave(byte[] b) { return b.length > 32 && new String(b, 0, 11, StandardCharsets.US_ASCII).equals("ISAACNGSAVE"); }
 
-    /** The file is a row of parts: kind, room in memory, how many, and the things, of four bytes in kinds 2 and 3 and of one in
-     *  the others. In 1 are the secrets, in 2 the counters. The first eight have to be whole: a file cut short is no use. */
     private static void look(Copy x) {
         try {
             if (x.file.length() > LARGEST) return;
-            byte[] b = java.nio.file.Files.readAllBytes(x.file.toPath());
-            if (!isSave(b)) return;
-            ByteBuffer d = ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN);
-            int secrets = 0, p = 0x14;
-            for (int kind = 1; kind <= 8; kind++) {
-                if (p + 12 > b.length || d.getInt(p) != kind) return;
-                long n = d.getInt(p + 8), bytes = kind == 2 || kind == 3 ? n * 4 : n;
-                p += 12;
-                if (n < 0 || bytes > b.length - p) return;
-                if (kind == 1) for (int i = 1; i < n; i++) if (b[p + i] != 0) secrets++;
-                if (kind == 2 && n > DEATHS) x.deaths = d.getInt(p + 4 * DEATHS);
-                p += (int) bytes;
-            }
-            x.secrets = secrets;
+            int[] l = SaveSync.look(java.nio.file.Files.readAllBytes(x.file.toPath()));
+            if (l != null) { x.secrets = l[0]; x.deaths = l[1]; }
         } catch (IOException | RuntimeException e) { Log.w("IsaacDuo", "copy " + x.file.getName() + ": " + e); }
     }
-    private static final int DEATHS = 10;
 
     /** Puts a copy back. What the save has now is kept first, so this can be undone the same way. */
     static Files.Result restore(Context c, Copy x) {

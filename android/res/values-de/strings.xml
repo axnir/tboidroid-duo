@@ -109,6 +109,9 @@
     <string name="cancel">Abbrechen</string>
     <string name="imp_whole_folder">Das ist nur ein Teil des Spiels. Wähle den ganzen Ordner, den mit isaac-ng.exe.</string>
     <string name="imp_version">Das ist eine andere Version des Spiels. TboiDroid Duo braucht Repentance+ v%1$s von Steam.</string>
+    <string name="imp_version_is">In diesem Ordner ist %1$s. TboiDroid Duo braucht Repentance+ v%2$s von Steam.</string>
+    <string name="imp_no_plus">In diesem Ordner ist %1$s, ohne Repentance+. Das ist ein kostenloser DLC: Installiere ihn in Steam und kopiere den Ordner noch einmal.</string>
+    <string name="imp_changed">Das ist %1$s, aber ein anderes Programm hat die isaac-ng.exe verändert (manche tun das, um das Spiel zu öffnen). Nutze „Dateien auf Fehler überprüfen“ oder lade es neu herunter und importiere es, bevor du es dort öffnest.</string>
     <string name="imp_missing">Der Spielordner ist unvollständig: %1$s fehlt. Nutze in Steam „Dateien auf Fehler überprüfen“ und kopiere ihn noch einmal.</string>
     <string name="opening">Spiel wird geöffnet…</string>
     <string name="opening_menu">Für das Menü tippen oder eine Taste drücken</string>
@@ -160,10 +163,10 @@
     <string name="tc_usual">Standard</string>
     <string name="tc_done">Fertig</string>
     <string name="row_steam">Steam-Konto</string>
-    <string name="row_steam_help">Nur wenn du das Spiel auf Steam hast: deine Erfolge, auf deinem Konto.</string>
+    <string name="row_steam_help">Nur wenn du das Spiel auf Steam hast: deine Erfolge und, wenn du willst, deine Spielstände.</string>
     <string name="row_steam_in">Deine Erfolge gehen auf dein Konto.</string>
     <string name="steam_what">Melde dich nur an, wenn dieses Steam-Konto das Spiel hat: Die Erfolge, die es dir hier gibt, landen auf dem Konto.</string>
-    <string name="steam_without">Zum Spielen brauchst du das nicht. Ohne Konto reicht der Ordner des Spiels, und alles funktioniert genauso, auch online; nur die Erfolge kommen nicht zu Steam.</string>
+    <string name="steam_without">Zum Spielen brauchst du das nicht. Ohne Konto reicht der Ordner des Spiels, und alles funktioniert genauso, auch online; nur die Erfolge auf Steam und die Steam Cloud fehlen dann.</string>
     <string name="steam_no_game">Dieses Steam-Konto hat das Spiel nicht. Es wurde abgemeldet und nichts gespeichert. Du kannst genauso spielen, auch online.</string>
     <string name="steam_safe">Du gibst kein Passwort ein: Du bestätigst in der Steam-App auf deinem Handy. Der Schlüssel, den du bekommst, bleibt verschlüsselt auf diesem Gerät und geht nur an Steam. In Steam kannst du ihn jederzeit entziehen.</string>
     <string name="steam_enter">Mit Steam anmelden</string>
@@ -220,4 +223,23 @@
     <string name="licenses_title">Lizenzen</string>
     <string name="licenses_help">Was andere geschrieben haben und in dieser App steckt</string>
     <string name="licenses_note">Zum Lesen antippen.</string>
+    <string name="saves_row">Spielstände in der Steam Cloud</string>
+    <string name="saves_help">Dieselben Spielstände hier und auf deinem PC: Der neueste kommt, wenn du spielst, und deiner geht, wenn du aufhörst.</string>
+    <string name="saves_note">Schließe das Spiel am PC und lass Steam fertig werden, bevor du hier spielst. Was ersetzt wird, bleibt unter „Früherer Fortschritt“. Ein laufender Lauf öffnet sich nur mit denselben Mods auf beiden Geräten.</string>
+    <string name="saves_wait">Deine Spielstände in Steam werden geprüft …</string>
+    <string name="saves_skip">Drücke noch einmal auf Spielen, um ohne Warten zu starten.</string>
+    <string name="saves_same">Deine Spielstände sind hier und in Steam gleich.</string>
+    <string name="saves_moved">Von Steam geholt: %1$d. An Steam gesendet: %2$d.</string>
+    <string name="saves_later">Einer ist hier und in Steam noch verschieden. Beim nächsten Spielen wirst du wieder gefragt.</string>
+    <string name="saves_broken">Ein Spielstand ist beschädigt oder aus einer neueren Version und blieb, wie er war.</string>
+    <string name="saves_no_net">Steam antwortet nicht. Deine Spielstände bleiben hier, wie sie waren.</string>
+    <string name="saves_ask">Spielstand %1$d ist hier und in Steam verschieden</string>
+    <string name="saves_ask_here">Auf diesem Gerät: %1$s</string>
+    <string name="saves_ask_there">In Steam: %1$s</string>
+    <string name="saves_ask_more">Welchen willst du behalten? Der Fortschritt des anderen liegt dann unter „%1$s“.</string>
+    <string name="saves_use_here">Den von hier</string>
+    <string name="saves_use_there">Den von Steam</string>
+    <string name="saves_use_later">Später</string>
+    <string name="saves_run">laufender Lauf</string>
+    <string name="saves_newer">In Steam liegt ein laufender Lauf aus einer neueren Version des Spiels, den diese nicht öffnen kann. Dieser Spielstand blieb unverändert: Beende den Lauf am PC oder importiere hier die neue Version.</string>
 </resources>

@@ -150,6 +150,7 @@ public class IsaacActivity extends Activity {
         super.onResume();
         ControlsView.readPadLayout(this);
         NativeBridge.setPaused(0);
+        away = false;
         if (typing != null) typing.resume();
         Together.awake(true);
         showPanel();
@@ -168,6 +169,7 @@ public class IsaacActivity extends Activity {
         try {
             android.view.Display d = DuoPanel.findSecondDisplay(this);
             if (d == null) return;
+            GameSound.take(this);
             panel = new DuoPanel(this, d);
             // While it is up it shows coins, bombs and keys, so the top HUD leaves them out; back if it goes away
             // (screen unplugged, app closed): with a single screen the game's HUD is untouched.
@@ -186,16 +188,30 @@ public class IsaacActivity extends Activity {
     protected void onStop() {
         super.onStop();
         // Asleep it stays, ready for waking up; if you go somewhere else, the other display goes back to what it had.
-        if (getSystemService(android.os.PowerManager.class).isInteractive()) PanelBack.close();
+        if (getSystemService(android.os.PowerManager.class).isInteractive()) { PanelBack.close(); GameSound.leave(this); }
     }
 
     @Override
     protected void onDestroy() {
         PanelBack.close();
+        GameSound.leave(this);
         if (panel != null) { try { panel.dismiss(); } catch (Throwable ignored) { } panel = null; }
         super.onDestroy();
         // The game keeps its state for as long as its process lives: the next time has to start in a new one.
         if (over) new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 300);
+    }
+
+    private volatile boolean away;
+    /** In the background, once the game has written the run (PREF_SAVE_LEAVE): from here it may never come back. */
+    private void sendSaves() {
+        away = true;
+        final android.content.Context app = getApplicationContext();
+        final boolean cloud = SteamCloud.on(this);
+        new Thread(() -> {
+            android.os.SystemClock.sleep(2500);
+            if (away) BundledMods.runsBack(Files.root(app));
+            if (away && cloud) new SteamCloud.Turn().go(app, true, null);
+        }, "steam-saves-up").start();
     }
 
     @Override
@@ -205,6 +221,7 @@ public class IsaacActivity extends Activity {
         if (typing != null) typing.pause();
         Together.awake(false);
         SteamAccount.pause(this);
+        sendSaves();
         controls.releaseAll();
     }
 

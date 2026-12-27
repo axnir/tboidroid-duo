@@ -91,6 +91,7 @@ static void say(const char *fmt, ...) {
 #define ERESULT_OK        1
 #define ERESULT_DUPLICATE 29
 #define ERESULT_INVALID_PASSWORD 5
+#define ERESULT_FILE_NOT_FOUND 9
 #define ERESULT_ACCESS_DENIED 15
 #define ERESULT_EXPIRED 27
 
@@ -967,24 +968,33 @@ static void url_describe(const char *what) {
 static int cloud_enumerate(void *state, uint32_t appid, isaac_cloud_file *out, size_t max,
                            size_t *count, char *err, size_t errcap) {
     (void)state;
+    /* Changed: page by page to the end. One left out would look like a save that is not in the cloud. */
+    size_t found = 0;
+    uint64_t total = 0;
+    do {
+    size_t before = found;
     uint8_t req[32];
     isaac_pbw w;
     isaac_pbw_init(&w, req, sizeof req);
     isaac_pbw_varint(&w, 1, appid);
     isaac_pbw_varint(&w, 2, 1);            /* extended_details: we want file_sha */
     isaac_pbw_varint(&w, 3, 100);          /* count */
-    isaac_pbw_varint(&w, 4, 0);            /* start_index */
+    isaac_pbw_varint(&w, 4, found);        /* start_index */
     int rc = cm_call("Cloud.EnumerateUserFiles#1", req, w.len, 20000);
     if (rc != ERESULT_OK) {
         set_err(err, errcap, "EnumerateUserFiles: eresult %d", rc);
         return -1;
     }
-    size_t found = 0;
     isaac_pbr r;
     isaac_pbfield f;
     isaac_pbr_init(&r, g_reply_buf, g_cm.reply_len);
     while (isaac_pbr_next(&r, &f) == 1) {
-        if (f.field != 1 || f.wire != 2 || found >= max) continue;
+        if (f.field == 2 && f.wire == 0) total = f.value;
+        if (f.field != 1 || f.wire != 2) continue;
+        if (found >= max) {
+            set_err(err, errcap, "EnumerateUserFiles: more than %zu files", max);
+            return -1;
+        }
         isaac_cloud_file *file = &out[found];
         memset(file, 0, sizeof *file);
         isaac_pbr fr;
@@ -999,12 +1009,13 @@ static int cloud_enumerate(void *state, uint32_t appid, isaac_cloud_file *out, s
             default: break;
             }
         }
-        if (file->name[0]) {
-            say("cloud: %s %u B at %llu sha %.12s", file->name, file->size,
-                (unsigned long long)file->timestamp, file->sha_hex);
-            ++found;
-        }
+        ++found;
     }
+    if (found == before && found < total) {
+        set_err(err, errcap, "EnumerateUserFiles: %zu of %llu files", found, (unsigned long long)total);
+        return -1;
+    }
+    } while (found < total);
     *count = found;
     say("cloud: %zu file(s)", found);
     return 0;
@@ -1211,6 +1222,20 @@ static int cloud_upload(void *state, uint32_t appid, const char *name, const voi
     say("upload of %s: trying again (%s)", name, err);
     retry = 0;
     return cloud_upload_once(appid, name, raw, raw_len, timestamp, &retry, err, errcap);
+}
+
+/* Added. One that is not there is as good as deleted. */
+int isaac_steamcm_cloud_delete(uint32_t appid, const char *name, char *err, size_t errcap) {
+    uint8_t req[128];
+    isaac_pbw w;
+    isaac_pbw_init(&w, req, sizeof req);
+    isaac_pbw_varint(&w, 1, appid);
+    isaac_pbw_str(&w, 2, name);
+    isaac_pbw_varint(&w, 3, 1);                  /* is_explicit_delete */
+    int rc = w.overflow ? -1 : cm_call("Cloud.ClientDeleteFile#1", req, w.len, 20000);
+    if (rc == ERESULT_OK || rc == ERESULT_FILE_NOT_FOUND) return 0;
+    set_err(err, errcap, "ClientDeleteFile: eresult %d", rc);
+    return -1;
 }
 
 /* The call the Steam client makes before it runs an app. Steam issues the ticket

@@ -109,6 +109,9 @@
     <string name="cancel">Отмена</string>
     <string name="imp_whole_folder">Это только часть игры. Выбери папку целиком, ту, где есть isaac-ng.exe.</string>
     <string name="imp_version">Это другая версия игры. TboiDroid Duo нужна Repentance+ v%1$s из Steam.</string>
+    <string name="imp_version_is">В этой папке %1$s. TboiDroid Duo нужна Repentance+ v%2$s из Steam.</string>
+    <string name="imp_no_plus">В этой папке %1$s, без Repentance+. Это бесплатное DLC: установи его в Steam и скопируй папку снова.</string>
+    <string name="imp_changed">Это %1$s, но другая программа изменила isaac-ng.exe (некоторые так делают, чтобы запустить игру). Выбери «Проверить целостность файлов игры» или скачай её заново и импортируй до запуска там.</string>
     <string name="imp_missing">Папка игры неполная: не хватает %1$s. В Steam выбери «Проверить целостность файлов игры» и скопируй её снова.</string>
     <string name="opening">Игра открывается…</string>
     <string name="opening_menu">Для меню коснись экрана или нажми кнопку</string>
@@ -160,10 +163,10 @@
     <string name="tc_usual">По умолчанию</string>
     <string name="tc_done">Готово</string>
     <string name="row_steam">Аккаунт Steam</string>
-    <string name="row_steam_help">Только если игра есть у тебя в Steam: достижения — в твоём аккаунте.</string>
+    <string name="row_steam_help">Только если игра есть у тебя в Steam: достижения и, если хочешь, сохранения.</string>
     <string name="row_steam_in">Твои достижения идут в твой аккаунт.</string>
     <string name="steam_what">Входи, только если на этом аккаунте Steam есть игра: полученные здесь достижения появятся в нём.</string>
-    <string name="steam_without">Чтобы играть, это не нужно. Без аккаунта хватает папки с игрой, и всё работает так же, в том числе по сети; только достижения не попадут в Steam.</string>
+    <string name="steam_without">Чтобы играть, это не нужно. Без аккаунта хватает папки с игрой, и всё работает так же, в том числе по сети; не будет только достижений в Steam и Steam Cloud.</string>
     <string name="steam_no_game">На этом аккаунте Steam нет игры, поэтому выполнен выход и ничего не сохранено. Играть можно так же, в том числе по сети.</string>
     <string name="steam_safe">Пароль вводить не нужно: вход подтверждается в приложении Steam на телефоне. Полученный ключ хранится на этом устройстве в зашифрованном виде и отправляется только в Steam. Отозвать его можно в Steam в любой момент.</string>
     <string name="steam_enter">Войти через Steam</string>
@@ -222,4 +225,23 @@
     <string name="licenses_title">Лицензии</string>
     <string name="licenses_help">То, что написали другие и что есть в приложении</string>
     <string name="licenses_note">Нажмите, чтобы прочитать.</string>
+    <string name="saves_row">Сохранения в Steam Cloud</string>
+    <string name="saves_help">Одни и те же сохранения здесь и на ПК: новое приходит, когда начинаешь играть, а твоё уходит, когда выходишь.</string>
+    <string name="saves_note">На ПК закрой игру и дай Steam закончить, прежде чем играть здесь. Заменённое хранится в разделе «Прежний прогресс». Неоконченный забег открывается, только если моды в обоих местах одинаковые.</string>
+    <string name="saves_wait">Проверяем сохранения в Steam…</string>
+    <string name="saves_skip">Нажми «Играть» ещё раз, чтобы начать без ожидания.</string>
+    <string name="saves_same">Сохранения здесь и в Steam одинаковые.</string>
+    <string name="saves_moved">Получено из Steam: %1$d. Отправлено в Steam: %2$d.</string>
+    <string name="saves_later">Одно сохранение здесь и в Steam всё ещё разное. В следующий раз вопрос появится снова.</string>
+    <string name="saves_broken">Одно сохранение повреждено или из более новой версии, оно оставлено как есть.</string>
+    <string name="saves_no_net">Steam не отвечает. Сохранения здесь остались как были.</string>
+    <string name="saves_ask">Сохранение %1$d здесь и в Steam разное</string>
+    <string name="saves_ask_here">На этом устройстве: %1$s</string>
+    <string name="saves_ask_there">В Steam: %1$s</string>
+    <string name="saves_ask_more">Какое оставить? Прогресс другого будет в разделе «%1$s».</string>
+    <string name="saves_use_here">Отсюда</string>
+    <string name="saves_use_there">Из Steam</string>
+    <string name="saves_use_later">Позже</string>
+    <string name="saves_run">забег не окончен</string>
+    <string name="saves_newer">В Steam есть неоконченный забег из более новой версии игры, а эта его не откроет. Это сохранение не тронуто: закончи забег на ПК или импортируй сюда новую версию.</string>
 </resources>

@@ -2,6 +2,32 @@
 
 What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-changelog.md](docs/tboi-recomp-changelog.md).
 
+## 0.3.3
+
+- **Tainted characters with your fingers** (issue #5): tap the RB paper, the sheet of marks or the bloody corner of *Who am I?*, and the RB on your
+  paper in an online room. Only a controller could turn that page.
+- **Playing together with touch controls** (issue #6): the buttons for the active item, the card and the bombs were those of the host, so a guest
+  could only use theirs when the host carried one too. Now they are yours.
+- **Sound on the AYN Thor** (issue #8): with something of the app on the lower screen, the Thor gave the game the volume of that screen, which may be at
+  zero. The game now keeps the volume of the upper one.
+- **A and B in the app's menus** (issue #9): on consoles with the buttons in Nintendo's places, the menus took them by their letter and the game by where
+  they are. Now both go by where they are. In *Place the controls* a controller now reaches the buttons too.
+- **Runs that the game cannot read** (issue #9): the game throws away a run of a character of a mod that is not installed. With the saves in Steam Cloud it
+  would have been deleted there too. The app puts it back, and also keeps a copy of each run that comes from Steam.
+- The page of *Saves in Steam Cloud* says that a run in progress opens only with the same mods on both sides. That is a rule of the game, on the PC too.
+
+## 0.3.2
+
+- **Saves in Steam Cloud** (issue #3): turn it on under *Steam account*. The newest save comes when you play and yours goes when you leave. If both have
+  changed, it shows the two and you choose; what is replaced is kept in *Earlier progress*. Progress and run always travel together. Off until you turn it on.
+  - A run of a newer version of the game is left where it is: an older one would throw it away.
+  - If Steam does not answer, you play with what is here.
+  - It is new. So far it has been tested with a simulated Steam Cloud, not with real accounts: export your saves before you turn it on (*More options*).
+  - New permission: seeing whether there is a network, so as not to wait for Steam without one.
+- **Importing a game some launchers have changed** (issue #4): the ones that open the game on Android may replace `isaac-ng.exe` and leave Steam's beside it. That one is
+  used now. If the folder is not good, the menu says which game it has and what is missing: Repentance+, another version, or the original file.
+- The app no longer has the code that read a Steam key from a file; nothing used it.
+
 ## 0.3.1
 
 - **Repentance+ v1.9.7.22**, the update Steam put out on 24 December, can be imported. v1.9.7.20 still works: the app has what each one needs and

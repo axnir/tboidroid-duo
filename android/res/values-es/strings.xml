@@ -109,6 +109,9 @@
     <string name="cancel">Cancelar</string>
     <string name="imp_whole_folder">Eso es solo una parte del juego. Elige la carpeta entera, la que lleva isaac-ng.exe.</string>
     <string name="imp_version">Esta es otra versión del juego. TboiDroid Duo necesita Repentance+ v%1$s de Steam.</string>
+    <string name="imp_version_is">Esta carpeta tiene %1$s. TboiDroid Duo necesita Repentance+ v%2$s de Steam.</string>
+    <string name="imp_no_plus">Esta carpeta tiene %1$s, sin Repentance+. Es un DLC gratuito: instálalo en Steam y vuelve a copiar la carpeta.</string>
+    <string name="imp_changed">Es %1$s, pero otro programa ha cambiado su isaac-ng.exe (algunos lo hacen para abrir el juego). Usa «Verificar integridad de los archivos» o descárgalo otra vez, e impórtalo antes de abrirlo allí.</string>
     <string name="imp_missing">A la carpeta del juego le falta %1$s. En Steam, usa «Verificar integridad de los archivos» y vuelve a copiarla.</string>
     <string name="opening">Abriendo el juego…</string>
     <string name="opening_menu">Toca la pantalla o pulsa un botón para ir al menú</string>
@@ -160,10 +163,10 @@
     <string name="tc_usual">Como estaba</string>
     <string name="tc_done">Hecho</string>
     <string name="row_steam">Cuenta de Steam</string>
-    <string name="row_steam_help">Solo si tienes el juego en Steam: tus logros, en tu cuenta.</string>
+    <string name="row_steam_help">Solo si tienes el juego en Steam: tus logros y, si quieres, tus partidas.</string>
     <string name="row_steam_in">Tus logros van a tu cuenta.</string>
     <string name="steam_what">Inicia sesión solo si esta cuenta de Steam tiene el juego: los logros que te dé aquí llegarán a la cuenta.</string>
-    <string name="steam_without">No lo necesitas para jugar. Sin cuenta basta con la carpeta del juego y todo funciona igual, también el online; solo te quedas sin los logros en Steam.</string>
+    <string name="steam_without">No lo necesitas para jugar. Sin cuenta basta con la carpeta del juego y todo funciona igual, también el online; solo te quedas sin los logros en Steam y sin Steam Cloud.</string>
     <string name="steam_no_game">Esta cuenta de Steam no tiene el juego, así que se ha cerrado la sesión y no se ha guardado nada. Puedes jugar igual, también online.</string>
     <string name="steam_safe">No escribes tu contraseña: lo apruebas en la app de Steam del móvil. La clave que da se guarda cifrada en este aparato y solo se envía a Steam. Puedes quitársela desde Steam cuando quieras.</string>
     <string name="steam_enter">Iniciar sesión con Steam</string>
@@ -220,4 +223,23 @@
     <string name="licenses_title">Licencias</string>
     <string name="licenses_help">Lo que han escrito otras personas y va en esta app</string>
     <string name="licenses_note">Toca una para leerla.</string>
+    <string name="saves_row">Partidas en Steam Cloud</string>
+    <string name="saves_help">Las mismas partidas aquí y en tu PC: al jugar llega la más nueva y al salir se envía la tuya.</string>
+    <string name="saves_note">En el PC, cierra el juego y deja que Steam termine antes de jugar aquí. Lo que se reemplaza se guarda en Progreso anterior. Una partida a medias solo se abre con los mismos mods en los dos sitios.</string>
+    <string name="saves_wait">Mirando tus partidas en Steam…</string>
+    <string name="saves_skip">Pulsa Jugar otra vez para empezar sin esperar.</string>
+    <string name="saves_same">Tus partidas están igual aquí y en Steam.</string>
+    <string name="saves_moved">Partidas traídas de Steam: %1$d. Enviadas a Steam: %2$d.</string>
+    <string name="saves_later">Alguna sigue siendo distinta aquí y en Steam. Se te preguntará otra vez la próxima vez que juegues.</string>
+    <string name="saves_broken">Una partida está dañada o es de una versión más nueva, y se ha dejado como estaba.</string>
+    <string name="saves_no_net">Steam no responde. Tus partidas se quedan como estaban aquí.</string>
+    <string name="saves_ask">La partida %1$d es distinta aquí y en Steam</string>
+    <string name="saves_ask_here">En este aparato: %1$s</string>
+    <string name="saves_ask_there">En Steam: %1$s</string>
+    <string name="saves_ask_more">¿Con cuál te quedas? El progreso de la otra estará en «%1$s».</string>
+    <string name="saves_use_here">La de aquí</string>
+    <string name="saves_use_there">La de Steam</string>
+    <string name="saves_use_later">Luego</string>
+    <string name="saves_run">partida a medias</string>
+    <string name="saves_newer">En Steam hay una partida a medias de una versión más nueva del juego, y esta no puede abrirla. No se ha movido nada de ella: acábala en el PC o importa aquí la versión nueva.</string>
 </resources>

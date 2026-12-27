@@ -1,7 +1,7 @@
 # TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
 # SPDX-License-Identifier: GPL-3.0-only
-"""fake_steam.py <port> <schema.bin> <app> [how]: Steam's side, on 127.0.0.1. how: ok, notowned, refused, stale, silent, evilhost, evilonly, noise:<seed>"""
-import gzip,json,random,socket,struct,sys
+"""fake_steam.py <port> <schema.bin> <app> [how]: Steam's side, on 127.0.0.1. how: ok, notowned, refused, stale, silent, evilhost, evilonly, many (130 other files in the cloud), putfails (the first), noise:<seed>"""
+import gzip,hashlib,json,random,socket,struct,sys,threading
 def v(x):
     o=b''
     while x>127: o+=bytes([x&127|128]); x>>=7
@@ -25,6 +25,10 @@ def parse(b):
         o.append((t>>3,x))
     return o
 port,schema,app=int(sys.argv[1]),open(sys.argv[2],'rb').read(),int(sys.argv[3]); how=sys.argv[4] if len(sys.argv)>4 else 'ok'
+cloud={}; asked=[how=='putfails']
+def seed(n,b): cloud[n]=(b,1700000000+len(cloud))
+if how=='many': [seed('old_%03d.dat'%i,b'%d'%i) for i in range(130)]
+seed('rep+persistentgamedata1.dat',b'ISAACNGSAVE09R  '+bytes(range(256))*40); seed('rep+empty.dat',b'')
 rnd=random.Random(how); have={1:0b1011}; crc=5; stale=[how=='stale']
 def say(*a): print(*a,flush=True)
 def msg(e,h,b): return struct.pack('<II',e|0x80000000,len(h))+h+b
@@ -52,6 +56,13 @@ def serve(c):
         if rnd.random()<.5: d=b'HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n%x\r\n%s\r\n0\r\n\r\n'%(rnd.choice([len(b),len(b),2**64-1,2**63,70000]) if how.startswith('noise') else len(b),b)
         else: d=b'HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n'%len(b)+b
         c.sendall(spoil(d) if rnd.random()<.3 else d); return
+    if b'/ugc/' in first:
+        verb,path,_=first.decode().split(' ',2); n=path.split('/ugc/')[1]
+        if verb=='GET':
+            b=cloud[n][0]; b=spoil(b); c.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n'%len(b)+b); return
+        b=exact(f,LAST['size']); say('body',n,len(b))
+        if asked[0]: asked[0]=False; c.sendall(b'HTTP/1.1 503 No\r\nContent-Length: 0\r\n\r\n'); return
+        LAST['body']=b; c.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n'); return
     say('session with',name); c.sendall(b'HTTP/1.1 101 Switching Protocols\r\n\r\n')
     while True:
         h=exact(f,2); n=h[1]&127
@@ -60,6 +71,8 @@ def serve(c):
         elif n==127: n=struct.unpack('>Q',exact(f,8))[0]
         m=exact(f,4); d=bytes(x^m[i&3] for i,x in enumerate(exact(f,n))); e,hl=struct.unpack_from('<II',d); e&=0x7fffffff; b=parse(d[8+hl:])
         if e==5514: say('token to',name,dict(b)[108].decode(),'|',dict(b)[96].decode()); send(c,751,num(1,5 if how=='refused' else 1)+num(3,9),num(2,77))
+        elif e==151:
+            hd=dict(parse(d[8:8+hl])); m=hd[12].decode(); r,o=method(m,b); send(c,147,o,num(13,r)+lb(12,m.encode()))
         elif e==857: send(c,858,num(1,15 if how=='notowned' else 1)+num(2,app))
         elif e==818:
             if how=='silent': continue
@@ -68,9 +81,27 @@ def serve(c):
             q=dict(x for x in b if x[0]!=6); S={dict(parse(x))[1]:dict(parse(x))[2] for k,x in b if k==6}; say('store',S,'crc',q[4])
             if stale[0]: stale[0]=False; crc+=1; have[1]|=1<<30; send(c,821,f64(1,app)+num(2,1)+num(5,1)); continue
             have.update(S); crc+=1; send(c,821,f64(1,app)+num(2,1)+num(3,crc))
+LAST={}
+def method(m,q):
+    d=dict(q); t=lambda k: d.get(k,b'').decode()
+    if m=='Cloud.EnumerateUserFiles#1':
+        l=sorted(cloud.items()); a=d.get(4,0); part=l[a:a+min(d.get(3,100),100)]; say('list from',a,'gives',len(part))
+        return 1,b''.join(lb(1,num(1,app)+lb(3,n.encode())+num(4,w)+num(5,len(b))+lb(10,hashlib.sha1(b).hexdigest().encode())) for n,(b,w) in part)+num(2,len(l))
+    if m=='Cloud.ClientFileDownload#1':
+        n=t(2)
+        if n not in cloud: return 9,b''
+        b,w=cloud[n]; return 1,num(1,app)+num(2,len(b))+num(3,len(b))+lb(4,hashlib.sha1(b).digest())+num(5,w)+lb(7,b'files.steamusercontent.com')+lb(8,b'/ugc/'+n.encode())
+    if m=='Cloud.BeginHTTPUpload#1':
+        LAST.update(size=d[2],name=t(3),sha=t(4),body=None); return (29,b'') if t(3) in cloud and hashlib.sha1(cloud[t(3)][0]).hexdigest()==t(4) else (1,lb(3,b'files.steamusercontent.com')+lb(4,b'/ugc/'+d[3]))
+    if m=='Cloud.CommitHTTPUpload#1':
+        ok=d.get(1) and LAST.get('body') is not None and hashlib.sha1(LAST['body']).hexdigest()==t(3); say('commit',t(4),bool(ok))
+        if ok: seed(t(4),LAST['body'])
+        return (1 if ok or not d.get(1) else 2),b''
+    if m=='Cloud.ClientDeleteFile#1': say('delete',d.get(1),t(2),t(2) in cloud); return (1 if cloud.pop(t(2),None) else 9),b''
+    return 2,b''
 s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(('127.0.0.1',port)); s.listen(8); say('ready')
-while True:
-    c,_=s.accept()
+def one(c):
     try: serve(c)
-    except (EOFError,OSError,IndexError,struct.error,KeyError): pass
+    except (EOFError,OSError,IndexError,struct.error,KeyError,ValueError): pass
     finally: c.close()
+while True: threading.Thread(target=one,args=(s.accept()[0],),daemon=True).start()          # the files travel beside the session

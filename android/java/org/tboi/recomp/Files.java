@@ -220,18 +220,18 @@ final class Files {
 
     private static Result importSteam(Context c, ContentResolver cr, Uri tree, List<Doc> steam, File dest, Progress p) throws IOException {
         // the .exe first: another version of the game stops here, before a gigabyte is copied
-        Doc exe = child(steam, "isaac-ng.exe");
-        if (exe.size > 64 << 20) return new Result(false, c.getString(R.string.imp_version, GameImage.versions()));
-        p.at(exe.name, 0);
-        byte[] program;
-        try (InputStream in = cr.openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree, exe.id))) {
-            if (in == null) throw new IOException(exe.name);
-            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(10 << 20);
-            byte[] b = new byte[1 << 18];
-            for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
-            program = o.toByteArray();
+        List<Doc> programs = new ArrayList<>();
+        programs.add(child(steam, "isaac-ng.exe"));
+        for (Doc d : steam) if (!d.dir && d != programs.get(0) && GameImage.maybe(d.name)) programs.add(d);   // as Steam left it, if something has changed it
+        byte[] program = null, first = null;
+        for (Doc d : programs) {
+            if (d.size > 64 << 20) continue;
+            p.at(d.name, 0);
+            byte[] b = read(cr, tree, d);
+            if (first == null) first = b;
+            if (GameImage.of(b) != null) { program = b; break; }
         }
-        if (GameImage.of(program) == null) return new Result(false, c.getString(R.string.imp_version, GameImage.versions()));
+        if (program == null) return new Result(false, notThisOne(c, first));
 
         List<Doc> resources = list(cr, tree, child(steam, "resources").id);
         Doc packedDir = child(resources, "packed"), scripts = child(resources, "scripts");
@@ -263,6 +263,29 @@ final class Files {
         if (path != null) k.copy(path, new File(guest, path.name));
         copy(new java.io.ByteArrayInputStream(GameImage.segments(program)), segs);       // last: with it the game counts as there
         return ready(c, p);
+    }
+
+    private static byte[] read(ContentResolver cr, Uri tree, Doc d) throws IOException {
+        try (InputStream in = cr.openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree, d.id))) {
+            if (in == null) throw new IOException(d.name);
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(10 << 20);
+            byte[] b = new byte[1 << 18];
+            for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+            return o.toByteArray();
+        }
+    }
+
+    private static String sha(byte[] b) { try { return GameImage.sha256(b); } catch (IOException e) { return "?"; } }
+
+    /** What to tell about a program that is none of ours: which game it is, and what to do. */
+    private static String notThisOne(Context c, byte[] exe) {
+        String t = exe == null ? null : GameImage.title(exe);
+        android.util.Log.w("IsaacDuo", "isaac-ng.exe: " + (exe == null ? "too big" : exe.length + " bytes, " + t + ", " + sha(exe)));
+        if (t == null) return c.getString(R.string.imp_version, GameImage.versions());
+        int why = GameImage.why(exe);
+        if (why == GameImage.NO_PLUS) return c.getString(R.string.imp_no_plus, t);
+        if (why == GameImage.CHANGED) return c.getString(R.string.imp_changed, t);
+        return c.getString(R.string.imp_version_is, t, GameImage.versions());
     }
 
     /** A mod this app is made to work with, when the player has it from the Workshop (it is in the game's own mods folder)
@@ -481,7 +504,7 @@ final class Files {
     }
 
     /** One is waiting for the game to open. */
-    private static boolean waiting(Context c, int slot) {
+    static boolean waiting(Context c, int slot) {
         for (String v : OLDER) if (new File(olderDir(c, v), save(c, slot).getName()).isFile()) return true;
         return false;
     }

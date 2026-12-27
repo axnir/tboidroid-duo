@@ -109,6 +109,9 @@
     <string name="cancel">Annuler</string>
     <string name="imp_whole_folder">Ce n’est qu’une partie du jeu. Choisis le dossier entier, celui qui contient isaac-ng.exe.</string>
     <string name="imp_version">C’est une autre version du jeu. TboiDroid Duo a besoin de Repentance+ v%1$s de Steam.</string>
+    <string name="imp_version_is">Ce dossier contient %1$s. TboiDroid Duo a besoin de Repentance+ v%2$s de Steam.</string>
+    <string name="imp_no_plus">Ce dossier contient %1$s, sans Repentance+. C’est un DLC gratuit : installe-le dans Steam et copie le dossier à nouveau.</string>
+    <string name="imp_changed">C’est bien %1$s, mais un autre programme a modifié son isaac-ng.exe (certains le font pour ouvrir le jeu). Utilise « Vérifier l’intégrité des fichiers du jeu » ou télécharge-le à nouveau, et importe-le avant de l’ouvrir là-bas.</string>
     <string name="imp_missing">Le dossier du jeu n’est pas complet : il manque %1$s. Dans Steam, utilise « Vérifier l’intégrité des fichiers du jeu » et copie-le à nouveau.</string>
     <string name="opening">Ouverture du jeu…</string>
     <string name="opening_menu">Touche l’écran ou appuie sur un bouton pour le menu</string>
@@ -160,10 +163,10 @@
     <string name="tc_usual">Par défaut</string>
     <string name="tc_done">Terminé</string>
     <string name="row_steam">Compte Steam</string>
-    <string name="row_steam_help">Seulement si tu as le jeu sur Steam : tes succès, sur ton compte.</string>
+    <string name="row_steam_help">Seulement si tu as le jeu sur Steam : tes succès et, si tu veux, tes sauvegardes.</string>
     <string name="row_steam_in">Tes succès vont sur ton compte.</string>
     <string name="steam_what">Connecte-toi seulement si ce compte Steam a le jeu : les succès qu’il te donne ici arriveront sur le compte.</string>
-    <string name="steam_without">Tu n’en as pas besoin pour jouer. Sans compte, le dossier du jeu suffit et tout marche pareil, y compris en ligne ; seuls les succès n’arrivent pas sur Steam.</string>
+    <string name="steam_without">Tu n’en as pas besoin pour jouer. Sans compte, le dossier du jeu suffit et tout marche pareil, y compris en ligne ; il manque seulement les succès sur Steam et Steam Cloud.</string>
     <string name="steam_no_game">Ce compte Steam n’a pas le jeu : il a été déconnecté et rien n’a été gardé. Tu peux jouer pareil, y compris en ligne.</string>
     <string name="steam_safe">Tu ne tapes pas ton mot de passe : tu approuves dans l’application Steam de ton téléphone. La clé reçue est gardée chiffrée sur cet appareil et n’est envoyée qu’à Steam. Tu peux la retirer depuis Steam quand tu veux.</string>
     <string name="steam_enter">Se connecter avec Steam</string>
@@ -220,4 +223,23 @@
     <string name="licenses_title">Licences</string>
     <string name="licenses_help">Ce que d’autres ont écrit et qui se trouve dans cette app</string>
     <string name="licenses_note">Touche-en une pour la lire.</string>
+    <string name="saves_row">Sauvegardes sur Steam Cloud</string>
+    <string name="saves_help">Les mêmes sauvegardes ici et sur ton PC : la plus récente arrive quand tu joues, la tienne part quand tu quittes.</string>
+    <string name="saves_note">Sur le PC, ferme le jeu et laisse Steam finir avant de jouer ici. Ce qui est remplacé est gardé dans Progression d’avant. Une partie en cours ne s’ouvre qu’avec les mêmes mods des deux côtés.</string>
+    <string name="saves_wait">Vérification de tes sauvegardes sur Steam…</string>
+    <string name="saves_skip">Appuie encore sur Jouer pour commencer sans attendre.</string>
+    <string name="saves_same">Tes sauvegardes sont les mêmes ici et sur Steam.</string>
+    <string name="saves_moved">Sauvegardes reçues de Steam : %1$d. Envoyées à Steam : %2$d.</string>
+    <string name="saves_later">Il y en a encore une différente ici et sur Steam. La question reviendra la prochaine fois que tu joueras.</string>
+    <string name="saves_broken">Une sauvegarde est abîmée ou d’une version plus récente ; elle est restée telle quelle.</string>
+    <string name="saves_no_net">Steam ne répond pas. Tes sauvegardes restent comme elles étaient ici.</string>
+    <string name="saves_ask">La sauvegarde %1$d est différente ici et sur Steam</string>
+    <string name="saves_ask_here">Sur cet appareil : %1$s</string>
+    <string name="saves_ask_there">Sur Steam : %1$s</string>
+    <string name="saves_ask_more">Laquelle veux-tu garder ? La progression de l’autre sera dans « %1$s ».</string>
+    <string name="saves_use_here">Celle d’ici</string>
+    <string name="saves_use_there">Celle de Steam</string>
+    <string name="saves_use_later">Plus tard</string>
+    <string name="saves_run">partie en cours</string>
+    <string name="saves_newer">Sur Steam, il y a une partie en cours d’une version plus récente du jeu, que celle-ci ne peut pas ouvrir. Cette sauvegarde n’a pas bougé : finis la partie sur le PC ou importe ici la nouvelle version.</string>
 </resources>
