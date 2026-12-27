@@ -193,11 +193,11 @@ final class TypeBox {
         handler.postDelayed(() -> NativeBridge.keyEvent(KeyEvent.KEYCODE_ESCAPE, 0), 60);
     }
 
-    /** With the line up, the keys are for it: true if this one is done with. A pad's A is "done" and its B is "back". */
+    /** With the line up, the keys are for it: true if this one is done with. A pad's button that accepts is "done" and the one that goes back is "back". */
     boolean key(KeyEvent e) {
         if (now == 0) return false;
         int c = e.getKeyCode();
-        int pad = ControlsView.padSays(c);
+        int pad = MenuPad.says(e);
         boolean yes = pad > 0, no = pad < 0 || c == KeyEvent.KEYCODE_BACK || c == KeyEvent.KEYCODE_ESCAPE;
         if (!yes && !no) return KeyEvent.isGamepadButton(c);
         if (e.getAction() == KeyEvent.ACTION_UP) { if (yes) send(); else cancel(); }

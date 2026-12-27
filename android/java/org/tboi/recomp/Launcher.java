@@ -96,6 +96,7 @@ public final class Launcher extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        MenuPad.read(this);
         publishShortcut();
         if (b != null) exportSlot = b.getInt("slot", 1);
         // opened again from the home screen with the game running above it in the same task: the game shows
@@ -219,7 +220,10 @@ public final class Launcher extends Activity {
     @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
         // a new press only: the button that opened the app may still be going up
         if (opening) { if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) toMenu(); return true; }
-        return super.dispatchKeyEvent(e);
+        android.view.KeyEvent t = MenuPad.turned(e);
+        if (t == null) return super.dispatchKeyEvent(e);
+        super.dispatchKeyEvent(t);
+        return true;
     }
 
     @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
@@ -468,6 +472,8 @@ public final class Launcher extends Activity {
         boolean second = DuoPanel.findSecondDisplay(this) != null;
         p.addView(toggle(getString(R.string.row_panel), getString(second ? R.string.row_panel_help : R.string.row_panel_none),
                 second && prefs().getBoolean(PREF_PANEL, true), second, on -> keep(PREF_PANEL, on)));
+        p.addView(line());
+        p.addView(acceptRow());
         p.addView(line());
         p.addView(tag(row(getString(R.string.row_together), getString(R.string.row_together_help), arrow(0), v -> show(TOGETHER)), TOGETHER));
         p.addView(line());
@@ -1147,6 +1153,48 @@ public final class Launcher extends Activity {
         s.setFocusable(false);
         if (!enabled) { s.setEnabled(false); s.setAlpha(0.4f); }
         return row(title, help, s, !enabled ? null : v -> { s.toggle(); then.set(s.isChecked()); });
+    }
+
+    /** Which button accepts in the menus, by its place: the pads do not agree on the letters. Each press changes it, there and then. */
+    private View acceptRow() {
+        TextView where = text("", 17, bold, LIGHT);
+        Diamond four = new Diamond(this);
+        LinearLayout side = new LinearLayout(this);
+        side.setGravity(Gravity.CENTER_VERTICAL);
+        side.addView(where);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(38), dp(38));
+        lp.leftMargin = dp(12);
+        side.addView(four, lp);
+        LinearLayout r = row(getString(R.string.pad_accept), " ", side, null);
+        TextView help = (TextView) ((ViewGroup) r.getChildAt(0)).getChildAt(1);
+        Runnable say = () -> {
+            boolean right = MenuPad.shown() == PadButtons.RIGHT;
+            String a = MenuPad.aOnRight() ? " (A)" : "", b = MenuPad.aOnRight() ? " (B)" : "";            // the letters only where they are known
+            where.setText(getString(right ? R.string.pad_right : R.string.pad_bottom) + (right ? a : b));
+            help.setText(getString(right ? R.string.pad_right_help : R.string.pad_bottom_help, right ? b : a));
+            four.right = right;
+            four.invalidate();
+        };
+        say.run();
+        r.setBackground(rowStates());
+        r.setFocusable(true);
+        r.setOnClickListener(v -> { MenuPad.choose(this, MenuPad.shown() == PadButtons.RIGHT ? PadButtons.BOTTOM : PadButtons.RIGHT); say.run(); });
+        return r;
+    }
+
+    /** The four buttons of a pad, with the one that accepts lit. */
+    private static final class Diamond extends View {
+        private final android.graphics.Paint ink = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        boolean right;
+        Diamond(Context c) { super(c); }
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            float m = getWidth() / 2f, far = getWidth() * .32f, r = getWidth() * .15f;
+            for (int i = 0; i < 4; i++) {                       // right, bottom, left, top
+                boolean lit = i == (right ? 0 : 1);
+                ink.setColor(lit ? LIGHT : KEY_LIT);
+                c.drawCircle(m + (i == 0 ? far : i == 2 ? -far : 0), m + (i == 1 ? far : i == 3 ? -far : 0), lit ? r * 1.15f : r, ink);
+            }
+        }
     }
 
     private RadioButton dot(boolean on) {

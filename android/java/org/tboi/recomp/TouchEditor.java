@@ -45,6 +45,7 @@ public final class TouchEditor extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        MenuPad.read(this);
         plain = Typeface.createFromAsset(getAssets(), "fonts/NationalPark-Regular.ttf");
         bold = Typeface.createFromAsset(getAssets(), "fonts/NationalPark-Bold.ttf");
         WindowManager.LayoutParams wide = getWindow().getAttributes();
@@ -57,6 +58,13 @@ public final class TouchEditor extends Activity {
         lp.topMargin = dp(66);
         root.addView(tools(), lp);
         setContentView(root);
+    }
+
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        android.view.KeyEvent t = MenuPad.turned(e);
+        if (t == null) return super.dispatchKeyEvent(e);
+        super.dispatchKeyEvent(t);
+        return true;
     }
 
     @Override public void onWindowFocusChanged(boolean has) {
