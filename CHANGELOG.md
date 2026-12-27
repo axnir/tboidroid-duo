@@ -7,8 +7,8 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
 - **A confirms and B goes back** (issue #10), in the app's menus and in the game's, by the letter on the button, on consoles with the buttons in Nintendo's
   places too. While you play nothing changes: each button shoots towards its own side.
 - **The lower screen goes away with the game** (issue #11): when you press Home, its panel closes too, and it comes back as it was when you return.
-- **Screens that are not 16:9** (issue #12): *Fill the screen*, in *More options*, shows more around the room instead of black bars, as on a PC. It is off
-  until you turn it on, and works playing together too: nobody needs to have the same shape.
+- **Screens that are not 16:9** (issue #12): *Fill the screen*, in *More options*, uses the whole width in the menus and in big rooms, without
+  stretching, as on a PC. In a normal room the sides stay dark: the game draws nothing past the walls. It is off until you turn it on, and works playing together too: nobody needs to have the same shape.
 - **Steam Cloud, no more "download busy" on the PC** (issue #13): an upload cut in the middle, because the app was closed or the console slept, left the save
   busy in Steam for everybody. Now the app tells Steam when it begins and when it ends, stays awake until the save has gone up, and if it is cut all the same, it
   closes what was left open the next time it connects.
