@@ -733,7 +733,9 @@ public class ControlsView extends View {
                 + " (face buttons go by label; shoot bindings come from the game's KEY CONFIG)");
     }
 
-    static boolean byPosition() { return abxyByPosition; }
+    /** Duo Lite: face buttons are always passed by label, and the game's KEY CONFIG carries the
+     *  Nintendo shot positions, so the app's own menus must not swap A/B either (A stays confirm). */
+    static boolean byPosition() { return false; }
 
     /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest. */
     static int padSays(int code) { int b = padKeyBitByLabel(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }

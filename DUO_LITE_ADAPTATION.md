@@ -1,6 +1,6 @@
 # Retroid Pocket Duo Lite 适配说明
 
-本分支已同步 TboiDroid Duo v0.3.1（上游 `4570d33`，支持 Repentance+ v1.9.7.22 与 v1.9.7.20 双版本，APK 需同时打包 `libisaac.so` 与 `libisaac-1.9.7.22.so`），并在此基础上针对 **Retroid Pocket Duo Lite + GammaOS Next Lite** 做了三项适配：双屏显示、ABXY 按键、简体中文界面。本地适配改动全部位于 Android 层（清单 / Java / 资源 / 面板脚本），不涉及 native 代码。
+本分支已同步 TboiDroid Duo v0.3.3（上游 `f5b6c73`，含 v0.3.2 的 Steam 云存档/被启动器改过的游戏导入与 v0.3.3 的 AYN Thor 声音、触控修复、无法读取的进行中局恢复；支持 Repentance+ v1.9.7.22 与 v1.9.7.20 双版本，APK 需同时打包 `libisaac.so` 与 `libisaac-1.9.7.22.so`），并在此基础上针对 **Retroid Pocket Duo Lite + GammaOS Next Lite** 做了三项适配：双屏显示、ABXY 按键、简体中文界面。本地适配改动全部位于 Android 层（清单 / Java / 资源 / 面板脚本），不涉及 native 代码。
 
 ---
 
@@ -98,7 +98,7 @@ RP Duo Lite 是任天堂排布（右 A、下 B、上 X、左 Y），GammaPad 默
 
 | 文件 | 内容 |
 |---|---|
-| `android/res/values-zh-rCN/strings.xml` | 主菜单、导入、存档、模组、联机、Steam 账号、Mod 库、触控布局等全部 216 条，含 `steam_waiting` 复数形式 |
+| `android/res/values-zh-rCN/strings.xml` | 主菜单、导入、存档、Steam 云存档、模组、联机、Steam 账号、Mod 库、触控布局等全部 238 条，含 `steam_waiting` 复数形式 |
 | `android/assets/panel/panel.js` | `WORDS`（28 项）与 `ROOM_NAME`（24 项）的 `zh` 条目 |
 | `android/assets/panel/unlock.js` | `UNLOCK`（16 条角色解锁条件）的 `zh` 条目 |
 | `android/assets/panel/tell.js` | `STAT`（属性变化词）的 `zh` 条目；`OURS` 加入 `'zh'` |
@@ -117,17 +117,17 @@ M  android/assets/panel/panel.js                 (zh 词条)
 M  android/assets/panel/unlock.js                (zh 词条)
 M  android/assets/panel/tell.js                  (zh 词条、OURS 加入 'zh')
 M  android/assets/panel/texts.js                 (第 7 列中文道具说明)
-A  android/res/values-zh-rCN/strings.xml         (216 条中文界面文本)
+A  android/res/values-zh-rCN/strings.xml         (238 条中文界面文本)
 ```
 
 ## 5. 构建与验证
 
 - `aapt2` 资源编译与链接通过（含 `values-zh-rCN`）；全量 Java 源码 `javac` 编译通过（仅 deprecated API 警告）；
 - 全部面板 JS 通过 `node --check`；
-- 中文字符串 216/216 条与上游英文一一对应，格式化占位符一致；
-- 同步 v0.2.1 之前的同补丁构建 APK 已在 RP Duo Lite 上通过 `apksigner verify` 与 `cmd package compile -m verify -f`；v0.3.0 构建的同签名 APK 已在实机确认按键正常；v0.3.1（双版本库）尚未实机复测。
+- 中文字符串 238/238 条与上游英文一一对应，格式化占位符一致；
+- 同步 v0.2.1 之前的同补丁构建 APK 已在 RP Duo Lite 上通过 `apksigner verify` 与 `cmd package compile -m verify -f`；v0.3.0 构建的同签名 APK 已在实机确认按键正常；v0.3.1（双版本库）尚未实机复测；v0.3.3 为最新合并基线。
 
-构建沿用本仓库原有脚本（`android/build_android.py` / `android/package_duo.sh`），无需修改 native 层。v0.3.1 起 APK 须同时包含上游 release 的 `libisaac.so`、`libisaac-1.9.7.22.so` 与 `libopenal.so`（前两者分别对应游戏 v1.9.7.20 与 v1.9.7.22，`GameCode` 按 `isaac.segs.bin` 自动选择）。
+构建沿用本仓库原有脚本（`android/build_android.py` / `android/package_duo.sh`），无需修改 native 层。v0.3.1 起 APK 须同时包含上游 release 的 `libisaac.so`、`libisaac-1.9.7.22.so` 与 `libopenal.so`（前两者分别对应游戏 v1.9.7.20 与 v1.9.7.22，`GameCode` 按 `isaac.segs.bin` 自动选择）。v0.3.2 起上游新增 `MenuPad`（App 自身菜单的手柄 A/B 对调，仅 `ControlsView.byPosition()` 为真时生效）；本地适配下 `byPosition()` 恒为 false，面键继续按标签透传，不触发对调。
 
 ## 6. 已知限制
 
