@@ -13,6 +13,9 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
   busy in Steam for everybody. Now the app tells Steam when it begins and when it ends, stays awake until the save has gone up, and if it is cut all the same, it
   closes what was left open the next time it connects.
 - **The console sleeps with the lid closed**: the game stopped, but its sound device stayed open and kept the processor awake, using battery.
+- **Steam Cloud, uploads that Amazon refused:** Steam stores the saves in Google, Azure or Amazon, whichever it picks each time. Those that went to Amazon
+  were always refused, because a header that Steam had signed was sent twice. If that happened twice in a row, the save stayed on the device until the next time.
+- The dates of the saves, in the language chosen in the app.
 - *Place the controls* and two short notices came in the language of the device, not in the one chosen in the app.
 
 ## 0.3.3

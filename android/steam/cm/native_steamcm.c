@@ -511,6 +511,9 @@ static int http_request(const char *host, const char *method, const char *path,
          * second Host line makes the server answer 400 (measured on the
          * console), and ours already names the same host. */
         if (!strncasecmp(extra[i], "host:", 5)) continue;
+        /* Added. The same with the length of what goes up: Amazon joins the two in one, and what Steam signed was one
+         * (SignatureDoesNotMatch). Google and Azure let it pass. Ours is what Steam was told, so it says the same. */
+        if (!strcmp(method, "PUT") && !strncasecmp(extra[i], "content-length:", 15)) continue;
         n = snprintf(req + used, sizeof req - used, "%s\r\n", extra[i]);
         if (n <= 0 || (size_t)n >= sizeof req - used) {
             tls_close(&t);

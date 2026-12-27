@@ -30,6 +30,7 @@ def seed(n,b): cloud[n]=(b,1700000000+len(cloud))
 if how=='many': [seed('old_%03d.dat'%i,b'%d'%i) for i in range(130)]
 seed('rep+persistentgamedata1.dat',b'ISAACNGSAVE09R  '+bytes(range(256))*40); seed('rep+empty.dat',b'')
 rnd=random.Random(how); have={1:0b1011}; crc=5; stale=[how=='stale']
+def signed(n): return [('Content-Length',str(n)),('Content-Type','application/octet-stream'),('host','files.steamusercontent.com')]
 def say(*a): print(*a,flush=True)
 def msg(e,h,b): return struct.pack('<II',e|0x80000000,len(h))+h+b
 def spoil(d):
@@ -48,7 +49,10 @@ def exact(f,n):
 def serve(c):
     global crc
     c.settimeout(6); f=c.makefile('rb'); name=f.readline().decode().strip(); first=f.readline()
-    while f.readline() not in (b'\r\n',b''): pass
+    heads=[]
+    for l in iter(f.readline,b''):
+        if l==b'\r\n': break
+        heads.append(l.decode('latin1').strip())
     if b'GetCMList' in first:
         L=['1.2.3.4:443','steamserver.net.evil.example:443','evil.example/.steamserver.net:443'] if how.startswith('evil') else []
         if how!='evilonly': L+=['cm1.steamserver.net:443']
@@ -61,6 +65,9 @@ def serve(c):
         if verb=='GET':
             b=cloud[n][0]; b=spoil(b); c.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n'%len(b)+b); return
         b=exact(f,LAST['size']); say('body',n,len(b))
+        # as Amazon does: what Steam signed has to come as it is and only once, or the signature is not the same
+        bad=[k for k,x in signed(LAST['size']) if [h.split(':',1)[1].strip() for h in heads if h.lower().startswith(k.lower()+':')]!=[x]]
+        if bad: say('403 signature',*bad); c.sendall(b'HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n'); return
         if cut[0]:
             cut[0]=False; say('cut')
             for x in LIVE:
@@ -112,7 +119,7 @@ def method(m,q):
     if m in ('Cloud.BeginHTTPUpload#1','Cloud.ClientDeleteFile#1') and struct.unpack('<Q',struct.pack('<Q',d.get(9 if 'HTTP' in m else 4,0)))[0]!=batch[0]: say('outside its batch',m)
     if m=='Cloud.BeginHTTPUpload#1':
         if t(3) not in cloud or hashlib.sha1(cloud[t(3)][0]).hexdigest()!=t(4): open_up[t(3)]=t(4)
-        LAST.update(size=d[2],name=t(3),sha=t(4),body=None); return (29,b'') if t(3) in cloud and hashlib.sha1(cloud[t(3)][0]).hexdigest()==t(4) else (1,lb(3,b'files.steamusercontent.com')+lb(4,b'/ugc/'+d[3]))
+        LAST.update(size=d[2],name=t(3),sha=t(4),body=None); return (29,b'') if t(3) in cloud and hashlib.sha1(cloud[t(3)][0]).hexdigest()==t(4) else (1,lb(3,b'files.steamusercontent.com')+lb(4,b'/ugc/'+d[3])+b''.join(lb(6,lb(1,k.encode())+lb(2,x.encode())) for k,x in signed(d[2])))
     if m=='Cloud.CommitHTTPUpload#1':
         ok=d.get(1) and LAST.get('body') is not None and hashlib.sha1(LAST['body']).hexdigest()==t(3); say('commit',t(4),bool(ok))
         open_up.pop(t(4),None)

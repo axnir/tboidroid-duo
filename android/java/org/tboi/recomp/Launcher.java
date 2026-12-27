@@ -913,8 +913,8 @@ public final class Launcher extends Activity {
 
     private String when(Progress.Copy c) { return when(c.when); }
     private String when(long t) {
-        return android.text.format.DateUtils.formatDateTime(this, t, android.text.format.DateUtils.FORMAT_SHOW_DATE | android.text.format.DateUtils.FORMAT_SHOW_TIME
-                | android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY | android.text.format.DateUtils.FORMAT_ABBREV_ALL);
+        Locale l = getResources().getConfiguration().getLocales().get(0);       // the app's: DateUtils takes the device's
+        return new SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(l, android.text.format.DateFormat.is24HourFormat(this) ? "EEEdMMMHmm" : "EEEdMMMhmm"), l).format(new Date(t));
     }
 
     private String what(Progress.Copy c) { return c.secrets < 0 ? getString(R.string.copy_bad) : getString(R.string.copy_what, c.secrets, c.deaths); }
