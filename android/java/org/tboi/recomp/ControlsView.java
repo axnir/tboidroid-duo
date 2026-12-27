@@ -79,8 +79,11 @@ public class ControlsView extends View {
         }
     };
 
-    /* game viewport inside the drawable (the FBO is 960x540 letterboxed) */
+    /* the game's middle 480x270 inside the drawable */
     private float viewX, viewY, viewW, viewH;
+    /* and what the game shows beyond them on each side, in its points: its HUD goes to the corners */
+    private float moreX, moreY;
+    void shaped() { layout(getWidth(), getHeight()); }
 
     /* touch state (source 0) */
     private static final int MAXP = 12;
@@ -155,21 +158,17 @@ public class ControlsView extends View {
         float[][] at = { { cx, cy + off }, { cx + off, cy }, { cx - off, cy }, { cx, cy - off }, { insetL + 44 * dp, h - 40 * dp }, { insetL + 104 * dp, h - 40 * dp } };
         for (int i = 0; i < 6; i++) { lxAt[i] = at[i][0]; lyAt[i] = at[i][1]; }
 
-        /* 960x540 frame aspect-scaled into the drawable with bars. Touch HUD
+        /* The game's frame aspect-scaled into the drawable, with bars if it is not of its shape. The menus are in
+         * the middle 480x270 of it, whatever its size, and that is the viewport here. Touch HUD
          * geometry is authored in the game's 480x270 logical coordinates and
          * mapped through this viewport (not the raw display). */
-        float aspect = 480f / 270f;
-        if ((float) w / (float) h > aspect) {
-            viewH = h;
-            viewW = h * aspect;
-            viewX = (w - viewW) * 0.5f;
-            viewY = 0f;
-        } else {
-            viewW = w;
-            viewH = w / aspect;
-            viewX = 0f;
-            viewY = (h - viewH) * 0.5f;
-        }
+        float point = Math.min(w / (ScreenShape.w / 2f), h / (ScreenShape.h / 2f));
+        viewW = 480f * point;
+        viewH = 270f * point;
+        viewX = (w - viewW) * 0.5f;
+        viewY = (h - viewH) * 0.5f;
+        moreX = (ScreenShape.w / 2f - 480f) / 2f;
+        moreY = (ScreenShape.h / 2f - 270f) / 2f;
         /* a thumb that starts at the very edge is playing, not asking Android to go back */
         int edge = Math.round(48 * dp);
         setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, edge, h), new Rect(w - edge, 0, w, h)));
@@ -223,8 +222,8 @@ public class ControlsView extends View {
     /** What the game itself shows and can be tapped. */
     private int hudAt(float x, float y) {
         float gx = toGameX(x), gy = toGameY(y);
-        if (in(gx, gy, 400f, 0f, 480f, 50f)) return TouchLayout.MAP;
-        if (has.active > 0 && in(gx, gy, 0f, 0f, 44f, 40f)) return TouchLayout.ACTIVE;
+        if (in(gx - moreX, gy + moreY, 400f, 0f, 480f, 50f)) return TouchLayout.MAP;
+        if (has.active > 0 && in(gx + moreX, gy + moreY, 0f, 0f, 44f, 40f)) return TouchLayout.ACTIVE;
         return -1;
     }
 
@@ -458,9 +457,12 @@ public class ControlsView extends View {
     }
 
     /** The online menus have a Back of their own, where ours would cover them. */
+    /* in the pause it goes to the corner, as the hearts do: in the middle it would cover them */
+    private float backX() { return stPause != 0 ? moreX : 0f; }
+    private float backY() { return stPause != 0 ? moreY : 0f; }
     private boolean backShown() { return stPause == OVER ? false : stPause != 0 || stScreen >= 2 && stScreen != 17 && stScreen != 18 && stScreen != 19 && stScreen != 21; }
     private boolean menuBackHit(float gx, float gy) {
-        return backShown() && gx >= 0f && gx < 62f && gy >= 0f && gy < 42f
+        return backShown() && gx + backX() >= 0f && gx + backX() < 62f && gy + backY() >= 0f && gy + backY() < 42f
                 && !(stScreen == 5 && stPause == 0 && gy >= 28f && Math.hypot(gx - 25f, gy - 22f) > 20f);      /* RB's paper (menuTap) begins there */
     }
 
@@ -514,7 +516,7 @@ public class ControlsView extends View {
         if (left == 0 || picture == null || !NativeBridge.menuAsks() || !picture.getHolder().getSurface().isValid()) return;
         final int x0 = 203, y0 = 134, w = 56, h = 60, arrow = 18;                /* the arrow is in the first 18 columns, the words after */
         android.graphics.Rect f = picture.getHolder().getSurfaceFrame();
-        float k = Math.min(f.width() / 480f, f.height() / 270f), ox = (f.width() - 480f * k) / 2f, oy = (f.height() - 270f * k) / 2f;
+        float k = Math.min(f.width() / (ScreenShape.w / 2f), f.height() / (ScreenShape.h / 2f)), ox = (f.width() - 480f * k) / 2f, oy = (f.height() - 270f * k) / 2f;
         final android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
         android.view.PixelCopy.request(picture, new android.graphics.Rect(Math.round(ox + x0 * k), Math.round(oy + y0 * k), Math.round(ox + (x0 + w) * k), Math.round(oy + (y0 + h) * k)), b, r -> {
             if (r != android.view.PixelCopy.SUCCESS) return;
@@ -564,7 +566,11 @@ public class ControlsView extends View {
         if (stPause != 0) {
             if (menuBackHit(gx, gy)) queueKey(esc);
             else if (stPause != 1) queueKey(gx < 240f ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);     /* options, my stuff */
-            else { int n = row(gy, 10f, 191f, 210f, 228f, 246f); if (n >= 0 && gx >= 170f && gx < 335f) seek(n, enter, false); }
+            else {                                                            /* this paper hangs from the bottom, and goes a fifth of the way to the right of a wide screen */
+                float px = gx - 0.4f * moreX;
+                int n = row(gy - moreY, 10f, 191f, 210f, 228f, 246f);
+                if (n >= 0 && px >= 170f && px < 335f) seek(n, enter, false);
+            }
             return;
         }
         if (stScreen == -1 || stScreen == 0 || stScreen == 1) { queueKey(enter); return; }
@@ -573,7 +579,7 @@ public class ControlsView extends View {
             return;
         }
         if (menuBackHit(gx, gy)) { queueKey(esc); return; }
-        if (gx < 0f || gx >= 480f || gy < 0f || gy >= 270f) return;           /* the black sides: only a thumb resting */
+        if (gx < 0f || gx >= 480f || gy < 0f || gy >= 270f) return;           /* the sides: only a thumb resting */
         int i;
         switch (stScreen) {
             case 2:                                                           /* the three files */
@@ -677,7 +683,9 @@ public class ControlsView extends View {
      * B from the bottom, X from the top and Y from the left. Isaac fires by
      * button position (XInput Y up, A down, X left, B right), so read them by
      * position. Measured on an AYN Thor: before this, top fired left, right
-     * fired down, bottom fired right and left fired up. */
+     * fired down, bottom fired right and left fired up.
+     * In the game's menus it is their names that count: A is the one that says
+     * A on it, as in the rest of the console and in this app (issue #10). */
     private static boolean abxyByPosition;
 
     static void readPadLayout(Context ctx) {
@@ -689,16 +697,14 @@ public class ControlsView extends View {
         Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " abxyByPosition=" + abxyByPosition);
     }
 
-    static boolean byPosition() { return abxyByPosition; }
-
     /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest. */
-    static int padSays(int code) { int b = padKeyBit(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
+    static int padSays(int code) { int b = padKeyBit(code, false); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
 
-    private static int padKeyBit(int code) {
-        if (abxyByPosition) {
+    private static int padKeyBit(int code, boolean playing) {
+        if (abxyByPosition && playing) {
             switch (code) {
                 case KeyEvent.KEYCODE_BUTTON_A: return BTN_B;   /* right  -> fire right */
-                case KeyEvent.KEYCODE_BUTTON_B: return BTN_A;   /* bottom -> fire down, confirm */
+                case KeyEvent.KEYCODE_BUTTON_B: return BTN_A;   /* bottom -> fire down */
                 case KeyEvent.KEYCODE_BUTTON_X: return BTN_Y;   /* top    -> fire up */
                 case KeyEvent.KEYCODE_BUTTON_Y: return BTN_X;   /* left   -> fire left */
             }
@@ -749,7 +755,8 @@ public class ControlsView extends View {
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN)
             return false;
         boolean down = action == KeyEvent.ACTION_DOWN;
-        int b = padKeyBit(code);
+        if (down && abxyByPosition && e.getRepeatCount() == 0) pollState();              /* playing or in a menu: as of now */
+        int b = padKeyBit(code, playing());
         if (down && (e.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) usePad();
         if (down) keyboard = b == 0 && e.getDevice() != null && !e.getDevice().isVirtual() && e.getDevice().getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
         if (b != 0) {
@@ -832,7 +839,7 @@ public class ControlsView extends View {
             return;
         }
         if (!tapMenu()) for (int i = 0; i < 6; i++) skin.letter(c, places, LETTERS[i], lxAt[i], lyAt[i], letterR, (letterBits & LETTER_BIT[i]) != 0);
-        if (backShown()) skin.back(c, places, gamePx(25f), gamePy(22f), gamePh(15f));
+        if (backShown()) skin.back(c, places, gamePx(25f - backX()), gamePy(22f - backY()), gamePh(15f));
     }
 
     @Override

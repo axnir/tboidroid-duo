@@ -29,3 +29,8 @@ int steam_cloud_put(const char *name, const void *bytes, size_t len) {
   char err[200] = "not open"; uint64_t when; return told(!g_open || g_t.upload(g_t.state, g_app, name, bytes, len, &when, err, sizeof err), name, err);
 }
 int steam_cloud_delete(const char *name) { char err[200] = "not open"; return told(!g_open || isaac_steamcm_cloud_delete(g_app, name, err, sizeof err), name, err); }
+uint64_t steam_cloud_begin(const char *const *up, size_t nup, const char *const *rm, size_t nrm) {
+  char err[200] = "not open"; uint64_t b = g_open ? isaac_steamcm_batch_begin(g_app, up, nup, rm, nrm, err, sizeof err) : 0; told(!b, "batch", err); return b;
+}
+int steam_cloud_end(uint64_t batch, int ok) { char err[200] = "not open"; return told(!g_open || isaac_steamcm_batch_end(g_app, batch, ok, err, sizeof err), "batch", err); }
+int steam_cloud_call_off(const char *name, const char *sha_hex) { return g_open && !isaac_steamcm_call_off(g_app, name, sha_hex) ? 0 : -1; }

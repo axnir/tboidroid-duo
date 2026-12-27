@@ -1,6 +1,6 @@
 # TboiDroid Duo, Copyright (C) 2026 espi0207 <https://github.com/espi0207/tboidroid-duo>
 # SPDX-License-Identifier: GPL-3.0-only
-"""fake_steam.py <port> <schema.bin> <app> [how]: Steam's side, on 127.0.0.1. how: ok, notowned, refused, stale, silent, evilhost, evilonly, many (130 other files in the cloud), putfails (the first), noise:<seed>"""
+"""fake_steam.py <port> <schema.bin> <app> [how]: Steam's side, on 127.0.0.1. how: ok, notowned, refused, stale, silent, evilhost, evilonly, many (130 other files in the cloud), putfails (the first), cut (the line goes dead while the first file travels), late (the first batch meets another device's), noise:<seed>"""
 import gzip,hashlib,json,random,socket,struct,sys,threading
 def v(x):
     o=b''
@@ -25,7 +25,7 @@ def parse(b):
         o.append((t>>3,x))
     return o
 port,schema,app=int(sys.argv[1]),open(sys.argv[2],'rb').read(),int(sys.argv[3]); how=sys.argv[4] if len(sys.argv)>4 else 'ok'
-cloud={}; asked=[how=='putfails']
+cloud={}; asked=[how=='putfails']; cut=[how=='cut']; open_up={}; batch=[99 if how=='late' else 0]; ids=[100]; LIVE=[]
 def seed(n,b): cloud[n]=(b,1700000000+len(cloud))
 if how=='many': [seed('old_%03d.dat'%i,b'%d'%i) for i in range(130)]
 seed('rep+persistentgamedata1.dat',b'ISAACNGSAVE09R  '+bytes(range(256))*40); seed('rep+empty.dat',b'')
@@ -61,9 +61,15 @@ def serve(c):
         if verb=='GET':
             b=cloud[n][0]; b=spoil(b); c.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n'%len(b)+b); return
         b=exact(f,LAST['size']); say('body',n,len(b))
+        if cut[0]:
+            cut[0]=False; say('cut')
+            for x in LIVE:
+                try: x.shutdown(socket.SHUT_RDWR)
+                except OSError: pass
+            return
         if asked[0]: asked[0]=False; c.sendall(b'HTTP/1.1 503 No\r\nContent-Length: 0\r\n\r\n'); return
         LAST['body']=b; c.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n'); return
-    say('session with',name); c.sendall(b'HTTP/1.1 101 Switching Protocols\r\n\r\n')
+    say('session with',name); LIVE.append(c); c.sendall(b'HTTP/1.1 101 Switching Protocols\r\n\r\n')
     while True:
         h=exact(f,2); n=h[1]&127
         if h[0]&15==8: return
@@ -89,12 +95,27 @@ def method(m,q):
         return 1,b''.join(lb(1,num(1,app)+lb(3,n.encode())+num(4,w)+num(5,len(b))+lb(10,hashlib.sha1(b).hexdigest().encode())) for n,(b,w) in part)+num(2,len(l))
     if m=='Cloud.ClientFileDownload#1':
         n=t(2)
+        if n in open_up: return 10,b''                      # busy: its upload was never finished
         if n not in cloud: return 9,b''
         b,w=cloud[n]; return 1,num(1,app)+num(2,len(b))+num(3,len(b))+lb(4,hashlib.sha1(b).digest())+num(5,w)+lb(7,b'files.steamusercontent.com')+lb(8,b'/ugc/'+n.encode())
+    if m=='Cloud.BeginAppUploadBatch#1':
+        up=[x.decode() for k,x in q if k==3]; rm=[x.decode() for k,x in q if k==4]
+        if batch[0]:
+            say('batch: too many pending')
+            if how=='late': batch[0]=0
+            return 108,b''
+        ids[0]+=1; batch[0]=ids[0]; say('batch',ids[0],'for',t(2),'up',up,'delete',rm); return 1,num(1,ids[0])
+    if m=='Cloud.CompleteAppUploadBatchBlocking#1':
+        say('batch',d.get(2),'done',d.get(3),'left open',sorted(open_up))
+        if d.get(2)==batch[0]: batch[0]=0
+        return 1,b''
+    if m in ('Cloud.BeginHTTPUpload#1','Cloud.ClientDeleteFile#1') and struct.unpack('<Q',struct.pack('<Q',d.get(9 if 'HTTP' in m else 4,0)))[0]!=batch[0]: say('outside its batch',m)
     if m=='Cloud.BeginHTTPUpload#1':
+        if t(3) not in cloud or hashlib.sha1(cloud[t(3)][0]).hexdigest()!=t(4): open_up[t(3)]=t(4)
         LAST.update(size=d[2],name=t(3),sha=t(4),body=None); return (29,b'') if t(3) in cloud and hashlib.sha1(cloud[t(3)][0]).hexdigest()==t(4) else (1,lb(3,b'files.steamusercontent.com')+lb(4,b'/ugc/'+d[3]))
     if m=='Cloud.CommitHTTPUpload#1':
         ok=d.get(1) and LAST.get('body') is not None and hashlib.sha1(LAST['body']).hexdigest()==t(3); say('commit',t(4),bool(ok))
+        open_up.pop(t(4),None)
         if ok: seed(t(4),LAST['body'])
         return (1 if ok or not d.get(1) else 2),b''
     if m=='Cloud.ClientDeleteFile#1': say('delete',d.get(1),t(2),t(2) in cloud); return (1 if cloud.pop(t(2),None) else 9),b''

@@ -38,6 +38,8 @@
     <string name="pic_soft_help">Lisse les bords quand l’image est agrandie.</string>
     <string name="pic_sharp">Nette</string>
     <string name="pic_sharp_help">Chaque pixel avec ses bords. Idéal sur un écran 1080p.</string>
+    <string name="pic_fill">Remplir l’écran</string>
+    <string name="pic_fill_help">Sur les écrans qui ne sont pas en 16:9, montre davantage autour de la salle au lieu de bandes noires, comme sur PC. À la prochaine ouverture du jeu.</string>
     <string name="hdr_touch">Commandes tactiles</string>
     <string name="touch_auto">Automatique</string>
     <string name="touch_auto_help">Cachés quand tu joues à la manette ; un toucher les ramène.</string>

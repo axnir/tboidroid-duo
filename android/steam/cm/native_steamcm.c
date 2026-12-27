@@ -1109,7 +1109,7 @@ static int cloud_download(void *state, uint32_t appid, const char *name, void *r
 
 /* After a failed PUT: tell Steam the transfer is over, so the file is not
  * left with an upload open (the PC client reports that as a cloud error). */
-static void cloud_upload_abort(uint32_t appid, const char *name, const char *hex) {
+static int cloud_upload_abort(uint32_t appid, const char *name, const char *hex) {
     uint8_t req[512];
     isaac_pbw w;
     isaac_pbw_init(&w, req, sizeof req);
@@ -1119,7 +1119,11 @@ static void cloud_upload_abort(uint32_t appid, const char *name, const char *hex
     isaac_pbw_str(&w, 4, name);
     int rc = cm_call("Cloud.CommitHTTPUpload#1", req, w.len, 20000);
     say("upload of %s called off (eresult %d)", name, rc);
+    return rc >= 0 ? 0 : -1;
 }
+
+/* One that a session before this one left half way. 0: Steam has been told. */
+int isaac_steamcm_call_off(uint32_t appid, const char *name, const char *sha_hex) { return cloud_upload_abort(appid, name, sha_hex); }
 
 /* The start of an HTTP error's body (S3 answers with an XML <Code>), for the log. */
 static void say_http_body(const char *what, const isaac_http *http) {
@@ -1131,6 +1135,45 @@ static void say_http_body(const char *what, const isaac_http *http) {
     }
     text[n] = 0;
     say("%s: HTTP %d: %s", what, http->status, text);
+}
+
+/* TboiDroid Duo: a turn of uploads and deletions is a batch, opened and closed: with one left open Steam lets no device of the
+ * account upload for minutes ("too many pending"), and with a file left half way nobody can read it ("busy"). Issue #13. */
+static uint64_t g_batch;
+
+uint64_t isaac_steamcm_batch_begin(uint32_t appid, const char *const *up, size_t nup, const char *const *rm, size_t nrm,
+                                   char *err, size_t errcap) {
+    uint8_t req[2048];
+    isaac_pbw w;
+    g_batch = 0;
+    isaac_pbw_init(&w, req, sizeof req);
+    isaac_pbw_varint(&w, 1, appid);
+    isaac_pbw_str(&w, 2, g_device);
+    for (size_t i = 0; i < nup; ++i) isaac_pbw_str(&w, 3, up[i]);
+    for (size_t i = 0; i < nrm; ++i) isaac_pbw_str(&w, 4, rm[i]);
+    int rc = w.overflow ? -1 : cm_call("Cloud.BeginAppUploadBatch#1", req, w.len, 20000);
+    if (rc != ERESULT_OK) {
+        set_err(err, errcap, "BeginAppUploadBatch: eresult %d", rc);
+        return 0;
+    }
+    g_batch = isaac_pbr_uint(g_reply_buf, g_cm.reply_len, 1, 0);
+    if (!g_batch) set_err(err, errcap, "BeginAppUploadBatch: no batch");
+    return g_batch;
+}
+
+/* 0: Steam has been told. Its answer does not matter: one it no longer knows is as good as closed. */
+int isaac_steamcm_batch_end(uint32_t appid, uint64_t batch, int ok, char *err, size_t errcap) {
+    uint8_t req[64];
+    isaac_pbw w;
+    g_batch = 0;
+    isaac_pbw_init(&w, req, sizeof req);
+    isaac_pbw_varint(&w, 1, appid);
+    isaac_pbw_varint(&w, 2, batch);
+    isaac_pbw_varint(&w, 3, ok ? 1 : 2);
+    int rc = cm_call("Cloud.CompleteAppUploadBatchBlocking#1", req, w.len, 20000);
+    if (rc >= 0) say("batch over (eresult %d)", rc);
+    else set_err(err, errcap, "CompleteAppUploadBatch: no answer");
+    return rc >= 0 ? 0 : -1;
 }
 
 static int cloud_upload_once(uint32_t appid, const char *name, const void *raw, size_t raw_len,
@@ -1149,7 +1192,7 @@ static int cloud_upload_once(uint32_t appid, const char *name, const void *raw, 
     isaac_pbw_str(&w, 4, hex);
     isaac_pbw_varint(&w, 5, 0);                  /* is_public */
     isaac_pbw_str(&w, 6, "All");                 /* platforms_to_sync */
-    isaac_pbw_fixed64(&w, 9, 0);                 /* upload_batch_id */
+    isaac_pbw_varint(&w, 9, g_batch);            /* upload_batch_id */
     int rc = cm_call("Cloud.BeginHTTPUpload#1", req, w.len, 20000);
     if (rc == ERESULT_DUPLICATE) {               /* Steam already has these bytes */
         if (timestamp) *timestamp = (uint64_t)time(NULL);
@@ -1157,6 +1200,7 @@ static int cloud_upload_once(uint32_t appid, const char *name, const void *raw, 
     }
     if (rc != ERESULT_OK) {
         set_err(err, errcap, "BeginHTTPUpload: eresult %d", rc);
+        if (rc < 0) cloud_upload_abort(appid, name, hex);       /* it may have begun, and its answer been lost */
         return -1;
     }
     url_reset();
@@ -1178,6 +1222,7 @@ static int cloud_upload_once(uint32_t appid, const char *name, const void *raw, 
     }
     if (!g_url.host[0] || !g_url.path[0]) {
         set_err(err, errcap, "upload: no URL");
+        cloud_upload_abort(appid, name, hex);
         return -1;
     }
     isaac_http http;
@@ -1204,6 +1249,7 @@ static int cloud_upload_once(uint32_t appid, const char *name, const void *raw, 
     rc = cm_call("Cloud.CommitHTTPUpload#1", req, w.len, 20000);
     if (rc != ERESULT_OK) {
         set_err(err, errcap, "CommitHTTPUpload: eresult %d", rc);
+        cloud_upload_abort(appid, name, hex);
         return -1;
     }
     if (timestamp) *timestamp = (uint64_t)time(NULL);
@@ -1232,6 +1278,7 @@ int isaac_steamcm_cloud_delete(uint32_t appid, const char *name, char *err, size
     isaac_pbw_varint(&w, 1, appid);
     isaac_pbw_str(&w, 2, name);
     isaac_pbw_varint(&w, 3, 1);                  /* is_explicit_delete */
+    if (g_batch) isaac_pbw_varint(&w, 4, g_batch);        /* upload_batch_id */
     int rc = w.overflow ? -1 : cm_call("Cloud.ClientDeleteFile#1", req, w.len, 20000);
     if (rc == ERESULT_OK || rc == ERESULT_FILE_NOT_FOUND) return 0;
     set_err(err, errcap, "ClientDeleteFile: eresult %d", rc);

@@ -84,6 +84,13 @@ int isaac_steamcm_exchange(unsigned emsg, const void *body, size_t len, unsigned
 /* Deletes a file of the account's cloud, in an open session. 0 or -1. */
 int isaac_steamcm_cloud_delete(uint32_t appid, const char *name, char *err, size_t errcap);
 
+/* A turn of uploads and deletions, in an open session: 0, or its number, which the uploads and deletions after it carry. And its
+ * end, which there has to be, well or not: 0, or -1 if Steam could not be told. */
+uint64_t isaac_steamcm_batch_begin(uint32_t appid, const char *const *up, size_t nup, const char *const *rm, size_t nrm,
+                                   char *err, size_t errcap);
+int isaac_steamcm_batch_end(uint32_t appid, uint64_t batch, int ok, char *err, size_t errcap);
+int isaac_steamcm_call_off(uint32_t appid, const char *name, const char *sha_hex);
+
 /* Largest save the transport accepts, and the buffers it needs. */
 #define ISAAC_STEAMCM_MAX_FILE (1u << 20)
 

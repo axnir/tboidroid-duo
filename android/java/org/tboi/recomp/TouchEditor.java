@@ -57,12 +57,6 @@ public final class TouchEditor extends Activity {
         setContentView(root);
     }
 
-    @Override protected void onResume() { super.onResume(); ControlsView.readPadLayout(this); }
-
-    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
-        return MenuPad.key(e, super::dispatchKeyEvent, this::onBackPressed) || super.dispatchKeyEvent(e);
-    }
-
     @Override public void onWindowFocusChanged(boolean has) {
         super.onWindowFocusChanged(has);
         WindowInsetsController c = getWindow().getInsetsController();
@@ -200,8 +194,9 @@ public final class TouchEditor extends Activity {
         @Override protected void onDraw(Canvas c) {
             c.drawColor(0xFF150D1A);
             if (t == null) return;
-            // the game's picture, 16:9, in the middle
-            float w = Math.min(getWidth(), getHeight() * 16f / 9), h = w * 9 / 16, x = (getWidth() - w) / 2, y = (getHeight() - h) / 2;
+            // the game's picture, in the middle
+            int[] v = ScreenShape.of(getSharedPreferences(Launcher.PREFS, MODE_PRIVATE).getBoolean(Launcher.PREF_FILL, false), getWidth(), getHeight());
+            float w = Math.min(getWidth(), (float) getHeight() * v[0] / v[1]), h = w * v[1] / v[0], x = (getWidth() - w) / 2, y = (getHeight() - h) / 2;
             p.setStyle(Paint.Style.FILL); p.setColor(0xFF33283A); c.drawRect(x, y, x + w, y + h, p);
             p.setColor(0xFF3D3146); c.drawRect(x + w * 0.085f, y + h * 0.13f, x + w * 0.915f, y + h * 0.87f, p);
             skin.walk(c, t, t.x[0], t.y[0], true, 0, 0);

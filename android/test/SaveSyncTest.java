@@ -31,7 +31,10 @@ final class SaveSyncTest {
     static byte[] run(int id) { return ("ISAACNG_GSR0170" + (char) 0 + id).getBytes(StandardCharsets.US_ASCII); }
 
     static final class Steam implements SaveSync.Cloud {
-        final TreeMap<String, byte[]> f = new TreeMap<>(); int calls, failAt = -1; boolean lie;
+        final TreeMap<String, byte[]> f = new TreeMap<>(); int calls, failAt = -1; boolean lie, taken; Set<String> batch; int begun, over;
+        public void begin(List<String> up, List<String> gone) throws IOException { step(); if (taken) throw new IOException("too many"); if (batch != null) throw new AssertionError("two at once"); batch = new HashSet<>(up); batch.addAll(gone); begun++; }
+        public void end(boolean ok) { if (batch == null) throw new AssertionError("none open"); batch = null; over++; }
+        void in(String n) { if (batch == null || !batch.contains(n)) throw new AssertionError(n + " outside its batch"); }
         void step() throws IOException { if (calls++ == failAt) throw new IOException("cut"); }
         public Map<String, SaveSync.Entry> list() throws IOException {
             step(); Map<String, SaveSync.Entry> m = new HashMap<>();
@@ -39,8 +42,8 @@ final class SaveSyncTest {
             return m;
         }
         public byte[] get(String n) throws IOException { step(); if (!f.containsKey(n)) throw new IOException("gone"); return lie ? save(300, 1, 99) : f.get(n); }
-        public void put(String n, byte[] b) throws IOException { step(); f.put(n, b); step(); }      // the second: it arrived, but the answer did not
-        public void delete(String n) throws IOException { step(); f.remove(n); }
+        public void put(String n, byte[] b) throws IOException { in(n); step(); f.put(n, b); step(); }      // the second: it arrived, but the answer did not
+        public void delete(String n) throws IOException { in(n); step(); f.remove(n); }
     }
     static final class Device implements SaveSync.Local {
         final TreeMap<String, byte[]> f = new TreeMap<>(); final List<byte[]> kept = new ArrayList<>(); String state = ""; final Set<Integer> busy = new HashSet<>(); boolean full, stuck;
@@ -64,6 +67,7 @@ final class SaveSyncTest {
     static SaveSync.Outcome go(Device d, Steam s, SaveSync.Ask ask) {
         asked = 0;
         try { return SaveSync.run("1", d, s, ask); } catch (IOException e) { return null; }
+        finally { if (s.batch != null || s.begun != s.over) throw new AssertionError("a batch left open"); }
     }
     static Device dev(byte[] p, byte[] r) { Device d = new Device(); if (p != null) d.f.put(P, p); if (r != null) d.f.put(R, r); return d; }
     static Steam steam(byte[] p, byte[] r) { Steam d = new Steam(); if (p != null) d.f.put(CP, p); if (r != null) d.f.put(CR, r); return d; }
@@ -117,6 +121,8 @@ final class SaveSyncTest {
         { Device d = dev(A, null); Steam s = steam(null, null); is("leaving before the first time: up if there is nothing there", SaveSync.leave("1", d, s).up, 1); }
 
         { Device d = dev(null, null); Steam s = steam(A, null); SaveSync.leave("1", d, s); is("leaving before the first time: nothing comes down", d.f.isEmpty(), true); }
+
+        { Device d = dev(null, null); Steam s = steam(A, null); go(d, s, NEVER); d.f.put(P, B); s.taken = true; is("another device is sending", go(d, s, NEVER), null); is("  nothing has moved", s.f.get(CP) == A && d.f.get(P) == B, true); s.taken = false; go(d, s, NEVER); is("  and later it goes", s.f.get(CP) == B, true); }
 
         // cut in the middle: the next time it goes on the same way
         { Device d = dev(null, null); Steam s = steam(A, null); go(d, s, NEVER); d.f.put(P, B); s.calls = 0; s.failAt = 1; int n = 0; while (go(d, s, NEVER) == null) { s.calls = 0; s.failAt = ++n > 2 ? -1 : 1; } is("cut while sending", s.f.get(CP) == B && d.f.get(P) == B, true);

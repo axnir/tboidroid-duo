@@ -66,7 +66,7 @@ import java.util.Locale;
  */
 public final class Launcher extends Activity {
     static final String PREFS = "isaacduo";
-    static final String PREF_PANEL = "second_screen", PREF_SKIP = "skip_menu", PREF_SHARP = "sharp",
+    static final String PREF_PANEL = "second_screen", PREF_SKIP = "skip_menu", PREF_SHARP = "sharp", PREF_FILL = "fill_screen",
             PREF_TOUCH = "touch_buttons", PREF_SAVE_LEAVE = "save_on_leave", PREF_PLAYED = "played_at";
     static final int TOUCH_AUTO = 0, TOUCH_ALWAYS = 1, TOUCH_NEVER = 2;
     /** The long-press shortcut "Options": always shows the menu. */
@@ -169,7 +169,6 @@ public final class Launcher extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        ControlsView.readPadLayout(this);
         if (play != null && !busy) { refresh(); sendSaves(); }
     }
 
@@ -223,7 +222,7 @@ public final class Launcher extends Activity {
     @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
         // a new press only: the button that opened the app may still be going up
         if (opening) { if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) toMenu(); return true; }
-        return MenuPad.key(e, super::dispatchKeyEvent, this::onBackPressed) || super.dispatchKeyEvent(e);
+        return super.dispatchKeyEvent(e);
     }
 
     @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
@@ -373,15 +372,17 @@ public final class Launcher extends Activity {
         SteamCloud.Turn t = saves = new SteamCloud.Turn();
         Context app = getApplicationContext();
         List<Question> ask = new ArrayList<>();
+        SavesUp.start(app);
         new Thread(() -> {
-            SteamCloud.Result x = t.go(app, false, (slot, here, steam) -> {
+            SteamCloud.Result x;
+            try { x = t.go(app, false, (slot, here, steam) -> {
                 Question q = new Question();
                 q.slot = slot; q.here = here; q.steam = steam;
                 Integer a = answers.get(q.name());
                 if (a != null) return a;
                 ask.add(q);
                 return SaveSync.LATER;
-            });
+            }); } finally { SavesUp.done(app); }
             ui.post(() -> {
                 if (saves != t || isDestroyed()) return;
                 if (x.how != SteamCloud.OK || ask.isEmpty()) { stopSaves(); then.done(x); return; }
@@ -425,13 +426,25 @@ public final class Launcher extends Activity {
     private void sendSaves() {
         if (saves != null || !SteamCloud.on(this)) return;
         Context app = getApplicationContext();
+        SavesUp.start(app);                                         // the lid may be closed right now
         new Thread(() -> {
-            for (int i = 0; i < 20 && !gameOpen().isEmpty(); i++) android.os.SystemClock.sleep(250);
-            if (gameOpen().isEmpty()) new SteamCloud.Turn().go(app, true, null);
+            try {
+                for (int i = 0; i < 28 && !gameOpen().isEmpty(); i++) android.os.SystemClock.sleep(250);
+                if (gameOpen().isEmpty()) new SteamCloud.Turn().go(app, true, null);
+            } finally { SavesUp.done(app); }
         }, "steam-saves-up").start();
     }
 
-    private void playNow() {
+    private static File endingMark(Context c) { return new File(c.getNoBackupFilesDir(), "game-ending"); }
+    /** The game's process, over: it may still be sending a save, and another game does not begin in it. */
+    static void ending(Context c) { try { Files.copy(new java.io.ByteArrayInputStream(new byte[0]), endingMark(c)); } catch (IOException e) { android.util.Log.w("IsaacDuo", "ending: " + e); } }
+
+    private void playNow() { playNow(24); }
+    private void playNow(int left) {
+        if (endingMark(this).isFile()) {
+            if (left > 0 && !gameOpen().isEmpty()) { ui.postDelayed(() -> { if (!isDestroyed()) playNow(left - 1); }, 250); return; }
+            if (!endingMark(this).delete()) android.util.Log.w("IsaacDuo", "ending: it stays");
+        }
         prefs().edit().putLong(PREF_PLAYED, System.currentTimeMillis()).commit();       // the game's process reads them from disk
         startActivity(new Intent(this, IsaacActivity.class));
     }
@@ -536,7 +549,6 @@ public final class Launcher extends Activity {
         k.title = k.strong = bold; k.body = plain; k.round = 14;
         k.back = SCREEN_TOP; k.line = BEZEL; k.words = CHALK; k.soft = DUST; k.call = SHELL; k.onCall = INK;
         AlertDialog d = b.show();
-        d.setOnKeyListener((x, c, e) -> MenuPad.key(e, d::dispatchKeyEvent, d::onBackPressed));
         return Dress.on(d, k);
     }
 
@@ -812,6 +824,9 @@ public final class Launcher extends Activity {
         p.addView(heading(R.string.hdr_picture));
         choice(p, new int[] { R.string.pic_soft, R.string.pic_sharp }, new int[] { R.string.pic_soft_help, R.string.pic_sharp_help },
                 prefs().getBoolean(PREF_SHARP, false) ? 1 : 0, i -> keep(PREF_SHARP, i == 1));
+        Rect all = getWindowManager().getMaximumWindowMetrics().getBounds();
+        if (ScreenShape.matters(all.width(), all.height()))
+            p.addView(toggle(getString(R.string.pic_fill), getString(R.string.pic_fill_help), prefs().getBoolean(PREF_FILL, false), true, x -> keep(PREF_FILL, x)));
         p.addView(heading(R.string.hdr_touch));
         choice(p, new int[] { R.string.touch_auto, R.string.touch_always, R.string.touch_never },
                 new int[] { R.string.touch_auto_help, R.string.touch_always_help, R.string.touch_never_help },

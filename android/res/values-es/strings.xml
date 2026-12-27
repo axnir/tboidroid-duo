@@ -38,6 +38,8 @@
     <string name="pic_soft_help">Suaviza los bordes al ampliar la imagen.</string>
     <string name="pic_sharp">Nítida</string>
     <string name="pic_sharp_help">Cada píxel con sus bordes. Queda mejor en pantallas de 1080p.</string>
+    <string name="pic_fill">Llenar la pantalla</string>
+    <string name="pic_fill_help">En pantallas que no son 16:9, enseña más alrededor de la sala en vez de franjas negras, como en PC. Desde la próxima vez que se abra el juego.</string>
     <string name="hdr_touch">Controles táctiles</string>
     <string name="touch_auto">Automático</string>
     <string name="touch_auto_help">Se esconden mientras juegas con mando; al tocar la pantalla vuelven.</string>

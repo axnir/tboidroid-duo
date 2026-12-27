@@ -62,6 +62,7 @@ public class IsaacActivity extends Activity {
         controls.setTouchMode(prefs.getInt(Launcher.PREF_TOUCH, Launcher.TOUCH_AUTO));
         NativeBridge.setSharp(prefs.getBoolean(Launcher.PREF_SHARP, false));
         NativeBridge.setSaveOnLeave(prefs.getBoolean(Launcher.PREF_SAVE_LEAVE, true));
+        final boolean fill = prefs.getBoolean(Launcher.PREF_FILL, false);
         wantPanel = prefs.getBoolean(Launcher.PREF_PANEL, true);
         root.addView(controls, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -77,6 +78,9 @@ public class IsaacActivity extends Activity {
                 NativeBridge.setSurface(holder.getSurface());
                 if (!started) {
                     started = true;
+                    android.graphics.Rect all = holder.getSurfaceFrame();
+                    ScreenShape.set(fill, all.width(), all.height());
+                    controls.shaped();
                     final String internal = getFilesDir().getAbsolutePath();
                     java.io.File extf = getExternalFilesDir(null);
                     final String external = extf != null ? extf.getAbsolutePath() : null;
@@ -86,6 +90,7 @@ public class IsaacActivity extends Activity {
                             java.io.File game = BundledMods.gameRoot(internal, external);
                             BundledMods.setUp(getAssets(), game);
                             BundledMods.keepRuns(game);
+                            BundledMods.shape(game);
                             Files.putAwayOlder(IsaacActivity.this);
                             Progress.keep(IsaacActivity.this);
                             String lang = GameLanguage.current(IsaacActivity.this);
@@ -98,6 +103,7 @@ public class IsaacActivity extends Activity {
                                 @Override
                                 public void run() {
                                     over = true;
+                                    Launcher.ending(IsaacActivity.this);
                                     finish();
                                 }
                             });
@@ -159,14 +165,25 @@ public class IsaacActivity extends Activity {
     /** Isaac Duo: back to the start menu, from the title page: the game ends (its saves are already on disk). */
     void openMenu() {
         over = true;
+        Launcher.ending(this);
         startActivity(Launcher.menuIntent(this));
     }
 
+    private boolean panelAway;
     // ---- Isaac Duo: the second screen (optional: without one, none of this does anything) ----
 
     private void showPanel() {
-        if (!wantPanel || (panel != null && panel.isShowing())) return;
+        if (!wantPanel) return;
         try {
+            if (panel != null && panel.isShowing() && !panelAway) { PanelBack.open(this, panel.getDisplay()); return; }      // there already; what goes under it, perhaps not
+            if (panel != null && panel.isShowing()) {           // back from somewhere else: the same one, as it was
+                GameSound.take(this);
+                panel.comeBack();
+                panelAway = false;
+                PanelBack.open(this, panel.getDisplay());
+                return;
+            }
+            panelAway = false;
             android.view.Display d = DuoPanel.findSecondDisplay(this);
             if (d == null) return;
             GameSound.take(this);
@@ -188,7 +205,11 @@ public class IsaacActivity extends Activity {
     protected void onStop() {
         super.onStop();
         // Asleep it stays, ready for waking up; if you go somewhere else, the other display goes back to what it had.
-        if (getSystemService(android.os.PowerManager.class).isInteractive()) { PanelBack.close(); GameSound.leave(this); }
+        if (getSystemService(android.os.PowerManager.class).isInteractive()) {
+            if (panel != null && panel.isShowing()) { panel.goAway(); panelAway = true; }        // a window of its own, which does not go with this one (issue #11)
+            PanelBack.close();
+            GameSound.leave(this);
+        }
     }
 
     @Override
@@ -198,7 +219,11 @@ public class IsaacActivity extends Activity {
         if (panel != null) { try { panel.dismiss(); } catch (Throwable ignored) { } panel = null; }
         super.onDestroy();
         // The game keeps its state for as long as its process lives: the next time has to start in a new one.
-        if (over) new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 300);
+        if (over) new Thread(() -> {
+            android.os.SystemClock.sleep(300);
+            SteamCloud.finish(5);
+            android.os.Process.killProcess(android.os.Process.myPid());
+        }, "the end").start();
     }
 
     private volatile boolean away;
@@ -206,11 +231,14 @@ public class IsaacActivity extends Activity {
     private void sendSaves() {
         away = true;
         final android.content.Context app = getApplicationContext();
-        final boolean cloud = SteamCloud.on(this);
+        final boolean cloud = SteamCloud.on(this) && !over;
+        if (cloud) SavesUp.start(app);
         new Thread(() -> {
-            android.os.SystemClock.sleep(2500);
-            if (away) BundledMods.runsBack(Files.root(app));
-            if (away && cloud) new SteamCloud.Turn().go(app, true, null);
+            try {
+                android.os.SystemClock.sleep(2500);
+                if (away) BundledMods.runsBack(Files.root(app));
+                if (away && cloud) new SteamCloud.Turn().go(app, true, null);
+            } finally { if (cloud) SavesUp.done(app); }
         }, "steam-saves-up").start();
     }
 

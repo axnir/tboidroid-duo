@@ -4,7 +4,8 @@
  *
  *   - an EGL OpenGL ES 3.0 context on an EGLSurface made from the app's
  *     Surface (ANativeWindow, handed over by IsaacActivity via JNI);
- *   - the game draws into a 960x540 FBO (its own surface size), which is
+ *   - the game draws into an FBO of its own surface size (960x540, or the
+ *     shape of the screen: ScreenShape.java), which is
  *     aspect-scaled with black bars into the drawable and blitted, exactly
  *     the same layout as the SDL2 backend;
  *   - a 1x1 pbuffer keeps the context current while no Surface exists
@@ -78,7 +79,7 @@ void android_window_set_paused(int paused) {
     pthread_mutex_unlock(&g_lock);
 }
 
-/* ---- FBO: the game's 960x540 surface (same as native_window_sdl.c) -------- */
+/* ---- FBO: the game's surface (same as native_window_sdl.c) -------- */
 
 static int fbo_make(int w, int h) {
     glGenTextures(1, &g_fbo_tex);

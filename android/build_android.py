@@ -315,8 +315,28 @@ DUO_HOST_PATCHES = {
                             # the daily run's tables (0xa9bc50 to 0xa9c3f0): the device's own, duo_board.c
                             "    { extern uint32_t duo_net_boards(uint32_t); uint32_t ra = isaac_r32(cpu->ESP); if (slot == 0x00c213c8u && ra >= 0x00a9bc50u && ra < 0x00a9c3f0u) { isaac_w32(slot, duo_net_boards(slot)); cpu->EAX = slot; return; } }\n"
                             "    { extern uint32_t duo_net_interface(uint32_t); uint32_t o = duo_net_interface(slot); if (o) { isaac_w32(slot, o); cpu->EAX = slot; return; } }\n    if (steam_slot_is_fake(slot)) {")] if JIT else [],
+    # the game's window has the shape of the player's screen, "<w>x<h>" in ISAAC_DUO_VIEW: never smaller than the usual
+    # 960x540, so the game's scale stays at 2 and what is left over shows more of the floor, as on a PC
+    "host_shims_win.c": [("#define NATIVE_SURFACE_W 960\n#define NATIVE_SURFACE_H 540\n",
+                          "int isaac_duo_view(int h) {\n"
+                          "    static int v[2];\n"
+                          "    if (!v[0]) {\n"
+                          "        const char *e = getenv(\"ISAAC_DUO_VIEW\"); int a = 0, b = 0;\n"
+                          "        if (!e || sscanf(e, \"%dx%d\", &a, &b) != 2 || a < 960 || b < 540 || a > 1400 || b > 800) { a = 960; b = 540; }\n"
+                          "        v[1] = b & ~1; v[0] = a & ~1;\n"
+                          "    }\n"
+                          "    return v[h];\n"
+                          "}\n"
+                          "#define NATIVE_SURFACE_W isaac_duo_view(0)\n#define NATIVE_SURFACE_H isaac_duo_view(1)\n")],
     "host_shims_misc.c": [("void imp_steam_api__%s(CpuState *restrict cpu) {" % n, "void imp_steam_api_old_%s(CpuState *restrict cpu) {" % n)
                           for n in ("SteamAPI_RegisterCallback", "SteamAPI_UnregisterCallback", "SteamAPI_RunCallbacks")] if JIT else [],
+}
+
+
+# and the platform's own files, the same way
+DUO_NATIVE_PATCHES = {
+    "native_gl.c": [("#define SURFACE_W 960\n#define SURFACE_H 540\n",
+                     "int isaac_duo_view(int h);                /* host_shims_win.c, above */\n#define SURFACE_W isaac_duo_view(0)\n#define SURFACE_H isaac_duo_view(1)\n")],
 }
 
 
@@ -430,6 +450,18 @@ def main() -> int:
     # upstream native platform files (the darkos set), minus SDL window/steam
     for s in sorted((HOST / "native").glob("*.c")):
         if s.name in SKIP_NATIVE:
+            continue
+        if s.name in DUO_NATIVE_PATCHES:
+            t = s.read_text()
+            for old, new in DUO_NATIVE_PATCHES[s.name]:
+                if t.count(old) != 1:
+                    raise SystemExit(f"TboiDroid Duo patch point not found once in {s.name}: {old[:60]!r}")
+                t = t.replace(old, new, 1)
+            dst = OUT / "duo-host" / s.name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.exists() or dst.read_text() != t:
+                dst.write_text(t)
+            units.append((dst, HOST_FLAGS + ["-I", str(s.parent)], "native_"))
             continue
         units.append((s, HOST_FLAGS, "native_"))
 

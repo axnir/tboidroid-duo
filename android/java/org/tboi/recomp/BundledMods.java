@@ -68,6 +68,18 @@ final class BundledMods {
         if (n > 0) Log.i(TAG, "runs put back: " + n);
     }
 
+    /** The size of the game's window, before it starts (ScreenShape). */
+    static void shape(File root) {
+        NativeBridge.setView(ScreenShape.w, ScreenShape.h);
+        File ini = root == null ? null : new File(root, OPTIONS);
+        if (ini == null || !ini.isFile() && ScreenShape.w == ScreenShape.W && ScreenShape.h == ScreenShape.H) return;
+        try {
+            String s = ini.isFile() ? new String(java.nio.file.Files.readAllBytes(ini.toPath()), java.nio.charset.StandardCharsets.ISO_8859_1) : "[Options]\n";
+            String t = ScreenShape.options(s, ScreenShape.w, ScreenShape.h);
+            if (!t.equals(s)) Files.copy(new java.io.ByteArrayInputStream(t.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1)), ini);
+        } catch (IOException e) { Log.w(TAG, "screen shape: " + e); }
+    }
+
     /** A copy of the runs in progress as they were when the app was opened (game/isaacduo-copias): the port now also
      *  saves when you leave the app, and this keeps the save from before that at hand. */
     static void keepRuns(File root) {

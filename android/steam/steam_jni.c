@@ -113,5 +113,23 @@ JNIEXPORT jboolean JNICALL CLOUD_JNI(upload)(JNIEnv *env, jclass cls, jstring na
   return (jboolean)ok;
 }
 JNIEXPORT jboolean JNICALL CLOUD_JNI(remove)(JNIEnv *env, jclass cls, jstring name) { (void)cls; const char *n = (*env)->GetStringUTFChars(env, name, NULL); int ok = n && !steam_cloud_delete(n); if (n) (*env)->ReleaseStringUTFChars(env, name, n); return (jboolean)ok; }
+/** Around what goes up and what is deleted: its number, or 0. */
+JNIEXPORT jlong JNICALL CLOUD_JNI(begin)(JNIEnv *env, jclass cls, jobjectArray up, jobjectArray gone) {
+  (void)cls; jobjectArray a[2] = {up, gone}; jstring s[2][8]; const char *c[2][8]; size_t n[2] = {0, 0}; jlong r = 0; int bad = 0;
+  for (int k = 0; k < 2; ++k) for (jsize i = 0, m = (*env)->GetArrayLength(env, a[k]); i < m && i < 8; ++i) {
+    s[k][n[k]] = (*env)->GetObjectArrayElement(env, a[k], i); const char *t = s[k][n[k]] ? (*env)->GetStringUTFChars(env, s[k][n[k]], NULL) : NULL;
+    if (t) c[k][n[k]++] = t; else bad = 1;
+  }
+  if (!bad) r = (jlong)steam_cloud_begin(c[0], n[0], c[1], n[1]);
+  for (int k = 0; k < 2; ++k) for (size_t i = 0; i < n[k]; ++i) (*env)->ReleaseStringUTFChars(env, s[k][i], c[k][i]);
+  return r;
+}
+JNIEXPORT jboolean JNICALL CLOUD_JNI(end)(JNIEnv *env, jclass cls, jlong batch, jboolean ok) { (void)env; (void)cls; return !steam_cloud_end((uint64_t)batch, ok); }
+JNIEXPORT jboolean JNICALL CLOUD_JNI(callOff)(JNIEnv *env, jclass cls, jstring name, jstring sha) {
+  (void)cls; const char *n = (*env)->GetStringUTFChars(env, name, NULL), *h = (*env)->GetStringUTFChars(env, sha, NULL); int ok = n && h && !steam_cloud_call_off(n, h);
+  if (n) (*env)->ReleaseStringUTFChars(env, name, n);
+  if (h) (*env)->ReleaseStringUTFChars(env, sha, h);
+  return (jboolean)ok;
+}
 JNIEXPORT void JNICALL CLOUD_JNI(close)(JNIEnv *env, jclass cls) { (void)env; (void)cls; steam_cloud_close(); }
 #endif

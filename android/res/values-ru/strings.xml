@@ -38,6 +38,8 @@
     <string name="pic_soft_help">Сглаживает края при увеличении.</string>
     <string name="pic_sharp">Чёткая</string>
     <string name="pic_sharp_help">Каждый пиксель с ровными краями. Лучше всего на экранах 1080p.</string>
+    <string name="pic_fill">На весь экран</string>
+    <string name="pic_fill_help">На экранах не 16:9 показывает больше вокруг комнаты вместо чёрных полос, как на ПК. Со следующего запуска игры.</string>
     <string name="hdr_touch">Сенсорное управление</string>
     <string name="touch_auto">Автоматически</string>
     <string name="touch_auto_help">Скрыты, пока играешь с геймпадом; касание их возвращает.</string>

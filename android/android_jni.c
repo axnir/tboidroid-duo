@@ -185,6 +185,14 @@ Java_org_tboi_recomp_NativeBridge_setSharp(JNIEnv *env, jclass cls, jboolean on)
 }
 
 JNIEXPORT void JNICALL
+Java_org_tboi_recomp_NativeBridge_setView(JNIEnv *env, jclass cls, jint w, jint h) {
+    (void)env; (void)cls;
+    char v[32];
+    snprintf(v, sizeof v, "%dx%d", (int)w, (int)h);
+    setenv("ISAAC_DUO_VIEW", v, 1);                     /* isaac_duo_view, host_shims_win.c */
+}
+
+JNIEXPORT void JNICALL
 Java_org_tboi_recomp_NativeBridge_setSaveOnLeave(JNIEnv *env, jclass cls, jboolean on) {
     (void)env; (void)cls;
     isaac_duo_save_on_leave = on ? 1 : 0;

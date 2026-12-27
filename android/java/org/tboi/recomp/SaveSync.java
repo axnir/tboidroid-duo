@@ -8,6 +8,8 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
@@ -36,6 +38,9 @@ final class SaveSync {
         byte[] get(String name) throws IOException;
         void put(String name, byte[] b) throws IOException;
         void delete(String name) throws IOException;
+        /** Around what goes up and what is deleted, so that Steam knows when it is over. It fails if now is not the moment. */
+        default void begin(List<String> up, List<String> gone) throws IOException { }
+        default void end(boolean ok) { }
     }
     interface Local {
         byte[] read(String name) throws IOException;        // null: there is none
@@ -202,8 +207,16 @@ final class SaveSync {
             if (way == HERE) {
                 if (!sameP && cp != null && s[2] != 0 && (chosen || changed(p, cps, 1))) d.keep(p, cp, true);
                 if (!sameR && cr != null && (chosen || changed(r, crs, 1))) d.keep(r, cr, true);
-                if (!sameP) { c.put(there(p), hp); note(p, hps, hps); }
-                if (!sameR) { if (hr == null) c.delete(there(r)); else c.put(there(r), hr); note(r, hrs, hrs); }
+                List<String> up = new ArrayList<>(), gone = new ArrayList<>();
+                if (!sameP) up.add(there(p));
+                if (!sameR) (hr == null ? gone : up).add(there(r));
+                c.begin(up, gone);
+                boolean ok = false;
+                try {
+                    if (!sameP) { c.put(there(p), hp); note(p, hps, hps); }
+                    if (!sameR) { if (hr == null) c.delete(there(r)); else c.put(there(r), hr); note(r, hrs, hrs); }
+                    ok = true;
+                } finally { c.end(ok); }
                 if (sameP) note(p, hps, cps);
                 if (sameR) note(r, hrs, crs);
                 o.up++;
