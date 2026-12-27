@@ -41,6 +41,8 @@ public final class TouchEditor extends Activity {
     private int dp(float v) { return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics())); }
     private SharedPreferences prefs() { return getSharedPreferences(Launcher.PREFS, MODE_PRIVATE); }
 
+    @Override protected void attachBaseContext(android.content.Context base) { super.attachBaseContext(GameLanguage.words(base)); }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         plain = Typeface.createFromAsset(getAssets(), "fonts/NationalPark-Regular.ttf");

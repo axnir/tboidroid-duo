@@ -14,7 +14,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Insets;
@@ -92,9 +91,7 @@ public final class Launcher extends Activity {
     private SharedPreferences prefs() { return getSharedPreferences(PREFS, MODE_PRIVATE); }
 
     @Override protected void attachBaseContext(Context base) {
-        Configuration c = new Configuration();
-        c.setLocale(GameLanguage.menu(base));
-        super.attachBaseContext(base.createConfigurationContext(c));
+        super.attachBaseContext(GameLanguage.words(base));
     }
 
     @Override protected void onCreate(Bundle b) {
@@ -355,7 +352,7 @@ public final class Launcher extends Activity {
     private final Runnable enough = () -> {
         if (saves == null) return;
         stopSaves();
-        android.widget.Toast.makeText(getApplicationContext(), R.string.saves_no_net, android.widget.Toast.LENGTH_LONG).show();
+        android.widget.Toast.makeText(getApplicationContext(), getString(R.string.saves_no_net), android.widget.Toast.LENGTH_LONG).show();
         launch();
     };
 
