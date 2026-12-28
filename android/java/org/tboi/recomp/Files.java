@@ -476,7 +476,7 @@ final class Files {
     static String describe(Context c, int slot) {
         File f = save(c, slot);
         if (!f.isFile() || f.length() == 0) return c.getString(waiting(c, slot) ? R.string.save_waiting : R.string.save_empty, slot);
-        return c.getString(run(c, slot).isFile() ? R.string.save_info_run : R.string.save_info, slot, when(c, f));
+        return c.getString(Runs.inProgress(run(c, slot)) ? R.string.save_info_run : R.string.save_info, slot, when(c, f));
     }
 
     static int guessSlot(String name) {

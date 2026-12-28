@@ -54,6 +54,7 @@ final class RunsTest {
         }
         set("47", null, CUT); write(new File(copies, "gamestate1.ultima.dat"), A); Runs.back(saves, copies); is("the second one, back in its place: it may be damaged too, not to be sent until the game takes it", run(1) + Runs.sure(copies, "gamestate1.dat", A.getBytes(StandardCharsets.ISO_8859_1)), A + false);
         set(null, null, null); write(new File(copies, "persistentgamedata1.ultima.dat"), "p"); is("progress as the game wrote it", Runs.sure(copies, "persistentgamedata1.dat", "p".getBytes()), true); is("  or not", Runs.sure(copies, "persistentgamedata1.dat", "q".getBytes()), false); is("  or nobody knows", Runs.sure(copies, "persistentgamedata2.dat", "p".getBytes()), false);
+        File e = new File(copies, "e.dat"); write(e, "ISAACNG_GSR"); is("a run in progress", Runs.inProgress(e), true); write(e, ""); is("  a lost one is not", Runs.inProgress(e), false); is("  nor none", Runs.inProgress(new File(copies, "none.dat")), false); Files.delete(e.toPath());
         // ended is ended
         set("7", null, A); write(new File(copies, "gamestate1.ultima.dat"), A); is("opened and ended", Runs.back(saves, copies), 0); is("  really", run(1) + copy(".ultima"), "nonenone"); is("  it can still be chosen by hand", copy(""), A);
         set("47a", null, A); write(new File(copies, "gamestate1.ultima.dat"), B); is("one thrown away, and then another begun, saved and ended", Runs.back(saves, copies), 0); is("  really", run(1) + copy(".ultima"), "nonenone");

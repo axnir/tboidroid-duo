@@ -69,6 +69,9 @@ final class Runs {
         return a.length <= b.length;
     }
 
+    /** An empty one is a run that was lost (back()). */
+    static boolean inProgress(File run) { return run.isFile() && run.length() > 0; }
+
     /** Whether this is the run, or the progress, as the game wrote it, which is what the second copy is there for. One in doubt does not go to
      *  Steam, over a good one: it waits until the game saves it. That is also why the second copy goes when it is put in its
      *  place: it may be damaged too, and it would vouch for itself. */
