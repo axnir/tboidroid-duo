@@ -728,9 +728,11 @@ public class ControlsView extends View {
             return false;
         boolean down = action == KeyEvent.ACTION_DOWN;
         if (down && code >= KeyEvent.KEYCODE_BUTTON_A && code <= KeyEvent.KEYCODE_BUTTON_Z && e.getRepeatCount() == 0) pollState();     /* playing or in a menu: as of now */
-        int b = padKeyBit(MenuPad.key(e, playing()));
+        InputDevice from = e.getDevice();
+        boolean letters = from != null && !from.isVirtual() && from.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+        int b = letters && PadButtons.arrow(code, true, from.getSources()) ? 0 : padKeyBit(MenuPad.key(e, playing()));
         if (down && (e.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) usePad();
-        if (down) keyboard = b == 0 && e.getDevice() != null && !e.getDevice().isVirtual() && e.getDevice().getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+        if (down) keyboard = b == 0 && letters;
         if (b != 0) {
             if (down) {
                 if (e.getRepeatCount() == 0) held.put(code, b);

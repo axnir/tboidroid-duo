@@ -36,6 +36,13 @@ final class PadButtonsTest {
         is("the console's own", PadButtons.aOnRight(true, "Odin Controller", true), true); is("an Xbox one on that console", PadButtons.aOnRight(true, "Microsoft X-Box 360 pad", true), false);
         is("a console whose own is not known", PadButtons.aOnRight(true, "Some pad", false), true); is("without the setting", PadButtons.aOnRight(false, "Odin Controller", true), false);
         is("no name", PadButtons.aOnRight(true, null, true), false); is("own", PadButtons.own("AYN Thor Controller"), true); is("not own", PadButtons.own("Xbox Wireless Controller"), false); is("no name, not own", PadButtons.own(null), false);
+        // the arrows of a keyboard are not the cross of a pad, though Android calls them the same
+        int keys = 0x101, pad = 0x501, stick = 0x1000511;                                   // InputDevice.SOURCE_*: keyboard, with gamepad, with joystick too
+        for (int k = 19; k <= 22; k++) {
+            is("a keyboard's arrow", PadButtons.arrow(k, true, keys), true); is("a pad's cross", PadButtons.arrow(k, false, pad), false);
+            is("a pad's, though it has letters", PadButtons.arrow(k, true, pad), false); is("with sticks", PadButtons.arrow(k, true, stick), false); is("a remote's", PadButtons.arrow(k, false, 0x301), false);
+        }
+        is("its middle button is no arrow", PadButtons.arrow(23, true, keys), false); is("nor its letters", PadButtons.arrow(51, true, keys), false);
         System.out.println((bad == 0 ? "good" : "BAD") + "  pad buttons"); if (bad > 0) System.exit(1);
     }
 }

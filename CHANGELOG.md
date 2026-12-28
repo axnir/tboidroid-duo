@@ -25,6 +25,7 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
 - **Shorter stutter when you enter a room** (issue #16): each time, the game unpacks the pictures of the room again, and part of that work is faster now. On
   an AYN Thor the pause goes from about 105 ms to 80; on a Galaxy S24, from 130 to 120. The rest is the game's own.
 - While the game is being prepared, the left side of the app no longer turns grey with a controller.
+- **With a keyboard, the arrow keys shoot.** They were taken for a controller's D-pad, and walked instead.
 - **The panel comes back** when the second screen is unplugged and plugged in again.
 
 ## 0.3.4

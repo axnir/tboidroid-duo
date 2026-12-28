@@ -33,5 +33,8 @@ final class PadButtons {
     /** Whether a pad has its A on the right. The setting of AYN's consoles is of their own pad: one plugged into them is as Xbox's. */
     static boolean aOnRight(boolean setting, String name, boolean ownHere) { return setting && (own(name) || !ownHere); }
 
+    /** An arrow of a keyboard, which shoots: Android gives it the same number as the cross of a pad, which walks. letters: it has an alphabet; sources: InputDevice.getSources(). */
+    static boolean arrow(int code, boolean letters, int sources) { return code >= 19 && code <= 22 && letters && (sources & 0x401) != 0x401 && (sources & 0x1000010) != 0x1000010; }
+
     private PadButtons() { }
 }
