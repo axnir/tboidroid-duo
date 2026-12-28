@@ -9,6 +9,11 @@
     <string name="row_panel">Zweiter Bildschirm</string>
     <string name="row_panel_help">Karte, Items und Bosse auf dem anderen Bildschirm.</string>
     <string name="row_panel_none">An diesem Gerät ist kein zweiter Bildschirm.</string>
+    <string name="pad_accept">Bestätigen-Taste</string>
+    <string name="pad_right">Rechts</string>
+    <string name="pad_bottom">Unten</string>
+    <string name="pad_right_help">Nur in den Menüs. Die untere%s geht zurück. Das Schießen bleibt gleich.</string>
+    <string name="pad_bottom_help">Nur in den Menüs. Die rechte%s geht zurück. Das Schießen bleibt gleich.</string>
     <string name="row_mods">Mods</string>
     <string name="mods_none">Keine installiert</string>
     <string name="mods_count">%1$d von %2$d an</string>
@@ -38,6 +43,8 @@
     <string name="pic_soft_help">Glättet die Kanten beim Vergrößern.</string>
     <string name="pic_sharp">Scharf</string>
     <string name="pic_sharp_help">Jedes Pixel mit klaren Kanten. Am besten auf 1080p-Bildschirmen.</string>
+    <string name="pic_fill">Bildschirm ausfüllen</string>
+    <string name="pic_fill_help">Auf Bildschirmen, die nicht 16:9 sind, nutzen die Menüs und große Räume den ganzen Bildschirm, ohne zu verzerren. In normalen Räumen bleiben die Ränder dunkel. Ab dem nächsten Start des Spiels.</string>
     <string name="hdr_touch">Touch-Steuerung</string>
     <string name="touch_auto">Automatisch</string>
     <string name="touch_auto_help">Versteckt, solange du mit Controller spielst; eine Berührung holt sie zurück.</string>

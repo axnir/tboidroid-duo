@@ -24,12 +24,14 @@ import java.lang.ref.WeakReference;
 public final class PanelBack extends Activity {
     private static final String AT = "at", GAME = "game";
     private static PanelBack live;
+    private boolean under;                                          // something else is in front of it
     private static WeakReference<Activity> player = new WeakReference<>(null);
 
     /** Opens it under the panel of `game`, on display `d`. Once up, it gives the buttons back to the game's screen. */
     static void open(Activity game, Display d) {
         player = new WeakReference<>(game);
-        if (live != null) return;
+        if (live != null && !live.under) return;
+        close();
         try {
             game.startActivity(new Intent(game, PanelBack.class).putExtra(AT, SystemClock.elapsedRealtime()).putExtra(GAME, game.getTaskId())
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION),
@@ -39,6 +41,7 @@ public final class PanelBack extends Activity {
 
     static void close() {
         if (live != null) live.finishAndRemoveTask();
+        live = null;                                                // Android takes its time to destroy it, and the game may be back before
     }
 
     @Override protected void onCreate(Bundle b) {
@@ -51,6 +54,7 @@ public final class PanelBack extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        under = false;
         int game = getIntent().getIntExtra(GAME, -1);
         getIntent().removeExtra(GAME);
         if (live == this && game != -1) getSystemService(ActivityManager.class).moveTaskToFront(game, ActivityManager.MOVE_TASK_NO_USER_ACTION);
@@ -72,6 +76,7 @@ public final class PanelBack extends Activity {
     // The lower screen went home, or to another app: the game goes on above, but the player may be on their way out.
     @Override protected void onStop() {
         super.onStop();
+        under = true;
         if (live == this && !isFinishing() && getSystemService(android.os.PowerManager.class).isInteractive()) NativeBridge.saveSoon();
     }
 

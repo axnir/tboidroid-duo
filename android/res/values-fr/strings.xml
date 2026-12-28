@@ -9,6 +9,11 @@
     <string name="row_panel">Second écran</string>
     <string name="row_panel_help">Carte, objets et boss sur l’autre écran.</string>
     <string name="row_panel_none">Cet appareil n’a pas de second écran connecté.</string>
+    <string name="pad_accept">Bouton pour valider</string>
+    <string name="pad_right">Droite</string>
+    <string name="pad_bottom">Bas</string>
+    <string name="pad_right_help">Seulement dans les menus. Celui du bas%s revient en arrière. Les tirs ne changent pas.</string>
+    <string name="pad_bottom_help">Seulement dans les menus. Celui de droite%s revient en arrière. Les tirs ne changent pas.</string>
     <string name="row_mods">Mods</string>
     <string name="mods_none">Aucun installé</string>
     <string name="mods_count">%1$d sur %2$d activés</string>
@@ -38,6 +43,8 @@
     <string name="pic_soft_help">Lisse les bords quand l’image est agrandie.</string>
     <string name="pic_sharp">Nette</string>
     <string name="pic_sharp_help">Chaque pixel avec ses bords. Idéal sur un écran 1080p.</string>
+    <string name="pic_fill">Remplir l’écran</string>
+    <string name="pic_fill_help">Sur les écrans qui ne sont pas en 16:9, les menus et les grandes salles occupent tout l’écran, sans étirer l’image. Dans les salles normales, les bords restent noirs. À la prochaine ouverture du jeu.</string>
     <string name="hdr_touch">Commandes tactiles</string>
     <string name="touch_auto">Automatique</string>
     <string name="touch_auto_help">Cachés quand tu joues à la manette ; un toucher les ramène.</string>

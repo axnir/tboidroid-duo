@@ -14,7 +14,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Insets;
@@ -66,7 +65,7 @@ import java.util.Locale;
  */
 public final class Launcher extends Activity {
     static final String PREFS = "isaacduo";
-    static final String PREF_PANEL = "second_screen", PREF_SKIP = "skip_menu", PREF_SHARP = "sharp",
+    static final String PREF_PANEL = "second_screen", PREF_SKIP = "skip_menu", PREF_SHARP = "sharp", PREF_FILL = "fill_screen",
             PREF_TOUCH = "touch_buttons", PREF_SAVE_LEAVE = "save_on_leave", PREF_PLAYED = "played_at";
     static final int TOUCH_AUTO = 0, TOUCH_ALWAYS = 1, TOUCH_NEVER = 2;
     /** The long-press shortcut "Options": always shows the menu. */
@@ -92,13 +91,12 @@ public final class Launcher extends Activity {
     private SharedPreferences prefs() { return getSharedPreferences(PREFS, MODE_PRIVATE); }
 
     @Override protected void attachBaseContext(Context base) {
-        Configuration c = new Configuration();
-        c.setLocale(GameLanguage.menu(base));
-        super.attachBaseContext(base.createConfigurationContext(c));
+        super.attachBaseContext(GameLanguage.words(base));
     }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        MenuPad.read(this);
         publishShortcut();
         if (b != null) exportSlot = b.getInt("slot", 1);
         // opened again from the home screen with the game running above it in the same task: the game shows
@@ -169,7 +167,6 @@ public final class Launcher extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        ControlsView.readPadLayout(this);
         if (play != null && !busy) { refresh(); sendSaves(); }
     }
 
@@ -223,7 +220,10 @@ public final class Launcher extends Activity {
     @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
         // a new press only: the button that opened the app may still be going up
         if (opening) { if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) toMenu(); return true; }
-        return MenuPad.key(e, super::dispatchKeyEvent, this::onBackPressed) || super.dispatchKeyEvent(e);
+        android.view.KeyEvent t = MenuPad.turned(e);
+        if (t == null) return super.dispatchKeyEvent(e);
+        super.dispatchKeyEvent(t);
+        return true;
     }
 
     @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
@@ -356,7 +356,7 @@ public final class Launcher extends Activity {
     private final Runnable enough = () -> {
         if (saves == null) return;
         stopSaves();
-        android.widget.Toast.makeText(getApplicationContext(), R.string.saves_no_net, android.widget.Toast.LENGTH_LONG).show();
+        android.widget.Toast.makeText(getApplicationContext(), getString(R.string.saves_no_net), android.widget.Toast.LENGTH_LONG).show();
         launch();
     };
 
@@ -373,15 +373,17 @@ public final class Launcher extends Activity {
         SteamCloud.Turn t = saves = new SteamCloud.Turn();
         Context app = getApplicationContext();
         List<Question> ask = new ArrayList<>();
+        SavesUp.start(app);
         new Thread(() -> {
-            SteamCloud.Result x = t.go(app, false, (slot, here, steam) -> {
+            SteamCloud.Result x;
+            try { x = t.go(app, false, (slot, here, steam) -> {
                 Question q = new Question();
                 q.slot = slot; q.here = here; q.steam = steam;
                 Integer a = answers.get(q.name());
                 if (a != null) return a;
                 ask.add(q);
                 return SaveSync.LATER;
-            });
+            }); } finally { SavesUp.done(app); }
             ui.post(() -> {
                 if (saves != t || isDestroyed()) return;
                 if (x.how != SteamCloud.OK || ask.isEmpty()) { stopSaves(); then.done(x); return; }
@@ -425,13 +427,25 @@ public final class Launcher extends Activity {
     private void sendSaves() {
         if (saves != null || !SteamCloud.on(this)) return;
         Context app = getApplicationContext();
+        SavesUp.start(app);                                         // the lid may be closed right now
         new Thread(() -> {
-            for (int i = 0; i < 20 && !gameOpen().isEmpty(); i++) android.os.SystemClock.sleep(250);
-            if (gameOpen().isEmpty()) new SteamCloud.Turn().go(app, true, null);
+            try {
+                for (int i = 0; i < 28 && !gameOpen().isEmpty(); i++) android.os.SystemClock.sleep(250);
+                if (gameOpen().isEmpty()) new SteamCloud.Turn().go(app, true, null);
+            } finally { SavesUp.done(app); }
         }, "steam-saves-up").start();
     }
 
-    private void playNow() {
+    private static File endingMark(Context c) { return new File(c.getNoBackupFilesDir(), "game-ending"); }
+    /** The game's process, over: it may still be sending a save, and another game does not begin in it. */
+    static void ending(Context c) { try { Files.copy(new java.io.ByteArrayInputStream(new byte[0]), endingMark(c)); } catch (IOException e) { android.util.Log.w("IsaacDuo", "ending: " + e); } }
+
+    private void playNow() { playNow(24); }
+    private void playNow(int left) {
+        if (endingMark(this).isFile()) {
+            if (left > 0 && !gameOpen().isEmpty()) { ui.postDelayed(() -> { if (!isDestroyed()) playNow(left - 1); }, 250); return; }
+            if (!endingMark(this).delete()) android.util.Log.w("IsaacDuo", "ending: it stays");
+        }
         prefs().edit().putLong(PREF_PLAYED, System.currentTimeMillis()).commit();       // the game's process reads them from disk
         startActivity(new Intent(this, IsaacActivity.class));
     }
@@ -459,6 +473,10 @@ public final class Launcher extends Activity {
         p.addView(toggle(getString(R.string.row_panel), getString(second ? R.string.row_panel_help : R.string.row_panel_none),
                 second && prefs().getBoolean(PREF_PANEL, true), second, on -> keep(PREF_PANEL, on)));
         p.addView(line());
+        if (!MenuPad.fixed()) {                 // Duo Lite: A stays confirm, B stays back; the setting would swap them
+            p.addView(acceptRow());
+            p.addView(line());
+        }
         p.addView(tag(row(getString(R.string.row_together), getString(R.string.row_together_help), arrow(0), v -> show(TOGETHER)), TOGETHER));
         p.addView(line());
         p.addView(tag(row(getString(R.string.row_steam), getString(SteamAccount.in(this) ? R.string.row_steam_in : R.string.row_steam_help), SteamAccount.in(this) ? value(SteamAccount.name(this)) : arrow(0), v -> show(STEAM)), STEAM));
@@ -536,7 +554,6 @@ public final class Launcher extends Activity {
         k.title = k.strong = bold; k.body = plain; k.round = 14;
         k.back = SCREEN_TOP; k.line = BEZEL; k.words = CHALK; k.soft = DUST; k.call = SHELL; k.onCall = INK;
         AlertDialog d = b.show();
-        d.setOnKeyListener((x, c, e) -> MenuPad.key(e, d::dispatchKeyEvent, d::onBackPressed));
         return Dress.on(d, k);
     }
 
@@ -812,6 +829,9 @@ public final class Launcher extends Activity {
         p.addView(heading(R.string.hdr_picture));
         choice(p, new int[] { R.string.pic_soft, R.string.pic_sharp }, new int[] { R.string.pic_soft_help, R.string.pic_sharp_help },
                 prefs().getBoolean(PREF_SHARP, false) ? 1 : 0, i -> keep(PREF_SHARP, i == 1));
+        Rect all = getWindowManager().getMaximumWindowMetrics().getBounds();
+        if (ScreenShape.matters(all.width(), all.height()))
+            p.addView(toggle(getString(R.string.pic_fill), getString(R.string.pic_fill_help), prefs().getBoolean(PREF_FILL, false), true, x -> keep(PREF_FILL, x)));
         p.addView(heading(R.string.hdr_touch));
         choice(p, new int[] { R.string.touch_auto, R.string.touch_always, R.string.touch_never },
                 new int[] { R.string.touch_auto_help, R.string.touch_always_help, R.string.touch_never_help },
@@ -901,8 +921,8 @@ public final class Launcher extends Activity {
 
     private String when(Progress.Copy c) { return when(c.when); }
     private String when(long t) {
-        return android.text.format.DateUtils.formatDateTime(this, t, android.text.format.DateUtils.FORMAT_SHOW_DATE | android.text.format.DateUtils.FORMAT_SHOW_TIME
-                | android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY | android.text.format.DateUtils.FORMAT_ABBREV_ALL);
+        Locale l = getResources().getConfiguration().getLocales().get(0);       // the app's: DateUtils takes the device's
+        return new SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(l, android.text.format.DateFormat.is24HourFormat(this) ? "EEEdMMMHmm" : "EEEdMMMhmm"), l).format(new Date(t));
     }
 
     private String what(Progress.Copy c) { return c.secrets < 0 ? getString(R.string.copy_bad) : getString(R.string.copy_what, c.secrets, c.deaths); }
@@ -1135,6 +1155,48 @@ public final class Launcher extends Activity {
         s.setFocusable(false);
         if (!enabled) { s.setEnabled(false); s.setAlpha(0.4f); }
         return row(title, help, s, !enabled ? null : v -> { s.toggle(); then.set(s.isChecked()); });
+    }
+
+    /** Which button accepts in the menus, by its place: the pads do not agree on the letters. Each press changes it, there and then. */
+    private View acceptRow() {
+        TextView where = text("", 17, bold, LIGHT);
+        Diamond four = new Diamond(this);
+        LinearLayout side = new LinearLayout(this);
+        side.setGravity(Gravity.CENTER_VERTICAL);
+        side.addView(where);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(38), dp(38));
+        lp.leftMargin = dp(12);
+        side.addView(four, lp);
+        LinearLayout r = row(getString(R.string.pad_accept), " ", side, null);
+        TextView help = (TextView) ((ViewGroup) r.getChildAt(0)).getChildAt(1);
+        Runnable say = () -> {
+            boolean right = MenuPad.shown() == PadButtons.RIGHT;
+            String a = MenuPad.aOnRight() ? " (A)" : "", b = MenuPad.aOnRight() ? " (B)" : "";            // the letters only where they are known
+            where.setText(getString(right ? R.string.pad_right : R.string.pad_bottom) + (right ? a : b));
+            help.setText(getString(right ? R.string.pad_right_help : R.string.pad_bottom_help, right ? b : a));
+            four.right = right;
+            four.invalidate();
+        };
+        say.run();
+        r.setBackground(rowStates());
+        r.setFocusable(true);
+        r.setOnClickListener(v -> { MenuPad.choose(this, MenuPad.shown() == PadButtons.RIGHT ? PadButtons.BOTTOM : PadButtons.RIGHT); say.run(); });
+        return r;
+    }
+
+    /** The four buttons of a pad, with the one that accepts lit. */
+    private static final class Diamond extends View {
+        private final android.graphics.Paint ink = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        boolean right;
+        Diamond(Context c) { super(c); }
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            float m = getWidth() / 2f, far = getWidth() * .32f, r = getWidth() * .15f;
+            for (int i = 0; i < 4; i++) {                       // right, bottom, left, top
+                boolean lit = i == (right ? 0 : 1);
+                ink.setColor(lit ? LIGHT : KEY_LIT);
+                c.drawCircle(m + (i == 0 ? far : i == 2 ? -far : 0), m + (i == 1 ? far : i == 3 ? -far : 0), lit ? r * 1.15f : r, ink);
+            }
+        }
     }
 
     private RadioButton dot(boolean on) {

@@ -23,6 +23,7 @@ final class Dress {
     private Dress() { }
 
     static AlertDialog on(AlertDialog d, Look k) {
+        d.setOnKeyListener((x, code, e) -> { android.view.KeyEvent t = MenuPad.turned(e); return t != null && (d.dispatchKeyEvent(t) || true); });
         Window w = d.getWindow();
         if (w == null) return d;
         float dp = d.getContext().getResources().getDisplayMetrics().density;

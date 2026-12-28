@@ -2,6 +2,26 @@
 
 What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-changelog.md](docs/tboi-recomp-changelog.md).
 
+## 0.3.4
+
+- **A confirms and B goes back** (issue #10), in the app's menus and in the game's, by the letter on the button, on consoles with the buttons in Nintendo's
+  places too. While you play nothing changes: each button shoots towards its own side.
+- **Accept button** (issue #10), in the main menu: choose whether the button on the right or the one at the bottom accepts; the other one goes back. It goes
+  by the place, whatever letters your controller has, in the app's menus at once and in the game's the next time you play. If you never touch it, it is as
+  above. The drawings of the game's own menus always show A to accept.
+- **A controller plugged into an AYN console**: it was taken for the console's own, with A and B, and X and Y, the other way round. Now each has its own.
+- **The lower screen goes away with the game** (issue #11): when you press Home, its panel closes too, and it comes back as it was when you return.
+- **Screens that are not 16:9** (issue #12): *Fill the screen*, in *More options*, uses the whole width in the menus and in big rooms, without
+  stretching, as on a PC. In a normal room the sides stay dark: the game draws nothing past the walls. It is off until you turn it on, and works playing together too: nobody needs to have the same shape.
+- **Steam Cloud, no more "download busy" on the PC** (issue #13): an upload cut in the middle, because the app was closed or the console slept, left the save
+  busy in Steam for everybody. Now the app tells Steam when it begins and when it ends, stays awake until the save has gone up, and if it is cut all the same, it
+  closes what was left open the next time it connects.
+- **The console sleeps with the lid closed**: the game stopped, but its sound device stayed open and kept the processor awake, using battery.
+- **Steam Cloud, uploads that Amazon refused:** Steam stores the saves in Google, Azure or Amazon, whichever it picks each time. Those that went to Amazon
+  were always refused, because a header that Steam had signed was sent twice. If that happened twice in a row, the save stayed on the device until the next time.
+- The dates of the saves, in the language chosen in the app.
+- *Place the controls* and two short notices came in the language of the device, not in the one chosen in the app.
+
 ## 0.3.3
 
 - **Tainted characters with your fingers** (issue #5): tap the RB paper, the sheet of marks or the bloody corner of *Who am I?*, and the RB on your

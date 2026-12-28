@@ -67,7 +67,6 @@ public class ControlsView extends View {
 
     /* Read-only run state from NativeBridge.readGameState. */
     private final int[] stateBuf = new int[23], stateWas = new int[23];
-    private boolean snapPaused, snapDead;   /* from the game's own Lua state via snapshot.lua */
     private int stInRun, stScreen = -1, stPause;
     private static final int OVER = 100;          /* for stPause: the page Isaac leaves behind, with Exit and Restart */
     private final TouchSkin.Held has = new TouchSkin.Held();
@@ -80,8 +79,11 @@ public class ControlsView extends View {
         }
     };
 
-    /* game viewport inside the drawable (the FBO is 960x540 letterboxed) */
+    /* the game's middle 480x270 inside the drawable */
     private float viewX, viewY, viewW, viewH;
+    /* and what the game shows beyond them on each side, in its points: its HUD goes to the corners */
+    private float moreX, moreY;
+    void shaped() { layout(getWidth(), getHeight()); }
 
     /* touch state (source 0) */
     private static final int MAXP = 12;
@@ -104,7 +106,7 @@ public class ControlsView extends View {
 
     /* gamepad state (source 1) */
     private final java.util.HashMap<Integer, Integer> held = new java.util.HashMap<Integer, Integer>();
-    private int padLx, padLy, padRx, padRy, padButtons, padHat, padLt, padRt;
+    private int padLx, padLy, padRx, padRy, padButtons, padLt, padRt;
 
     /* menu key sequence queue (direct tap -> key steps) */
     private final java.util.ArrayDeque<Integer> keyQueue = new java.util.ArrayDeque<Integer>();
@@ -156,21 +158,17 @@ public class ControlsView extends View {
         float[][] at = { { cx, cy + off }, { cx + off, cy }, { cx - off, cy }, { cx, cy - off }, { insetL + 44 * dp, h - 40 * dp }, { insetL + 104 * dp, h - 40 * dp } };
         for (int i = 0; i < 6; i++) { lxAt[i] = at[i][0]; lyAt[i] = at[i][1]; }
 
-        /* 960x540 frame aspect-scaled into the drawable with bars. Touch HUD
+        /* The game's frame aspect-scaled into the drawable, with bars if it is not of its shape. The menus are in
+         * the middle 480x270 of it, whatever its size, and that is the viewport here. Touch HUD
          * geometry is authored in the game's 480x270 logical coordinates and
          * mapped through this viewport (not the raw display). */
-        float aspect = 480f / 270f;
-        if ((float) w / (float) h > aspect) {
-            viewH = h;
-            viewW = h * aspect;
-            viewX = (w - viewW) * 0.5f;
-            viewY = 0f;
-        } else {
-            viewW = w;
-            viewH = w / aspect;
-            viewX = 0f;
-            viewY = (h - viewH) * 0.5f;
-        }
+        float point = Math.min(w / (ScreenShape.w / 2f), h / (ScreenShape.h / 2f));
+        viewW = 480f * point;
+        viewH = 270f * point;
+        viewX = (w - viewW) * 0.5f;
+        viewY = (h - viewH) * 0.5f;
+        moreX = (ScreenShape.w / 2f - 480f) / 2f;
+        moreY = (ScreenShape.h / 2f - 270f) / 2f;
         /* a thumb that starts at the very edge is playing, not asking Android to go back */
         int edge = Math.round(48 * dp);
         setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, edge, h), new Rect(w - edge, 0, w, h)));
@@ -179,42 +177,14 @@ public class ControlsView extends View {
 
     /* ---------------- state polling ---------------- */
 
-    /** Read g:IsPaused() / p:IsDead() from the game's own Lua snapshot (cached in native, null when unchanged). */
-    private void readLuaModal(boolean inRun) {
-        if (!inRun) {
-            snapPaused = false;
-            snapDead = false;
-            return;
-        }
-        String snap = NativeBridge.panelState();
-        if (snap == null) return;
-        snapPaused = false;
-        snapDead = false;
-        for (String line : snap.split("\n")) {
-            if (line.startsWith("G\u0001")) {
-                String[] f = line.split("\u0001");
-                snapPaused = f.length > 3 && "1".equals(f[3]);
-            } else if (line.startsWith("K\u0001")) {
-                String[] f = line.split("\u0001");
-                snapDead = f.length > 3 && "1".equals(f[3]);
-            }
-        }
-    }
-
     private void pollState() {
         int inRun = NativeBridge.readGameState(stateBuf);
         int[] v = stateBuf;
         v[0] = inRun;
         if (inRun != 0 && v[22] != 0) v[18] = OVER;
-        /* The game's own Lua state is authoritative for pause and death too, and snapshot.lua is installed
-         * unconditionally by IsaacActivity, so this works even with the second screen turned off. */
-        readLuaModal(inRun != 0);
-        boolean nowInGame = inRun != 0 && v[18] == 0 && !snapPaused && !snapDead;
-        boolean modalChanged = nowInGame != inGame;
-        if (Arrays.equals(v, stateWas) && !modalChanged) return;
+        if (Arrays.equals(v, stateWas)) return;
         System.arraycopy(v, 0, stateWas, 0, v.length);
         boolean run = inRun != stInRun, screen = v[1] != stScreen, pause = v[18] != stPause;
-        inGame = nowInGame;
         stInRun = inRun;
         stScreen = v[1];
         stPause = v[18];
@@ -252,8 +222,8 @@ public class ControlsView extends View {
     /** What the game itself shows and can be tapped. */
     private int hudAt(float x, float y) {
         float gx = toGameX(x), gy = toGameY(y);
-        if (in(gx, gy, 400f, 0f, 480f, 50f)) return TouchLayout.MAP;
-        if (has.active > 0 && in(gx, gy, 0f, 0f, 44f, 40f)) return TouchLayout.ACTIVE;
+        if (in(gx - moreX, gy + moreY, 400f, 0f, 480f, 50f)) return TouchLayout.MAP;
+        if (has.active > 0 && in(gx + moreX, gy + moreY, 0f, 0f, 44f, 40f)) return TouchLayout.ACTIVE;
         return -1;
     }
 
@@ -487,9 +457,12 @@ public class ControlsView extends View {
     }
 
     /** The online menus have a Back of their own, where ours would cover them. */
+    /* in the pause it goes to the corner, as the hearts do: in the middle it would cover them */
+    private float backX() { return stPause != 0 ? moreX : 0f; }
+    private float backY() { return stPause != 0 ? moreY : 0f; }
     private boolean backShown() { return stPause == OVER ? false : stPause != 0 || stScreen >= 2 && stScreen != 17 && stScreen != 18 && stScreen != 19 && stScreen != 21; }
     private boolean menuBackHit(float gx, float gy) {
-        return backShown() && gx >= 0f && gx < 62f && gy >= 0f && gy < 42f
+        return backShown() && gx + backX() >= 0f && gx + backX() < 62f && gy + backY() >= 0f && gy + backY() < 42f
                 && !(stScreen == 5 && stPause == 0 && gy >= 28f && Math.hypot(gx - 25f, gy - 22f) > 20f);      /* RB's paper (menuTap) begins there */
     }
 
@@ -543,7 +516,7 @@ public class ControlsView extends View {
         if (left == 0 || picture == null || !NativeBridge.menuAsks() || !picture.getHolder().getSurface().isValid()) return;
         final int x0 = 203, y0 = 134, w = 56, h = 60, arrow = 18;                /* the arrow is in the first 18 columns, the words after */
         android.graphics.Rect f = picture.getHolder().getSurfaceFrame();
-        float k = Math.min(f.width() / 480f, f.height() / 270f), ox = (f.width() - 480f * k) / 2f, oy = (f.height() - 270f * k) / 2f;
+        float k = Math.min(f.width() / (ScreenShape.w / 2f), f.height() / (ScreenShape.h / 2f)), ox = (f.width() - 480f * k) / 2f, oy = (f.height() - 270f * k) / 2f;
         final android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
         android.view.PixelCopy.request(picture, new android.graphics.Rect(Math.round(ox + x0 * k), Math.round(oy + y0 * k), Math.round(ox + (x0 + w) * k), Math.round(oy + (y0 + h) * k)), b, r -> {
             if (r != android.view.PixelCopy.SUCCESS) return;
@@ -593,7 +566,11 @@ public class ControlsView extends View {
         if (stPause != 0) {
             if (menuBackHit(gx, gy)) queueKey(esc);
             else if (stPause != 1) queueKey(gx < 240f ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);     /* options, my stuff */
-            else { int n = row(gy, 10f, 191f, 210f, 228f, 246f); if (n >= 0 && gx >= 170f && gx < 335f) seek(n, enter, false); }
+            else {                                                            /* this paper hangs from the bottom, and goes a fifth of the way to the right of a wide screen */
+                float px = gx - 0.4f * moreX;
+                int n = row(gy - moreY, 10f, 191f, 210f, 228f, 246f);
+                if (n >= 0 && px >= 170f && px < 335f) seek(n, enter, false);
+            }
             return;
         }
         if (stScreen == -1 || stScreen == 0 || stScreen == 1) { queueKey(enter); return; }
@@ -602,7 +579,7 @@ public class ControlsView extends View {
             return;
         }
         if (menuBackHit(gx, gy)) { queueKey(esc); return; }
-        if (gx < 0f || gx >= 480f || gy < 0f || gy >= 270f) return;           /* the black sides: only a thumb resting */
+        if (gx < 0f || gx >= 480f || gy < 0f || gy >= 270f) return;           /* the sides: only a thumb resting */
         int i;
         switch (stScreen) {
             case 2:                                                           /* the three files */
@@ -701,46 +678,11 @@ public class ControlsView extends View {
 
     /* ---------------- physical gamepad + keyboard ---------------- */
 
-    /* Isaac Duo: what a face button does is decided by the GAME'S OWN binding
-     * table, not by the host. On handhelds whose buttons are laid out like a
-     * Nintendo pad (Retroid Pocket Duo Lite; AYN Thor/Odin in
-     * temp_abxy_layout_mode=1) the system reports the printed label: A from
-     * the right button, B from the bottom, X from the top, Y from the left.
-     * The player rebinds ShootRight -> A, ShootDown -> B, ShootUp -> X and
-     * ShootLeft -> Y in the in-game KEY CONFIG page, so the host sends every
-     * button by its label. A stays confirm and B stays cancel in every menu,
-     * and shooting follows the physical position while playing: no state
-     * switching between gameplay and menus is needed at all. */
-    /* true while actually playing (not the title page, pause menu or an in-game popup). */
-    private static volatile boolean inGame;
-
-    /** GammaOS Next Lite on the Retroid Pocket Duo Lite. */
-    private static boolean isDuoLite(Context ctx) {
-        try {
-            ctx.getPackageManager().getPackageInfo("com.gammaos.rpduolite.frameworkres.overlay", 0);
-            return true;
-        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
-            return false;
-        }
-    }
-
-    static void readPadLayout(Context ctx) {
-        String v = null;
-        try {
-            v = android.provider.Settings.System.getString(ctx.getContentResolver(), "temp_abxy_layout_mode");
-        } catch (RuntimeException ignored) { }
-        Log.i("IsaacRecomp", "[pad] temp_abxy_layout_mode=" + v + " duoLite=" + isDuoLite(ctx)
-                + " (face buttons go by label; shoot bindings come from the game's KEY CONFIG)");
-    }
-
-    /** Duo Lite: face buttons are always passed by label, and the game's KEY CONFIG carries the
-     *  Nintendo shot positions, so the app's own menus must not swap A/B either (A stays confirm). */
-    static boolean byPosition() { return false; }
-
-    /** 1 for the pad's button that says yes in the game, -1 for the one that goes back, 0 for the rest. */
-    static int padSays(int code) { int b = padKeyBitByLabel(code); return b == BTN_A || b == BTN_START ? 1 : b == BTN_B ? -1 : 0; }
-
-    private static int padKeyBitByLabel(int code) {
+    /* Isaac fires by button position (XInput Y up, A down, X left, B right), and in its menus A accepts and B goes back: which
+     * of the pad's is which, and when, is in PadButtons (issue #10). On the Retroid Pocket Duo Lite, MenuPad keeps the pad's
+     * printed labels untouched (no A/B swap and no Accept button setting): the game's own KEY CONFIG carries the Nintendo
+     * shoot positions, so menus stay A accept / B back in every screen with no gameplay state switching. */
+    private static int padKeyBit(int code) {
         switch (code) {
             case KeyEvent.KEYCODE_BUTTON_A: return BTN_A;
             case KeyEvent.KEYCODE_BUTTON_B: return BTN_B;
@@ -770,7 +712,7 @@ public class ControlsView extends View {
             else if (b == -1) lt = 255;
             else if (b == -2) rt = 255;
         }
-        padButtons = bits | padHat;
+        padButtons = bits;
         padLt = lt;
         padRt = rt;
     }
@@ -787,7 +729,8 @@ public class ControlsView extends View {
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN)
             return false;
         boolean down = action == KeyEvent.ACTION_DOWN;
-        int b = padKeyBitByLabel(code);
+        if (down && code >= KeyEvent.KEYCODE_BUTTON_A && code <= KeyEvent.KEYCODE_BUTTON_Z && e.getRepeatCount() == 0) pollState();     /* playing or in a menu: as of now */
+        int b = padKeyBit(MenuPad.key(e, playing()));
         if (down && (e.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) usePad();
         if (down) keyboard = b == 0 && e.getDevice() != null && !e.getDevice().isVirtual() && e.getDevice().getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
         if (b != 0) {
@@ -833,10 +776,9 @@ public class ControlsView extends View {
         if (hy > 0.5f) hat |= DP_DOWN;
         if (hx < -0.5f) hat |= DP_LEFT;
         if (hx > 0.5f) hat |= DP_RIGHT;
-        padHat = hat;
         int bits = 0;
         for (Integer v : held.values()) if (v > 0) bits |= v;
-        padButtons = bits | padHat;
+        padButtons = bits | hat;
         pushPad();
         return true;
     }
@@ -851,7 +793,7 @@ public class ControlsView extends View {
         tapBits = tapLt = tapRt = 0;
         held.clear();
         padLx = padLy = padRx = padRy = 0;
-        padButtons = 0; padHat = 0; padLt = padRt = 0;
+        padButtons = 0; padLt = padRt = 0;
         NativeBridge.setTouch(0, 0, 0, 0, 0, 0, 0);
         NativeBridge.setPad(0, 0, 0, 0, 0, 0, 0);
         invalidate();
@@ -871,7 +813,7 @@ public class ControlsView extends View {
             return;
         }
         if (!tapMenu()) for (int i = 0; i < 6; i++) skin.letter(c, places, LETTERS[i], lxAt[i], lyAt[i], letterR, (letterBits & LETTER_BIT[i]) != 0);
-        if (backShown()) skin.back(c, places, gamePx(25f), gamePy(22f), gamePh(15f));
+        if (backShown()) skin.back(c, places, gamePx(25f - backX()), gamePy(22f - backY()), gamePh(15f));
     }
 
     @Override

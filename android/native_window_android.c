@@ -4,7 +4,8 @@
  *
  *   - an EGL OpenGL ES 3.0 context on an EGLSurface made from the app's
  *     Surface (ANativeWindow, handed over by IsaacActivity via JNI);
- *   - the game draws into a 960x540 FBO (its own surface size), which is
+ *   - the game draws into an FBO of its own surface size (960x540, or the
+ *     shape of the screen: ScreenShape.java), which is
  *     aspect-scaled with black bars into the drawable and blitted, exactly
  *     the same layout as the SDL2 backend;
  *   - a 1x1 pbuffer keeps the context current while no Surface exists
@@ -22,6 +23,7 @@
 #include <GLES3/gl3.h>
 #include <android/native_window.h>
 #include <errno.h>
+#include <AL/alc.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -78,7 +80,7 @@ void android_window_set_paused(int paused) {
     pthread_mutex_unlock(&g_lock);
 }
 
-/* ---- FBO: the game's 960x540 surface (same as native_window_sdl.c) -------- */
+/* ---- FBO: the game's surface (same as native_window_sdl.c) -------- */
 
 static int fbo_make(int w, int h) {
     glGenTextures(1, &g_fbo_tex);
@@ -276,9 +278,19 @@ int isaac_native_window_open(int w, int h) {
 void isaac_duo_panel_tick(void);   /* native_lua_state_duo.c */
 void isaac_duo_save_on_pause(void);
 
+/* While the game waits it makes no sound, but its device went on mixing silence, and Android keeps the processor awake for
+ * it: with the lid closed the console never slept. The game thread is the one that uses the device, so it stops it here. */
+static void sound_rest(int rest) {
+    ALCcontext *c = alcGetCurrentContext();
+    ALCdevice *d = c ? alcGetContextsDevice(c) : NULL;
+    if (!d || !alcIsExtensionPresent(d, "ALC_SOFT_pause_device")) return;
+    void (*f)(ALCdevice *) = (void (*)(ALCdevice *))alcGetProcAddress(d, rest ? "alcDevicePauseSOFT" : "alcDeviceResumeSOFT");
+    if (f) f(d);
+}
+
 void isaac_native_window_swap(void) {
     if (!g_ready) return;
-    int saved = 0;
+    int saved = 0, quiet = 0;
     for (;;) {
         apply_pending();
         android_input_pump();
@@ -289,6 +301,8 @@ void isaac_native_window_swap(void) {
         pthread_mutex_unlock(&g_lock);
         if (!paused && (g_have_win || have)) break;
         if (paused && !saved) { saved = 1; if (isaac_duo_save_on_leave) isaac_duo_save_on_pause(); continue; }   /* once each time it goes away */
+
+        if (paused && !quiet) { quiet = 1; sound_rest(1); }
 
         /* Backgrounded or no Surface yet: block the game thread until the
          * activity resumes / the new Surface arrives (cond broadcast). */
@@ -304,6 +318,7 @@ void isaac_native_window_swap(void) {
             pthread_cond_timedwait(&g_cond, &g_lock, &ts);
         pthread_mutex_unlock(&g_lock);
     }
+    if (quiet) sound_rest(0);
     apply_pending();
     android_input_pump();
     if (isaac_duo_save_soon) { isaac_duo_save_soon = 0; if (isaac_duo_save_on_leave) isaac_duo_save_on_pause(); }

@@ -9,6 +9,11 @@
     <string name="row_panel">Segunda pantalla</string>
     <string name="row_panel_help">Mapa, objetos y jefes en la otra pantalla.</string>
     <string name="row_panel_none">Este aparato no tiene una segunda pantalla conectada.</string>
+    <string name="pad_accept">Botón de aceptar</string>
+    <string name="pad_right">Derecha</string>
+    <string name="pad_bottom">Abajo</string>
+    <string name="pad_right_help">Solo en los menús. El de abajo%s vuelve. Los disparos no cambian.</string>
+    <string name="pad_bottom_help">Solo en los menús. El de la derecha%s vuelve. Los disparos no cambian.</string>
     <string name="row_mods">Mods</string>
     <string name="mods_none">No hay ninguno</string>
     <string name="mods_count">%1$d de %2$d activados</string>
@@ -38,6 +43,8 @@
     <string name="pic_soft_help">Suaviza los bordes al ampliar la imagen.</string>
     <string name="pic_sharp">Nítida</string>
     <string name="pic_sharp_help">Cada píxel con sus bordes. Queda mejor en pantallas de 1080p.</string>
+    <string name="pic_fill">Llenar la pantalla</string>
+    <string name="pic_fill_help">En pantallas que no son 16:9, los menús y las salas grandes usan toda la pantalla, sin estirar. En las salas normales los bordes siguen oscuros. Desde la próxima vez que se abra el juego.</string>
     <string name="hdr_touch">Controles táctiles</string>
     <string name="touch_auto">Automático</string>
     <string name="touch_auto_help">Se esconden mientras juegas con mando; al tocar la pantalla vuelven.</string>

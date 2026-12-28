@@ -14,4 +14,10 @@ int steam_cloud_list(const isaac_cloud_file **list);
 int steam_cloud_get(const char *name, const uint8_t **bytes, size_t *len);
 int steam_cloud_put(const char *name, const void *bytes, size_t len);
 int steam_cloud_delete(const char *name);
+/* Around what goes up and what is deleted: its number, or 0 (not now: another device is at it). Steam has to be told of its end,
+ * well or not, or no device can upload for a while: if it cannot be (-1), in another session, with that number. And a file whose
+ * upload was cut short is called off, by its name and the SHA-1 it was going to have, or nobody can read it. */
+uint64_t steam_cloud_begin(const char *const *up, size_t nup, const char *const *rm, size_t nrm);
+int steam_cloud_end(uint64_t batch, int ok);
+int steam_cloud_call_off(const char *name, const char *sha_hex);
 void steam_cloud_close(void);

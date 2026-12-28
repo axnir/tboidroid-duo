@@ -50,6 +50,8 @@ Android. Without that work, and the projects behind it, this one would not exist
 - **Your run is saved when you leave the app**, not only at the start of each floor.
 - **Five languages:** English, Spanish, French, German and Russian, in the start menu, on the second screen and in the
   descriptions. The game brings its own translation, and the Japanese, Korean and Chinese ones too.
+- **Your accept button:** the one on the right or the one at the bottom, chosen in the main menu.
+- **Any shape of screen:** on the ones that are not 16:9, *Fill the screen* uses the whole width in the menus and in big rooms.
 - **A start menu** with the language, mods, save files, picture, touch buttons and a switch for the second screen.
 
 **Nothing from the game is distributed here.** The APK (10 MB) contains no game code and no game files: a small translator

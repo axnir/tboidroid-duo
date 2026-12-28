@@ -82,6 +82,9 @@ public final class NativeBridge {
     /** Isaac Duo: enlarge the picture with its pixels' edges, instead of smoothing them. */
     public static native void setSharp(boolean on);
 
+    /** The size of the game's window, before start() (ScreenShape). */
+    public static native void setView(int w, int h);
+
     /** Isaac Duo: save the run when the app goes to the background. */
     public static native void setSaveOnLeave(boolean on);
 

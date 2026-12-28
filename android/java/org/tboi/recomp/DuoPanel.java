@@ -168,6 +168,10 @@ final class DuoPanel extends Presentation {
         super.onStop();
     }
 
+    /** Out of sight while the game is not on the screen either, and back, with its page as it was. */
+    void goAway() { hide(); running = false; ui.removeCallbacks(tick); web.onPause(); }
+    void comeBack() { show(); web.onResume(); running = true; ui.removeCallbacks(tick); ui.post(tick); }
+
     // ---- page files: the panel from the app, the art from the player's game ------------------
 
     private WebResourceResponse serve(String url) {

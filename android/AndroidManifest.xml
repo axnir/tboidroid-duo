@@ -53,6 +53,8 @@
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:hardwareAccelerated="true"
             android:launchMode="singleTask" />
+        <service android:name=".SavesUp" android:exported="false" />
+        <service android:name=".SavesUp$Game" android:process=":game" android:exported="false" />
         <activity
             android:name=".PanelBack"
             android:process=":game"

@@ -9,6 +9,11 @@
     <string name="row_panel">Second screen</string>
     <string name="row_panel_help">Map, items and bosses on the other display.</string>
     <string name="row_panel_none">This device has no second display connected.</string>
+    <string name="pad_accept">Accept button</string>
+    <string name="pad_right">Right</string>
+    <string name="pad_bottom">Bottom</string>
+    <string name="pad_right_help">Only in the menus. The bottom one%s goes back. Shooting stays the same.</string>
+    <string name="pad_bottom_help">Only in the menus. The right one%s goes back. Shooting stays the same.</string>
     <string name="row_mods">Mods</string>
     <string name="mods_none">None installed</string>
     <string name="mods_count">%1$d of %2$d on</string>
@@ -38,6 +43,8 @@
     <string name="pic_soft_help">Smooths the edges when the picture is enlarged.</string>
     <string name="pic_sharp">Sharp</string>
     <string name="pic_sharp_help">Every pixel with its edges. Best on 1080p screens.</string>
+    <string name="pic_fill">Fill the screen</string>
+    <string name="pic_fill_help">On screens that are not 16:9, the menus and the big rooms use the whole screen, without stretching. In normal rooms the edges stay dark. From the next time the game opens.</string>
     <string name="hdr_touch">Touch controls</string>
     <string name="touch_auto">Automatic</string>
     <string name="touch_auto_help">Hidden while you play with a controller; a touch brings them back.</string>

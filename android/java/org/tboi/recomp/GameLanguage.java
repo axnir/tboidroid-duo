@@ -67,6 +67,13 @@ final class GameLanguage {
         return available(c).contains(want) ? want : "en";
     }
 
+    /** The same context, with the app's words in the language chosen in it, which may not be the device's. */
+    static Context words(Context c) {
+        android.content.res.Configuration k = new android.content.res.Configuration();
+        k.setLocale(menu(c));
+        return c.createConfigurationContext(k);
+    }
+
     /** The menu's: the game's language or, before there is a game, the device's. */
     static Locale menu(Context c) {
         return Files.installed(c) || choiceFile(c).isFile() ? locale(current(c)) : Locale.getDefault();

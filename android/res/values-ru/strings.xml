@@ -9,6 +9,11 @@
     <string name="row_panel">Второй экран</string>
     <string name="row_panel_help">Карта, предметы и боссы на другом экране.</string>
     <string name="row_panel_none">К этому устройству не подключён второй экран.</string>
+    <string name="pad_accept">Кнопка подтверждения</string>
+    <string name="pad_right">Справа</string>
+    <string name="pad_bottom">Снизу</string>
+    <string name="pad_right_help">Только в меню. Нижняя%s — назад. Стрельба не меняется.</string>
+    <string name="pad_bottom_help">Только в меню. Правая%s — назад. Стрельба не меняется.</string>
     <string name="row_mods">Моды</string>
     <string name="mods_none">Не установлены</string>
     <string name="mods_count">Включено: %1$d из %2$d</string>
@@ -38,6 +43,8 @@
     <string name="pic_soft_help">Сглаживает края при увеличении.</string>
     <string name="pic_sharp">Чёткая</string>
     <string name="pic_sharp_help">Каждый пиксель с ровными краями. Лучше всего на экранах 1080p.</string>
+    <string name="pic_fill">На весь экран</string>
+    <string name="pic_fill_help">На экранах не 16:9 меню и большие комнаты занимают весь экран без растяжения. В обычных комнатах края остаются тёмными. Со следующего запуска игры.</string>
     <string name="hdr_touch">Сенсорное управление</string>
     <string name="touch_auto">Автоматически</string>
     <string name="touch_auto_help">Скрыты, пока играешь с геймпадом; касание их возвращает.</string>

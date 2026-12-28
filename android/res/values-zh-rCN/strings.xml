@@ -106,6 +106,13 @@
     <string name="opening_menu">触摸屏幕或按任意按钮以打开菜单</string>
     <string name="origin_other">此版本并非由 espi0207 发布。原版及源代码：github.com/espi0207/tboidroid-duo。</string>
     <string name="origin_ours">这是由 espi0207 发布并签名的原版。</string>
+    <string name="pad_accept">确认键</string>
+    <string name="pad_bottom">下方</string>
+    <string name="pad_bottom_help">仅影响菜单。右侧按键%s用于返回，射击方向不变。</string>
+    <string name="pad_right">右侧</string>
+    <string name="pad_right_help">仅影响菜单。下方按键%s用于返回，射击方向不变。</string>
+    <string name="pic_fill">铺满屏幕</string>
+    <string name="pic_fill_help">在非 16:9 的屏幕上，菜单和大房间会铺满整屏而不拉伸；普通房间两侧仍保持黑边。下次打开游戏时生效。</string>
     <string name="pic_sharp">锐利</string>
     <string name="pic_sharp_help">保留每个像素的清晰边缘，1080p 屏幕上效果最佳。</string>
     <string name="pic_soft">柔和</string>
