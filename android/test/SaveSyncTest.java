@@ -110,6 +110,12 @@ final class SaveSyncTest {
         { Device d = dev(null, null); Steam s = steam(A, null); go(d, s, NEVER); d.f.put(P, Arrays.copyOf(B, 300)); go(d, s, null); is("nor over a good one", s.f.get(CP) == A, true); }
         { Device d = dev(null, null); Steam s = steam(Arrays.copyOf(B, 300), null); go(d, s, NEVER); is("nor does one come down", d.f.isEmpty(), true); }
         { Device d = dev(A, null); Steam s = steam(null, new byte[0]); s.f.put(CP, A); SaveSync.Outcome o = go(d, s, NEVER); is("a run that is not one stays there", d.f.containsKey(R), false); }
+        for (byte[] lost : new byte[][] { new byte[0], new byte[54508] }) {          // damaged here: it has not ended
+            Device d = dev(null, null); Steam s = steam(A, run(1)); go(d, s, NEVER); d.f.put(R, lost); SaveSync.leave("1", d, s); is("a run lost here is not deleted there", s.f.containsKey(CR) && d.f.get(R) == lost, true);
+            go(d, s, NEVER); is("  and with the game closed it comes back", same(d, s) && Arrays.equals(d.f.get(R), run(1)), true);
+            d.f.put(R, lost); d.f.put(P, B); go(d, s, null); is("  with other progress: nothing moves", s.f.containsKey(CR) && s.f.get(CP) == A && d.f.get(P) == B, true);
+        }
+        { Device d = dev(A, new byte[0]); Steam s = steam(null, null); go(d, s, NEVER); is("lost, and there is none there: the progress goes up", s.f.get(CP) == A && !s.f.containsKey(CR), true); }
         { Device d = dev(A, null); Steam s = steam(B, null); s.lie = true; answer = SaveSync.STEAM; go(d, s, ASK); is("something else than what the list says is not taken", d.f.get(P) == A, true); }
         { Device d = dev(A, null); Steam s = steam(B, null); d.full = true; answer = SaveSync.STEAM; go(d, s, ASK); is("no room to keep it: nothing moves", d.f.get(P) == A && s.f.get(CP) == B, true); answer = SaveSync.HERE; go(d, s, ASK); is("  neither way", s.f.get(CP) == B, true); }
         { Device d = dev(null, null); d.busy.add(1); Steam s = steam(A, null); go(d, s, NEVER); is("an older save waiting for the game: that slot waits", d.f.isEmpty() && s.f.get(CP) == A, true); }

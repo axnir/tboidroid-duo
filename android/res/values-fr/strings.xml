@@ -73,6 +73,7 @@
     <string name="save_none">La sauvegarde %1$d est vide.</string>
     <string name="save_bad">Ce fichier n’est pas une sauvegarde de Repentance+.</string>
     <string name="save_failed">La sauvegarde n’a pas pu être copiée : %1$s</string>
+    <string name="run_ask_more">Sa progression revient avec elle : le jeu ne continue une partie qu’avec la progression avec laquelle elle a été enregistrée. Ce que la sauvegarde contient maintenant est conservé, et tu peux y revenir d’ici.</string>
     <string name="run_none">Il n’y a pas de partie d’avant à récupérer.</string>
     <string name="run_done">La sauvegarde %1$d a retrouvé sa partie d’avant.</string>
     <string name="copies_title">Progression d’avant</string>
@@ -83,7 +84,7 @@
     <string name="copy_what">Secrets %1$d · Morts %2$d</string>
     <string name="copy_bad">Illisible</string>
     <string name="copy_ask">Remettre la sauvegarde %1$d comme elle était le %2$s ?</string>
-    <string name="copy_ask_more">Ce que la sauvegarde contient maintenant est gardé dans cette liste, au cas où tu changerais d’avis. La partie en cours reste telle quelle.</string>
+    <string name="copy_ask_more">Ce que la sauvegarde contient maintenant est gardé dans cette liste, au cas où tu changerais d’avis. La partie en cours ne marche qu’avec, elle est donc mise de côté : « Revenir à la partie d’avant » récupère les deux.</string>
     <string name="copy_yes">La récupérer</string>
     <string name="copy_done">La sauvegarde %1$d est de nouveau comme avant.</string>
     <string name="close_game">Le jeu est ouvert</string>

@@ -61,6 +61,7 @@ final class Files {
         try (OutputStream o = new FileOutputStream(part)) {
             byte[] b = new byte[1 << 18];
             for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+            if (to.getName().endsWith(".dat")) ((FileOutputStream) o).getFD().sync();       // a save: a power cut must not leave the name without the contents
         }
         if (!part.renameTo(to)) { part.delete(); throw new IOException(to.getName()); }
     }
@@ -458,7 +459,10 @@ final class Files {
     private static File saves(Context c) { return new File(root(c), BundledMods.OPTIONS).getParentFile(); }
     static File save(Context c, int slot) { return new File(saves(c), "persistentgamedata" + slot + ".dat"); }
     static File run(Context c, int slot) { return new File(saves(c), "gamestate" + slot + ".dat"); }
-    static File earlierRun(Context c, int slot) { return new File(root(c), "isaacduo-copias/gamestate" + slot + ".dat"); }
+    private static File copies(Context c) { return new File(root(c), "isaacduo-copias"); }
+    static List<File> earlierRuns(Context c, int slot) { return Runs.earlier(saves(c), copies(c), slot); }
+    /** Before other progress takes the place of what that save has. */
+    static void setAside(Context c, int slot) throws IOException { Runs.setAside(saves(c), copies(c), slot); }
 
     static String when(Context c, File f) {
         return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, c.getResources().getConfiguration().getLocales().get(0)).format(new Date(f.lastModified()));
@@ -524,6 +528,7 @@ final class Files {
             if (to.isFile()) try (InputStream in = new FileInputStream(to)) {
                 copy(in, new File(root(c), "isaacduo-copias/antes-de-importar/" + System.currentTimeMillis() + "-" + to.getName()));
             }
+            setAside(c, slot);
             for (String v : OLDER) new File(olderDir(c, v), save(c, slot).getName()).delete();   // one that waited for the game, from another import
             if (older != null) {                             // the game converts it when it opens, if the slot is empty
                 try (InputStream in = new FileInputStream(tmp)) { copy(in, new File(olderDir(c, older), to.getName())); }
@@ -531,6 +536,7 @@ final class Files {
                 return new Result(true, c.getString(R.string.save_done_older, slot));
             }
             try (InputStream in = new FileInputStream(tmp)) { copy(in, to); }
+            if (to.equals(run(c, slot))) Runs.changed(copies(c), slot);
             return new Result(true, c.getString(R.string.save_done_in, slot));
         } catch (IOException | RuntimeException e) {
             return new Result(false, c.getString(R.string.save_failed, String.valueOf(e.getMessage())));
@@ -550,18 +556,15 @@ final class Files {
         }
     }
 
-    /** Swaps the run in progress with the one kept when the game was last opened: doing it twice changes nothing. */
-    static Result restoreRun(Context c, int slot) {
-        File now = run(c, slot), before = earlierRun(c, slot), t = new File(before.getPath() + ".cambio");
+    /** Swaps the run in progress, and its progress, with a copy: that can be undone the same way. */
+    static Result restoreRun(Context c, int slot, File chosen) {
         try {
-            try (InputStream in = new FileInputStream(before)) { copy(in, t); }
-            if (now.isFile()) try (InputStream in = new FileInputStream(now)) { copy(in, before); }
-            try (InputStream in = new FileInputStream(t)) { copy(in, now); }
+            Runs.finish(saves(c));
+            org.tboi.recomp.Progress.keep(c, slot);
+            Runs.swap(saves(c), copies(c), slot, chosen);
             return new Result(true, c.getString(R.string.run_done, slot));
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             return new Result(false, c.getString(R.string.save_failed, String.valueOf(e.getMessage())));
-        } finally {
-            t.delete();
         }
     }
 

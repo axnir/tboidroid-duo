@@ -73,6 +73,7 @@
     <string name="save_none">Сохранение %1$d пусто.</string>
     <string name="save_bad">Этот файл — не сохранение Repentance+.</string>
     <string name="save_failed">Не удалось скопировать сохранение: %1$s</string>
+    <string name="run_ask_more">Вместе с ним вернётся и его прогресс: игра продолжает забег только с тем прогрессом, с которым он был сохранён. Нынешнее состояние сохранится, и к нему можно вернуться отсюда.</string>
     <string name="run_none">Прошлого забега нет.</string>
     <string name="run_done">Прошлый забег сохранения %1$d возвращён.</string>
     <string name="copies_title">Прежний прогресс</string>
@@ -83,7 +84,7 @@
     <string name="copy_what">Секреты: %1$d · Смерти: %2$d</string>
     <string name="copy_bad">Не читается</string>
     <string name="copy_ask">Вернуть сохранение %1$d к состоянию на %2$s?</string>
-    <string name="copy_ask_more">Нынешнее состояние останется в этом списке, если вы передумаете. Текущий забег не изменится.</string>
+    <string name="copy_ask_more">Нынешнее состояние останется в этом списке, если вы передумаете. Текущий забег работает только с ним, поэтому он откладывается: «Вернуться к прошлому забегу» вернёт и то и другое.</string>
     <string name="copy_yes">Вернуть</string>
     <string name="copy_done">Сохранение %1$d снова как прежде.</string>
     <string name="close_game">Игра открыта</string>

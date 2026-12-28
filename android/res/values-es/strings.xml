@@ -73,6 +73,7 @@
     <string name="save_none">La partida %1$d está vacía.</string>
     <string name="save_bad">Ese archivo no es una partida de Repentance+.</string>
     <string name="save_failed">No se ha podido copiar la partida: %1$s</string>
+    <string name="run_ask_more">Su progreso vuelve con ella: el juego solo continúa una partida con el progreso con el que se guardó. Lo que hay ahora se guarda, y puedes volver a ello desde aquí.</string>
     <string name="run_none">No hay ninguna partida anterior que recuperar.</string>
     <string name="run_done">La partida %1$d vuelve a estar como antes.</string>
     <string name="copies_title">Progreso anterior</string>
@@ -83,7 +84,7 @@
     <string name="copy_what">Secretos %1$d · Muertes %2$d</string>
     <string name="copy_bad">No se puede leer</string>
     <string name="copy_ask">¿Dejar la partida %1$d como estaba el %2$s?</string>
-    <string name="copy_ask_more">Lo que tiene ahora la partida se guarda en esta lista, por si cambias de idea. La partida en curso se queda como está.</string>
+    <string name="copy_ask_more">Lo que tiene ahora la partida se guarda en esta lista, por si cambias de idea. La partida en curso solo funciona con ello, así que se aparta: «Volver a la partida de antes» recupera las dos cosas.</string>
     <string name="copy_yes">Recuperarla</string>
     <string name="copy_done">La partida %1$d vuelve a estar como entonces.</string>
     <string name="close_game">El juego está abierto</string>

@@ -542,7 +542,11 @@ Java_org_tboi_recomp_NativeBridge_start(JNIEnv *env, jclass cls,
     fprintf(stderr, "[android] binary: %s (%s), payload: %s\n",
             "libisaac.so", "aarch64", segs);
 
-    snprintf(g_thrown_file, sizeof g_thrown_file, "%s/isaacduo-copias/no-leidas.txt", root);
+    char copies[1100];
+    snprintf(copies, sizeof copies, "%s/isaacduo-copias", root);
+    snprintf(g_thrown_file, sizeof g_thrown_file, "%s/no-leidas.txt", copies);
+    extern void duo_saves_copies(const char *);
+    duo_saves_copies(copies);
     mkdir(saves, 0755);
     mkdir(mods, 0755);
     setenv("HOME", root, 1);

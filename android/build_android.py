@@ -345,6 +345,16 @@ DUO_HOST_PATCHES = {
 
 # and the platform's own files, the same way
 DUO_NATIVE_PATCHES = {
+    # how a save reaches the disk: duo_saves.h
+    "native_main.c": [
+        ("static int persist(const char *key, const char *src, const uint8_t *data, uint32_t len) {\n",
+         "#include \"duo_saves.h\"\nstatic int persist(const char *key, const char *src, const uint8_t *data, uint32_t len) {\n"),
+        ("    char tmp[1210];\n    snprintf(tmp, sizeof tmp, \"%s.tmp\", path);\n    FILE *f = fopen(tmp, \"wb\");\n"
+         "    if (!f) { fprintf(stderr, \"[native] save write FAILED for %s: %s\\n\", key, strerror(errno)); return 0; }\n"
+         "    int ok = fwrite(data, 1, len, f) == len;\n    ok = (fclose(f) == 0) && ok;\n", "    int ok = saves_write(path, data, len);\n"),
+        ("    if (ok) ok = rename(tmp, path) == 0;        /* a crash never leaves half a save */\n", ""),
+        ("    unlink(path);\n    ++g_unlinked;\n", "    saves_delete(path);\n    ++g_unlinked;\n"),
+        ("        printf(\"[native] saves: %u file(s) persisted", "        saves_settle();\n        printf(\"[native] saves: %u file(s) persisted")],
     "native_gl.c": [("#define SURFACE_W 960\n#define SURFACE_H 540\n",
                      "int isaac_duo_view(int h);                /* host_shims_win.c, above */\n#define SURFACE_W isaac_duo_view(0)\n#define SURFACE_H isaac_duo_view(1)\n")],
 }
@@ -409,6 +419,10 @@ def main() -> int:
             trap_c.write_text(t)
 
     units = []  # (src, flags, prefix)
+    for table, folder in ((DUO_HOST_PATCHES, BN / "src/scripts/recomp/host/src"), (DUO_NATIVE_PATCHES, HOST / "native")):
+        for name in table:
+            if not (folder / name).exists():
+                raise SystemExit(f"TboiDroid Duo patches for {name}, which is not in {folder}")
 
     # upstream host runtime (patched by the M2 prepare step)
     for s in sorted((BN / "src/scripts/recomp/host/src").glob("*.c")):

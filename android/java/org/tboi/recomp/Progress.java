@@ -118,6 +118,7 @@ final class Progress {
             byte[] b = java.nio.file.Files.readAllBytes(x.file.toPath());
             if (!isSave(b)) throw new IOException(x.file.getName());
             keep(c, x.slot);
+            Files.setAside(c, x.slot);
             Files.copy(new ByteArrayInputStream(b), Files.save(c, x.slot));
             return new Files.Result(true, c.getString(R.string.copy_done, x.slot));
         } catch (IOException | RuntimeException e) {

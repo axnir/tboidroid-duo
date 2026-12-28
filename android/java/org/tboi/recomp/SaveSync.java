@@ -23,6 +23,7 @@ import java.util.TreeMap;
  *   only one of them has changed     that one goes to the other side
  *   both, or it is the first time    the player chooses; until they do, nothing moves
  *   it would leave fewer secrets     the same
+ *   the run here is damaged          Steam's comes back, if the progress is the same; if not, nothing moves
  *   Steam's run is of a newer game   nothing moves: the game here would throw it away, and it would look as if it had ended
  * What is about to be replaced is kept first, and if it cannot be kept it is not replaced.
  */
@@ -170,7 +171,8 @@ final class SaveSync {
 
         void one(int slot) throws IOException {
             String p = progress(slot), r = game(slot);
-            byte[] hp = mine(p), hr = mine(r);
+            byte[] hp = mine(p), run = d.read(r), hr = run != null && run.length == 0 && his(r).equals(NONE) ? null : run;
+            boolean lost = hr != null && !isRun(hr);
             String hps = hp == null ? NONE : sha(hp), hrs = hr == null ? NONE : sha(hr), cps = his(p), crs = his(r);
             boolean sameP = hps.equals(cps), sameR = hrs.equals(crs), known = last.containsKey(p);
             if (sameP && sameR) { note(p, hps, cps); note(r, hrs, crs); return; }
@@ -180,19 +182,20 @@ final class SaveSync {
             if (known && leaving && there) { if (here) o.waiting++; return; }
 
             int[] h = hp == null ? null : look(hp);
-            if (hp != null && h == null || hr != null && !isRun(hr)) { o.broken++; return; }
+            if (hp != null && h == null || lost && (leaving || !sameP || crs.equals(NONE))) { o.broken++; return; }
             byte[] cp = sameP ? hp : cps.equals(NONE) ? null : fetch(p), cr = sameR ? hr : crs.equals(NONE) ? null : fetch(r);
             int[] s = cp == null ? null : look(cp);
             if (cp != null && s == null || cr != null && !isRun(cr)) { o.broken++; return; }
             if (!sameR && cr != null && version(cr) > d.runs()) { o.newer++; return; }
 
-            boolean noneHere = hr == null && (hp == null || h[2] == 0), noneThere = cr == null && (cp == null || s[2] == 0);
+            boolean noneHere = (hr == null || lost) && (hp == null || h[2] == 0), noneThere = cr == null && (cp == null || s[2] == 0);
             int way;
             if (noneHere && noneThere) { note(p, hps, cps); note(r, hrs, crs); return; }
             if (hp == null || cp == null) {
                 if (hp == null && cp == null) return;                  // a run without its progress is nothing
                 way = hp == null ? STEAM : HERE;
             } else if (!known) way = noneHere ? STEAM : noneThere ? HERE : sameP && hr == null ? STEAM : sameP && cr == null ? HERE : LATER;
+            else if (lost) way = STEAM;
             else if (here && there) way = LATER;
             else if (here) way = h[0] < s[0] ? LATER : HERE;
             else way = s[0] < h[0] ? LATER : STEAM;
@@ -222,7 +225,7 @@ final class SaveSync {
                 o.up++;
             } else d.together(() -> {
                 if (!sameP && hp != null && h[2] != 0) d.keep(p, hp, chosen);
-                if (!sameR && hr != null) d.keep(r, hr, chosen);
+                if (!sameR && hr != null && !lost) d.keep(r, hr, chosen);
                 if (!sameP) { d.write(p, cp, when(p)); note(p, cps, cps); }
                 if (!sameR && cr != null) d.keep(r, cr, true);          // with other mods the game here does not open it, and a new run would go over it
                 if (!sameR) { if (cr == null) d.delete(r); else d.write(r, cr, when(r)); note(r, crs, crs); }

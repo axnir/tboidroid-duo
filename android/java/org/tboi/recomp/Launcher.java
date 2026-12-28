@@ -1025,13 +1025,12 @@ public final class Launcher extends Activity {
 
     private void askRestore() {
         List<Integer> there = new ArrayList<>();
+        List<File> runs = new ArrayList<>();
         List<String> names = new ArrayList<>();
-        for (int s = 1; s <= 3; s++) {
-            File f = Files.earlierRun(this, s);
-            if (f.isFile()) { there.add(s); names.add(getString(R.string.run_from, s, Files.when(this, f))); }
-        }
+        for (int s = 1; s <= 3; s++) for (File f : Files.earlierRuns(this, s)) { there.add(s); runs.add(f); names.add(getString(R.string.run_from, s, Files.when(this, f))); }
         if (there.isEmpty()) { say(getString(R.string.run_none), false); return; }
-        askSlot(getString(R.string.dlg_restore), names.toArray(new String[0]), i -> withGameClosed(() -> done(Files.restoreRun(this, there.get(i - 1)))));
+        askSlot(getString(R.string.dlg_restore), names.toArray(new String[0]), i -> ask(new AlertDialog.Builder(this).setTitle(names.get(i - 1)).setMessage(R.string.run_ask_more)
+                .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.copy_yes, (d, w) -> withGameClosed(() -> done(Files.restoreRun(this, there.get(i - 1), runs.get(i - 1)))))));
     }
 
     private void done(Files.Result r) {

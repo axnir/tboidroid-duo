@@ -73,6 +73,7 @@
     <string name="save_none">Save %1$d is empty.</string>
     <string name="save_bad">That file is not a Repentance+ save.</string>
     <string name="save_failed">The save could not be copied: %1$s</string>
+    <string name="run_ask_more">Its progress goes back with it: the game only continues a run with the progress it was saved with. What the save has now is kept, and you can come back to it here.</string>
     <string name="run_none">There is no earlier run to go back to.</string>
     <string name="run_done">Save %1$d has its earlier run back.</string>
     <string name="copies_title">Earlier progress</string>
@@ -83,7 +84,7 @@
     <string name="copy_what">Secrets %1$d · Deaths %2$d</string>
     <string name="copy_bad">It cannot be read</string>
     <string name="copy_ask">Put back save %1$d as it was on %2$s?</string>
-    <string name="copy_ask_more">What the save has now is kept in this list, in case you change your mind. The run in progress is left as it is.</string>
+    <string name="copy_ask_more">What the save has now is kept in this list, in case you change your mind. The run in progress only works with it, so it is set aside: “Go back to the earlier run” brings back both.</string>
     <string name="copy_yes">Put it back</string>
     <string name="copy_done">Save %1$d is back as it was.</string>
     <string name="close_game">The game is open</string>
