@@ -86,7 +86,7 @@ final class BundledMods {
         if (root == null) return;
         runsBack(root);
         try {
-            Runs.finish(new File(root, OPTIONS).getParentFile());
+            Runs.finish(new File(root, OPTIONS).getParentFile(), new File(root, "isaacduo-copias"));
             Runs.keep(new File(root, OPTIONS).getParentFile(), new File(root, "isaacduo-copias"));
         }
         catch (IOException e) { Log.w(TAG, "run copy: " + e); }

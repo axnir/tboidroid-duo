@@ -464,6 +464,11 @@ final class Files {
     /** Before other progress takes the place of what that save has. */
     static void setAside(Context c, int slot) throws IOException { Runs.setAside(saves(c), copies(c), slot); }
 
+    /** Before what is in Steam takes its place: "Go back to the earlier run" has both. */
+    static void copyAside(Context c, int slot) throws IOException { Runs.copyAside(saves(c), copies(c), slot); }
+    static boolean sureRun(Context c, int slot, byte[] run) throws IOException { return Runs.sure(copies(c), slot, run); }
+    static void finishRuns(Context c) throws IOException { Runs.finish(saves(c), copies(c)); }
+
     static String when(Context c, File f) {
         return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, c.getResources().getConfiguration().getLocales().get(0)).format(new Date(f.lastModified()));
     }
@@ -559,7 +564,7 @@ final class Files {
     /** Swaps the run in progress, and its progress, with a copy: that can be undone the same way. */
     static Result restoreRun(Context c, int slot, File chosen) {
         try {
-            Runs.finish(saves(c));
+            Runs.finish(saves(c), copies(c));
             org.tboi.recomp.Progress.keep(c, slot);
             Runs.swap(saves(c), copies(c), slot, chosen);
             return new Result(true, c.getString(R.string.run_done, slot));

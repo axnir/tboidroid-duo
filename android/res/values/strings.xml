@@ -240,6 +240,7 @@
     <string name="saves_moved">Saves brought from Steam: %1$d. Sent to Steam: %2$d.</string>
     <string name="saves_later">One is still different here and in Steam. You will be asked again the next time you play.</string>
     <string name="saves_broken">A save is damaged or from a newer version, and has been left as it was.</string>
+    <string name="saves_unsure">The run in progress here goes to Steam the next time the game saves it. Steam has not been changed.</string>
     <string name="saves_no_net">Steam does not answer. Your saves stay as they were here.</string>
     <string name="saves_ask">Save %1$d is different here and in Steam</string>
     <string name="saves_ask_here">On this device: %1$s</string>

@@ -240,6 +240,7 @@
     <string name="saves_moved">Partidas traídas de Steam: %1$d. Enviadas a Steam: %2$d.</string>
     <string name="saves_later">Alguna sigue siendo distinta aquí y en Steam. Se te preguntará otra vez la próxima vez que juegues.</string>
     <string name="saves_broken">Una partida está dañada o es de una versión más nueva, y se ha dejado como estaba.</string>
+    <string name="saves_unsure">La partida a medias de aquí irá a Steam la próxima vez que el juego la guarde. En Steam no se ha cambiado nada.</string>
     <string name="saves_no_net">Steam no responde. Tus partidas se quedan como estaban aquí.</string>
     <string name="saves_ask">La partida %1$d es distinta aquí y en Steam</string>
     <string name="saves_ask_here">En este aparato: %1$s</string>

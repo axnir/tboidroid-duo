@@ -421,6 +421,7 @@ public final class Launcher extends Activity {
         if (x.how != SteamCloud.OK) return getString(R.string.saves_no_net);
         if (x.what.newer > 0) return getString(R.string.saves_newer);
         if (x.what.broken > 0) return getString(R.string.saves_broken);
+        if (x.what.unsure > 0) return getString(R.string.saves_unsure);
         if (x.what.waiting > 0) return getString(R.string.saves_later);
         return x.what.down + x.what.up == 0 ? getString(R.string.saves_same) : getString(R.string.saves_moved, x.what.down, x.what.up);
     }

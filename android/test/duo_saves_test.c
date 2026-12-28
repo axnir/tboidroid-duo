@@ -44,6 +44,7 @@ int main(int argc, char **argv) {
     fresh(in, "c"); RUN(1); PROGRESS(1);
     struct rlimit was, l; getrlimit(RLIMIT_FSIZE, &was); l = was; signal(SIGXFSZ, SIG_IGN);
     l.rlim_cur = 50000; setrlimit(RLIMIT_FSIZE, &l); is("no room for the run: it says so", RUN(2), 0); PROGRESS(1); is("  and the last one stays", r() * 10 + p(), 11); is("  the second copy too", second(), 1);
+    { char q[900]; snprintf(q, sizeof q, "%s/gamestate2.ultima.dat.tmp", copies); mkdir(q, 0755); setrlimit(RLIMIT_FSIZE, &was); is("the run fits and its second copy does not", RUN(5) & PROGRESS(5), 1); is("  the old one is not left as if it were of this one", r() * 10 + second(), 50); rmdir(q); RUN(1); PROGRESS(1); }
     l.rlim_cur = 2000; setrlimit(RLIMIT_FSIZE, &l); is("no room for the progress", PROGRESS(3), 0); is("  the last one stays", r() * 10 + p(), 11);
     setrlimit(RLIMIT_FSIZE, &was); is("and with room again", RUN(4) & PROGRESS(4), 1); is("  both", r() * 10 + p(), 44);
     int steps = 0;

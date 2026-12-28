@@ -242,6 +242,7 @@
     <string name="saves_moved">Получено из Steam: %1$d. Отправлено в Steam: %2$d.</string>
     <string name="saves_later">Одно сохранение здесь и в Steam всё ещё разное. В следующий раз вопрос появится снова.</string>
     <string name="saves_broken">Одно сохранение повреждено или из более новой версии, оно оставлено как есть.</string>
+    <string name="saves_unsure">Незаконченный забег отсюда попадёт в Steam, когда игра снова его сохранит. В Steam ничего не изменилось.</string>
     <string name="saves_no_net">Steam не отвечает. Сохранения здесь остались как были.</string>
     <string name="saves_ask">Сохранение %1$d здесь и в Steam разное</string>
     <string name="saves_ask_here">На этом устройстве: %1$s</string>

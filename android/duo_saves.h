@@ -108,7 +108,7 @@ static int saves_write_(const char *path, const void *data, size_t len) {
             mkdir(g_saves_copies, 0755);
             saves_second(run, second, sizeof second);
             snprintf(half, sizeof half, "%s.tmp", second);
-            if (saves_whole(half, data, len)) rename(half, second);
+            if (!saves_whole(half, data, len) || rename(half, second) != 0) unlink(second);      /* the old one is not of this run */
         }
         return 1;
     }

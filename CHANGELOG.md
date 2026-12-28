@@ -8,7 +8,8 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
   - The game writes the run and the progress of the save one after the other, and only continues a run with the progress it was saved with. If Android closed
     the app between the two, the run was gone. Now both take their places together, and a cut in the middle is finished the next time.
   - A run damaged by a power cut replaced the app's only copy of it when the game opened. Now there is a second copy of every save, which is not replaced by a
-    damaged one, and the run comes back by itself. With Steam Cloud on, a run damaged here is no longer deleted or replaced there.
+    damaged one, and the run comes back by itself. With Steam Cloud on, a run damaged here is no longer deleted or replaced there: one
+    that is not just as the game wrote it, or that nothing says so (the first time after updating, or one you import), waits until the game saves it.
   - *Go back to the earlier run* put the old run with the progress of now. The game threw it away, and the newest one was lost too. Now its progress goes back
     with it, the app says so first, and you can undo it. *Earlier progress* and importing a save also set the run in progress aside, with its own progress.
   - A run that ended stays ended: it never comes back by itself.

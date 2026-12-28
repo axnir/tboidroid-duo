@@ -240,6 +240,7 @@
     <string name="saves_moved">Sauvegardes reçues de Steam : %1$d. Envoyées à Steam : %2$d.</string>
     <string name="saves_later">Il y en a encore une différente ici et sur Steam. La question reviendra la prochaine fois que tu joueras.</string>
     <string name="saves_broken">Une sauvegarde est abîmée ou d’une version plus récente ; elle est restée telle quelle.</string>
+    <string name="saves_unsure">La partie en cours ici ira sur Steam la prochaine fois que le jeu la sauvegardera. Rien n’a changé sur Steam.</string>
     <string name="saves_no_net">Steam ne répond pas. Tes sauvegardes restent comme elles étaient ici.</string>
     <string name="saves_ask">La sauvegarde %1$d est différente ici et sur Steam</string>
     <string name="saves_ask_here">Sur cet appareil : %1$s</string>

@@ -240,6 +240,7 @@
     <string name="saves_moved">Von Steam geholt: %1$d. An Steam gesendet: %2$d.</string>
     <string name="saves_later">Einer ist hier und in Steam noch verschieden. Beim nächsten Spielen wirst du wieder gefragt.</string>
     <string name="saves_broken">Ein Spielstand ist beschädigt oder aus einer neueren Version und blieb, wie er war.</string>
+    <string name="saves_unsure">Der laufende Run von hier kommt zu Steam, sobald das Spiel ihn wieder speichert. In Steam wurde nichts geändert.</string>
     <string name="saves_no_net">Steam antwortet nicht. Deine Spielstände bleiben hier, wie sie waren.</string>
     <string name="saves_ask">Spielstand %1$d ist hier und in Steam verschieden</string>
     <string name="saves_ask_here">Auf diesem Gerät: %1$s</string>

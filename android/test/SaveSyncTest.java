@@ -55,6 +55,7 @@ final class SaveSyncTest {
         public void together(SaveSync.Moves m) throws IOException { if (stopped) throw new IOException("stopped"); in = true; m.go(); in = false; }
         boolean stopped, in;
         public int runs() { return 170; }
+        byte[] doubt; public boolean sure(String n, byte[] b) { return b != doubt; }
         public String state() { return state; }
         public void state(String s) { state = s; }
         boolean has(byte[] b) { for (byte[] k : kept) if (Arrays.equals(k, b)) return true; return false; }
@@ -114,6 +115,17 @@ final class SaveSyncTest {
             Device d = dev(null, null); Steam s = steam(A, run(1)); go(d, s, NEVER); d.f.put(R, lost); SaveSync.leave("1", d, s); is("a run lost here is not deleted there", s.f.containsKey(CR) && d.f.get(R) == lost, true);
             go(d, s, NEVER); is("  and with the game closed it comes back", same(d, s) && Arrays.equals(d.f.get(R), run(1)), true);
             d.f.put(R, lost); d.f.put(P, B); go(d, s, null); is("  with other progress: nothing moves", s.f.containsKey(CR) && s.f.get(CP) == A && d.f.get(P) == B, true);
+        }
+        {   // damaged here though it begins well: Steam keeps the good one until the game has said
+            Device d = dev(null, null); Steam s = steam(A, run(1)); go(d, s, NEVER); byte[] good = d.f.get(R); d.f.put(R, d.doubt = run(2)); SaveSync.Outcome o = go(d, s, NEVER);
+            is("a run in doubt does not go up", s.f.get(CR) == good && d.f.get(R) == d.doubt && o.unsure == 1, true); SaveSync.leave("1", d, s); is("  nor on leaving", s.f.get(CR) == good, true);
+            d.f.put(P, B); go(d, s, NEVER); is("  nor its progress", s.f.get(CP) == A && s.f.get(CR) == good, true); d.f.put(R, run(3)); go(d, s, NEVER); is("  the next one that the game saves, yes", same(d, s), true);
+            d.f.put(R, d.doubt = run(4)); s.f.put(CR, run(5)); answer = SaveSync.HERE; go(d, s, ASK); is("  both changed and it is chosen: still not", asked == 1 && d.f.get(R) == d.doubt && Arrays.equals(s.f.get(CR), run(5)), true); answer = SaveSync.STEAM; go(d, s, ASK); is("  Steam's, yes", same(d, s) && d.has(run(4)), true);
+            d.doubt = d.f.get(R); s.f.put(CR, run(6)); go(d, s, NEVER); is("  only Steam changed: it comes", same(d, s), true);
+        }
+        {   // the same, the other way: sent damaged by an older version of the app
+            byte[] whole = "ISAACNG_GSR0170\0 and all of this".getBytes(StandardCharsets.US_ASCII); Device d = dev(null, null); Steam s = steam(A, whole); go(d, s, NEVER);
+            s.f.put(CR, Arrays.copyOf(whole, 20)); SaveSync.Outcome o = go(d, s, NEVER); is("one cut in Steam does not come over the whole one", d.f.get(R) == whole && o.broken == 1, true);
         }
         { Device d = dev(A, new byte[0]); Steam s = steam(null, null); go(d, s, NEVER); is("lost, and there is none there: the progress goes up", s.f.get(CP) == A && !s.f.containsKey(CR), true); }
         { Device d = dev(A, null); Steam s = steam(B, null); s.lie = true; answer = SaveSync.STEAM; go(d, s, ASK); is("something else than what the list says is not taken", d.f.get(P) == A, true); }

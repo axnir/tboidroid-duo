@@ -53,6 +53,8 @@ final class SaveSync {
         boolean busy(int slot);
         String state();
         void state(String s) throws IOException;
+        /** Whether a run is as the game wrote it. */
+        boolean sure(String name, byte[] run) throws IOException;
         /** The newest version of a run that the game here understands. It throws away one that it does not. */
         int runs();
         /** All of it or, if it is no longer the moment, nothing. */
@@ -65,9 +67,9 @@ final class SaveSync {
     static final int LATER = 0, HERE = 1, STEAM = 2;
     interface Ask { int which(int slot, Side here, Side steam); }
 
-    /** Saves that came, that went, that wait for the player to choose, and that were left alone: not whole, or with a run of a
-     *  newer version of the game. */
-    static final class Outcome { int down, up, waiting, broken, newer; }
+    /** Saves that came, that went, that wait for the player to choose, and that were left alone: not whole, with a run of a
+     *  newer version of the game, or with one that may not be as the game wrote it. */
+    static final class Outcome { int down, up, waiting, broken, newer, unsure; }
 
     /** With the game closed. ask null: what has to be asked waits. */
     static Outcome run(String account, Local d, Cloud c, Ask ask) throws IOException { return new Work(account, d, c, ask, false).all(); }
@@ -185,7 +187,7 @@ final class SaveSync {
             if (hp != null && h == null || lost && (leaving || !sameP || crs.equals(NONE))) { o.broken++; return; }
             byte[] cp = sameP ? hp : cps.equals(NONE) ? null : fetch(p), cr = sameR ? hr : crs.equals(NONE) ? null : fetch(r);
             int[] s = cp == null ? null : look(cp);
-            if (cp != null && s == null || cr != null && !isRun(cr)) { o.broken++; return; }
+            if (cp != null && s == null || cr != null && (!isRun(cr) || hr != null && !sameR && Runs.cut(cr, hr))) { o.broken++; return; }
             if (!sameR && cr != null && version(cr) > d.runs()) { o.newer++; return; }
 
             boolean noneHere = (hr == null || lost) && (hp == null || h[2] == 0), noneThere = cr == null && (cp == null || s[2] == 0);
@@ -206,6 +208,7 @@ final class SaveSync {
                 if (way != HERE && way != STEAM) { o.waiting++; return; }
             }
             if (way == STEAM && leaving) return;
+            if (way == HERE && !sameR && hr != null && !d.sure(r, hr)) { o.unsure++; return; }      // it could go over a good one
 
             if (way == HERE) {
                 if (!sameP && cp != null && s[2] != 0 && (chosen || changed(p, cps, 1))) d.keep(p, cp, true);

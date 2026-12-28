@@ -100,7 +100,7 @@ final class SteamCloud {
                 if (s == null) return new Result(SIGN_IN_AGAIN, null);
                 if (!online(c)) return new Result(NO_NET, null);
                 try (RandomAccessFile f = new RandomAccessFile(new File(c.getNoBackupFilesDir(), "steam-saves.lock"), "rw"); java.nio.channels.FileLock turn = f.getChannel().lock()) {
-                    if (!leaving) Runs.finish(org.tboi.recomp.Files.save(c, 1).getParentFile());
+                    if (!leaving) org.tboi.recomp.Files.finishRuns(c);
                     BundledMods.runsBack(org.tboi.recomp.Files.root(c));       // before it looks as if they had ended
                     Here here = new Here(c, this);
                     Pending left = new Pending(c, s[0]);
@@ -113,7 +113,7 @@ final class SteamCloud {
                         left.settle();
                         There there = new There(left);
                         SaveSync.Outcome o = leaving ? SaveSync.leave(s[0], here, there) : SaveSync.run(s[0], here, there, ask);
-                        Log.i(TAG, "steam saves: " + o.down + " down, " + o.up + " up, " + o.waiting + " waiting, " + o.broken + " not whole, " + o.newer + " newer, " + (System.nanoTime() - t) / 1000000 + " ms");
+                        Log.i(TAG, "steam saves: " + o.down + " down, " + o.up + " up, " + o.waiting + " waiting, " + o.broken + " not whole, " + o.unsure + " not sure, " + o.newer + " newer, " + (System.nanoTime() - t) / 1000000 + " ms");
                         return new Result(OK, o);
                     } finally {
                         close();
@@ -163,12 +163,17 @@ final class SteamCloud {
         private File file(String n) { return new File(org.tboi.recomp.Files.save(c, 1).getParentFile(), n); }
         @Override public byte[] read(String n) throws IOException { File f = file(n); return f.isFile() ? Files.readAllBytes(f.toPath()) : null; }
         @Override public long when(String n) { return file(n).lastModified() / 1000; }
+        private final java.util.Set<Integer> aside = new java.util.HashSet<>();
+        /** The first change of a save: what it has now stays at hand, the run with its progress. */
+        private void before(String n) throws IOException { int slot = n.charAt(n.length() - 5) - '0'; if (aside.add(slot)) org.tboi.recomp.Files.copyAside(c, slot); }
+        @Override public boolean sure(String n, byte[] run) throws IOException { return org.tboi.recomp.Files.sureRun(c, n.charAt(n.length() - 5) - '0', run); }
         @Override public void write(String n, byte[] b, long when) throws IOException {
+            before(n);
             org.tboi.recomp.Files.copy(new ByteArrayInputStream(b), file(n));
             changed(n);
             if (when > 0 && !file(n).setLastModified(when * 1000)) Log.w(TAG, "steam saves: the date of " + n);
         }
-        @Override public void delete(String n) throws IOException { Files.deleteIfExists(file(n).toPath()); changed(n); }
+        @Override public void delete(String n) throws IOException { before(n); Files.deleteIfExists(file(n).toPath()); changed(n); }
         private void changed(String n) throws IOException { if (n.startsWith("gamestate")) Runs.changed(new File(org.tboi.recomp.Files.root(c), "isaacduo-copias"), n.charAt(9) - '0'); }
         @Override public void together(SaveSync.Moves m) throws IOException { synchronized (turn) { turn.still(); m.go(); } }
         @Override public void keep(String n, byte[] b, boolean chosen) throws IOException {

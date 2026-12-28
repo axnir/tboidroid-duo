@@ -153,6 +153,16 @@ def sha_key(cmd) -> str:
     return hashlib.sha256(" ".join(str(c) for c in cmd).encode()).hexdigest()[:16]
 
 
+def fresh(obj) -> bool:
+    """Whether obj is newer than all that it was made from, headers too: the compiler writes them down (-MMD)."""
+    dep = obj.with_suffix(".d")
+    if not (obj.exists() and dep.exists()):
+        return False
+    made = obj.stat().st_mtime
+    names = dep.read_text().split(":", 1)[1].replace("\\\n", " ").replace("\\ ", "\0").split()
+    return all((f := Path(n.replace("\0", " "))).exists() and f.stat().st_mtime <= made for n in names)
+
+
 def compile_jobs(jobs, nproc):
     failed = []
     t0 = time.time()
@@ -513,11 +523,10 @@ def main() -> int:
     jobs = []
     for src, flags, prefix in units:
         obj = OBJ / (prefix + src.stem + ".o")
-        cmd = [CC, "-c"] + flags + [src, "-o", obj]
+        cmd = [CC, "-c", "-MMD", "-MF", obj.with_suffix(".d")] + flags + [src, "-o", obj]
         key = sha_key(cmd)
         keyf = obj.with_suffix(".key")
-        if (obj.exists() and keyf.exists() and keyf.read_text() == key
-                and obj.stat().st_mtime >= src.stat().st_mtime):
+        if keyf.exists() and keyf.read_text() == key and fresh(obj):
             continue
         jobs.append((src, obj, key, cmd))
 

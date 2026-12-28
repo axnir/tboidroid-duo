@@ -60,11 +60,43 @@ final class Runs {
     /** Something other than the game has put a run there, or taken it away: the second copy is not of that one. */
     static synchronized void changed(File copies, int slot) throws IOException { Files.deleteIfExists(second(copies, slot).toPath()); }
 
+    /** Whether a is b cut short: only its beginning, or with nothing but zeros from some point on. */
+    static boolean cut(byte[] a, byte[] b) {
+        int n = 0;
+        while (n < a.length && n < b.length && a[n] == b[n]) n++;
+        if (n == a.length) return a.length < b.length;
+        for (int i = n; i < a.length; i++) if (a[i] != 0) return false;
+        return a.length <= b.length;
+    }
+
+    /** Whether this is the run as the game wrote it, which is what the second copy is there for. One in doubt does not go to
+     *  Steam, over a good one: it waits until the game saves it. That is also why the second copy goes when it is put in its
+     *  place: it may be damaged too, and it would vouch for itself. */
+    static synchronized boolean sure(File copies, int slot, byte[] run) throws IOException {
+        File f = second(copies, slot);
+        return f.isFile() && f.length() == run.length && Arrays.equals(Files.readAllBytes(f.toPath()), run);
+    }
+
+    /** One of the two is the other cut short: the whole one goes in its place. Different in another way, the game will say. */
+    private static void mend(File saves, File copies, int slot) throws IOException {
+        File now = now(saves, slot), second = second(copies, slot);
+        if (!now.isFile() || !second.isFile()) return;
+        byte[] a = Files.readAllBytes(now.toPath()), b = Files.readAllBytes(second.toPath());
+        if (cut(a, b) && isRun(second)) { put(second, now); Files.delete(second.toPath()); }
+        else if (cut(b, a)) Files.delete(second.toPath());
+    }
+
     /** A run and its progress take their places together, with a mark meanwhile (duo_saves.h). If a cut left them at half: to the end. */
-    static synchronized void finish(File saves) throws IOException {
+    static synchronized void finish(File saves, File copies) throws IOException {
         for (int slot = 1; slot <= 3; slot++) {
             File mark = new File(saves, "par" + slot);
-            if (!mark.isFile()) { for (String n : new String[] { "gamestate", "persistentgamedata" }) Files.deleteIfExists(new File(saves, n + slot + ".dat.tmp").toPath()); continue; }
+            if (!mark.isFile()) {
+                // a run whose progress did not come: the second copy is of that one, and the one that is there is the one before
+                if (Files.deleteIfExists(new File(saves, "gamestate" + slot + ".dat.tmp").toPath())) changed(copies, slot);
+                Files.deleteIfExists(new File(saves, "persistentgamedata" + slot + ".dat.tmp").toPath());
+                mend(saves, copies, slot);
+                continue;
+            }
             for (String n : new String[] { "gamestate" + slot + ".dat", "persistentgamedata" + slot + ".dat" }) {
                 File from = new File(saves, n + ".tmp");
                 if (from.isFile()) Files.move(from.toPath(), new File(saves, n).toPath(), StandardCopyOption.REPLACE_EXISTING);
@@ -93,16 +125,22 @@ final class Runs {
         if (now.isFile() && progress.isFile()) pair(now, progress, aside);
         changed(copies, slot);
         Files.write(new File(saves, "par" + slot).toPath(), new byte[0]);
-        finish(saves);
+        finish(saves, copies);
+    }
+
+    /** The same without taking it away. */
+    static synchronized boolean copyAside(File saves, File copies, int slot) throws IOException {
+        File now = now(saves, slot), progress = progress(saves, slot), opened = opened(copies, slot);
+        if (!now.isFile() || !progress.isFile() || !isRun(now) || !second(copies, slot).isFile() && !(opened.isFile() && same(now, opened))) return false;
+        pair(now, progress, aside(copies, slot));
+        return true;
     }
 
     /** Other progress is about to be put there, with which the game would throw the run away: it is set aside with its own.
      *  Not one that has just been brought (changed): that one goes with what is coming. */
     static synchronized boolean setAside(File saves, File copies, int slot) throws IOException {
-        File now = now(saves, slot), progress = progress(saves, slot);
-        if (!now.isFile() || !progress.isFile() || !second(copies, slot).isFile() || !isRun(now)) return false;
-        pair(now, progress, aside(copies, slot));
-        Files.delete(now.toPath());
+        if (!copyAside(saves, copies, slot)) return false;
+        Files.delete(now(saves, slot).toPath());
         changed(copies, slot);
         return true;
     }
@@ -112,14 +150,13 @@ final class Runs {
         for (int slot = 1; slot <= 3; slot++) {
             File now = now(saves, slot), second = second(copies, slot);
             if (!now.isFile()) { Files.deleteIfExists(second.toPath()); continue; }          // it ended
-            if (!isRun(now)) { if (second.isFile()) put(second, now); else continue; }
+            if (!isRun(now)) { if (second.isFile()) { put(second, now); Files.delete(second.toPath()); } else continue; }
             copies.mkdirs();
             if (!opened(copies, slot).isFile() || !with(opened(copies, slot)).isFile() || !same(now, opened(copies, slot))) {
                 Files.deleteIfExists(with(opened(copies, slot)).toPath());      // never one with the progress of another
                 put(now, opened(copies, slot));
                 if (progress(saves, slot).isFile()) put(progress(saves, slot), with(opened(copies, slot)));
             }
-            if (!second.isFile()) put(now, second);
         }
     }
 
@@ -137,7 +174,7 @@ final class Runs {
                 if (strange) { if (opened.isFile()) { put(opened, to); n++; } }
                 else if (ended) Files.deleteIfExists(second.toPath());
                 else if (damaged) {
-                    if (second.isFile() && !(opened.isFile() && same(second, opened))) { put(second, to); Files.deleteIfExists(with(opened).toPath()); put(second, opened); n++; }
+                    if (second.isFile() && !(opened.isFile() && same(second, opened))) { put(second, to); Files.deleteIfExists(with(opened).toPath()); put(second, opened); Files.delete(second.toPath()); n++; }
                     else {                                                      // the second one is the same: it would be thrown away again
                         Files.deleteIfExists(second.toPath());
                         Files.createFile(to.toPath());                          // lost, which is not the same as ended: SaveSync does not delete Steam's
