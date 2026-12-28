@@ -184,7 +184,7 @@ final class SaveSync {
             if (known && leaving && there) { if (here) o.waiting++; return; }
 
             int[] h = hp == null ? null : look(hp);
-            if (hp != null && h == null || lost && (leaving || !sameP || crs.equals(NONE))) { o.broken++; return; }
+            if (hp != null && h == null || lost && (leaving || !sameP && ask == null || crs.equals(NONE))) { o.broken++; return; }
             byte[] cp = sameP ? hp : cps.equals(NONE) ? null : fetch(p), cr = sameR ? hr : crs.equals(NONE) ? null : fetch(r);
             int[] s = cp == null ? null : look(cp);
             if (cp != null && s == null || cr != null && (!isRun(cr) || hr != null && !sameR && Runs.cut(cr, hr))) { o.broken++; return; }
@@ -197,30 +197,32 @@ final class SaveSync {
                 if (hp == null && cp == null) return;                  // a run without its progress is nothing
                 way = hp == null ? STEAM : HERE;
             } else if (!known) way = noneHere ? STEAM : noneThere ? HERE : sameP && hr == null ? STEAM : sameP && cr == null ? HERE : LATER;
-            else if (lost) way = STEAM;
+            else if (lost) way = sameP ? STEAM : LATER;            // with other progress, only if the player says so
             else if (here && there) way = LATER;
             else if (here) way = h[0] < s[0] ? LATER : HERE;
             else way = s[0] < h[0] ? LATER : STEAM;
 
             boolean chosen = way == LATER;
             if (chosen) {
-                if (ask != null) way = ask.which(slot, side(h, hr, hps + hrs, Math.max(d.when(p), hr == null ? 0 : d.when(r))), side(s, cr, cps + crs, Math.max(when(p), when(r))));
+                if (ask != null) way = ask.which(slot, side(h, lost ? null : hr, hps + hrs, Math.max(d.when(p), hr == null ? 0 : d.when(r))), side(s, cr, cps + crs, Math.max(when(p), when(r))));
                 if (way != HERE && way != STEAM) { o.waiting++; return; }
             }
             if (way == STEAM && leaving) return;
-            if (way == HERE && !sameR && hr != null && !d.sure(r, hr)) { o.unsure++; return; }      // it could go over a good one
+            if (way == HERE && !sameR && hr != null && !lost && !d.sure(r, hr)) { o.unsure++; return; }      // it could go over a good one
 
             if (way == HERE) {
+                byte[] goes = lost ? null : hr;                         // what was lost here does not go: the save goes without a run
+                String goesSha = lost ? NONE : hrs;
                 if (!sameP && cp != null && s[2] != 0 && (chosen || changed(p, cps, 1))) d.keep(p, cp, true);
                 if (!sameR && cr != null && (chosen || changed(r, crs, 1))) d.keep(r, cr, true);
                 List<String> up = new ArrayList<>(), gone = new ArrayList<>();
                 if (!sameP) up.add(there(p));
-                if (!sameR) (hr == null ? gone : up).add(there(r));
+                if (!sameR) (goes == null ? gone : up).add(there(r));
                 c.begin(up, gone);
                 boolean ok = false;
                 try {
                     if (!sameP) { c.put(there(p), hp); note(p, hps, hps); }
-                    if (!sameR) { if (hr == null) c.delete(there(r)); else c.put(there(r), hr); note(r, hrs, hrs); }
+                    if (!sameR) { if (goes == null) c.delete(there(r)); else c.put(there(r), goes); note(r, goesSha, goesSha); }
                     ok = true;
                 } finally { c.end(ok); }
                 if (sameP) note(p, hps, cps);
