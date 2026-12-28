@@ -116,6 +116,12 @@ final class SaveSyncTest {
             go(d, s, NEVER); is("  and with the game closed it comes back", same(d, s) && Arrays.equals(d.f.get(R), run(1)), true);
             d.f.put(R, lost); d.f.put(P, B); go(d, s, null); is("  with other progress: nothing moves", s.f.containsKey(CR) && s.f.get(CP) == A && d.f.get(P) == B, true);
         }
+        {   // the progress, with something changed inside though it reads well
+            Device d = dev(null, null); Steam s = steam(A, null); go(d, s, NEVER); d.f.put(P, d.doubt = B); SaveSync.Outcome o = go(d, s, NEVER); is("progress in doubt does not go up", s.f.get(CP) == A && d.f.get(P) == B && o.unsure == 1, true);
+            SaveSync.leave("1", d, s); is("  nor on leaving", s.f.get(CP) == A, true); d.f.put(R, run(1)); go(d, s, NEVER); is("  nor the run that goes with it", s.f.containsKey(CR), false);
+            d.doubt = null; go(d, s, NEVER); is("  once the game has saved it, both", same(d, s), true);
+            Steam e = steam(null, null); Device f = dev(B, null); f.doubt = B; go(f, e, NEVER); is("  nor the first time, with nothing there", e.f.isEmpty(), true);
+        }
         for (int which : new int[] { SaveSync.STEAM, SaveSync.HERE, SaveSync.LATER }) {      // lost here for good, and Steam still has a run with its progress
             Device d = dev(null, null); Steam s = steam(A, run(1)); go(d, s, NEVER); d.f.put(R, new byte[0]); d.f.put(P, B); answer = which; SaveSync.Outcome o = go(d, s, ASK);
             is("lost here and not in Steam: it asks", asked == 1 && !here.run && there.run, true);

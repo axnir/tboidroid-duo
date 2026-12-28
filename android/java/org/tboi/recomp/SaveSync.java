@@ -53,8 +53,8 @@ final class SaveSync {
         boolean busy(int slot);
         String state();
         void state(String s) throws IOException;
-        /** Whether a run is as the game wrote it. */
-        boolean sure(String name, byte[] run) throws IOException;
+        /** Whether a run, or the progress, is as the game wrote it. */
+        boolean sure(String name, byte[] b) throws IOException;
         /** The newest version of a run that the game here understands. It throws away one that it does not. */
         int runs();
         /** All of it or, if it is no longer the moment, nothing. */
@@ -208,7 +208,7 @@ final class SaveSync {
                 if (way != HERE && way != STEAM) { o.waiting++; return; }
             }
             if (way == STEAM && leaving) return;
-            if (way == HERE && !sameR && hr != null && !lost && !d.sure(r, hr)) { o.unsure++; return; }      // it could go over a good one
+            if (way == HERE && (!sameP && !d.sure(p, hp) || !sameR && hr != null && !lost && !d.sure(r, hr))) { o.unsure++; return; }      // it could go over a good one
 
             if (way == HERE) {
                 byte[] goes = lost ? null : hr;                         // what was lost here does not go: the save goes without a run

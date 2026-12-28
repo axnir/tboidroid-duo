@@ -52,7 +52,8 @@ final class RunsTest {
             set(null, d, A); write(new File(copies, "gamestate1.ultima.dat"), B); Runs.keep(saves, copies); is("empty or all zeros: put right before the game opens", run(1), B);
             set(null, d, A); Runs.keep(saves, copies); is("  without a second one it is left as it is", run(1), d); is("  and not over the copy", copy(""), A);
         }
-        set("47", null, CUT); write(new File(copies, "gamestate1.ultima.dat"), A); Runs.back(saves, copies); is("the second one, back in its place: it may be damaged too, not to be sent until the game takes it", run(1) + Runs.sure(copies, 1, A.getBytes(StandardCharsets.ISO_8859_1)), A + false);
+        set("47", null, CUT); write(new File(copies, "gamestate1.ultima.dat"), A); Runs.back(saves, copies); is("the second one, back in its place: it may be damaged too, not to be sent until the game takes it", run(1) + Runs.sure(copies, "gamestate1.dat", A.getBytes(StandardCharsets.ISO_8859_1)), A + false);
+        set(null, null, null); write(new File(copies, "persistentgamedata1.ultima.dat"), "p"); is("progress as the game wrote it", Runs.sure(copies, "persistentgamedata1.dat", "p".getBytes()), true); is("  or not", Runs.sure(copies, "persistentgamedata1.dat", "q".getBytes()), false); is("  or nobody knows", Runs.sure(copies, "persistentgamedata2.dat", "p".getBytes()), false);
         // ended is ended
         set("7", null, A); write(new File(copies, "gamestate1.ultima.dat"), A); is("opened and ended", Runs.back(saves, copies), 0); is("  really", run(1) + copy(".ultima"), "nonenone"); is("  it can still be chosen by hand", copy(""), A);
         set("47a", null, A); write(new File(copies, "gamestate1.ultima.dat"), B); is("one thrown away, and then another begun, saved and ended", Runs.back(saves, copies), 0); is("  really", run(1) + copy(".ultima"), "nonenone");
@@ -78,13 +79,13 @@ final class RunsTest {
         final String LONG = A + "0123456789", ZEROS = A + "01234\0\0\0\0\0", OTHER = A + "01x3456789";
         File u1 = new File(copies, "gamestate1.ultima.dat");
         for (String d : new String[] { A, A + "012345678", ZEROS }) {
-            set(null, d, null); u1 = new File(copies, "gamestate1.ultima.dat"); write(u1, LONG); is("cut: not to be sent as it is", Runs.sure(copies, 1, d.getBytes(StandardCharsets.ISO_8859_1)), false);
-            Runs.finish(saves, copies); is("  put right", run(1), LONG); is("  not to be sent until the game takes it and saves it", Runs.sure(copies, 1, LONG.getBytes(StandardCharsets.ISO_8859_1)), false);
-            write(new File(copies, "gamestate1.ultima.dat"), LONG); is("  then yes", Runs.sure(copies, 1, LONG.getBytes(StandardCharsets.ISO_8859_1)), true);
+            set(null, d, null); u1 = new File(copies, "gamestate1.ultima.dat"); write(u1, LONG); is("cut: not to be sent as it is", Runs.sure(copies, "gamestate1.dat", d.getBytes(StandardCharsets.ISO_8859_1)), false);
+            Runs.finish(saves, copies); is("  put right", run(1), LONG); is("  not to be sent until the game takes it and saves it", Runs.sure(copies, "gamestate1.dat", LONG.getBytes(StandardCharsets.ISO_8859_1)), false);
+            write(new File(copies, "gamestate1.ultima.dat"), LONG); is("  then yes", Runs.sure(copies, "gamestate1.dat", LONG.getBytes(StandardCharsets.ISO_8859_1)), true);
             set(null, LONG, null); u1 = new File(copies, "gamestate1.ultima.dat"); write(u1, d); Runs.finish(saves, copies); is("the second one cut: the first stays", run(1), LONG); is("  and that copy goes", copy(".ultima"), "none");
         }
-        set(null, OTHER, null); write(new File(copies, "gamestate1.ultima.dat"), LONG); Runs.finish(saves, copies); is("different in the middle: the game will say which", run(1) + copy(".ultima"), OTHER + LONG); is("  not to be sent meanwhile", Runs.sure(copies, 1, OTHER.getBytes(StandardCharsets.ISO_8859_1)), false);
-        set(null, LONG, null); Runs.finish(saves, copies); Runs.keep(saves, copies); is("without a second one, as after an update: not sure, and opening the game does not make it so", Runs.sure(copies, 1, LONG.getBytes(StandardCharsets.ISO_8859_1)), false); progress("p"); is("  but it can be set aside", Runs.copyAside(saves, copies, 1), true); is("  without going", run(1) + copy(".antes") + copy(".antes.progreso"), LONG + LONG + "p");
+        set(null, OTHER, null); write(new File(copies, "gamestate1.ultima.dat"), LONG); Runs.finish(saves, copies); is("different in the middle: the game will say which", run(1) + copy(".ultima"), OTHER + LONG); is("  not to be sent meanwhile", Runs.sure(copies, "gamestate1.dat", OTHER.getBytes(StandardCharsets.ISO_8859_1)), false);
+        set(null, LONG, null); Runs.finish(saves, copies); Runs.keep(saves, copies); is("without a second one, as after an update: not sure, and opening the game does not make it so", Runs.sure(copies, "gamestate1.dat", LONG.getBytes(StandardCharsets.ISO_8859_1)), false); progress("p"); is("  but it can be set aside", Runs.copyAside(saves, copies, 1), true); is("  without going", run(1) + copy(".antes") + copy(".antes.progreso"), LONG + LONG + "p");
         set(null, A, null); write(new File(saves, "gamestate1.dat.tmp"), LONG); write(new File(copies, "gamestate1.ultima.dat"), LONG); Runs.finish(saves, copies);
         is("closed before the progress came: the run of before, that goes with the progress there is", run(1) + copy(".ultima"), A + "none");
         set(null, null, null); write(new File(copies, "gamestate1.ultima.dat"), LONG); Runs.finish(saves, copies); is("no run there: none is made up", run(1), "none");

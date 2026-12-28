@@ -466,7 +466,7 @@ final class Files {
 
     /** Before what is in Steam takes its place: "Go back to the earlier run" has both. */
     static void copyAside(Context c, int slot) throws IOException { Runs.copyAside(saves(c), copies(c), slot); }
-    static boolean sureRun(Context c, int slot, byte[] run) throws IOException { return Runs.sure(copies(c), slot, run); }
+    static boolean sure(Context c, String name, byte[] b) throws IOException { return Runs.sure(copies(c), name, b); }
     static void finishRuns(Context c) throws IOException { Runs.finish(saves(c), copies(c)); }
 
     static String when(Context c, File f) {

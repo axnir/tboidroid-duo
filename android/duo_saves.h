@@ -4,7 +4,8 @@
  * (persistentgamedataN.dat), and takes a run only with the progress that was saved with it: closed between the two, the
  * run was lost. So the run waits for its progress and both take their places together: written apart, then a mark (parN),
  * then the two names, then the mark goes. Runs.finish() ends what a cut left at half. If no progress comes, the run goes alone.
- * Of each run a second copy is kept (isaacduo-copias/gamestateN.ultima.dat), and what is deleted is noted for Runs.java:
+ * Of each run and each progress a second copy is kept (isaacduo-copias/gamestateN.ultima.dat, persistentgamedataN.ultima.dat): what
+ * is not the same as its copy is not as the game wrote it, and does not go to Steam. And what is deleted is noted for Runs.java:
  * 7 to 9, or a to c if this same session had saved it, which is one that ended. test/duo_saves_test.c tries it. */
 #ifndef DUO_SAVES_H
 #define DUO_SAVES_H
@@ -58,6 +59,15 @@ static void saves_note(char c) {
 
 static void saves_second(int slot, char *out, size_t cap) { snprintf(out, cap, "%s/gamestate%d.ultima.dat", g_saves_copies, slot); }
 
+static void saves_copy(const char *what, int slot, const void *data, size_t len) {
+    char second[1200], half[1210];
+    if (!g_saves_copies[0]) return;
+    mkdir(g_saves_copies, 0755);
+    snprintf(second, sizeof second, "%s/%s%d.ultima.dat", g_saves_copies, what, slot);
+    snprintf(half, sizeof half, "%s.tmp", second);
+    if (!saves_whole(half, data, len) || rename(half, second) != 0) unlink(second);      /* the old one is not of this */
+}
+
 static int saves_rename(const char *path) {
     char tmp[1210];
     snprintf(tmp, sizeof tmp, "%s.tmp", path);
@@ -88,7 +98,7 @@ static void *saves_waited(void *arg) {
 }
 
 static int saves_write_(const char *path, const void *data, size_t len) {
-    char tmp[1210], mark[1210], second[1200];
+    char tmp[1210], mark[1210];
     snprintf(tmp, sizeof tmp, "%s.tmp", path);
     int run = saves_slot(path, "gamestate"), slot = saves_slot(path, "persistentgamedata");
     if (run) g_saves_run[run][0] = 0;            /* one newer than the one that waits */
@@ -103,13 +113,7 @@ static int saves_write_(const char *path, const void *data, size_t len) {
         pthread_t t;
         if (pthread_create(&t, NULL, saves_waited, (void *)(uintptr_t)(turn << 2 | (unsigned)run)) == 0) pthread_detach(t);
         else return saves_alone(run);
-        if (g_saves_copies[0]) {
-            char half[1210];
-            mkdir(g_saves_copies, 0755);
-            saves_second(run, second, sizeof second);
-            snprintf(half, sizeof half, "%s.tmp", second);
-            if (!saves_whole(half, data, len) || rename(half, second) != 0) unlink(second);      /* the old one is not of this run */
-        }
+        saves_copy("gamestate", run, data, len);
         return 1;
     }
     if (!slot || !g_saves_run[slot][0]) return rename(tmp, path) == 0;
@@ -127,7 +131,8 @@ static int saves_write_(const char *path, const void *data, size_t len) {
 
 static int saves_write(const char *path, const void *data, size_t len) {
     pthread_mutex_lock(&g_saves_lock);
-    int ok = saves_write_(path, data, len);
+    int ok = saves_write_(path, data, len), slot = saves_slot(path, "persistentgamedata");
+    if (ok && slot) saves_copy("persistentgamedata", slot, data, len);
     pthread_mutex_unlock(&g_saves_lock);
     fprintf(stderr, "[native] save %s: %u bytes, %s\n", strrchr(path, '/') ? strrchr(path, '/') + 1 : path, (unsigned)len, ok ? "written" : "FAILED");
     return ok;

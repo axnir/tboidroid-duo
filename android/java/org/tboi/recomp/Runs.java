@@ -69,12 +69,12 @@ final class Runs {
         return a.length <= b.length;
     }
 
-    /** Whether this is the run as the game wrote it, which is what the second copy is there for. One in doubt does not go to
+    /** Whether this is the run, or the progress, as the game wrote it, which is what the second copy is there for. One in doubt does not go to
      *  Steam, over a good one: it waits until the game saves it. That is also why the second copy goes when it is put in its
      *  place: it may be damaged too, and it would vouch for itself. */
-    static synchronized boolean sure(File copies, int slot, byte[] run) throws IOException {
-        File f = second(copies, slot);
-        return f.isFile() && f.length() == run.length && Arrays.equals(Files.readAllBytes(f.toPath()), run);
+    static synchronized boolean sure(File copies, String name, byte[] b) throws IOException {
+        File f = new File(copies, name.replaceFirst("\\.dat$", ".ultima.dat"));
+        return f.isFile() && f.length() == b.length && Arrays.equals(Files.readAllBytes(f.toPath()), b);
     }
 
     /** One of the two is the other cut short: the whole one goes in its place. Different in another way, the game will say. */

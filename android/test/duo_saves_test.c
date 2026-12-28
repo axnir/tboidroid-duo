@@ -23,18 +23,19 @@ static int r(void) { return which(at("gamestate2.dat")); }
 static int p(void) { return which(at("persistentgamedata2.dat")); }
 static void fresh(const char *in, const char *name) { snprintf(dir, sizeof dir, "%s/%s", in, name); mkdir(dir, 0755); snprintf(copies, sizeof copies, "%s-copies", dir); duo_saves_copies(copies); }
 static long note(char *out) { char q[900]; snprintf(q, sizeof q, "%s/no-leidas.txt", copies); FILE *f = fopen(q, "r"); size_t n = f ? fread(out, 1, 9, f) : 0; if (f) fclose(f); out[n] = 0; return (long)n; }
+static int accepted(void) { char q[900]; snprintf(q, sizeof q, "%s/persistentgamedata2.ultima.dat", copies); return which(q); }
 static int second(void) { char q[900]; snprintf(q, sizeof q, "%s/gamestate2.ultima.dat", copies); return which(q); }
 
 int main(int argc, char **argv) {
     char own[] = "/tmp/saves-XXXXXX", n[10];
     const char *in = mkdtemp(own);
     fresh(in, "a");
-    is("written", RUN(1) & PROGRESS(1), 1); is("  the run", r(), 1); is("  the progress", p(), 1); is("  the second copy", second(), 1); is("  no mark", access(at("par2"), F_OK), -1);
+    is("written", RUN(1) & PROGRESS(1), 1); is("  the run", r(), 1); is("  the progress", p(), 1); is("  the second copy", second(), 1); is("  the progress's too", accepted(), 1); is("  no mark", access(at("par2"), F_OK), -1);
     RUN(2); is("the run waits for its progress", r(), 1); PROGRESS(2); is("  both", r() * 10 + p(), 22);
     RUN(3); usleep(200000); is("if none comes it goes alone", r() * 10 + p(), 32);
     RUN(4); saves_settle(); is("or on closing", r(), 4);
     RUN(5); RUN(6); PROGRESS(6); is("two in a row: the last one", r() * 10 + p(), 66); usleep(200000); is("  and it stays", r() * 10 + p(), 66);
-    PROGRESS(7); is("progress alone", r() * 10 + p(), 67);
+    PROGRESS(7); is("progress alone", r() * 10 + p(), 67); is("  with its copy", accepted(), 7);
     put("20261228.persistentgamedata2.dat", 4000, 8); RUN(8); put("20261228.persistentgamedata2.dat", 4000, 8); put("persistentgamedata1.dat", 4000, 8); is("the game's own backup or another save do not bring the run", r(), 6); PROGRESS(8); is("  its progress does", r() * 10 + p(), 88);
     saves_delete(at("gamestate2.dat")); is("deleted one of this session: it ended", (note(n), !strcmp(n, "b")), 1); is("  nor a second copy", second(), 0); is("  really", r(), 0);
     RUN(9); saves_delete(at("gamestate2.dat")); usleep(200000); is("deleted while it waited: it does not appear later", r(), 0); saves_delete(at("gamestate2.dat")); is("  noted once", (note(n), !strcmp(n, "bb")), 1);
@@ -45,7 +46,7 @@ int main(int argc, char **argv) {
     struct rlimit was, l; getrlimit(RLIMIT_FSIZE, &was); l = was; signal(SIGXFSZ, SIG_IGN);
     l.rlim_cur = 50000; setrlimit(RLIMIT_FSIZE, &l); is("no room for the run: it says so", RUN(2), 0); PROGRESS(1); is("  and the last one stays", r() * 10 + p(), 11); is("  the second copy too", second(), 1);
     { char q[900]; snprintf(q, sizeof q, "%s/gamestate2.ultima.dat.tmp", copies); mkdir(q, 0755); setrlimit(RLIMIT_FSIZE, &was); is("the run fits and its second copy does not", RUN(5) & PROGRESS(5), 1); is("  the old one is not left as if it were of this one", r() * 10 + second(), 50); rmdir(q); RUN(1); PROGRESS(1); }
-    l.rlim_cur = 2000; setrlimit(RLIMIT_FSIZE, &l); is("no room for the progress", PROGRESS(3), 0); is("  the last one stays", r() * 10 + p(), 11);
+    l.rlim_cur = 2000; setrlimit(RLIMIT_FSIZE, &l); is("no room for the progress", PROGRESS(3), 0); is("  nor a copy of what is not there", accepted(), 1); is("  the last one stays", r() * 10 + p(), 11);
     setrlimit(RLIMIT_FSIZE, &was); is("and with room again", RUN(4) & PROGRESS(4), 1); is("  both", r() * 10 + p(), 44);
     int steps = 0;
     for (int k = 0; argc > 1 && k < 40; ++k) {

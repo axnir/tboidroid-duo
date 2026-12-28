@@ -166,7 +166,7 @@ final class SteamCloud {
         private final java.util.Set<Integer> aside = new java.util.HashSet<>();
         /** The first change of a save: what it has now stays at hand, the run with its progress. */
         private void before(String n) throws IOException { int slot = n.charAt(n.length() - 5) - '0'; if (aside.add(slot)) org.tboi.recomp.Files.copyAside(c, slot); }
-        @Override public boolean sure(String n, byte[] run) throws IOException { return org.tboi.recomp.Files.sureRun(c, n.charAt(n.length() - 5) - '0', run); }
+        @Override public boolean sure(String n, byte[] b) throws IOException { return org.tboi.recomp.Files.sure(c, n, b); }
         @Override public void write(String n, byte[] b, long when) throws IOException {
             before(n);
             org.tboi.recomp.Files.copy(new ByteArrayInputStream(b), file(n));
