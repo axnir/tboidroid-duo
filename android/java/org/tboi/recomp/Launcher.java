@@ -128,6 +128,7 @@ public final class Launcher extends Activity {
         });
         root.addView(left(b == null), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 0.42f));
         pages = new ScrollView(this);
+        pages.setDefaultFocusHighlightEnabled(false);      // with a pad and nothing else to choose, Android tints the whole column
         pages.setFillViewport(true);
         pages.setVerticalScrollBarEnabled(false);
         pages.setBackground(new Glass());
@@ -300,6 +301,7 @@ public final class Launcher extends Activity {
         col.addView(importBtn, ip);
 
         ScrollView sv = new ScrollView(this);
+        sv.setDefaultFocusHighlightEnabled(false);      // with a pad and nothing else to choose, Android tints the whole column
         sv.setFillViewport(true);
         sv.setVerticalScrollBarEnabled(false);
         sv.addView(col);

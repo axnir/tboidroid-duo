@@ -160,7 +160,16 @@ public class IsaacActivity extends Activity {
         if (typing != null) typing.resume();
         Together.awake(true);
         showPanel();
+        getSystemService(android.hardware.display.DisplayManager.class).registerDisplayListener(plugged, null);
     }
+
+    /** The second screen unplugged and plugged in again with the game open: the panel goes back to it. Only one that
+     *  was there before: a display that turns up on its own, such as a cast of this screen, is left alone. */
+    private final android.hardware.display.DisplayManager.DisplayListener plugged = new android.hardware.display.DisplayManager.DisplayListener() {
+        @Override public void onDisplayAdded(int id) { if (panel != null && !panel.isShowing()) showPanel(); }
+        @Override public void onDisplayRemoved(int id) { }
+        @Override public void onDisplayChanged(int id) { }
+    };
 
     /** Isaac Duo: back to the start menu, from the title page: the game ends (its saves are already on disk). */
     void openMenu() {
@@ -245,6 +254,7 @@ public class IsaacActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        getSystemService(android.hardware.display.DisplayManager.class).unregisterDisplayListener(plugged);
         NativeBridge.setPaused(1);
         if (typing != null) typing.pause();
         Together.awake(false);

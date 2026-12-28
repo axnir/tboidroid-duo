@@ -86,6 +86,8 @@ extern void isaac_guest_jmp_save(void *dst);
 extern void isaac_guest_jmp_restore(const void *src);
 extern uint32_t g_guest_call_esp;
 
+#include "duo_level.h"
+
 /* Set while the lower-screen panel is up: the top HUD then skips its coin/bomb/key counters (lifted_030.c patch). */
 volatile int isaac_duo_hide_pickups = 0;
 /* And what the snapshot says the top screen leaves to it: the things in hand (active items, trinkets, pocket items: the
@@ -101,6 +103,8 @@ extern volatile int isaac_duo_mine;                /* their controller, as the g
 
 #define PANEL_EVERY 15
 #define PANEL_MAX   32768
+#define DUO_GUEST_LIMIT 0x4c100000u                /* as in android_jni.c */
+#define DUO_GAME_PTR    0x00c9a5f8u                /* the Game; its Level comes first */
 
 /* The snapshot script comes from the app (assets/panel/snapshot.lua, via setPanelScript): a
  * chunk that returns the function to call. Set from the UI thread, picked up here. */
@@ -145,6 +149,29 @@ static int guarded_pcall(lua_State *L, int nargs, int nres) {
     return rc;
 }
 
+/* Calls a function of the game that takes nothing, on the game thread between frames. Returns what it leaves in XMM0. */
+static float game_call(uint32_t va) {
+    jmp_buf guest_saved;
+    const uint32_t guest_esp_saved = g_guest_call_esp;
+    const uint32_t seh_saved = isaac_r32(ISAAC_TEB_VA);
+    isaac_guest_jmp_save(guest_saved);
+    CpuState cpu;
+    float x;
+    memset(&cpu, 0, sizeof cpu);
+    cpu.FS_OFFSET = ISAAC_TEB_VA;
+    cpu.ESP = ISAAC_STACK_TOP_VA - 0x60000u;        /* far below the main loop's own frames; the stack is 1 MiB */
+    cpu.ESP -= 4;
+    isaac_w32(cpu.ESP, 0);                          /* return address */
+    isaac_guest_call(va, &cpu);
+    isaac_guest_jmp_restore(guest_saved);
+    g_guest_call_esp = guest_esp_saved;
+    isaac_w32(ISAAC_TEB_VA, seh_saved);
+    memcpy(&x, cpu.ZMM0, sizeof x);
+    return x;
+}
+
+static uint32_t duo_rd(uint32_t va) { return va >= 0x10000u && va <= DUO_GUEST_LIMIT - 4u ? isaac_r32(va) : 0; }
+
 static void note_error(const char *what, const char *msg) {
     if (g_panel_errs++ < 8) fprintf(stderr, "[duo] panel %s: %s\n", what, msg ? msg : "?");
 }
@@ -180,7 +207,7 @@ void isaac_duo_panel_tick(void) {
     if (++g_panel_frame % PANEL_EVERY) return;
     if (!isaac_duo_hide_pickups || !android_duo_in_run()) isaac_duo_hide_hands = isaac_duo_hide_boss = 0;
     if (!L || L->ci != &L->base_ci || !android_duo_in_run()) return;
-    if (!lua_checkstack(L, 8)) return;
+    if (!lua_checkstack(L, 10)) return;
     int top = lua_gettop(L);
     unsigned ver;
     char ask[sizeof g_panel_ask];
@@ -197,7 +224,13 @@ void isaac_duo_panel_tick(void) {
     lua_pushboolean(L, isaac_duo_only_bundled_mods());
     lua_pushstring(L, ask);
     lua_pushinteger(L, isaac_duo_mine);
-    int rc = guarded_pcall(L, 5, 2);
+    /* what Lua does not give, asked of the game itself: how much of the chance of a deal is the angels' (sub_00801f30, the
+     * one that chooses the room, and the HUD's), and what was left in each room, for the map */
+    static char left[12288];
+    lua_pushnumber(L, game_call(0x00801f30u));
+    duo_level_left(duo_rd, duo_rd(DUO_GAME_PTR), DUO_GUEST_LIMIT, left, sizeof left);
+    lua_pushstring(L, left);
+    int rc = guarded_pcall(L, 7, 2);
     double ms = now_ms() - t0;
     size_t n = 0;
     const int at = rc == LUA_OK ? -2 : -1;             /* text and flags; or the error */
@@ -254,20 +287,7 @@ void isaac_duo_save_on_pause(void) {
                     : !android_duo_can_save() ? "not in a run, or changing room" : !duo_player_alive(L) ? "Isaac is dying" : NULL;
     if (why) { fprintf(stderr, "[duo] not saved on leaving the app: %s\n", why); return; }
     double t0 = now_ms();
-    jmp_buf guest_saved;
-    const uint32_t guest_esp_saved = g_guest_call_esp;
-    const uint32_t seh_saved = isaac_r32(ISAAC_TEB_VA);
-    isaac_guest_jmp_save(guest_saved);
-    CpuState cpu;
-    memset(&cpu, 0, sizeof cpu);
-    cpu.FS_OFFSET = ISAAC_TEB_VA;
-    cpu.ESP = ISAAC_STACK_TOP_VA - 0x60000u;        /* far below the main loop's own frames; the stack is 1 MiB */
-    cpu.ESP -= 4;
-    isaac_w32(cpu.ESP, 0);                          /* return address */
-    isaac_guest_call(0x0096eec0u, &cpu);
-    isaac_guest_jmp_restore(guest_saved);
-    g_guest_call_esp = guest_esp_saved;
-    isaac_w32(ISAAC_TEB_VA, seh_saved);
+    game_call(0x0096eec0u);
     fprintf(stderr, "[duo] run saved on leaving the app (%.0f ms)\n", now_ms() - t0);
 }
 

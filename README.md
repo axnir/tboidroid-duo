@@ -28,8 +28,8 @@ Android. Without that work, and the projects behind it, this one would not exist
 
 ## What TboiDroid Duo adds
 
-- **A second screen that belongs to the game.** The floor's map as big as it fits, coins, bombs and keys, every item, every
-  stat and the time left for the Boss Rush and Hush. What it shows is no longer drawn over the top screen.
+- **A second screen that belongs to the game.** The floor's map as big as it fits, with what you left in each room, coins, bombs and
+  keys, every item, every stat and the time left for the Boss Rush and Hush. What it shows is no longer drawn over the top screen.
 - **What every item does, before you take it.** Walk up to an item, trinket, card or pill and its card comes up below:
   quality, price, what it does and which transformation it counts towards.
 - **The boss, face to face.** Its portrait and its health, each boss with its own bar.

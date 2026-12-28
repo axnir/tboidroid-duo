@@ -288,6 +288,16 @@ DUO_HOST_PATCHES = {
          "    void imp_lua5_3_3r__##name(CpuState *restrict cpu) { uint32_t was = g_lua_esp; g_lua_esp = cpu->ESP; duo_##name(cpu); g_lua_esp = was; } \\\n"
          "    static void duo_##name(CpuState *restrict cpu)\n"),
     ] if JIT else [],
+    # a picture is kept small in one go, not measured first and then done (duo_pixels.h, issue #16)
+    "host_gl_lazy.c": [
+        ("#include <string.h>\n\n#define LAZY_TEXTURE_2D", "#include <string.h>\n#include \"duo_pixels.h\"\n\n#define LAZY_TEXTURE_2D"),
+        ("    size_t len = isaac_lazy_encode(px, npix, gray, NULL);\n    if ((uint64_t)len * 2u > raw) { ++g_lazy_refused; return 0; }\n",
+         "    static uint8_t *room; static size_t most;                  /* half the biggest picture so far */\n"
+         "    if (raw / 2u > most) { uint8_t *more = (uint8_t *)realloc(room, raw / 2u); if (!more) return 0; room = more; most = raw / 2u; }\n"
+         "    size_t len = duo_code(px, npix, gray, room, raw / 2u);\n"
+         "    if (len == (size_t)-1) { ++g_lazy_refused; return 0; }\n"),
+        ("    isaac_lazy_encode(px, npix, gray, code);\n    isaac_lazy_tex_drop(name);\n", "    memcpy(code, room, len);\n    isaac_lazy_tex_drop(name);\n"),
+    ],
     # a mod's screen effect written for a newer desktop GLSL: its words are changed for the ones here; and one that still is
     # no good leaves the picture as it was, instead of drawing it with whatever program came before
     "host_gl_webgl.c": [("    glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);\n    if (!ok) {\n        char buf[512];\n",

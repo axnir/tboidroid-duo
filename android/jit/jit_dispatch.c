@@ -17,6 +17,7 @@
 
 #include "isaac_host.h"
 #include "dispatch_tbl.h"
+#include "duo_pixels.h"
 
 typedef void (*guest_fn)(CpuState *restrict, uint32_t va);
 
@@ -92,14 +93,24 @@ int isaac_fast_tinfl_ok(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32
 int isaac_fast_inflate_ring_ok(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t), isaac_fast_inflate_ring(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 int isaac_fast_imdct_r_loop_ok(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t *, uint32_t *); void isaac_fast_imdct_r_loop(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 int isaac_fast_inverse_mdct_ok(uint32_t, uint32_t, uint32_t, uint32_t); void isaac_fast_inverse_mdct(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t isaac_fast_adler32(uint32_t, uint32_t, uint32_t); void isaac_fast_unfilter(uint32_t, uint32_t, uint32_t, uint32_t); int isaac_fast_vorbis_bitrev_ok(uint32_t, uint32_t);
+int isaac_fast_vorbis_bitrev_ok(uint32_t, uint32_t);
 int64_t isaac_fast_x87_trunc_i64(double); int32_t isaac_fast_x87_trunc_i32(double);
 static int h_tinfl(CpuState *s) { if (!isaac_fast_tinfl_ok(s->ECX, s->EDX, ARG(0), ARG(1), ARG(2), ARG(3), ARG(4))) return 0; s->EAX = (uint32_t)isaac_fast_tinfl(s->ECX, s->EDX, ARG(0), ARG(1), ARG(2), ARG(3), ARG(4)); return ret(s, 0); }
 static int h_inflate(CpuState *s) { if (!isaac_fast_inflate_ring_ok(s->ECX, s->EDX, ARG(0), ARG(1), ARG(2), ARG(3))) return 0; s->EAX = (uint32_t)isaac_fast_inflate_ring(s->ECX, s->EDX, ARG(0), ARG(1), ARG(2), ARG(3)); return ret(s, 0); }
 static int h_imdct_loop(CpuState *s) { uint32_t lo = 0, len = 0; if (!isaac_fast_imdct_r_loop_ok(s->ECX, s->EDX, ARG(0), ARG(1), ARG(2), ARG(3), &lo, &len)) return 0; isaac_fast_imdct_r_loop(s->ECX, s->EDX, ARG(0), ARG(1), ARG(2), ARG(3)); return ret(s, 0); }
 static int h_imdct(CpuState *s) { if (!isaac_fast_inverse_mdct_ok(s->ECX, s->EDX, ARG(0), ARG(1))) return 0; isaac_fast_inverse_mdct(s->ECX, s->EDX, ARG(0), ARG(1)); return ret(s, 0); }
-static int h_adler(CpuState *s) { s->EAX = isaac_fast_adler32(ARG(0), ARG(1), ARG(2)); return ret(s, 0); }
-static int h_unfilter(CpuState *s) { if (ARG(2) > 4u) return 0; isaac_fast_unfilter(s->EDX, ARG(0), ARG(1), ARG(2)); return ret(s, 0); }
+static const uint8_t *span(uint32_t va, uint64_t len) { return va && isaac_is_guest_va(va) && (len < 2u || (va + len - 1u <= 0xffffffffu && isaac_is_guest_va((uint32_t)(va + len - 1u)))) ? isaac_g(va) : NULL; }
+static int h_adler(CpuState *s) { const uint8_t *p = span(ARG(1), ARG(2)); if (!p) return 0; s->EAX = duo_adler(ARG(0), p, ARG(2)); return ret(s, 0); }
+static int h_crc(CpuState *s) { const uint8_t *p = span(s->EDX, ARG(0)); return p && duo_crc(s->ECX, p, ARG(0), &s->EAX) ? ret(s, 0) : 0; }
+static int h_unfilter(CpuState *s) {                    /* png_read_filter_row: png_row_info has the row's bytes at 4, the bits of a pixel at 0xb */
+  const uint8_t *info = span(s->EDX, 12); if (!info || ARG(2) > 4u) return 0;
+  uint32_t len = R32(s->EDX + 4u), bpp = (info[0xb] + 7u) >> 3; uint8_t *row = (uint8_t *)span(ARG(0), len); if (!row || !len || !bpp) return 0;
+  duo_unfilter(row, span(ARG(1), len), len, bpp, ARG(2)); return ret(s, 0);
+}
+static int h_alpha(CpuState *s) {                       /* a picture's colours times their alpha: ECX the pixels, EDX rows, of ARG(0); two tables */
+  uint64_t n = (uint64_t)s->EDX * ARG(0); uint8_t *p = (uint8_t *)span(s->ECX, n * 4u); if (!p || n > 0x10000000u) return 0;
+  duo_alpha(p, (uint32_t)n, isaac_g(*(uint8_t *)isaac_g(0xc9f954u) & 8u ? 0xc4b830u : 0xc3b830u)); return ret(s, 0);
+}
 static int h_bitrev(CpuState *s) { return isaac_fast_vorbis_bitrev_ok(s->ECX, s->EDX) ? 0 : ret(s, 0); }
 static double st0_pop(CpuState *s) { double d; memcpy(&d, s->ST0, 8); memcpy(s->ST0, s->ST1, 10); memcpy(s->ST1, s->ST2, 10); memcpy(s->ST2, s->ST3, 10); memcpy(s->ST3, s->ST4, 10); memcpy(s->ST4, s->ST5, 10); memcpy(s->ST5, s->ST6, 10); memcpy(s->ST6, s->ST7, 10); return d; }
 static int h_to_i32(CpuState *s) { s->EAX = (uint32_t)isaac_fast_x87_trunc_i32(st0_pop(s)); return ret(s, 0); }
@@ -114,7 +125,7 @@ static const struct hook { uint32_t va, to; int (*f)(CpuState *); } HOOKS[] = {
   {0x93ee74u, 0x93ee77u, h_read_only}, {0x946971u, 0x946976u, h_render}, {0xa30d88u, 0, h_mod_path}, {0xa3190du, 0xa319e1u, h_verify},
   {0x410043u, 0, h_anm2}, {0xa314c0u, 0, h_stream},
   {0xaa6890u, 0, h_tinfl}, {0xafc8e0u, 0, h_inflate}, {0xac42f0u, 0, h_imdct_loop}, {0xac4920u, 0, h_imdct}, {0xacecf0u, 0, h_adler},
-  {0xad3ca0u, 0, h_unfilter}, {0xadc670u, 0, h_bitrev}, {0xb116e0u, 0, h_to_i32}, {0xb11760u, 0, h_to_i64},
+  {0xad3ca0u, 0, h_unfilter}, {0xa863f0u, 0, h_alpha}, {0xab1e80u, 0, h_crc}, {0xadc670u, 0, h_bitrev}, {0xb116e0u, 0, h_to_i32}, {0xb11760u, 0, h_to_i64},
 };
 #define NHOOKS (sizeof HOOKS / sizeof *HOOKS)
 static uint32_t jit_hook(CpuState *s, uint32_t va) {

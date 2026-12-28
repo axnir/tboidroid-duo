@@ -3,6 +3,7 @@
 'use strict';
 /* TboiDroid Duo: the lower screen, drawn with the game's own art, letters and words.
  *   room.js   in a run: the floor's map in the room you are in, what you carry, the boss, what you are standing by
+ *   left.js   what was left in each room, for the map; the deals' chances
  *   stuff.js  "My Stuff", the pause screen's inventory page, live, with all there is to know about each thing
  *   menu.js   out of a run: each character's completion marks, the character you are choosing, your last runs
  *   deco.js   the room's floor, walls and air
@@ -48,10 +49,10 @@ function parseSnap(t) {
   return {
     seed: G[0] || '', time: n(G[1]), paused: G[2] === '1', difficulty: n(G[3]), ptype: n(G[4]), pname: G[5] || '', lang: G[6] || 'en',
     players: n(G[7]) || 1, view: n(G[8]), own: n(G[9]),
-    stats: S.slice(0, 6).map(n), deals: S.slice(6, 9).map(n),
+    stats: S.slice(0, 6).map(n), deals: S.slice(6, 10).map(n),
     coins: n(C[0]), bombs: n(C[1]), keys: n(C[2]), goldKey: C[3] === '1' || C[3] === 'true', goldBomb: C[4] === '1' || C[4] === 'true',
     floor: { stage: n(Fl[0]), stype: n(Fl[1]), name: Fl[2] || '', curses: n(Fl[3]), room: n(Fl[5]), roomType: n(Fl[6]),
-             clear: Fl[7] === '1', dim: n(Fl[8]), backdrop: n(Fl[9]) },
+             clear: Fl[7] === '1', dim: n(Fl[8]), backdrop: n(Fl[9]), mirror: Fl[10] === '1' },
     actives: list((out.A || [])[0], a => ({ slot: n(a[0]), id: n(a[1]), charge: n(a[2]), battery: n(a[3]), max: n(a[4]),
                                             name: a[5], desc: a[6], gfx: a[7], ctype: n(a[8]) })),
     pocket: list((out.P || [])[0], p => p[1] === 'card'
@@ -66,7 +67,7 @@ function parseSnap(t) {
     boss: { id: n(B[0]), clear: B[2] !== '0', list: list(B[1], b => ({ hp: n(b[0]), max: n(b[1]), icon: b[2] || '', bar: b[3] || '', anm: b[4] || '', moves: b[5] === '1' })) },
     map: { cur: n(R[0]), curSafe: n(R[1]),
            rooms: list(R[2], r => ({ grid: n(r[0]), safe: n(r[1]), type: n(r[2]), shape: n(r[3]), flags: n(r[4]),
-                                     clear: r[5] === '1', visited: n(r[6]), rflags: n(r[7]), variant: n(r[8]) })) },
+                                     clear: r[5] === '1', visited: n(r[6]), rflags: n(r[7]), subtype: n(r[8]), left: Left.icons(Left.parse(r[9])) })) },
   };
 }
 

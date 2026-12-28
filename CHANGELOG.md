@@ -2,6 +2,20 @@
 
 What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-changelog.md](docs/tboi-recomp-changelog.md).
 
+## 0.3.5
+
+- **The devil and angel chances of the panel** (issue #15) are now the game's own. The panel showed two raw numbers as the game's code gives them, and the
+  second one is not the angel's chance but only a part of the sum, so it stayed at 0% when the game said otherwise. Only the number was wrong: the rooms
+  were already the right ones, the same as on Windows with the same seeds. With Duality there is a single line, as in the game.
+- **What you left in each room, on the panel's map** (issue #14): hearts, coins, keys, bombs, chests, items, machines and the rest, with the game's own icons
+  and as its big map shows them. They go away when you pick them up, and rooms you have not seen give nothing away.
+- **The panel's map, closer to the game's**: the secret rooms that the Blue Map shows were missing, an ordinary challenge room had the icon of the boss one,
+  a room you left without clearing looked cleared, and in the mirror's world the rooms of both sides were mixed.
+- **Shorter stutter when you enter a room** (issue #16): each time, the game unpacks the pictures of the room again, and part of that work is faster now. On
+  an AYN Thor the pause goes from about 105 ms to 80; on a Galaxy S24, from 130 to 120. The rest is the game's own.
+- While the game is being prepared, the left side of the app no longer turns grey with a controller.
+- **The panel comes back** when the second screen is unplugged and plugged in again.
+
 ## 0.3.4
 
 - **A confirms and B goes back** (issue #10), in the app's menus and in the game's, by the letter on the button, on consoles with the buttons in Nintendo's
