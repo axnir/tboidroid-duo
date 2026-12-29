@@ -414,8 +414,8 @@ final class Files {
 
     /** It is in; and if it can do nothing here, that is said now and not left to find out in the game. */
     private static Result added(Context c, String name, File mod) {
-        boolean windows = mod != null && ModZip.needsMore(mod);
-        return new Result(!windows, c.getString(R.string.mod_added, name) + (windows ? ". " + c.getString(R.string.mods_windows) : ""));
+        int more = mod == null ? 0 : ModZip.needsMore(mod);
+        return new Result(more != 2, c.getString(R.string.mod_added, name) + (more == 0 ? "" : ". " + c.getString(more == 2 ? R.string.mods_windows : R.string.lib_windows)));
     }
 
     static Result fromLibrary(Context c, ModLibrary.Item x, ModLibrary.Offer o, Progress p) {

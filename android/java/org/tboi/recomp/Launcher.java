@@ -725,11 +725,13 @@ public final class Launcher extends Activity {
             achievements.setTextColor(foreign ? ALERT : DUST);
         };
         if (mods.isEmpty()) p.addView(note(getString(R.string.mods_none)));
-        for (Files.Mod m : mods)
-            p.addView(toggle(m.name, getString(m.ours ? R.string.mods_ours : ModZip.needsMore(m.dir) ? R.string.mods_windows : R.string.mods_own), m.on, true, on -> {
+        for (Files.Mod m : mods) {
+            int more = m.ours ? 0 : ModZip.needsMore(m.dir);
+            p.addView(toggle(m.name, getString(m.ours ? R.string.mods_ours : more == 2 ? R.string.mods_windows : more == 1 ? R.string.lib_windows : R.string.mods_own), m.on, true, on -> {
                 try { Files.turn(m, on); } catch (IOException e) { say(getString(R.string.imp_failed, m.name), true); }
                 tell.run();
             }));
+        }
         if (!mods.isEmpty()) { tell.run(); p.addView(achievements); p.addView(note(getString(R.string.mods_run))); }
         List<Files.Mod> own = new java.util.ArrayList<>();
         for (Files.Mod m : mods) if (!m.ours) own.add(m);

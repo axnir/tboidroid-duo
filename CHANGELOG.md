@@ -27,6 +27,8 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
 - While the game is being prepared, the left side of the app no longer turns grey with a controller.
 - **With a keyboard, the arrow keys shoot.** They were taken for a controller's D-pad, and walked instead.
 - **The panel comes back** when the second screen is unplugged and plugged in again.
+- **Mods that need REPENTOGON** are told apart better: *External item descriptions* and *Innate Blue Map* work here and were marked as if they did not, and
+  a mod whose page asks for it, but that goes on without, now says that it may not work.
 
 ## 0.3.4
 
