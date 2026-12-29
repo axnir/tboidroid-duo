@@ -46,9 +46,9 @@ final class MenuPad {
 
     /** For the app's own screens: the key that Android would make of it, or null if it is as Android has it already. */
     static KeyEvent turned(KeyEvent e) {
-        int code = e.getKeyCode(), k = PadButtons.menu(choice, aOnRight(e), code);
+        int code = e.getKeyCode(), k = PadButtons.app(choice, aOnRight(e), code);
         if (k == code) return null;
-        return new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(), k == KeyEvent.KEYCODE_BUTTON_A ? KeyEvent.KEYCODE_DPAD_CENTER : KeyEvent.KEYCODE_BACK,
+        return new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(), k,
                 e.getRepeatCount(), e.getMetaState(), e.getDeviceId(), e.getScanCode(), e.getFlags(), e.getSource());
     }
 

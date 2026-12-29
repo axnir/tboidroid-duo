@@ -479,6 +479,9 @@ final class Files {
         return c.getString(Runs.inProgress(run(c, slot)) ? R.string.save_info_run : R.string.save_info, slot, when(c, f));
     }
 
+    /** Is there a run in progress in that save? */
+    static boolean going(Context c, int slot) { File f = save(c, slot); return f.isFile() && f.length() > 0 && Runs.inProgress(run(c, slot)); }
+
     static int guessSlot(String name) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("([123])\\.dat").matcher(name.toLowerCase(Locale.ROOT));
         return m.find() ? m.group(1).charAt(0) - '0' : 1;

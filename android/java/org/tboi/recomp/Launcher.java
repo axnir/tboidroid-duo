@@ -59,9 +59,9 @@ import java.util.Locale;
 
 /**
  * TboiDroid Duo's start menu, drawn as the console it is for. On the left, the mark (a droid made of two screens, crying
- * from one onto the other) and Play; on the right, a screen with the choices. The few that matter before playing come
- * first (language, second screen, mods, skipping this menu); the rest is one page further. The menu speaks the language
- * chosen for the game and works whole with a controller.
+ * from one onto the other) and Play; on the right, a screen with the choices, by what the player wants to do: each one with
+ * how it is now, and what it has inside one page further. The menu speaks the language chosen for the game and works whole
+ * with a controller.
  */
 public final class Launcher extends Activity {
     static final String PREFS = "isaacduo";
@@ -72,7 +72,8 @@ public final class Launcher extends Activity {
     static final String ACTION_OPTIONS = "io.github.espi0207.tboidroidduo.OPTIONS";
 
     private static final int PICK_GAME = 1, PICK_MOD = 2, PICK_SAVE_IN = 3, PICK_SAVE_OUT = 4, PICK_LOG = 5, PICK_MOD_ZIP = 6;
-    private static final int MAIN = 0, LANGUAGE = 1, MODS = 2, MORE = 3, TOGETHER = 4, STEAM = 5, LIBRARY = 6, COPIES = 7, LICENSES = 8;
+    private static final int MAIN = 0, LANGUAGE = 1, MODS = 2, PICTURE = 3, TOGETHER = 4, STEAM = 5, LIBRARY = 6, COPIES = 7, LICENSES = 8,
+            CONTROLS = 9, SAVES = 10, APP = 11, HELP = 12, HOW = 13, WHERE = 14, PANEL = 15;      // PANEL: only a row, it has no page
 
     // the console's case, its screens, its coral shell, the light of its eyes and its tears
     private static final int CASE = 0xFF33283A, DROP = 0xFF3D3146, SCREEN_TOP = 0xFF231829, SCREEN_LOW = 0xFF150D1A,
@@ -141,6 +142,20 @@ public final class Launcher extends Activity {
         ((GradientDrawable) bezel.getBackground()).setCornerRadius(dp(18));
         bezel.setPadding(dp(6), dp(6), dp(6), dp(6));
         bezel.addView(pages);
+        // that there is more below: the page fades there, with a small arrow, until its end is reached
+        pages.setVerticalFadingEdgeEnabled(true);
+        pages.setFadingEdgeLength(dp(46));
+        ImageView more = arrow(90);
+        more.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        more.setVisibility(View.INVISIBLE);
+        bezel.addView(more, new android.widget.FrameLayout.LayoutParams(dp(20), dp(20), Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+        pages.getViewTreeObserver().addOnPreDrawListener(() -> {
+            // a few points of margin are not something to read
+            boolean below = pages.getChildCount() > 0 && pages.getChildAt(0).getBottom() + pages.getPaddingBottom() - pages.getHeight() - pages.getScrollY() > dp(16);
+            int v = below ? View.VISIBLE : View.INVISIBLE;
+            if (more.getVisibility() != v) more.setVisibility(v);
+            return true;
+        });
         root.addView(bezel, lp);
         setContentView(root);
         root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -163,18 +178,40 @@ public final class Launcher extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("slot", exportSlot);
-        out.putInt("page", page == LANGUAGE ? MAIN : page);
+        out.putInt("page", page == LANGUAGE ? above(page) : page);
     }
 
     @Override protected void onResume() {
         super.onResume();
-        if (play != null && !busy) { refresh(); sendSaves(); }
+        if (play != null && !busy) { refresh(); if (page == MAIN) told(); sendSaves(); }
+        screens().registerDisplayListener(plugged, ui);
+    }
+
+    @Override protected void onPause() { super.onPause(); screens().unregisterDisplayListener(plugged); }
+
+    private android.hardware.display.DisplayManager screens() { return getSystemService(android.hardware.display.DisplayManager.class); }
+    /** A second screen that comes or goes while the menu is there: its row too. */
+    private final android.hardware.display.DisplayManager.DisplayListener plugged = new android.hardware.display.DisplayManager.DisplayListener() {
+        @Override public void onDisplayAdded(int id) { if (page == MAIN && pages != null) told(); }
+        @Override public void onDisplayRemoved(int id) { if (page == MAIN && pages != null) told(); }
+        @Override public void onDisplayChanged(int id) { }
+    };
+
+    /** The first page again, as things are now, without moving from where the player is. */
+    private void told() {
+        View had = pages.findFocus();
+        Object row = had == null ? null : had.getTag();
+        int y = pages.getScrollY();
+        show(MAIN);
+        View now = row == null ? null : pages.findViewWithTag(row);
+        if (now != null) now.requestFocus(); else if (had != null) play.requestFocus();
+        pages.post(() -> pages.scrollTo(0, y));
     }
 
     @Override protected void onDestroy() { stopAsking(); stopSaves(); web.shutdownNow(); super.onDestroy(); }
 
     @Override public void onBackPressed() {
-        if (page != MAIN) show(page == LIBRARY ? MODS : page == COPIES || page == LICENSES ? MORE : MAIN); else super.onBackPressed();
+        if (page != MAIN) show(above(page)); else super.onBackPressed();
     }
 
     // ---- opening straight into the game: a moment to change your mind -----------------------------------------------
@@ -270,7 +307,8 @@ public final class Launcher extends Activity {
         LinearLayout.LayoutParams tlp = below(low ? 8 : 12);
         tlp.height = dp(low ? 46 : 54);
         col.addView(title, tlp);
-        col.addView(text(getString(R.string.tagline), 14.5f, plain, DUST), below(4));
+        View tagline = text(getString(R.string.tagline), 14.5f, plain, DUST);
+        col.addView(tagline, below(4));
 
         play = text(getString(R.string.btn_play), 25, bold, INK);
         play.setGravity(Gravity.CENTER);
@@ -305,6 +343,13 @@ public final class Launcher extends Activity {
         sv.setFillViewport(true);
         sv.setVerticalScrollBarEnabled(false);
         sv.addView(col);
+        sv.getViewTreeObserver().addOnPreDrawListener(() -> {        // with big letters, Play before anything else
+            if (sv.getHeight() == 0 || play.getBottom() + dp(6) <= sv.getHeight()) return true;
+            View less = tagline.getVisibility() == View.VISIBLE ? tagline : mark;
+            if (less.getVisibility() != View.VISIBLE) return true;
+            less.setVisibility(View.GONE);
+            return false;
+        });
         return sv;
     }
 
@@ -455,43 +500,121 @@ public final class Launcher extends Activity {
 
     // ---- right: the pages ---------------------------------------------------------------------------------
 
+    /** The page a page was opened from. */
+    private int above(int which) {
+        switch (which) {
+            case LIBRARY: return MODS;
+            case COPIES: case WHERE: return SAVES;
+            case LICENSES: return HELP;
+            case HOW: return TOGETHER;
+            case LANGUAGE: return Files.installed(this) ? APP : MAIN;         // without the game's files, it is on the first one
+            default: return MAIN;
+        }
+    }
+
+    private LinearLayout made(int which) {
+        switch (which) {
+            case LANGUAGE: return languagePage();
+            case TOGETHER: return togetherPage();
+            case HOW: return howPage();
+            case SAVES: return savesPage();
+            case WHERE: return wherePage();
+            case COPIES: return copiesPage();
+            case MODS: return modsPage();
+            case LIBRARY: return libraryPage();
+            case PICTURE: return picturePage();
+            case CONTROLS: return controlsPage();
+            case STEAM: return steamPage();
+            case APP: return appPage();
+            case HELP: return helpPage();
+            case LICENSES: return licensesPage();
+            default: return mainPage();
+        }
+    }
+
+    private static final int FIRST = View.generateViewId();
     private void show(int which) {
         int from = page;
         page = which;
         if (which != STEAM) stopAsking();
-        LinearLayout p = which == LANGUAGE ? languagePage() : which == MODS ? modsPage() : which == MORE ? morePage() : which == TOGETHER ? togetherPage() : which == STEAM ? steamPage() : which == LIBRARY ? libraryPage() : which == COPIES ? copiesPage() : which == LICENSES ? licensesPage() : mainPage();
+        LinearLayout p = made(which);
         pages.removeAllViews();
         pages.addView(p);
         pages.scrollTo(0, 0);
         if (which != MAIN) p.getChildAt(0).requestFocus();
+        // from Play, to the right: the first of the page, not the one that happens to be at its side
+        for (int i = 0; i < p.getChildCount(); i++) if (p.getChildAt(i).isFocusable()) { p.getChildAt(i).setId(FIRST); play.setNextFocusRightId(FIRST); break; }
         if (from != MAIN && which != from) { View row = p.findViewWithTag(from); if (row != null) row.requestFocus(); }     // back where it was opened from
     }
 
     private LinearLayout mainPage() {
         LinearLayout p = column();
         p.setGravity(Gravity.CENTER_VERTICAL);
-        p.addView(tag(row(getString(R.string.row_language), null, value(GameLanguage.name(GameLanguage.current(this))), v -> show(LANGUAGE)), LANGUAGE));
+        if (!Files.installed(this)) { p.addView(languageRow(null)); p.addView(line()); }       // the first thing to be able to read the rest
+        p.addView(door(TOGETHER, R.string.row_together, togetherNow()));
         p.addView(line());
-        boolean second = DuoPanel.findSecondDisplay(this) != null;
-        p.addView(toggle(getString(R.string.row_panel), getString(second ? R.string.row_panel_help : R.string.row_panel_none),
-                second && prefs().getBoolean(PREF_PANEL, true), second, on -> keep(PREF_PANEL, on)));
-        p.addView(line());
-        p.addView(acceptRow());
-        p.addView(line());
-        p.addView(tag(row(getString(R.string.row_together), getString(R.string.row_together_help), arrow(0), v -> show(TOGETHER)), TOGETHER));
-        p.addView(line());
-        p.addView(tag(row(getString(R.string.row_steam), getString(SteamAccount.in(this) ? R.string.row_steam_in : R.string.row_steam_help), SteamAccount.in(this) ? value(SteamAccount.name(this)) : arrow(0), v -> show(STEAM)), STEAM));
+        p.addView(door(SAVES, R.string.hdr_saves, savesNow()));
         p.addView(line());
         List<Files.Mod> mods = Files.mods(this);
         int on = 0;
         for (Files.Mod m : mods) if (m.on) on++;
-        p.addView(tag(row(getString(R.string.row_mods), mods.isEmpty() ? getString(R.string.mods_none) : getString(R.string.mods_count, on, mods.size()),
-                arrow(0), v -> show(MODS)), MODS));
+        p.addView(door(MODS, R.string.row_mods, mods.isEmpty() ? getString(R.string.mods_none) : getString(R.string.mods_count, on, mods.size())));
         p.addView(line());
-        p.addView(toggle(getString(R.string.row_direct), getString(R.string.row_direct_help), prefs().getBoolean(PREF_SKIP, false), true, x -> keep(PREF_SKIP, x)));
+        p.addView(door(PICTURE, R.string.hdr_picture, getString(R.string.state_pixels, low(prefs().getBoolean(PREF_SHARP, false) ? R.string.pic_sharp : R.string.pic_soft))
+                + (oddShape() && prefs().getBoolean(PREF_FILL, false) ? " · " + getString(R.string.state_fill) : "")));
         p.addView(line());
-        p.addView(tag(row(getString(R.string.row_more), getString(R.string.row_more_help), arrow(0), v -> show(MORE)), MORE));
+        int touch = prefs().getInt(PREF_TOUCH, TOUCH_AUTO);
+        p.addView(door(CONTROLS, R.string.row_controls, getString(R.string.state_controls, low(touch == TOUCH_ALWAYS ? R.string.touch_always : touch == TOUCH_NEVER ? R.string.touch_never : R.string.touch_auto),
+                low(MenuPad.shown() == PadButtons.RIGHT ? R.string.pad_right : R.string.pad_bottom))));
+        p.addView(line());
+        if (DuoPanel.findSecondDisplay(this) != null) {
+            p.addView(tag(toggle(getString(R.string.row_panel), getString(R.string.row_panel_help), prefs().getBoolean(PREF_PANEL, true), true, x -> keep(PREF_PANEL, x)), PANEL));
+            p.addView(line());
+        }
+        p.addView(door(STEAM, R.string.row_steam, getString(SteamAccount.in(this) ? R.string.row_steam_in : R.string.row_steam_help)));
+        p.addView(line());
+        p.addView(door(APP, R.string.row_app, GameLanguage.name(GameLanguage.current(this)) + " · " + getString(Files.installed(this) ? R.string.state_files : R.string.state_no_files)));
+        p.addView(line());
+        p.addView(door(HELP, R.string.row_help, getString(R.string.row_help_help)));
         return p;
+    }
+
+    /** A row that opens a page, with how things are in it. */
+    private View door(int to, int title, String now) { return tag(row(getString(title), now, arrow(0), v -> show(to)), to); }
+    private View languageRow(String help) { return tag(row(getString(R.string.row_language), help, value(GameLanguage.name(GameLanguage.current(this))), v -> show(LANGUAGE)), LANGUAGE); }
+    /** A word inside a line. */
+    /** A size as it is written in the app's language: 1,1 GB. Android's own Formatter goes by the device's until Android 14. */
+    private String big(long bytes) {
+        Locale l = getResources().getConfiguration().getLocales().get(0);
+        boolean g = bytes >= 1000000000L, m = bytes >= 1000000;
+        android.icu.text.NumberFormat n = android.icu.text.NumberFormat.getInstance(l);
+        n.setMaximumFractionDigits(g || m && bytes < 10000000 ? 1 : 0);
+        return android.icu.text.MeasureFormat.getInstance(l, android.icu.text.MeasureFormat.FormatWidth.SHORT, n).format(new android.icu.util.Measure(
+                bytes / (g ? 1e9 : m ? 1e6 : 1e3), g ? android.icu.util.MeasureUnit.GIGABYTE : m ? android.icu.util.MeasureUnit.MEGABYTE : android.icu.util.MeasureUnit.KILOBYTE));
+    }
+
+    private String low(int word) { return getString(word).toLowerCase(getResources().getConfiguration().getLocales().get(0)); }
+
+    private String togetherNow() {
+        if (!Together.far(this)) return getString(R.string.state_near);
+        int n = Together.friends(this).size();
+        return n == 0 ? getString(R.string.state_far_none) : getResources().getQuantityString(R.plurals.state_far, n, n);
+    }
+
+    private String savesNow() {
+        StringBuilder runs = new StringBuilder();
+        int going = 0, some = 0;
+        for (int s = 1; s <= 3; s++) {
+            if (Files.save(this, s).length() > 0) some++;
+            if (Files.going(this, s)) { going++; runs.append(runs.length() > 0 ? ", " : "").append(s); }
+        }
+        return (going > 0 ? getResources().getQuantityString(R.plurals.state_runs, going, runs) : some > 0 ? getResources().getQuantityString(R.plurals.state_saves, some, some) : getString(R.string.state_no_saves))
+                + (SteamCloud.on(this) ? " · " + getString(R.string.state_cloud) : "");
+    }
+
+    private boolean oddShape() {
+        Rect all = getWindowManager().getMaximumWindowMetrics().getBounds();
+        return ScreenShape.matters(all.width(), all.height());
     }
 
     private static View tag(View v, int page) { v.setTag(page); return v; }
@@ -519,20 +642,35 @@ public final class Launcher extends Activity {
     private LinearLayout togetherPage() {
         LinearLayout p = subPage(R.string.row_together);
         p.addView(row(getString(R.string.tog_name), null, value(Together.name(this)), v -> askName()));
-        p.addView(note(getString(R.string.tog_near)));
-        p.addView(note(getString(R.string.tog_same)));
-        p.addView(heading(R.string.tog_far));
         boolean far = Together.far(this);
-        p.addView(toggle(getString(R.string.tog_far_on), getString(R.string.tog_far_help), far, true, on -> { Together.far(this, on); show(TOGETHER); }));
-        if (!far) return p;
-        p.addView(row(getString(R.string.tog_code), getString(R.string.tog_code_help), value(Together.code(this)), v -> shareCode()));
-        java.util.Map<String, String> friends = Together.friends(this);
-        for (java.util.Map.Entry<String, String> f : friends.entrySet())
-            p.addView(row(f.getValue(), f.getKey(), arrow(0), v -> askForget(f.getKey(), f.getValue())));
-        if (friends.size() < Together.FRIENDS_MAX) p.addView(buttons(button(R.string.tog_add, v -> askFriend())));
-        p.addView(note(getString(R.string.tog_refresh)));
-        p.addView(note(getString(R.string.tog_private)));
+        p.addView(toggle(getString(R.string.tog_far), getString(R.string.tog_far_help), far, true, on -> { Together.far(this, on); show(TOGETHER); focus(FAR); }, FAR));
+        if (far) {
+            p.addView(row(getString(R.string.tog_code), getString(R.string.tog_code_help), value(Together.code(this)), v -> shareCode()));
+            java.util.Map<String, String> friends = Together.friends(this);
+            for (java.util.Map.Entry<String, String> f : friends.entrySet())
+                p.addView(row(f.getValue(), f.getKey(), arrow(0), v -> askForget(f.getKey(), f.getValue())));
+            if (friends.size() < Together.FRIENDS_MAX) p.addView(buttons(button(R.string.tog_add, v -> askFriend())));
+        }
+        p.addView(door(HOW, R.string.how_title, getString(R.string.how_help)));
         return p;
+    }
+
+    private static final String FAR = "far";
+    private void focus(Object row) { View v = pages.findViewWithTag(row); if (v != null) v.requestFocus(); }
+
+    private LinearLayout howPage() {
+        LinearLayout p = subPage(R.string.how_title);
+        int[][] parts = { { R.string.how_near, R.string.tog_near }, { R.string.tog_far, R.string.how_far }, { R.string.how_need, R.string.tog_same }, { R.string.how_see, R.string.tog_private } };
+        for (int[] x : parts) { p.addView(heading(x[0])); p.addView(told(getString(x[1]))); }
+        return p;
+    }
+
+    /** Words long enough to go past the screen: with a pad, each is a stop on the way down. */
+    private TextView told(String s) {
+        TextView t = note(s);
+        t.setFocusable(true);
+        t.setBackground(rowStates());
+        return t;
     }
 
     private android.widget.EditText field(String hint, String now, int type, int max) {
@@ -735,7 +873,6 @@ public final class Launcher extends Activity {
         if (!mods.isEmpty()) { tell.run(); p.addView(achievements); p.addView(note(getString(R.string.mods_run))); }
         List<Files.Mod> own = new java.util.ArrayList<>();
         for (Files.Mod m : mods) if (!m.ours) own.add(m);
-        if (!own.isEmpty()) p.addView(row(getString(R.string.mods_remove), getString(R.string.mods_remove_help), arrow(0), v -> askRemove(own)));
         boolean eid = false, bars = false;
         for (Files.Mod m : mods) { eid |= m.dir.getName().equalsIgnoreCase(BundledMods.EID); bars |= m.dir.getName().equalsIgnoreCase(BundledMods.BARS); }
         if (!bars && Files.installed(this))
@@ -745,6 +882,7 @@ public final class Launcher extends Activity {
             p.addView(tag(row(getString(R.string.lib_title), getString(R.string.lib_help), arrow(0), v -> show(LIBRARY)), LIBRARY), 1);
             p.addView(buttons(button(R.string.btn_add_mod, v -> pickFolder(PICK_MOD)), button(R.string.btn_add_zip, v -> { if (!busy) pick(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), PICK_MOD_ZIP); })));
         }
+        if (!own.isEmpty()) p.addView(row(getString(R.string.mods_remove), getString(R.string.mods_remove_help), arrow(0), v -> askRemove(own)));
         return p;
     }
 
@@ -754,7 +892,7 @@ public final class Launcher extends Activity {
         for (int i = 0; i < names.length; i++) names[i] = own.get(i).name;
         ask(new AlertDialog.Builder(this).setTitle(R.string.mods_remove).setNegativeButton(R.string.cancel, null).setItems(names, (d, i) ->
                 ask(new AlertDialog.Builder(this).setTitle(names[i]).setMessage(R.string.mods_remove_sure).setNegativeButton(R.string.cancel, null)
-                        .setPositiveButton(R.string.mods_remove_yes, (e, w) -> work(q -> Files.remove(this, own.get(i)))))));
+                        .setPositiveButton(R.string.mods_remove_yes, (e, w) -> withGameClosed(R.string.close_game_mod, () -> work(q -> Files.remove(this, own.get(i))))))));
     }
 
     private static List<ModLibrary.Item> shelf;                // as it came the last time, while the menu lives
@@ -816,59 +954,91 @@ public final class Launcher extends Activity {
                 if (isDestroyed() || page != LIBRARY) return;
                 say(got == null ? getString(R.string.mod_no_net) : "", got == null);
                 if (got == null) return;
-                String what = (got.text.isEmpty() ? "" : got.text + "\n\n") + (got.file != null ? getString(R.string.lib_what, x.author, android.text.format.Formatter.formatShortFileSize(this, got.size)) : getString(got.otherKind ? R.string.lib_other_kind : R.string.lib_none)) + (got.windows ? "\n\n" + getString(R.string.lib_windows) : "");
+                String what = (got.text.isEmpty() ? "" : got.text + "\n\n") + (got.file != null ? getString(R.string.lib_what, x.author, big(got.size)) : getString(got.otherKind ? R.string.lib_other_kind : R.string.lib_none)) + (got.windows ? "\n\n" + getString(R.string.lib_windows) : "");
                 AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(x.name).setMessage(what)
                         .setNegativeButton(R.string.cancel, null)
                         .setNeutralButton(R.string.lib_page, (d, w) -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(x.page))); } catch (android.content.ActivityNotFoundException e) { say(x.page, false); } });
-                if (got.file != null) b.setPositiveButton(mine ? R.string.lib_update : R.string.lib_install, (d, w) -> work(q -> Files.fromLibrary(this, x, got, q)));
+                if (got.file != null) b.setPositiveButton(mine ? R.string.lib_update : R.string.lib_install, (d, w) -> withGameClosed(R.string.close_game_mod, () -> work(q -> Files.fromLibrary(this, x, got, q))));
                 ask(b);
             });
         });
     }
     private boolean looking;
 
-    private LinearLayout morePage() {
-        LinearLayout p = subPage(R.string.row_more);
-        p.addView(heading(R.string.hdr_picture));
-        choice(p, new int[] { R.string.pic_soft, R.string.pic_sharp }, new int[] { R.string.pic_soft_help, R.string.pic_sharp_help },
-                prefs().getBoolean(PREF_SHARP, false) ? 1 : 0, i -> keep(PREF_SHARP, i == 1));
-        Rect all = getWindowManager().getMaximumWindowMetrics().getBounds();
-        if (ScreenShape.matters(all.width(), all.height()))
+    private LinearLayout picturePage() {
+        LinearLayout p = subPage(R.string.hdr_picture);
+        p.addView(choice(R.string.pic_pixels, new int[] { R.string.pic_soft, R.string.pic_sharp }, new int[] { R.string.pic_soft_help, R.string.pic_sharp_help },
+                prefs().getBoolean(PREF_SHARP, false) ? 1 : 0, i -> keep(PREF_SHARP, i == 1)));
+        if (oddShape()) {
+            p.addView(line());
             p.addView(toggle(getString(R.string.pic_fill), getString(R.string.pic_fill_help), prefs().getBoolean(PREF_FILL, false), true, x -> keep(PREF_FILL, x)));
-        p.addView(heading(R.string.hdr_touch));
-        choice(p, new int[] { R.string.touch_auto, R.string.touch_always, R.string.touch_never },
-                new int[] { R.string.touch_auto_help, R.string.touch_always_help, R.string.touch_never_help },
-                prefs().getInt(PREF_TOUCH, TOUCH_AUTO), i -> prefs().edit().putInt(PREF_TOUCH, i).apply());
-        p.addView(row(getString(R.string.touch_place), getString(R.string.touch_place_help), arrow(0), v -> startActivity(new Intent(this, TouchEditor.class))));
-        p.addView(toggle(getString(R.string.touch_follow), getString(R.string.touch_follow_help), !prefs().getBoolean(TouchLayout.PREF_FIXED, false), true, x -> keep(TouchLayout.PREF_FIXED, !x)));
-        p.addView(toggle(getString(R.string.touch_buzz), getString(R.string.touch_buzz_help), prefs().getBoolean(TouchLayout.PREF_BUZZ, true), true, x -> keep(TouchLayout.PREF_BUZZ, x)));
+        }
+        return p;
+    }
 
-        p.addView(heading(R.string.hdr_saves));
-        p.addView(toggle(getString(R.string.save_leave), getString(R.string.save_leave_help), prefs().getBoolean(PREF_SAVE_LEAVE, true), true, x -> keep(PREF_SAVE_LEAVE, x)));
+    private LinearLayout controlsPage() {
+        LinearLayout p = subPage(R.string.row_controls);
+        p.addView(acceptRow());
+        p.addView(line());
+        p.addView(choice(R.string.hdr_touch, new int[] { R.string.touch_auto, R.string.touch_always, R.string.touch_never },
+                new int[] { R.string.touch_auto_help, R.string.touch_always_help, R.string.touch_never_help },
+                prefs().getInt(PREF_TOUCH, TOUCH_AUTO), i -> prefs().edit().putInt(PREF_TOUCH, i).apply()));
+        p.addView(line());
+        p.addView(row(getString(R.string.touch_place), getString(R.string.touch_place_help), arrow(0), v -> startActivity(new Intent(this, TouchEditor.class))));
+        p.addView(line());
+        p.addView(toggle(getString(R.string.touch_follow), getString(R.string.touch_follow_help), !prefs().getBoolean(TouchLayout.PREF_FIXED, false), true, x -> keep(TouchLayout.PREF_FIXED, !x)));
+        p.addView(line());
+        p.addView(toggle(getString(R.string.touch_buzz), getString(R.string.touch_buzz_help), prefs().getBoolean(TouchLayout.PREF_BUZZ, true), true, x -> keep(TouchLayout.PREF_BUZZ, x)));
+        return p;
+    }
+
+    private LinearLayout savesPage() {
+        LinearLayout p = subPage(R.string.hdr_saves);
         if (Files.installed(this)) {
             p.addView(note(Files.describe(this, 1) + "\n" + Files.describe(this, 2) + "\n" + Files.describe(this, 3)));
             p.addView(buttons(button(R.string.btn_import_save, v -> pickFile()), button(R.string.btn_export_save, v -> askExport())));
-            p.addView(buttons(button(R.string.btn_restore_run, v -> askRestore())));
-            p.addView(tag(row(getString(R.string.copies_title), getString(R.string.copies_help), arrow(0), v -> show(COPIES)), COPIES));
-            p.addView(note(getString(R.string.save_help)));
+            p.addView(row(getString(R.string.btn_restore_run), getString(R.string.restore_help), arrow(0), v -> askRestore()));
+            p.addView(line());
+            p.addView(door(COPIES, R.string.copies_title, getString(R.string.copies_help)));
+            p.addView(line());
         }
+        p.addView(toggle(getString(R.string.save_leave), getString(R.string.save_leave_help), prefs().getBoolean(PREF_SAVE_LEAVE, true), true, x -> keep(PREF_SAVE_LEAVE, x)));
+        p.addView(line());
+        p.addView(door(WHERE, R.string.where_title, getString(R.string.where_help)));
+        return p;
+    }
 
+    private LinearLayout wherePage() {
+        LinearLayout p = subPage(R.string.where_title);
+        p.addView(told(getString(R.string.save_help)));
+        return p;
+    }
+
+    private LinearLayout appPage() {
+        LinearLayout p = subPage(R.string.row_app);
+        p.addView(languageRow(getString(R.string.lang_what)));
+        p.addView(line());
+        p.addView(toggle(getString(R.string.row_direct), getString(R.string.row_direct_help), prefs().getBoolean(PREF_SKIP, false), true, x -> keep(PREF_SKIP, x)));
         p.addView(heading(R.string.hdr_files));
         if (Files.installed(this)) {
             StringBuilder l = new StringBuilder();
             for (String c : GameLanguage.available(this)) l.append(l.length() > 0 ? ", " : "").append(GameLanguage.name(c));
-            p.addView(note(getString(R.string.files_ok, android.text.format.Formatter.formatShortFileSize(this, Files.size(new File(Files.root(this), "guest"))))
+            p.addView(note(getString(R.string.files_ok, big(Files.size(new File(Files.root(this), "guest"))))
                     + "\n" + getString(R.string.files_langs, l)));
         } else p.addView(note(getString(R.string.no_data)));
         p.addView(buttons(button(R.string.btn_import, v -> pickFolder(PICK_GAME))));
-        p.addView(note(getString(R.string.files_help)));
+        p.addView(told(getString(R.string.files_help)));
+        return p;
+    }
 
+    private LinearLayout helpPage() {
+        LinearLayout p = subPage(R.string.row_help);
         p.addView(heading(R.string.hdr_problem));
         p.addView(buttons(button(R.string.btn_copy_log, v -> copyLog()), button(R.string.btn_export_log, v -> askLog())));
         p.addView(heading(R.string.hdr_about));
         p.addView(note(getString(Origin.ours(this) ? R.string.origin_ours : R.string.origin_other)));
-        p.addView(note(getString(R.string.about, version())));
-        p.addView(tag(row(getString(R.string.licenses_title), getString(R.string.licenses_help), arrow(0), v -> show(LICENSES)), LICENSES));
+        p.addView(told(getString(R.string.about, version())));
+        p.addView(door(LICENSES, R.string.licenses_title, getString(R.string.licenses_help)));
         return p;
     }
 
@@ -943,10 +1113,13 @@ public final class Launcher extends Activity {
     }
 
     /** The game keeps its progress in memory and would write it over whatever is put in its place. */
-    private void withGameClosed(Runnable then) {
+    private void withGameClosed(Runnable then) { withGameClosed(R.string.close_game_more, then); }
+
+    /** And it reads a mod's files when it needs them, so they cannot go while it is open. */
+    private void withGameClosed(int why, Runnable then) {
         List<Integer> open = gameOpen();
         if (open.isEmpty()) { then.run(); return; }
-        ask(new AlertDialog.Builder(this).setTitle(R.string.close_game).setMessage(R.string.close_game_more).setNegativeButton(R.string.cancel, null)
+        ask(new AlertDialog.Builder(this).setTitle(R.string.close_game).setMessage(why).setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.close_game_yes, (d, w) -> {
                     for (int pid : open) android.os.Process.killProcess(pid);
                     ui.postDelayed(then, 400);
@@ -1071,8 +1244,8 @@ public final class Launcher extends Activity {
                 if (r.ok) BundledMods.setUp(getAssets(), Files.root(this));
                 return r;
             }); break;
-            case PICK_MOD: work(p -> Files.addMods(this, u, p)); break;
-            case PICK_MOD_ZIP: work(p -> Files.addZip(this, u, p)); break;
+            case PICK_MOD: withGameClosed(R.string.close_game_mod, () -> work(p -> Files.addMods(this, u, p))); break;
+            case PICK_MOD_ZIP: withGameClosed(R.string.close_game_mod, () -> work(p -> Files.addZip(this, u, p))); break;
             case PICK_SAVE_IN: {
                 String name = Files.name(getContentResolver(), u);
                 String[] s = slots();
@@ -1119,7 +1292,7 @@ public final class Launcher extends Activity {
         back.setBackground(rowStates());
         back.setFocusable(true);
         back.setContentDescription(getString(R.string.back_from, getString(title)));
-        back.setOnClickListener(v -> show(title == R.string.lib_title ? MODS : title == R.string.copies_title || title == R.string.licenses_title ? MORE : MAIN));
+        back.setOnClickListener(v -> show(above(page)));
         back.addView(arrow(180));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.leftMargin = dp(8);
@@ -1135,9 +1308,11 @@ public final class Launcher extends Activity {
         r.setPadding(dp(14), dp(8), dp(12), dp(8));
         words.addView(text(title, 17.5f, bold, CHALK));
         if (help != null) words.addView(text(help, 13.5f, plain, DUST));
-        r.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        boolean under = control instanceof LinearLayout && getResources().getConfiguration().fontScale > 1.4f;     // side by side, the title was cut in the middle of a word
+        if (under) r.setOrientation(LinearLayout.VERTICAL);
+        r.addView(words, new LinearLayout.LayoutParams(under ? ViewGroup.LayoutParams.MATCH_PARENT : 0, ViewGroup.LayoutParams.WRAP_CONTENT, under ? 0 : 1));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = dp(18);
+        if (under) lp.topMargin = dp(2); else lp.leftMargin = dp(18);
         if (control != null) r.addView(control, lp);
         if (click != null) {
             r.setBackground(rowStates());
@@ -1147,6 +1322,7 @@ public final class Launcher extends Activity {
         return r;
     }
 
+    private View toggle(String title, String help, boolean on, boolean enabled, Flip then, Object tag) { View v = toggle(title, help, on, enabled, then); v.setTag(tag); return v; }
     private View toggle(String title, String help, boolean on, boolean enabled, Flip then) {
         Switch s = new Switch(this);
         int[][] st = { { android.R.attr.state_checked }, { } };
@@ -1210,16 +1386,41 @@ public final class Launcher extends Activity {
         return d;
     }
 
-    private void choice(LinearLayout p, int[] names, int[] helps, int now, Pick then) {
-        RadioButton[] dots = new RadioButton[names.length];
-        for (int i = 0; i < names.length; i++) {
-            int me = i;
-            dots[i] = dot(i == now);
-            p.addView(row(getString(names[i]), getString(helps[i]), dots[i], v -> {
-                for (int k = 0; k < dots.length; k++) dots[k].setChecked(k == me);
-                then.set(me);
-            }));
-        }
+    /** One of two or three: its name, what the one that is on does, and a key for each. */
+    private View choice(int title, int[] names, int[] helps, int now, Pick then) {
+        LinearLayout box = column();
+        box.setPadding(0, dp(8), 0, dp(2));
+        TextView name = text(getString(title), 17.5f, bold, CHALK), help = text("", 13.5f, plain, DUST);
+        name.setPadding(dp(14), 0, dp(14), 0);
+        help.setPadding(dp(14), 0, dp(14), 0);
+        help.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        box.addView(name);
+        box.addView(help);
+        TextView[] keys = new TextView[names.length];
+        int[] at = { now };
+        Runnable paint = () -> {
+            help.setText(helps[at[0]]);
+            for (int k = 0; k < keys.length; k++) {
+                boolean on = k == at[0];
+                keys[k].setSelected(on);
+                keys[k].setTextColor(on ? INK : CHALK);
+                keys[k].setBackground(keyStates(on ? LIGHT : KEY, on ? DUST : KEY_LIT));
+                keys[k].setPadding(dp(10), dp(6), dp(10), dp(6));
+            }
+        };
+        for (int i = 0; i < names.length; i++) { int me = i; keys[i] = button(names[i], v -> { at[0] = me; paint.run(); then.set(me); }); }
+        paint.run();
+        box.addView(buttons(keys));
+        return box;
+    }
+
+    /** A key that may be as light as the ring of what is chosen with a pad: the ring goes around it, apart. */
+    private StateListDrawable keyStates(int fill, int down) {
+        StateListDrawable s = new StateListDrawable();
+        s.addState(new int[] { android.R.attr.state_pressed }, shape(down, 0, 0));
+        s.addState(new int[] { android.R.attr.state_focused }, new android.graphics.drawable.LayerDrawable(new Drawable[] { shape(0, LIGHT, 2), new android.graphics.drawable.InsetDrawable(shape(fill, 0, 0), dp(4)) }));
+        s.addState(new int[0], shape(fill, 0, 0));
+        return s;
     }
 
     private View value(String s) {
@@ -1280,14 +1481,33 @@ public final class Launcher extends Activity {
     }
 
     private View buttons(TextView... bs) {
-        LinearLayout l = new LinearLayout(this);
+        LinearLayout l = new Keys(this, dp(10));
         l.setPadding(dp(14), dp(6), dp(14), dp(6));
-        for (int i = 0; i < bs.length; i++) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
-            if (i > 0) lp.leftMargin = dp(10);
-            l.addView(bs[i], lp);
-        }
+        for (TextView b : bs) l.addView(b);
         return l;
+    }
+
+    /** Keys side by side, all as wide; one under the other when some word would not fit (long languages, big letters). */
+    private static final class Keys extends LinearLayout {
+        private final int gap;
+        Keys(Context c, int gap) { super(c); this.gap = gap; }
+        @Override protected void onMeasure(int w, int h) {
+            int n = getChildCount(), room = MeasureSpec.getSize(w) - getPaddingLeft() - getPaddingRight(), each = n == 0 ? room : (room - gap * (n - 1)) / n;
+            boolean fit = true;
+            for (int i = 0; i < n && n > 1; i++) {
+                TextView t = (TextView) getChildAt(i);
+                for (String word : t.getText().toString().split(" ")) fit &= t.getPaint().measureText(word) + t.getPaddingLeft() + t.getPaddingRight() <= each;
+                fit &= t.getPaint().measureText(t.getText().toString()) + t.getPaddingLeft() + t.getPaddingRight() <= each * 1.9f;       // two lines at most
+            }
+            setOrientation(fit ? HORIZONTAL : VERTICAL);
+            for (int i = 0; i < n; i++) {
+                LayoutParams lp = fit ? new LayoutParams(0, LayoutParams.MATCH_PARENT, 1) : new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+                if (i > 0) { if (fit) lp.leftMargin = gap; else lp.topMargin = gap; }
+                LayoutParams had = (LayoutParams) getChildAt(i).getLayoutParams();
+                if (had == null || had.width != lp.width || had.leftMargin != lp.leftMargin || had.topMargin != lp.topMargin || had.weight != lp.weight) getChildAt(i).setLayoutParams(lp);
+            }
+            super.onMeasure(w, h);
+        }
     }
 
     private TextView text(String s, float sp, Typeface tf, int color) {
