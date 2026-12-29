@@ -601,6 +601,6 @@ final class Files {
             }
             p.destroy();
         } catch (IOException e) { s.append(e); }
-        return s.toString();
+        return NoNames.hide(s.toString(), Together.name(c));        // it is made to be shown to others
     }
 }

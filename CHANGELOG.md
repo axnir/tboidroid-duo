@@ -29,6 +29,8 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
 - **The panel comes back** when the second screen is unplugged and plugged in again.
 - **Mods that need REPENTOGON** are told apart better: *External item descriptions* and *Innate Blue Map* work here and were marked as if they did not, and
   a mod whose page asks for it, but that goes on without, now says that it may not work.
+- **The exported log no longer says who plays.** It had the player's name, which is the device's when they chose none, and in an online run the friends' names and
+  numbers too. They are left out now, so it can be attached to an issue as it is.
 
 ## 0.3.4
 
