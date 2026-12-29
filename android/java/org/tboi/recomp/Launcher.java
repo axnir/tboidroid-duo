@@ -688,12 +688,13 @@ public final class Launcher extends Activity {
     }
 
     /** A question, dressed like the rest of the menu. */
-    private AlertDialog ask(AlertDialog.Builder b) {
+    private AlertDialog ask(AlertDialog.Builder b) { return Dress.on(b.show(), look(bold, plain)); }
+
+    static Dress.Look look(Typeface bold, Typeface plain) {
         Dress.Look k = new Dress.Look();
         k.title = k.strong = bold; k.body = plain; k.round = 14;
         k.back = SCREEN_TOP; k.line = BEZEL; k.words = CHALK; k.soft = DUST; k.call = SHELL; k.onCall = INK;
-        AlertDialog d = b.show();
-        return Dress.on(d, k);
+        return k;
     }
 
     private AlertDialog.Builder ask(int title, android.widget.EditText... fields) {

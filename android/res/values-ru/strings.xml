@@ -142,6 +142,12 @@
     <string name="tog_closed">Ваши сети не соединить. Пусть один сменит Wi-Fi.</string>
     <string name="tog_other">Рядом другая версия TboiDroid Duo. Обновите её.</string>
     <string name="tog_late">Версия устарела для далёких друзей. Обнови TboiDroid Duo.</string>
+    <string name="ver_newer">Есть более новая версия TboiDroid Duo. Установи её, чтобы и дальше играть онлайн.</string>
+    <string name="ver_older">У друга более старая версия TboiDroid Duo. Чтобы играть с тобой, ему нужно установить последнюю.</string>
+    <string name="ver_older_of">У %s более старая версия TboiDroid Duo. Чтобы играть вместе, нужно установить последнюю.</string>
+    <string name="ver_see">Открыть новую версию</string>
+    <string name="ver_later">Не сейчас</string>
+    <string name="ver_ok">ОК</string>
     <string name="touch_follow">Стики следуют за пальцем</string>
     <string name="touch_follow_help">Там, где твои большие пальцы.</string>
     <string name="touch_buzz">Вибрация</string>

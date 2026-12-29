@@ -142,6 +142,12 @@
     <string name="tog_closed">Eure Netze lassen sich nicht verbinden. Probiert ein anderes WLAN.</string>
     <string name="tog_other">Jemand hier hat eine andere Version von TboiDroid Duo. Aktualisiert sie.</string>
     <string name="tog_late">Zu alte Version für entfernte Freunde. Aktualisiere TboiDroid Duo.</string>
+    <string name="ver_newer">Es gibt eine neuere Version von TboiDroid Duo. Installiere sie, um weiter online zu spielen.</string>
+    <string name="ver_older">Ein Freund hat eine ältere Version von TboiDroid Duo. Um mit dir zu spielen, muss er die neueste installieren.</string>
+    <string name="ver_older_of">%s hat eine ältere Version von TboiDroid Duo. Zum gemeinsamen Spielen wird die neueste gebraucht.</string>
+    <string name="ver_see">Neue Version ansehen</string>
+    <string name="ver_later">Jetzt nicht</string>
+    <string name="ver_ok">OK</string>
     <string name="touch_follow">Sticks folgen dem Daumen</string>
     <string name="touch_follow_help">Dort, wo du die Daumen hinlegst.</string>
     <string name="touch_buzz">Vibration</string>

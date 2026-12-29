@@ -142,6 +142,12 @@
     <string name="tog_closed">Your networks cannot be joined. One of you, try another wifi.</string>
     <string name="tog_other">A friend nearby has another version of TboiDroid Duo. Update it.</string>
     <string name="tog_late">This version is too old for far friends. Update TboiDroid Duo.</string>
+    <string name="ver_newer">There is a newer version of TboiDroid Duo. Install it to keep playing online.</string>
+    <string name="ver_older">A friend has an older version of TboiDroid Duo. They have to install the latest one to play with you.</string>
+    <string name="ver_older_of">%s has an older version of TboiDroid Duo. They have to install the latest one to play with you.</string>
+    <string name="ver_see">See the new version</string>
+    <string name="ver_later">Not now</string>
+    <string name="ver_ok">OK</string>
     <string name="touch_follow">Sticks that follow the thumb</string>
     <string name="touch_follow_help">Wherever you put your thumbs.</string>
     <string name="touch_buzz">Vibration</string>

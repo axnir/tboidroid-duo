@@ -462,9 +462,10 @@ JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_netSetup(JNIEnv *env, j
     (*env)->ReleaseStringUTFChars(env, dir, d); (*env)->ReleaseStringUTFChars(env, who, n);
 }
 JNIEXPORT jstring JNICALL Java_org_tboi_recomp_NativeBridge_netStatus(JNIEnv *env, jclass cls) {
-    (void)cls; char b[256]; duo_net_status(b, sizeof b); return (*env)->NewStringUTF(env, b);
+    (void)cls; char b[320]; duo_net_status(b, sizeof b); return (*env)->NewStringUTF(env, b);
 }
 #define NET_PLACES(java, native) JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_##java(JNIEnv *env, jclass cls, jstring s) { (void)cls; NET_TEXT(t, s); native(t); (*env)->ReleaseStringUTFChars(env, s, t); }
+JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_netVersion(JNIEnv *env, jclass cls, jint v) { (void)env; (void)cls; duo_net_version((uint32_t)v); }
 NET_PLACES(netStun, duo_net_stun)
 NET_PLACES(netFar, duo_net_far)
 NET_PLACES(netPunch, duo_net_punch)

@@ -67,6 +67,7 @@ public class ControlsView extends View {
 
     /* Read-only run state from NativeBridge.readGameState. */
     private final int[] stateBuf = new int[23], stateWas = new int[23];
+    private static final int ONLINE = 19;       // the game's Online menu
     private int stInRun, stScreen = -1, stPause;
     private static final int OVER = 100;          /* for stPause: the page Isaac leaves behind, with Exit and Restart */
     private final TouchSkin.Held has = new TouchSkin.Held();
@@ -192,6 +193,7 @@ public class ControlsView extends View {
         has.pocketKind = v[7]; has.pocket = v[7] == 2 ? v[19] : v[6]; has.pocketCharge = v[20];
         has.bombs = v[12]; has.golden = v[13] != 0;
         if (run || screen) Log.i("IsaacRecomp", "[touch] run=" + stInRun + " screen=" + stScreen);
+        if (screen && stScreen == ONLINE) Together.askLatest(getContext());
         if (run || pause) { clearTouch(); pushTouch(); }
         invalidate();
     }
@@ -207,6 +209,8 @@ public class ControlsView extends View {
     /* ---------------- touch ---------------- */
 
     private boolean playing() { return stInRun != 0 && stPause == 0; }
+    /** In a run, paused or not: with others the pause stops nothing. */
+    boolean inRun() { return stInRun != 0; }
 
     private int slotOf(int id) {
         for (int i = 0; i < MAXP; i++) if (pId[i] == id) return i;

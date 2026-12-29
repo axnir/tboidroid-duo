@@ -142,6 +142,12 @@
     <string name="tog_closed">Vuestras redes no se pueden unir. Que uno pruebe otra wifi.</string>
     <string name="tog_other">Alguien cerca tiene otra versión de TboiDroid Duo. Actualizadla.</string>
     <string name="tog_late">Versión muy antigua para amigos de lejos. Actualiza TboiDroid Duo.</string>
+    <string name="ver_newer">Hay una versión más nueva de TboiDroid Duo. Instálala para seguir jugando en línea.</string>
+    <string name="ver_older">Un amigo tiene una versión más antigua de TboiDroid Duo. Tiene que instalar la última para jugar contigo.</string>
+    <string name="ver_older_of">%s tiene una versión más antigua de TboiDroid Duo. Tiene que instalar la última para jugar contigo.</string>
+    <string name="ver_see">Ver la versión nueva</string>
+    <string name="ver_later">Ahora no</string>
+    <string name="ver_ok">Aceptar</string>
     <string name="touch_follow">Palancas que siguen al dedo</string>
     <string name="touch_follow_help">Donde pongas los pulgares.</string>
     <string name="touch_buzz">Vibración</string>

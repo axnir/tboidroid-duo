@@ -159,6 +159,7 @@ public class IsaacActivity extends Activity {
         away = false;
         if (typing != null) typing.resume();
         Together.awake(true);
+        here = this;
         showPanel();
         getSystemService(android.hardware.display.DisplayManager.class).registerDisplayListener(plugged, null);
     }
@@ -226,6 +227,7 @@ public class IsaacActivity extends Activity {
         PanelBack.close();
         GameSound.leave(this);
         if (panel != null) { try { panel.dismiss(); } catch (Throwable ignored) { } panel = null; }
+        if (told != null) { try { told.dismiss(); } catch (RuntimeException ignored) { } told = null; }
         super.onDestroy();
         // The game keeps its state for as long as its process lives: the next time has to start in a new one.
         if (over) new Thread(() -> {
@@ -233,6 +235,32 @@ public class IsaacActivity extends Activity {
             SteamCloud.finish(5);
             android.os.Process.killProcess(android.os.Process.myPid());
         }, "the end").start();
+    }
+
+    private static IsaacActivity here;          // while it is in front
+    private android.app.AlertDialog told;
+    /** Something to be read before going on, over the game and with the pad too: with `page`, there is a newer version, and a
+     *  button that goes to it. False in the middle of a run, where it would take the controls away, if the game is not in front, or
+     *  if something is being written. */
+    static boolean tell(String what, boolean page) {
+        final IsaacActivity a = here;
+        if (a == null || a.isFinishing() || a.controls.inRun() || a.typing != null && a.typing.open()) return false;
+        if (a.told != null && a.told.isShowing()) return true;          // one is enough
+        android.content.Context w = GameLanguage.words(a);
+        a.controls.releaseAll();                // what is held down would stay so in the game
+        android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(new android.view.ContextThemeWrapper(a, android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen)).setMessage(what);
+        if (page) b.setNegativeButton(w.getString(R.string.ver_later), null).setPositiveButton(w.getString(R.string.ver_see), (d, i) -> {
+            try { a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(NewVersion.PAGE))); }
+            catch (android.content.ActivityNotFoundException e) { android.widget.Toast.makeText(a, NewVersion.PAGE, android.widget.Toast.LENGTH_LONG).show(); }
+        });
+        else b.setPositiveButton(w.getString(R.string.ver_ok), null);
+        android.graphics.Typeface bold = android.graphics.Typeface.createFromAsset(a.getAssets(), "fonts/NationalPark-Bold.ttf"), plain = android.graphics.Typeface.createFromAsset(a.getAssets(), "fonts/NationalPark-Regular.ttf");
+        final android.app.AlertDialog d = a.told = Dress.on(b.show(), Launcher.look(bold, plain));
+        // it comes on its own: a button that was being pressed for the game does not choose here
+        final android.view.View[] all = { d.getButton(android.app.AlertDialog.BUTTON_POSITIVE), d.getButton(android.app.AlertDialog.BUTTON_NEGATIVE) };
+        for (android.view.View v : all) v.setEnabled(false);
+        all[0].postDelayed(() -> { for (android.view.View v : all) v.setEnabled(true); all[0].setFocusableInTouchMode(true); all[0].requestFocus(); }, 1000);     // marked for the pad even right after a touch
+        return true;
     }
 
     private volatile boolean away;
@@ -258,6 +286,7 @@ public class IsaacActivity extends Activity {
         NativeBridge.setPaused(1);
         if (typing != null) typing.pause();
         Together.awake(false);
+        if (here == this) here = null;
         SteamAccount.pause(this);
         sendSaves();
         controls.releaseAll();
