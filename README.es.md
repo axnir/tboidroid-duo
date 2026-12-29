@@ -86,7 +86,7 @@ logros, mods, guardar al salir y Continuar, jugar solo con la pantalla táctil y
 |---|---|---|
 | AYN Thor (Android 13), con dos pantallas y con una | Adreno 740 | 60 fps, también con unos sesenta enemigos en la sala |
 | Samsung Galaxy S24 Ultra (Android 17), con el dedo y con mando | Adreno 750 | 60 fps |
-| Samsung Galaxy A52s 5G (Android 14, 6 GB de memoria), con mando y sin mods | Adreno 642L | 60 fps, también con unos sesenta enemigos en la sala y con jefes; un bajón corto al entrar en algunas salas |
+| Samsung Galaxy A52s 5G (Android 14, 6 GB de memoria), sin mods | Adreno 642L | 60 fps, también con unos sesenta enemigos en la sala y con jefes; un bajón corto al entrar en algunas salas |
 
 Aún no se ha probado en otros móviles ni consolas: si juegas en uno, cuenta cómo ha ido en un aviso: *Ayuda*, *Exportar el registro*.
 

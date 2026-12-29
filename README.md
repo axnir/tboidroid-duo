@@ -89,7 +89,7 @@ saving on leaving and Continue, playing with touch only and with one screen.
 |---|---|---|
 | AYN Thor (Android 13), with two screens and with one | Adreno 740 | 60 fps, also with some sixty enemies in the room |
 | Samsung Galaxy S24 Ultra (Android 17), with a finger and with a controller | Adreno 750 | 60 fps |
-| Samsung Galaxy A52s 5G (Android 14, 6 GB of memory), with a controller and no mods | Adreno 642L | 60 fps, also with some sixty enemies in the room and with bosses; a short dip when you enter some rooms |
+| Samsung Galaxy A52s 5G (Android 14, 6 GB of memory), no mods | Adreno 642L | 60 fps, also with some sixty enemies in the room and with bosses; a short dip when you enter some rooms |
 
 Other phones and handheld consoles have not been tried yet: if you play on one, tell how it went in an issue: *Help*, *Export the log*.
 
