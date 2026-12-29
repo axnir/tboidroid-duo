@@ -106,8 +106,8 @@ public class ControlsView extends View {
     private boolean quitSent;
 
     /* gamepad state (source 1) */
-    private final java.util.HashMap<Integer, Integer> held = new java.util.HashMap<Integer, Integer>();
-    private int padLx, padLy, padRx, padRy, padButtons, padLt, padRt;
+    private final PadHeld held = new PadHeld();
+    private int padLx, padLy, padRx, padRy;
 
     /* menu key sequence queue (direct tap -> key steps) */
     private final java.util.ArrayDeque<Integer> keyQueue = new java.util.ArrayDeque<Integer>();
@@ -696,8 +696,8 @@ public class ControlsView extends View {
             case KeyEvent.KEYCODE_BUTTON_SELECT: return BTN_SELECT;
             case KeyEvent.KEYCODE_BUTTON_THUMBL: return 0x0040;
             case KeyEvent.KEYCODE_BUTTON_THUMBR: return 0x0080;
-            case KeyEvent.KEYCODE_BUTTON_L2: return -1;
-            case KeyEvent.KEYCODE_BUTTON_R2: return -2;
+            case KeyEvent.KEYCODE_BUTTON_L2: return PadHeld.LT;
+            case KeyEvent.KEYCODE_BUTTON_R2: return PadHeld.RT;
             case KeyEvent.KEYCODE_DPAD_UP: return DP_UP;
             case KeyEvent.KEYCODE_DPAD_DOWN: return DP_DOWN;
             case KeyEvent.KEYCODE_DPAD_LEFT: return DP_LEFT;
@@ -706,22 +706,10 @@ public class ControlsView extends View {
         }
     }
 
-    private void refreshPadButtons() {
-        int bits = 0, lt = 0, rt = 0;
-        for (Integer v : held.values()) {
-            int b = v;
-            if (b > 0) bits |= b;
-            else if (b == -1) lt = 255;
-            else if (b == -2) rt = 255;
-        }
-        padButtons = bits;
-        padLt = lt;
-        padRt = rt;
-    }
-
     private void pushPad() {
-        NativeBridge.setPad(padLx, padLy, padRx, padRy, padButtons, padLt, padRt);
-        checkQuit(padButtons);
+        int buttons = held.buttons();
+        NativeBridge.setPad(padLx, padLy, padRx, padRy, buttons, held.lt(), held.rt());
+        checkQuit(buttons);
     }
 
     public boolean handleKey(KeyEvent e) {
@@ -738,12 +726,7 @@ public class ControlsView extends View {
         if (down && (e.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) usePad();
         if (down) keyboard = b == 0 && letters;
         if (b != 0) {
-            if (down) {
-                if (e.getRepeatCount() == 0) held.put(code, b);
-            } else {
-                held.remove(code);
-            }
-            refreshPadButtons();
+            if (!down || e.getRepeatCount() == 0) held.key(code, b, down);
             pushPad();
             return true;
         }
@@ -769,20 +752,8 @@ public class ControlsView extends View {
         padLy = (int) (-clamp(y) * 32767f);
         padRx = (int) (clamp(ax) * 32767f);
         padRy = (int) (-clamp(ay) * 32767f);
-        float lt = e.getAxisValue(MotionEvent.AXIS_LTRIGGER);
-        float rt = e.getAxisValue(MotionEvent.AXIS_RTRIGGER);
-        if (lt > 0f) padLt = (int) (clamp(lt) * 255f);
-        if (rt > 0f) padRt = (int) (clamp(rt) * 255f);
-        float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X);
-        float hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
-        int hat = 0;
-        if (hy < -0.5f) hat |= DP_UP;
-        if (hy > 0.5f) hat |= DP_DOWN;
-        if (hx < -0.5f) hat |= DP_LEFT;
-        if (hx > 0.5f) hat |= DP_RIGHT;
-        int bits = 0;
-        for (Integer v : held.values()) if (v > 0) bits |= v;
-        padButtons = bits | hat;
+        held.axes(e.getAxisValue(MotionEvent.AXIS_HAT_X), e.getAxisValue(MotionEvent.AXIS_HAT_Y),
+                e.getAxisValue(MotionEvent.AXIS_LTRIGGER), e.getAxisValue(MotionEvent.AXIS_RTRIGGER));
         pushPad();
         return true;
     }
@@ -797,7 +768,6 @@ public class ControlsView extends View {
         tapBits = tapLt = tapRt = 0;
         held.clear();
         padLx = padLy = padRx = padRy = 0;
-        padButtons = 0; padLt = padRt = 0;
         NativeBridge.setTouch(0, 0, 0, 0, 0, 0, 0);
         NativeBridge.setPad(0, 0, 0, 0, 0, 0, 0);
         invalidate();

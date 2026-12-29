@@ -2,6 +2,13 @@
 
 What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-changelog.md](docs/tboi-recomp-changelog.md).
 
+## 0.3.6
+
+- **Walking with the D-pad and shooting with the buttons at once** (issue #18): on the pads whose D-pad comes as an axis, which are many, pressing or letting go of any
+  button also let go of the D-pad, and Isaac stopped until you pressed it again.
+- **Triggers that come only as an axis**, as an Xbox pad's, stayed pressed for the game after letting go: the item worked once, and not again until another button
+  was pressed.
+
 ## 0.3.5
 
 - **Your run is safer.** Three ways to lose a run in progress are fixed:
