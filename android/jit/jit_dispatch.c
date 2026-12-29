@@ -18,6 +18,7 @@
 #include "isaac_host.h"
 #include "dispatch_tbl.h"
 #include "duo_pixels.h"
+#include "duo_pictures.h"
 
 typedef void (*guest_fn)(CpuState *restrict, uint32_t va);
 
@@ -111,21 +112,76 @@ static int h_alpha(CpuState *s) {                       /* a picture's colours t
   uint64_t n = (uint64_t)s->EDX * ARG(0); uint8_t *p = (uint8_t *)span(s->ECX, n * 4u); if (!p || n > 0x10000000u) return 0;
   duo_alpha(p, (uint32_t)n, isaac_g(*(uint8_t *)isaac_g(0xc9f954u) & 8u ? 0xc4b830u : 0xc3b830u)); return ret(s, 0);
 }
+/* The game's PNG reader (0xa84980), when all is ready to read the rows: a picture of its archives that was kept (duo_pictures.h) is
+ * put in its place, and neither the rows, nor the alpha, nor the end of the file are gone through. DUO_PICTURES=0: no; =2: they
+ * are, to see that it is the same. */
+static struct { duo_pic_key key; const uint8_t *had, *up; duo_pic *pic; uint32_t len, ebp; } g_reads;
+static int g_pics = -1; static uint32_t g_pics_had, g_pics_read, g_pics_wrong, g_pics_small;
+static int h_pic_rows(CpuState *s) {
+  memset(&g_reads, 0, sizeof g_reads);
+  if (g_pics < 0) { const char *e = getenv("DUO_PICTURES"); g_pics = e ? atoi(e) : 1; }
+  uint32_t file = R32(s->EBP + 8u), image = R32(s->EBP - 0x40u), px = R32(s->EBP - 0x34u);
+  if (!g_pics || R32(s->EBP - 0x24u) != 4u || !span(file, 16) || R32(file) != 0xbc59c0u || !span(R32(file + 0xcu), 24)) return 0;
+  duo_pic_key k = { .entry = R32(file + 0xcu), .w = R32(image + 0x18u), .h = R32(image + 0x1cu), .flags = *(uint8_t *)isaac_g(0xc9f954u) };
+  uint64_t len = (uint64_t)k.w * k.h * 4u; uint8_t *to = (uint8_t *)span(px, len);
+  if (!to || !len || len > DUO_PIC_MOST) return 0;
+  memcpy(k.record, isaac_g(k.entry), sizeof k.record);
+  g_reads.key = k; g_reads.len = (uint32_t)len; g_reads.ebp = s->EBP; g_reads.pic = duo_pic_find(&k, (uint32_t)len); g_reads.had = g_reads.pic ? g_reads.pic->px : NULL;
+  if (!g_reads.had) { ++g_pics_read; return 0; }
+  ++g_pics_had;
+  if (g_pics == 2) return 0;
+  memcpy(to, g_reads.had, len); return 1;
+}
+static int pic_put(CpuState *s) { return g_reads.had && g_reads.ebp == s->EBP && g_pics != 2; }
+static int h_pic_alpha(CpuState *s) { return pic_put(s); }
+static int h_pic_keep(CpuState *s) {
+  if (!g_reads.len || g_reads.ebp != s->EBP) return 0;
+  const uint8_t *px = span(R32(s->EBP - 0x34u), g_reads.len); if (!px) return 0;
+  g_reads.up = px;                                      /* the next thing the game does is to give it to a texture */
+  if (pic_put(s)) return 0;
+  if (!g_reads.had) g_reads.pic = duo_pic_put(&g_reads.key, px, g_reads.len);
+  else if (memcmp(px, g_reads.had, g_reads.len)) fprintf(stderr, "[jit] picture %08x is not as it was kept (%u)\n", g_reads.key.entry, ++g_pics_wrong);
+  if (g_pics == 2 && !((g_pics_had + g_pics_read) % 500u)) fprintf(stderr, "[jit] pictures: %u kept, %u read, %u small, %u wrong, %u KB\n", g_pics_had, g_pics_read, g_pics_small, g_pics_wrong, (unsigned)(duo_pic_bytes() >> 10));
+  return 0;
+}
+static int h_pic_end(CpuState *s) { int put = pic_put(s); memset(&g_reads, 0, sizeof g_reads); return put; }
+/* host_gl_lazy.c, about these pixels: 1, this is their small form; 2, they do not get small; 0, it is not known */
+int duo_pic_code(const uint8_t *px, uint32_t npix, const uint8_t **code, size_t *len, int *gray) {
+  const duo_pic *p = g_reads.up == px && g_reads.len == npix * 4u ? g_reads.pic : NULL;
+  if (!p || !p->coded || g_pics == 2) return 0;
+  *code = p->code; *len = p->codelen; *gray = p->gray; return p->coded;
+}
+void duo_pic_code_is(const uint8_t *px, uint32_t npix, const uint8_t *code, size_t len, int gray) {
+  duo_pic *p = g_reads.up == px && g_reads.len == npix * 4u ? g_reads.pic : NULL;
+  if (!p) return;
+  if (g_pics == 2 && p->coded) { ++g_pics_small; if (p->coded == 1 ? !code || p->codelen != len || p->gray != gray || memcmp(p->code, code, len) : code != NULL) fprintf(stderr, "[jit] picture %08x: its small form is not as it was kept (%u)\n", p->key.entry, ++g_pics_wrong); }
+  duo_pic_code_put(p, code, (uint32_t)len, gray);
+}
 static int h_bitrev(CpuState *s) { return isaac_fast_vorbis_bitrev_ok(s->ECX, s->EDX) ? 0 : ret(s, 0); }
 static double st0_pop(CpuState *s) { double d; memcpy(&d, s->ST0, 8); memcpy(s->ST0, s->ST1, 10); memcpy(s->ST1, s->ST2, 10); memcpy(s->ST2, s->ST3, 10); memcpy(s->ST3, s->ST4, 10); memcpy(s->ST4, s->ST5, 10); memcpy(s->ST5, s->ST6, 10); memcpy(s->ST6, s->ST7, 10); return d; }
 static int h_to_i32(CpuState *s) { s->EAX = (uint32_t)isaac_fast_x87_trunc_i32(st0_pop(s)); return ret(s, 0); }
 static int h_to_i64(CpuState *s) { uint64_t v = (uint64_t)isaac_fast_x87_trunc_i64(st0_pop(s)); s->EAX = (uint32_t)v; s->EDX = (uint32_t)(v >> 32); s->ECX = s->ESP; return ret(s, 0); }
 
 /* address, where the code goes on when the hook gives 1 (0: it returns to its caller), the hook */
+/* What the mods ask the game most, without the translator (duo_lua_fast.h): what is an object of, for all the game's functions that
+ * Lua calls (ECX: Lua, EDX: the place; the class, and whether one that cannot be changed will do), and to look a name up in it. */
+void *duo_lua_object(uint32_t esp, uint32_t lua, int at, uint32_t of, uint32_t ours, int fixed_too);
+static int h_object(CpuState *s) {
+  void *is = duo_lua_object(s->ESP, s->ECX, (int)s->EDX, R32(s->ESP + 4u), 0xca5570u, (uint8_t)R32(s->ESP + 8u) != 0);
+  if (!is) return 0;
+  s->EAX = isaac_va(is); return ret(s, 0);
+}
+int duo_lua_looks_up(uint32_t va) { return va == 0x866620u; }
 static const struct hook { uint32_t va, to; int (*f)(CpuState *); } HOOKS[] = {
   {0x40b2f0u, 0, h_pick_c}, {0x40b390u, 0, h_pick_c}, {0xa34d10u, 0, h_pick_font}, {0x9a5b90u, 0, h_map}, {0x9a2c60u, 0, h_boss},
   {0x84de60u, 0, h_hand18}, {0x84fa90u, 0, h_hand14}, {0x84fc60u, 0, h_handc},
   {0xa40b86u, 0, h_text}, {0xa40df1u, 0, h_text}, {0xa2f730u, 0, h_old_file}, {0x96f5f9u, 0x96f654u, h_mods_ok}, {0x96a400u, 0, h_language},
   {0xa432f0u, 0, h_service}, {0x998901u, 0, h_cross}, {0x9215e0u, 0, h_online_mods}, {0x9c0024u, 0, h_place},
   {0x93ee74u, 0x93ee77u, h_read_only}, {0x946971u, 0x946976u, h_render}, {0xa30d88u, 0, h_mod_path}, {0xa3190du, 0xa319e1u, h_verify},
-  {0x410043u, 0, h_anm2}, {0xa314c0u, 0, h_stream},
+  {0x865e70u, 0, h_object}, {0x410043u, 0, h_anm2}, {0xa314c0u, 0, h_stream},
   {0xaa6890u, 0, h_tinfl}, {0xafc8e0u, 0, h_inflate}, {0xac42f0u, 0, h_imdct_loop}, {0xac4920u, 0, h_imdct}, {0xacecf0u, 0, h_adler},
   {0xad3ca0u, 0, h_unfilter}, {0xa863f0u, 0, h_alpha}, {0xab1e80u, 0, h_crc}, {0xadc670u, 0, h_bitrev}, {0xb116e0u, 0, h_to_i32}, {0xb11760u, 0, h_to_i64},
+  {0xa84d94u, 0xa84dd6u, h_pic_rows}, {0xa84e4fu, 0xa84e6eu, h_pic_alpha}, {0xa84e6eu, 0, h_pic_keep}, {0xa84f4du, 0xa84f52u, h_pic_end},
 };
 #define NHOOKS (sizeof HOOKS / sizeof *HOOKS)
 static uint32_t jit_hook(CpuState *s, uint32_t va) {
@@ -229,15 +285,16 @@ void isaac_dispatch_report(void) { fprintf(stderr, "[jit] %u functions, %u of th
 
 /* setjmp/longjmp of the game (and C++ exceptions, which host_shims_eh.c carries out): the native frames are dropped and
  * the game goes on from the address in EIP, function by function, until it leaves the program (a return address of 0). */
+/* _setjmp and not setjmp: on Android that one keeps the signals too, two calls to the system each time a mod asks the game something. */
 static jmp_buf g_guest_jmp;
 uint32_t g_guest_call_esp = 0xFFFFFFFFu;
-void isaac_guest_longjmp(CpuState *restrict cpu) { (void)cpu; longjmp(g_guest_jmp, 1); }
+void isaac_guest_longjmp(CpuState *restrict cpu) { (void)cpu; _longjmp(g_guest_jmp, 1); }
 void isaac_guest_jmp_save(void *dst) { memcpy(dst, g_guest_jmp, sizeof(jmp_buf)); }
 void isaac_guest_jmp_restore(const void *src) { memcpy(g_guest_jmp, src, sizeof(jmp_buf)); }
 unsigned isaac_guest_jmp_size(void) { return (unsigned)sizeof(jmp_buf); }
 static __attribute__((noinline)) void guest_call(uint32_t va, CpuState *restrict cpu) {
   recomp_last_cpu = (struct CpuState *)cpu;
-  if (setjmp(g_guest_jmp) == 0) {
+  if (_setjmp(g_guest_jmp) == 0) {
     if (isaac_lifted_dispatch(va, cpu)) { if (recomp_jmp_pending) recomp_run_pending(cpu); return; }
     fprintf(stderr, "[jit] call to %08x, which is not in the program\n", va);
     abort();
