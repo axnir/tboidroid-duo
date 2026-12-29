@@ -16,7 +16,7 @@ TBOI Recomp.
 - **No game code is bundled either.** The app translates the program of the player's own copy, on the player's device,
   into code that stays there (`translator/`, `android/jit/`). What the app knows of the program are addresses: where it
   steps in to draw the second screen or to replace a Windows function.
-- **Third parties in the APK** (all their licenses can be read in the app: *More options*, *Licenses*): National Park, the start menu's letters (SIL Open Font License, `android/assets/fonts/`); OpenAL Soft (LGPL);
+- **Third parties in the APK** (all their licenses can be read in the app: *Help*, *Licenses*): National Park, the start menu's letters (SIL Open Font License, `android/assets/fonts/`); OpenAL Soft (LGPL);
   Cranelift (Apache 2.0 with the LLVM exception) and iced-x86 (MIT), inside the translator; part of musl's libm (MIT, `android/libm/`);
   Monocypher (CC0 or BSD-2-Clause, `android/monocypher/`).
 - **Mods:** the library shows what is published on GameBanana, downloaded from there. Each mod belongs to its author; none is part

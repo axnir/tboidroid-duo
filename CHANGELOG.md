@@ -22,8 +22,16 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
   and as its big map shows them. They go away when you pick them up, and rooms you have not seen give nothing away.
 - **The panel's map, closer to the game's**: the secret rooms that the Blue Map shows were missing, an ordinary challenge room had the icon of the boss one,
   a room you left without clearing looked cleared, and in the mirror's world the rooms of both sides were mixed.
-- **Shorter stutter when you enter a room** (issue #16): each time, the game unpacks the pictures of the room again, and part of that work is faster now. On
-  an AYN Thor the pause goes from about 105 ms to 80; on a Galaxy S24, from 130 to 120. The rest is the game's own.
+- **Shorter stutter when you enter a room** (issue #16): each time, the game unpacks the pictures of the room again. Now the game's own ones that come up
+  again and again are kept, up to 16 MB, and the rest is unpacked faster. On an AYN Thor the pause goes from about 105 ms to 40; on a Galaxy A52s, from 135 to 80. The rest is the
+  game's own.
+- **Mods weigh less**: what they ask the game most often is answered faster, and each of their files is read when the game asks for it, not all of them twice as it
+  opens. As it reads them while it is open, removing or updating a mod now asks to close the game first.
+- **The vertices go to the GPU with each drawing** (issue #17), and no longer a piece at a time into a buffer it is still reading. It takes work off the
+  processor on the devices tried, and may help on phones with a Mali GPU, which have not been tried.
+- **The app's menus, ordered by what you want to do**: play together, saves, mods, picture, controls, Steam, app and help. Each row says how it is now, and what
+  was in *More options* is in its own place: importing a save and earlier progress in *Saves*, the game files in *App*, and the log in *Help*.
+- **With a controller, the app's notices** mark the button that is chosen, and not the whole bar it is in.
 - While the game is being prepared, the left side of the app no longer turns grey with a controller.
 - **With a keyboard, the arrow keys shoot.** They were taken for a controller's D-pad, and walked instead.
 - **The panel comes back** when the second screen is unplugged and plugged in again.
