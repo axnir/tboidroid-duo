@@ -25,6 +25,9 @@ What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-change
 - **Shorter stutter when you enter a room** (issue #16): each time, the game unpacks the pictures of the room again. Now the game's own ones that come up
   again and again are kept, up to 16 MB, and the rest is unpacked faster. On an AYN Thor the pause goes from about 105 ms to 40; on a Galaxy A52s, from 135 to 80. The rest is the
   game's own.
+- **Playing online, everybody on Android needs the same version.** From this one on, the app says when there is a newer version, with a button that goes to
+  it: it asks GitHub when you open the game's *Online* menu, and it notices if a friend has another one. Rooms of another version are not shown. 0.3.4 cannot
+  know: whoever has it has to update by hand (on the same wifi it does show a short notice). On the PC nothing changes: the same `winmm.dll` works.
 - **Mods weigh less**: what they ask the game most often is answered faster, and each of their files is read when the game asks for it, not all of them twice as it
   opens. As it reads them while it is open, removing or updating a mod now asks to close the game first.
 - **The vertices go to the GPU with each drawing** (issue #17), and no longer a piece at a time into a buffer it is still reading. It takes work off the

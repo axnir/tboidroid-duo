@@ -138,6 +138,9 @@ opens to get it back.
 To find each other, both devices tell a small server ([`meet/`](meet/worker.js)) their internet address. It keeps it for a few
 seconds, in memory; after that they play directly, and each one can see the other's address. It is off until you turn it on.
 
+**Everybody on Android needs the same version of the app.** When you open the game's *Online* menu, the app asks GitHub which is the
+latest one and tells you if yours is older. It sends nothing about you or your game, and without a connection it says nothing.
+
 - **With a friend on a PC:** they put one file next to their game, once, and use the same menu. [Step by step](pc-link/README.md#step-by-step).
 - **Seeds, room passwords and the chat** are written with Android's keyboard, which comes up by itself. Seeds can be pasted.
 - **Daily Run**, alone or in a group (*Online*, *Daily Run*). The leaderboards show only your own runs, kept on the device: they are not

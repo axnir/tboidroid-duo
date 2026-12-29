@@ -133,6 +133,9 @@ se abre para volver a él.
 Para encontrarse, los dos aparatos dicen su dirección de internet a un pequeño servidor ([`meet/`](meet/worker.js)), que la guarda unos
 segundos en memoria; después jugáis directamente, y cada uno puede ver la dirección del otro. Está apagado hasta que lo actives.
 
+**Todos los de Android necesitan la misma versión de la app.** Al abrir el menú *Online* del juego, la app pregunta a GitHub cuál es la
+última y te avisa si la tuya es más antigua. No envía nada tuyo ni de tu partida, y sin conexión no dice nada.
+
 External Item Descriptions no hace falta: lo que hace cada cosa ya viene escrito en la app. Si estás suscrito a
 [él](https://steamcommunity.com/sharedfiles/filedetails/?id=836319872), la importación lo trae de la carpeta del juego, para tener
 sus descripciones en otros idiomas y sobre el juego cuando juegas con una sola pantalla.
