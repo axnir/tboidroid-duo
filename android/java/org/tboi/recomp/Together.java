@@ -124,13 +124,14 @@ final class Together {
     static void start(Context context) {
         Context c = context.getApplicationContext();
         NativeBridge.netSetup(c.getFilesDir().getAbsolutePath(), name(c));
+        NativeBridge.netVersion(version(c) == null ? 0 : version(c).versionCode);
         Thread t = new Thread(() -> run(c), "together");
         t.setDaemon(true);
         t.start();
     }
 
     private static void run(Context c) {
-        boolean far = far(c), told = false, warned = false, hopeless = false, other = false, late = false;
+        boolean far = far(c), told = false, warned = false, hopeless = false, other = false, late = false, newer = false, older = false;
         String key = far ? key(c) : "";
         JSONArray codes = new JSONArray();
         if (far) for (String f : friends(c).keySet()) codes.put(f.replace("-", ""));
@@ -142,7 +143,7 @@ final class Together {
         String stun = "";
         for (;;) {
             try { Thread.sleep(500); } catch (InterruptedException e) { return; }
-            String[] s = NativeBridge.netStatus().split("\t");             // duo_net.h says what each is
+            String[] s = NativeBridge.netStatus().split("\t", -1);           // duo_net.h says what each is
             if (s.length < 7) continue;
             boolean room = !s[0].equals("-"), host = s[0].equals("host"), open = host && s[2].equals("1"), looking = s[3].equals("1");
             boolean busy = awake && (room || looking);
@@ -151,6 +152,11 @@ final class Together {
                 if (!busy && fast.isHeld()) { fast.release(); near.release(); }
             } catch (RuntimeException e) { Log.w(TAG, "wifi: " + e); fast = null; }
             if (!other && s.length > 7 && s[7].equals("1")) { other = true; say(c, R.string.tog_other); }
+            if (!room && !looking) newer = older = false;
+            if (s.length > 10) {
+                if (!newer && s[8].equals("1")) { newer = true; different(c, true, null); }
+                if (!older && s[9].equals("1")) { older = true; different(c, false, s[10]); }
+            }
             if (!far) continue;
             if (old && !late) { late = true; say(c, R.string.tog_late); }
             boolean ask = awake && (open || looking && !room && codes.length() > 0);
@@ -180,6 +186,38 @@ final class Together {
             // a *: that network shows another door to each one (duo_net.c). With one of the two like that it can be done; with both, no
             hopeless = s[4].endsWith("*") && !they.isEmpty() && they.trim().replaceAll("[^ ]*\\*(#[0-9a-f]*)? ?", "").isEmpty();
         }
+    }
+
+    // ---- everybody with the same version -------------------------------------------------------------------------------
+
+    private static android.content.pm.PackageInfo version(Context c) {
+        try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0); }
+        catch (android.content.pm.PackageManager.NameNotFoundException e) { return null; }
+    }
+
+    private static volatile boolean asking, known;
+    /** The Online menu has just been opened (ControlsView). On its own: the network may take its time, and what this thread does cannot wait. Until there is an answer, each time. */
+    static void askLatest(Context context) {
+        final Context c = context.getApplicationContext();
+        if (asking || known || version(c) == null) return;
+        asking = true;
+        Thread t = new Thread(() -> {
+            String v = NewVersion.latest();
+            known = v != null;
+            asking = false;
+            Log.i(TAG, "the latest version: " + (v == null ? "not known" : v));
+            if (awake && NewVersion.after(v, version(c).versionName.replace("-dev", ""))) different(c, true, null);
+        }, "latest version");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** Ours is the old one, or theirs is. */
+    private static void different(Context c, boolean ours, String whose) {
+        Context w = c.createConfigurationContext(config(c));
+        String t = ours ? w.getString(R.string.ver_newer) : whose == null || whose.isEmpty() ? w.getString(R.string.ver_older) : w.getString(R.string.ver_older_of, whose);
+        Log.i(TAG, "versions: " + (ours ? "there is a newer one" : "theirs is older"));
+        new android.os.Handler(c.getMainLooper()).post(() -> { if (!IsaacActivity.tell(t, ours)) android.widget.Toast.makeText(c, t, android.widget.Toast.LENGTH_LONG).show(); });
     }
 
     private static volatile boolean old;                                     // the meeting place no longer knows this version's way of asking

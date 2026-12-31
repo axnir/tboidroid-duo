@@ -85,18 +85,11 @@ final class BundledMods {
     static void keepRuns(File root) {
         if (root == null) return;
         runsBack(root);
-        File from = new File(root, OPTIONS).getParentFile(), to = new File(root, "isaacduo-copias");
-        for (int i = 1; i <= 3; i++) {
-            File f = new File(from, "gamestate" + i + ".dat");
-            if (!f.isFile()) continue;
-            to.mkdirs();
-            File tmp = new File(to, f.getName() + ".tmp");
-            try (InputStream in = new FileInputStream(f); OutputStream out = new FileOutputStream(tmp)) {
-                byte[] b = new byte[65536];
-                for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
-            } catch (IOException e) { Log.w(TAG, "run copy: " + e); continue; }
-            if (!tmp.renameTo(new File(to, f.getName()))) Log.w(TAG, "run copy: cannot rename " + tmp);
+        try {
+            Runs.finish(new File(root, OPTIONS).getParentFile(), new File(root, "isaacduo-copias"));
+            Runs.keep(new File(root, OPTIONS).getParentFile(), new File(root, "isaacduo-copias"));
         }
+        catch (IOException e) { Log.w(TAG, "run copy: " + e); }
     }
 
     /* ---- mods ------------------------------------------------------------------------------------------- */

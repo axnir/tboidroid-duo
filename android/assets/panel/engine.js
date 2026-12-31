@@ -149,12 +149,13 @@ class Anm2 {
     return frames[frames.length - 1];
   }
 
-  /** Draws animation `name` at frame time t (game frames, 30/s); returns false if a sheet is not loaded yet. */
+  /** Draws animation `name` at frame time t (game frames, 30/s); returns false if a sheet is not loaded yet. o.still: that
+   * very frame, as the game sets it, even past the length the animation says it has (the map's coins). */
   draw(ctx, name, t, x, y, o = {}) {
     const a = this.anims[name];
     if (!a) return true;
     let tt = t;
-    if (a.loop) tt = ((t % a.length) + a.length) % a.length; else tt = Math.min(t, a.length - 1);
+    if (o.still) tt = t; else if (a.loop) tt = ((t % a.length) + a.length) % a.length; else tt = Math.min(t, a.length - 1);
     const root = a.root.length ? Anm2.at(a.root, tt) : { x: 0, y: 0, sx: 1, sy: 1, a: 1, rot: 0 };
     let all = true;
     for (const l of a.layers) {

@@ -2,6 +2,54 @@
 
 What changed in tboi-recomp, before this project, is in [docs/tboi-recomp-changelog.md](docs/tboi-recomp-changelog.md).
 
+## 0.3.6
+
+- **Walking with the D-pad and shooting with the buttons at once** (issue #18): on the pads whose D-pad comes as an axis, which are many, pressing or letting go of any
+  button also let go of the D-pad, and Isaac stopped until you pressed it again.
+- **Triggers that come only as an axis**, as an Xbox pad's, stayed pressed for the game after letting go: the item worked once, and not again until another button
+  was pressed.
+
+## 0.3.5
+
+- **Your run is safer.** Three ways to lose a run in progress are fixed:
+  - The game writes the run and the progress of the save one after the other, and only continues a run with the progress it was saved with. If Android closed
+    the app between the two, the run was gone. Now both take their places together, and a cut in the middle is finished the next time.
+  - A run damaged by a power cut replaced the app's only copy of it when the game opened. Now there is a second copy of every save, which is not replaced by a
+    damaged one, and the run comes back by itself. With Steam Cloud on, a run or a progress damaged here is
+    no longer deleted or replaced there: only what the game itself has saved goes up. And if a run is lost here for good and Steam still has one, the app
+    asks whether you want that one back.
+  - After updating the app or importing a save, with Steam Cloud on, your run in progress goes up the first time you play it and leave, not on opening the app.
+  - *Go back to the earlier run* put the old run with the progress of now. The game threw it away, and the newest one was lost too. Now its progress goes back
+    with it, the app says so first, and you can undo it. *Earlier progress* and importing a save also set the run in progress aside, with its own progress.
+  - A run that ended stays ended: it never comes back by itself.
+- **The devil and angel chances of the panel** (issue #15) are now the game's own. The panel showed two raw numbers as the game's code gives them, and the
+  second one is not the angel's chance but only a part of the sum, so it stayed at 0% when the game said otherwise. Only the number was wrong: the rooms
+  were already the right ones, the same as on Windows with the same seeds. With Duality there is a single line, as in the game.
+- **What you left in each room, on the panel's map** (issue #14): hearts, coins, keys, bombs, chests, items, machines and the rest, with the game's own icons
+  and as its big map shows them. They go away when you pick them up, and rooms you have not seen give nothing away.
+- **The panel's map, closer to the game's**: the secret rooms that the Blue Map shows were missing, an ordinary challenge room had the icon of the boss one,
+  a room you left without clearing looked cleared, and in the mirror's world the rooms of both sides were mixed.
+- **Shorter stutter when you enter a room** (issue #16): each time, the game unpacks the pictures of the room again. Now the game's own ones that come up
+  again and again are kept, up to 16 MB, and the rest is unpacked faster. On an AYN Thor the pause goes from about 105 ms to 40; on a Galaxy A52s, from 135 to 80. The rest is the
+  game's own.
+- **Playing online, everybody on Android needs the same version.** From this one on, the app says when there is a newer version, with a button that goes to
+  it: it asks GitHub when you open the game's *Online* menu, and it notices if a friend has another one. Rooms of another version are not shown. 0.3.4 cannot
+  know: whoever has it has to update by hand (on the same wifi it does show a short notice). On the PC nothing changes: the same `winmm.dll` works.
+- **Mods weigh less**: what they ask the game most often is answered faster, and each of their files is read when the game asks for it, not all of them twice as it
+  opens. As it reads them while it is open, removing or updating a mod now asks to close the game first.
+- **The vertices go to the GPU with each drawing** (issue #17), and no longer a piece at a time into a buffer it is still reading. It takes work off the
+  processor on the devices tried, and may help on phones with a Mali GPU, which have not been tried.
+- **The app's menus, ordered by what you want to do**: play together, saves, mods, picture, controls, Steam, app and help. Each row says how it is now, and what
+  was in *More options* is in its own place: importing a save and earlier progress in *Saves*, the game files in *App*, and the log in *Help*.
+- **With a controller, the app's notices** mark the button that is chosen, and not the whole bar it is in.
+- While the game is being prepared, the left side of the app no longer turns grey with a controller.
+- **With a keyboard, the arrow keys shoot.** They were taken for a controller's D-pad, and walked instead.
+- **The panel comes back** when the second screen is unplugged and plugged in again.
+- **Mods that need REPENTOGON** are told apart better: *External item descriptions* and *Innate Blue Map* work here and were marked as if they did not, and
+  a mod whose page asks for it, but that goes on without, now says that it may not work.
+- **The exported log no longer says who plays.** It had the player's name, which is the device's when they chose none, and in an online run the friends' names and
+  numbers too. They are left out now, so it can be attached to an issue as it is.
+
 ## 0.3.4
 
 - **A confirms and B goes back** (issue #10), in the app's menus and in the game's, by the letter on the button, on consoles with the buttons in Nintendo's

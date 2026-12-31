@@ -18,6 +18,13 @@ final class PadButtons {
         return !swap ? code : code == A ? B : code == B ? A : code;
     }
 
+    /** In the app's own screens: the key that Android has to be given for this one. A keyboard's Esc goes back; Android itself only knows it in its dialogs. */
+    static int app(int choice, boolean aOnRight, int code) {
+        if (code == 111) return 4;                                              // KEYCODE_ESCAPE, KEYCODE_BACK
+        int k = menu(choice, aOnRight, code);
+        return k == code ? code : k == A ? 23 : 4;                              // KEYCODE_DPAD_CENTER
+    }
+
     /** 1: yes. -1: back. 0: neither. */
     static int says(int choice, boolean aOnRight, int code) { int k = menu(choice, aOnRight, code); return k == A || k == START ? 1 : k == B ? -1 : 0; }
 
@@ -32,6 +39,9 @@ final class PadButtons {
 
     /** Whether a pad has its A on the right. The setting of AYN's consoles is of their own pad: one plugged into them is as Xbox's. */
     static boolean aOnRight(boolean setting, String name, boolean ownHere) { return setting && (own(name) || !ownHere); }
+
+    /** An arrow of a keyboard, which shoots: Android gives it the same number as the cross of a pad, which walks. letters: it has an alphabet; sources: InputDevice.getSources(). */
+    static boolean arrow(int code, boolean letters, int sources) { return code >= 19 && code <= 22 && letters && (sources & 0x401) != 0x401 && (sources & 0x1000010) != 0x1000010; }
 
     private PadButtons() { }
 }

@@ -51,7 +51,8 @@ final class MenuPad {
     }
 
     /** The place of the button that accepts, and whether this console's own pad has its A on the right. */
-    static int shown() { return PadButtons.shown(choice, setting); }
+    /* Duo Lite: A is on the right and always accepts; report it so the menu's status line does not say "bottom". */
+    static int shown() { return duoLite ? PadButtons.RIGHT : PadButtons.shown(choice, setting); }
     static boolean aOnRight() { return setting; }
 
     private static boolean aOnRight(KeyEvent e) { InputDevice d = e.getDevice(); return PadButtons.aOnRight(setting, d == null ? null : d.getName(), ownHere); }
@@ -62,9 +63,9 @@ final class MenuPad {
 
     /** For the app's own screens: the key that Android would make of it, or null if it is as Android has it already. */
     static KeyEvent turned(KeyEvent e) {
-        int code = e.getKeyCode(), k = PadButtons.menu(choice, aOnRight(e), code);
+        int code = e.getKeyCode(), k = PadButtons.app(choice, aOnRight(e), code);
         if (k == code) return null;
-        return new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(), k == KeyEvent.KEYCODE_BUTTON_A ? KeyEvent.KEYCODE_DPAD_CENTER : KeyEvent.KEYCODE_BACK,
+        return new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(), k,
                 e.getRepeatCount(), e.getMetaState(), e.getDeviceId(), e.getScanCode(), e.getFlags(), e.getSource());
     }
 

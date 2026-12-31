@@ -45,7 +45,7 @@ The others see the name you have on Steam. For another one, write it after `name
 ### If your friend is not at home
 
 1. Start the game once with the file in place and close it. Now there is a `tboidroid-link.ini` in the same folder. Open it with the Notepad.
-2. `your_code=` is your code: send it to your friend, who adds it in TboiDroid Duo: *Play together*, *Play with far friends*, *Add a friend*.
+2. `your_code=` is your code: send it to your friend, who adds it in TboiDroid Duo: *Play together*, *Friends far away*, *Add a friend*.
 3. Write theirs in `friends=`, with spaces between them if there are several, and save.
 4. Start the game again. From here on, the same as at home. If the room is not in the list, wait a few seconds and refresh it.
 

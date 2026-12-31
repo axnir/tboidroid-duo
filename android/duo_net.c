@@ -357,10 +357,30 @@ static int take_room(buf *r, room *o) {
   return 1;
 }
 static void send_state(int l) { static u8 b[STATE]; buf w; start(&w, b, sizeof b, M_STATE); put_room(&w, &g_room); send_link(&w, l); }
+/* Everybody on Android plays with the same version of the app: each one says its number (duo_net_version) after what the versions
+ * before 0.3.5 read, and one that is not ours is not played with. Who says none is the PC, whose DLL is still the same, or an app
+ * from before: they come in as always. That app does have a notice for when it hears another way of talking next door, so it is
+ * sent a word of one ('9', which no version speaks) for it to be seen; the PC only writes it in its log. */
+enum { SAYS = 0x56445454, WORD_MS = 5000 };
+static u32 g_number; static u64 g_word_t; static struct { u64 t; char name[40]; } g_newer, g_older;
+void duo_net_version(uint32_t v) { g_number = v; }
+static void say_number(buf *w) { if (g_number && !w->bad && w->n + 8 <= w->cap) { put32(w, SAYS); put32(w, g_number); } }
+static u32 number_in(buf *r) { if (r->bad || r->cap - r->n < 8 || take32(r) != SAYS) return 0; return take32(r); }
+/** Whether who said the number v has another version, and then it is kept for the notice. */
+static int differs(u32 v, const char *name) {
+  if (!v || !g_number || v == g_number) return 0;
+  static int said; if (said++ < 2) LOG("they have version %u and this is %u: not played with", v, g_number);
+  if (v > g_number) g_newer.t = now_ms(); else { g_older.t = now_ms(); snprintf(g_older.name, sizeof g_older.name, "%s", name); }
+  return 1;
+}
+static void a_word(const struct sockaddr_in *to) {
+  u64 t = now_ms(); if (!g_number || !near(to) || (g_word_t && t - g_word_t < WORD_MS)) return;
+  g_word_t = t; u8 b[5]; buf w; start(&w, b, sizeof b, M_ASK); b[3] = '9'; send_to(&w, to);
+}
 /** The room, for who looks for one: its values and who is in, and never longer than the question. */
 static void send_card(const u8 nonce[8], const struct sockaddr_in *to) {
   u8 b[ASK_SIZE]; buf w; room r = g_room; for (int i = 0; i < r.n; ++i) r.p[i].data.n = 0;
-  start(&w, b, sizeof b, M_ROOM); put(&w, nonce, 8); put(&w, g_pair.pub, SEC_KEY); put_room(&w, &r); send_to(&w, to);
+  start(&w, b, sizeof b, M_ROOM); put(&w, nonce, 8); put(&w, g_pair.pub, SEC_KEY); put_room(&w, &r); say_number(&w); send_to(&w, to);
 }
 static void changed(void) { ++g_room.version; for (int i = 0; i < g_room.n; ++i) if (g_room.p[i].id != g_me) send_state(g_room.p[i].link); }
 static void drop(int i, u32 what) { u64 id = g_room.p[i].id; shut(g_room.p[i].link); free(g_room.p[i].data.v); g_room.p[i] = g_room.p[--g_room.n]; memset(&g_room.p[g_room.n], 0, sizeof *g_room.p); LOG("player %llx is out (%u), %d left", (unsigned long long)id, what, g_room.n); tell_player(id, what); }
@@ -369,7 +389,7 @@ static void drop(int i, u32 what) { u64 id = g_room.p[i].id; shut(g_room.p[i].li
 static struct { u64 call, lobby, t0, last; struct sockaddr_in at; u8 pub[SEC_KEY], cookie[SEC_COOKIE]; } g_join;
 static void ask_in(void) {
   u8 b[256]; buf w; g_join.last = now_ms();
-  if (g_link[1].s.open) { start(&w, b, sizeof b, M_JOIN); put64(&w, g_join.lobby); put64(&w, g_me); puts_(&w, g_name); put(&w, g_proof, PROOF); send_link(&w, 1); return; }
+  if (g_link[1].s.open) { start(&w, b, sizeof b, M_JOIN); put64(&w, g_join.lobby); put64(&w, g_me); puts_(&w, g_name); put(&w, g_proof, PROOF); say_number(&w); send_link(&w, 1); return; }
   memset(b, 0, sizeof b); start(&w, b, sizeof b, M_KNOCK); put64(&w, g_join.lobby); put(&w, g_guest.pub, SEC_KEY); put(&w, g_join.cookie, SEC_COOKIE); w.n = SEC_HELLO; send_to(&w, &g_join.at);
 }
 static void join_over(u32 how) { u64 c = g_join.call, l = g_join.lobby; memset(&g_join, 0, sizeof g_join); if (how != 1) { shut_all(); } tell_enter(c, l, how); }
@@ -426,12 +446,12 @@ static void ask_others(void) {
   u8 b[10]; buf w; start(&w, b, sizeof b, M_ASK); b[3] = '1'; put32(&w, 1); put8(&w, 0); send_near(&w);
 }
 static void another(const u8 *b, size_t n, const struct sockaddr_in *from) {
-  if (memcmp(b, MAGIC, 3) || b[3] < '1' || b[3] > '9' || !near(from)) return;
+  if (memcmp(b, MAGIC, 3) || b[3] < '1' || b[3] >= '9' || !near(from)) return;
   if (b[3] == '1' && !(b[4] == M_ASK && n == 9 && mine()) && !(b[4] == M_ROOM && g_find_t && now_ms() - g_find_t < 5000u)) return;
   static int said; if (!said++) LOG("another version of TboiDroid Duo next door (%c): it cannot be played with", b[3]);
   g_other_t = now_ms();
 }
-static void ask_rooms(void) { u8 b[ASK_SIZE] = {0}; buf w; start(&w, b, sizeof b, M_ASK); put(&w, g_nonce, 8); w.n = ASK_SIZE; if (net_socket() < 0) return; send_near(&w); send_far(&w); ask_others(); g_find.last = now_ms(); }
+static void ask_rooms(void) { u8 b[ASK_SIZE] = {0}; buf w; start(&w, b, sizeof b, M_ASK); put(&w, g_nonce, 8); say_number(&w); w.n = ASK_SIZE; if (net_socket() < 0) return; send_near(&w); send_far(&w); ask_others(); g_find.last = now_ms(); }
 static int fits(const room *r) {
   if (!r->joinable || r->type == 0 || r->n >= (int)r->max - (g_find.slots > 1 ? g_find.slots - 1 : 0)) return 0;
   for (int i = 0; i < g_find.nf; ++i) {
@@ -453,7 +473,7 @@ static void inside(buf *r, int l) {
   case M_JOIN: {
     u64 to = take64(r), id = take64(r); char name[40]; u8 proof[PROOF]; takes(r, name, sizeof name); take(r, proof, PROOF); if (r->bad || !host) break;
     clean(name); player *p = who(&g_room, id);
-    u32 no = to != g_room.id || (k->who && k->who != id) || id >> 32 != 0x01100001u || id == g_me || (p && p->link != l && !sec_same(proof, p->proof, PROOF)) ? 2 : !p && (g_room.n >= (int)g_room.max || g_room.n >= PLAYERS) ? 4 : !p && !g_room.joinable ? 2 : 0;
+    u32 no = differs(number_in(r), name) ? 2 : to != g_room.id || (k->who && k->who != id) || id >> 32 != 0x01100001u || id == g_me || (p && p->link != l && !sec_same(proof, p->proof, PROOF)) ? 2 : !p && (g_room.n >= (int)g_room.max || g_room.n >= PLAYERS) ? 4 : !p && !g_room.joinable ? 2 : 0;
     if (no) { start(&w, b, sizeof b, M_NO); put64(&w, to); put64(&w, id); put32(&w, no); send_link(&w, l); break; }
     k->who = id;
     if (!p) { p = &g_room.p[g_room.n++]; memset(p, 0, sizeof *p); p->id = id; snprintf(p->name, sizeof p->name, "%s", name); memcpy(p->proof, proof, PROOF); p->link = l; p->seen = t; LOG("%s (%llx) comes in, %d players", name, (unsigned long long)id, g_room.n); tell_player(id, 1); changed(); }
@@ -509,13 +529,14 @@ static void got(buf *r, const struct sockaddr_in *from) {
       buf c = {in, 5, (size_t)n + 4, 0}; inside(&c, l); break;
     }
     break;
-  case M_ASK: { u8 nonce[8]; if (r->cap != ASK_SIZE || !mine() || !g_room.joinable || !(near(from) || told(from, NULL)) || !spare()) break; take(r, nonce, 8); send_card(nonce, from); break; }
+  case M_ASK: { u8 nonce[8]; if (r->cap != ASK_SIZE || !mine() || !g_room.joinable || !(near(from) || told(from, NULL)) || !spare()) break; take(r, nonce, 8); send_card(nonce, from); u32 v = number_in(r); if (!v) a_word(from); else differs(v, ""); break; }
   case M_KNOCK: if ((near(from) || told(from, NULL)) && spare()) knocked(r, from); break;
   case M_ROOM: {
     room n; u8 nonce[8], pub[SEC_KEY]; take(r, nonce, 8); take(r, pub, SEC_KEY); if (r->bad || memcmp(nonce, g_nonce, 8)) break;
     int far = told(from, pub); if (far != 2 && !near(from)) { static int said; if (far && !said++) LOG("a far room that is not the one the meeting place gave: not taken"); break; }
     if (!take_room(r, &n)) break;
     if (n.id == g_room.id || n.owner == g_me) { clear_room(&n); break; }
+    u32 v = number_in(r); if (!v) a_word(from); else { player *o = who(&n, n.owner); if (differs(v, o ? o->name : "")) { clear_room(&n); break; } }
     int i = 0, old = 0; while (i < g_nseen && g_seen[i].id != n.id) { if (g_seen[i].seen < g_seen[old].seen) old = i; ++i; }
     if (i < g_nseen && !sec_same(g_seen[i].pub, pub, SEC_KEY) && far != 2 && t - g_seen[i].seen < LOST_MS) { clear_room(&n); break; }        /* somebody else with its number: the first one stays */
     if (i == ROOMS) i = old;
@@ -576,7 +597,8 @@ int duo_net_status(char *out, size_t cap) {
   char ip[32] = "-"; struct sockaddr_in o[2]; int n; LOCKED(memcpy(o, g_out, sizeof o); n = g_nstun);
   int same_all = n < 2 || !o[0].sin_port || !o[1].sin_port ? -1 : same(&o[0], &o[1]);
   if (o[0].sin_port && (same_all >= 0 || now_ms() - g_stun_t > 2500u)) inet_ntop(AF_INET, &o[0].sin_addr, ip, sizeof ip);      /* with both answers, to know if it is a hard one */
-  return snprintf(out, cap, "%s\t%d\t%d\t%d\t%s:%u%s\t%d\t%s\t%d", !g_room.id ? "-" : mine() ? "host" : "guest", g_room.n, g_room.joinable && g_room.type != 0 && g_room.n < (int)g_room.max, g_find_t && now_ms() - g_find_t < 60000u, ip, ntohs(o[0].sin_port), same_all ? "" : "*", same_all, key, g_other_t && now_ms() - g_other_t < 10000u);
+  return snprintf(out, cap, "%s\t%d\t%d\t%d\t%s:%u%s\t%d\t%s\t%d\t%d\t%d\t%s", !g_room.id ? "-" : mine() ? "host" : "guest", g_room.n, g_room.joinable && g_room.type != 0 && g_room.n < (int)g_room.max, g_find_t && now_ms() - g_find_t < 60000u, ip, ntohs(o[0].sin_port), same_all ? "" : "*", same_all, key, g_other_t && now_ms() - g_other_t < 10000u,
+                  g_newer.t && now_ms() - g_newer.t < 10000u, g_older.t && now_ms() - g_older.t < 10000u, g_older.name);
 }
 
 /* ---- who the player is -------------------------------------------- */

@@ -61,6 +61,7 @@ final class Files {
         try (OutputStream o = new FileOutputStream(part)) {
             byte[] b = new byte[1 << 18];
             for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+            if (to.getName().endsWith(".dat")) ((FileOutputStream) o).getFD().sync();       // a save: a power cut must not leave the name without the contents
         }
         if (!part.renameTo(to)) { part.delete(); throw new IOException(to.getName()); }
     }
@@ -413,8 +414,8 @@ final class Files {
 
     /** It is in; and if it can do nothing here, that is said now and not left to find out in the game. */
     private static Result added(Context c, String name, File mod) {
-        boolean windows = mod != null && ModZip.needsMore(mod);
-        return new Result(!windows, c.getString(R.string.mod_added, name) + (windows ? ". " + c.getString(R.string.mods_windows) : ""));
+        int more = mod == null ? 0 : ModZip.needsMore(mod);
+        return new Result(more != 2, c.getString(R.string.mod_added, name) + (more == 0 ? "" : ". " + c.getString(more == 2 ? R.string.mods_windows : R.string.lib_windows)));
     }
 
     static Result fromLibrary(Context c, ModLibrary.Item x, ModLibrary.Offer o, Progress p) {
@@ -458,7 +459,15 @@ final class Files {
     private static File saves(Context c) { return new File(root(c), BundledMods.OPTIONS).getParentFile(); }
     static File save(Context c, int slot) { return new File(saves(c), "persistentgamedata" + slot + ".dat"); }
     static File run(Context c, int slot) { return new File(saves(c), "gamestate" + slot + ".dat"); }
-    static File earlierRun(Context c, int slot) { return new File(root(c), "isaacduo-copias/gamestate" + slot + ".dat"); }
+    private static File copies(Context c) { return new File(root(c), "isaacduo-copias"); }
+    static List<File> earlierRuns(Context c, int slot) { return Runs.earlier(saves(c), copies(c), slot); }
+    /** Before other progress takes the place of what that save has. */
+    static void setAside(Context c, int slot) throws IOException { Runs.setAside(saves(c), copies(c), slot); }
+
+    /** Before what is in Steam takes its place: "Go back to the earlier run" has both. */
+    static void copyAside(Context c, int slot) throws IOException { Runs.copyAside(saves(c), copies(c), slot); }
+    static boolean sure(Context c, String name, byte[] b) throws IOException { return Runs.sure(copies(c), name, b); }
+    static void finishRuns(Context c) throws IOException { Runs.finish(saves(c), copies(c)); }
 
     static String when(Context c, File f) {
         return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, c.getResources().getConfiguration().getLocales().get(0)).format(new Date(f.lastModified()));
@@ -467,8 +476,11 @@ final class Files {
     static String describe(Context c, int slot) {
         File f = save(c, slot);
         if (!f.isFile() || f.length() == 0) return c.getString(waiting(c, slot) ? R.string.save_waiting : R.string.save_empty, slot);
-        return c.getString(run(c, slot).isFile() ? R.string.save_info_run : R.string.save_info, slot, when(c, f));
+        return c.getString(Runs.inProgress(run(c, slot)) ? R.string.save_info_run : R.string.save_info, slot, when(c, f));
     }
+
+    /** Is there a run in progress in that save? */
+    static boolean going(Context c, int slot) { File f = save(c, slot); return f.isFile() && f.length() > 0 && Runs.inProgress(run(c, slot)); }
 
     static int guessSlot(String name) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("([123])\\.dat").matcher(name.toLowerCase(Locale.ROOT));
@@ -524,6 +536,7 @@ final class Files {
             if (to.isFile()) try (InputStream in = new FileInputStream(to)) {
                 copy(in, new File(root(c), "isaacduo-copias/antes-de-importar/" + System.currentTimeMillis() + "-" + to.getName()));
             }
+            setAside(c, slot);
             for (String v : OLDER) new File(olderDir(c, v), save(c, slot).getName()).delete();   // one that waited for the game, from another import
             if (older != null) {                             // the game converts it when it opens, if the slot is empty
                 try (InputStream in = new FileInputStream(tmp)) { copy(in, new File(olderDir(c, older), to.getName())); }
@@ -531,6 +544,7 @@ final class Files {
                 return new Result(true, c.getString(R.string.save_done_older, slot));
             }
             try (InputStream in = new FileInputStream(tmp)) { copy(in, to); }
+            if (to.equals(run(c, slot))) Runs.changed(copies(c), slot);
             return new Result(true, c.getString(R.string.save_done_in, slot));
         } catch (IOException | RuntimeException e) {
             return new Result(false, c.getString(R.string.save_failed, String.valueOf(e.getMessage())));
@@ -550,18 +564,15 @@ final class Files {
         }
     }
 
-    /** Swaps the run in progress with the one kept when the game was last opened: doing it twice changes nothing. */
-    static Result restoreRun(Context c, int slot) {
-        File now = run(c, slot), before = earlierRun(c, slot), t = new File(before.getPath() + ".cambio");
+    /** Swaps the run in progress, and its progress, with a copy: that can be undone the same way. */
+    static Result restoreRun(Context c, int slot, File chosen) {
         try {
-            try (InputStream in = new FileInputStream(before)) { copy(in, t); }
-            if (now.isFile()) try (InputStream in = new FileInputStream(now)) { copy(in, before); }
-            try (InputStream in = new FileInputStream(t)) { copy(in, now); }
+            Runs.finish(saves(c), copies(c));
+            org.tboi.recomp.Progress.keep(c, slot);
+            Runs.swap(saves(c), copies(c), slot, chosen);
             return new Result(true, c.getString(R.string.run_done, slot));
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             return new Result(false, c.getString(R.string.save_failed, String.valueOf(e.getMessage())));
-        } finally {
-            t.delete();
         }
     }
 
@@ -593,6 +604,6 @@ final class Files {
             }
             p.destroy();
         } catch (IOException e) { s.append(e); }
-        return s.toString();
+        return NoNames.hide(s.toString(), Together.name(c));        // it is made to be shown to others
     }
 }

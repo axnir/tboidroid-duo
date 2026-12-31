@@ -153,6 +153,16 @@ def sha_key(cmd) -> str:
     return hashlib.sha256(" ".join(str(c) for c in cmd).encode()).hexdigest()[:16]
 
 
+def fresh(obj) -> bool:
+    """Whether obj is newer than all that it was made from, headers too: the compiler writes them down (-MMD)."""
+    dep = obj.with_suffix(".d")
+    if not (obj.exists() and dep.exists()):
+        return False
+    made = obj.stat().st_mtime
+    names = dep.read_text().split(":", 1)[1].replace("\\\n", " ").replace("\\ ", "\0").split()
+    return all((f := Path(n.replace("\0", " "))).exists() and f.stat().st_mtime <= made for n in names)
+
+
 def compile_jobs(jobs, nproc):
     failed = []
     t0 = time.time()
@@ -244,7 +254,18 @@ DUO_HOST_PATCHES = {
          "    extern uint32_t duo_rand_seed; duo_rand_seed = duo_rand_seed * 214013u + 2531011u; cpu->EAX = duo_rand_seed >> 16 & 0x7fffu;\n"),
         ("    srand(isaac_arg(cpu, 0));\n", "    { extern uint32_t duo_rand_seed; duo_rand_seed = isaac_arg(cpu, 0); }\n")],
     "host_shims_fs.c": [("    fs_hash_rebuild();                        /* deletes are rare; keep the index exact */\n",
-                         "    { static unsigned dead; if (++dead >= FS_HASH / 16u) { dead = 0; fs_hash_rebuild(); } }\n")],
+                         "    { static unsigned dead; if (++dead >= FS_HASH / 16u) { dead = 0; fs_hash_rebuild(); } }\n"),
+        # a file whose bytes are somewhere else on the disk, read the first time the game asks for them (the mods);
+        # what the game writes to one is kept by its name in the game, never there
+        ("    char    *src;             /* lazy entries: the seed path the loader reads */\n", "    char    *src;             /* lazy entries: the seed path the loader reads */\n    uint8_t  away;            /* src is only where to read it from */\n"),
+        ("    const uint8_t *data = e->data ? e->data : empty;\n    int r = g_persist_hook", "    if (e->away) src = \"\";\n    const uint8_t *data = e->data ? e->data : empty;\n    int r = g_persist_hook"),
+        ("    int r = g_unlink_hook ?", "    if (e->away) src = \"\";\n    int r = g_unlink_hook ?"),
+        ("    e->size = len; e->cap = 0; e->lazy = 1;\n", "    e->size = len; e->cap = 0; e->lazy = 1; e->away = 0;\n"),
+        ("/* Round 14f: _access() and friends ask whether a guest path exists. */\n",
+         "int isaac_fs_seed_from(const char *path, const char *src, uint32_t len) {\n"
+         "    fs_entry *e = isaac_fs_seed_lazy(path, len) ? fs_seed_entry(path) : NULL; char *own = e ? strdup(src) : NULL;\n"
+         "    if (!own) return 0;\n    free(e->src); e->src = own; e->away = 1; return 1;\n}\n\n"
+         "/* Round 14f: _access() and friends ask whether a guest path exists. */\n")],
     # one of the game's threads keeps its place between turns (duo_co.c)
     "host_shims_module.c": [
         ("static void slice_job(unsigned i, CpuState *restrict cpu) {\n",
@@ -271,11 +292,22 @@ DUO_HOST_PATCHES = {
     # the game's functions that Lua calls run on the game's stack, under whoever called Lua, as on Windows: with a fixed place
     # for each, one that came back into itself through a mod wrote over its own frame (and a big one, over its neighbour's)
     "host_lua.c": [
+        # what the mods ask the game most, done in C (duo_lua_fast.h)
+        ("static lua_CFunction trampoline_for(uint32_t guest_va) {\n    if (!guest_va) return NULL;\n",
+         "int duo_lua_looks_up(uint32_t va);\n"
+         "static lua_CFunction g_looks_up;\n"
+         "static int duo_look_up(lua_State *L) { int r = duo_fast_index(L); return r >= 0 ? r : g_looks_up(L); }\n"
+         "void *duo_lua_object(uint32_t esp, uint32_t lua, int at, uint32_t of, uint32_t ours, int fixed_too) { return duo_object_at(esp, (lua_State *)isaac_gp(lua), at, isaac_gp(of), isaac_gp(ours), fixed_too); }\n"
+         "static lua_CFunction trampoline_own(uint32_t guest_va);\n"
+         "static lua_CFunction trampoline_for(uint32_t guest_va) {\n"
+         "    lua_CFunction f = trampoline_own(guest_va);\n"
+         "    if (f && duo_lua_looks_up(guest_va)) { g_looks_up = f; return duo_look_up; }\n"
+         "    return f;\n}\n"
+         "static lua_CFunction trampoline_own(uint32_t guest_va) {\n    if (!guest_va) return NULL;\n"),
         # the game asks for far more collecting than there is garbage (duo_lua_gc.h)
         ("LUA_SHIM(lua_gc)      { cpu->EAX = (uint32_t)lua_gc(", "extern int isaac_duo_lua_gc(lua_State *L, int what, int data);\nLUA_SHIM(lua_gc)      { cpu->EAX = (uint32_t)isaac_duo_lua_gc("),
         ("static int call_guest_cfunction(lua_State *L, unsigned slot) {\n",
-         "static uint32_t g_lua_esp;                     /* the game's stack at the Lua call that is running; 0: none is */\n"
-         "#include \"duo_lua.h\"\n"
+         "#include \"duo_lua_fast.h\"\n#include \"duo_lua.h\"\n"
          "extern void isaac_guest_jmp_save(void *dst), isaac_guest_jmp_restore(const void *src); extern uint32_t g_guest_call_esp;\n"
          "void duo_place_keep(duo_place *p) { isaac_guest_jmp_save(p->jmp); p->call_esp = g_guest_call_esp; p->lua_esp = g_lua_esp; p->seh = isaac_r32(ISAAC_TEB_VA); }\n"
          "void duo_place_back(const duo_place *p) { isaac_guest_jmp_restore(p->jmp); g_guest_call_esp = p->call_esp; g_lua_esp = p->lua_esp; isaac_w32(ISAAC_TEB_VA, p->seh); }\n"
@@ -288,6 +320,34 @@ DUO_HOST_PATCHES = {
          "    void imp_lua5_3_3r__##name(CpuState *restrict cpu) { uint32_t was = g_lua_esp; g_lua_esp = cpu->ESP; duo_##name(cpu); g_lua_esp = was; } \\\n"
          "    static void duo_##name(CpuState *restrict cpu)\n"),
     ] if JIT else [],
+    # a picture is kept small in one go, not measured first and then done (duo_pixels.h, issue #16)
+    "host_gl_lazy.c": [
+        ("#include <string.h>\n\n#define LAZY_TEXTURE_2D", "#include <string.h>\n#include \"duo_pixels.h\"\n" + ("int duo_pic_code(const uint8_t *, uint32_t, const uint8_t **, size_t *, int *); void duo_pic_code_is(const uint8_t *, uint32_t, const uint8_t *, size_t, int);\n" if JIT else
+         "#define duo_pic_code(...) 0\n#define duo_pic_code_is(...) ((void)0)\n") + "\n#define LAZY_TEXTURE_2D"),
+        ("    int gray = isaac_lazy_gray(px, npix);\n", "    const uint8_t *kept = NULL; size_t len = 0; int gray = 0, known = duo_pic_code(px, npix, &kept, &len, &gray);     /* duo_pictures.h */\n"
+         "    if (known == 2) { ++g_lazy_refused; return 0; }\n    if (!known) gray = isaac_lazy_gray(px, npix);\n"),
+        ("    size_t len = isaac_lazy_encode(px, npix, gray, NULL);\n    if ((uint64_t)len * 2u > raw) { ++g_lazy_refused; return 0; }\n",
+         "    static uint8_t *room; static size_t most;                  /* half the biggest picture so far; the room of a huge one goes back */\n"
+         "    if (most > 0x200000u && raw / 2u <= 0x200000u) { free(room); room = NULL; most = 0; }\n"
+         "    if (raw / 2u > most) { uint8_t *more = (uint8_t *)realloc(room, raw / 2u); if (!more) return 0; room = more; most = raw / 2u; }\n"
+         "    if (!known) {\n        len = duo_code(px, npix, gray, room, raw / 2u);\n"
+         "        duo_pic_code_is(px, npix, len == (size_t)-1 ? NULL : room, len, gray); kept = room;\n"
+         "        if (len == (size_t)-1) { ++g_lazy_refused; return 0; }\n    }\n"),
+        ("    isaac_lazy_encode(px, npix, gray, code);\n    isaac_lazy_tex_drop(name);\n", "    memcpy(code, kept, len);\n    isaac_lazy_tex_drop(name);\n"),
+    ],
+    # the vertices go with each drawing and not into a buffer the GPU is still reading (duo_vertices.h)
+    "host_gl_clientarrays.c": [
+        ("static void ensure_buffers(void) {\n", "#include \"duo_vertices.h\"\nstatic void ensure_buffers(void) {\n    if (duo_vertices()) return;\n"),
+        ("    glBindBuffer(target, r->buf);\n    if (r->cap < need) {",
+         "    if (duo_vertices()) {\n        if (target != GL_ARRAY_BUFFER && g_bound_ibo) glBindBuffer(target, 0);\n        return duo_vertices_put(target != GL_ARRAY_BUFFER, src, bytes);\n    }\n"
+         "    glBindBuffer(target, r->buf);\n    if (r->cap < need) {"),
+        ("(const void *)(uintptr_t)(at + (a->client_ptr - base)));", "duo_vertices_at(0, at + (a->client_ptr - base)));"),
+        ("        glBufferSubData(GL_ARRAY_BUFFER, (GLintptr)(at + off), (GLsizeiptr)bytes,\n",
+         "        if (duo_vertices()) duo_vertices_write(0, at + off, isaac_g(a->client_ptr), bytes);\n        else glBufferSubData(GL_ARRAY_BUFFER, (GLintptr)(at + off), (GLsizeiptr)bytes,\n"),
+        ("(const void *)(uintptr_t)(at + off));", "duo_vertices_at(0, at + off));"),
+        ("        else g_idx_valid = 0;\n    }\n", "        else g_idx_valid = 0;\n        if (duo_vertices()) g_idx_valid = 0, g_bound_ibo = 0;     /* nothing of them stays */\n    }\n"),
+        ("glDrawElements(mode, count, type, (const void *)(uintptr_t)iat);", "glDrawElements(mode, count, type, duo_vertices_at(1, iat));"),
+    ],
     # a mod's screen effect written for a newer desktop GLSL: its words are changed for the ones here; and one that still is
     # no good leaves the picture as it was, instead of drawing it with whatever program came before
     "host_gl_webgl.c": [("    glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);\n    if (!ok) {\n        char buf[512];\n",
@@ -335,6 +395,21 @@ DUO_HOST_PATCHES = {
 
 # and the platform's own files, the same way
 DUO_NATIVE_PATCHES = {
+    # how a save reaches the disk: duo_saves.h
+    "native_main.c": [
+        # a mod's files: each was read whole at the start, twice, used or not (33 mods: 880 MB)
+        ("        uint8_t *buf = st.st_size ? read_file(path, &len) : NULL;\n        if (st.st_size && !buf) { ++g_mod_refused; continue; }\n",
+         "        int isaac_fs_seed_from(const char *, const char *, uint32_t);\n        len = (uint32_t)st.st_size;\n        if (len && access(path, R_OK)) { ++g_mod_refused; continue; }\n"),
+        ("            if (isaac_fs_seed(key, buf, st.st_size ? len : 0)) ++g_mod_files;\n", "            if (len ? isaac_fs_seed_from(key, path, len) : isaac_fs_seed(key, NULL, 0)) ++g_mod_files;\n"),
+        ("        g_mod_bytes += (uint64_t)st.st_size;\n        free(buf);\n", "        g_mod_bytes += (uint64_t)st.st_size;\n"),
+        ("static int persist(const char *key, const char *src, const uint8_t *data, uint32_t len) {\n",
+         "#include \"duo_saves.h\"\nstatic int persist(const char *key, const char *src, const uint8_t *data, uint32_t len) {\n"),
+        ("    char tmp[1210];\n    snprintf(tmp, sizeof tmp, \"%s.tmp\", path);\n    FILE *f = fopen(tmp, \"wb\");\n"
+         "    if (!f) { fprintf(stderr, \"[native] save write FAILED for %s: %s\\n\", key, strerror(errno)); return 0; }\n"
+         "    int ok = fwrite(data, 1, len, f) == len;\n    ok = (fclose(f) == 0) && ok;\n", "    int ok = saves_write(path, data, len);\n"),
+        ("    if (ok) ok = rename(tmp, path) == 0;        /* a crash never leaves half a save */\n", ""),
+        ("    unlink(path);\n    ++g_unlinked;\n", "    saves_delete(path);\n    ++g_unlinked;\n"),
+        ("        printf(\"[native] saves: %u file(s) persisted", "        saves_settle();\n        printf(\"[native] saves: %u file(s) persisted")],
     "native_gl.c": [("#define SURFACE_W 960\n#define SURFACE_H 540\n",
                      "int isaac_duo_view(int h);                /* host_shims_win.c, above */\n#define SURFACE_W isaac_duo_view(0)\n#define SURFACE_H isaac_duo_view(1)\n")],
 }
@@ -399,6 +474,10 @@ def main() -> int:
             trap_c.write_text(t)
 
     units = []  # (src, flags, prefix)
+    for table, folder in ((DUO_HOST_PATCHES, BN / "src/scripts/recomp/host/src"), (DUO_NATIVE_PATCHES, HOST / "native")):
+        for name in table:
+            if not (folder / name).exists():
+                raise SystemExit(f"TboiDroid Duo patches for {name}, which is not in {folder}")
 
     # upstream host runtime (patched by the M2 prepare step)
     for s in sorted((BN / "src/scripts/recomp/host/src").glob("*.c")):
@@ -489,11 +568,10 @@ def main() -> int:
     jobs = []
     for src, flags, prefix in units:
         obj = OBJ / (prefix + src.stem + ".o")
-        cmd = [CC, "-c"] + flags + [src, "-o", obj]
+        cmd = [CC, "-c", "-MMD", "-MF", obj.with_suffix(".d")] + flags + [src, "-o", obj]
         key = sha_key(cmd)
         keyf = obj.with_suffix(".key")
-        if (obj.exists() and keyf.exists() and keyf.read_text() == key
-                and obj.stat().st_mtime >= src.stat().st_mtime):
+        if keyf.exists() and keyf.read_text() == key and fresh(obj):
             continue
         jobs.append((src, obj, key, cmd))
 

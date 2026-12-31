@@ -39,6 +39,8 @@ final class Dress {
             Button b = d.getButton(which);
             if (b == null || b.getVisibility() != View.VISIBLE) continue;
             boolean main = which == AlertDialog.BUTTON_POSITIVE;
+            // the bar the buttons are in took the pad's focus, and Android painted it lighter: the focus is for the button
+            for (android.view.ViewParent p = b.getParent(); p instanceof ViewGroup && p != w.getDecorView(); p = p.getParent()) if (((View) p).isFocusable()) ((View) p).setFocusable(false);
             b.setTypeface(k.strong); b.setAllCaps(false); b.setTextSize(15); b.setLetterSpacing(0);
             b.setTextColor(main ? k.onCall : k.words);
             StateListDrawable s = new StateListDrawable();

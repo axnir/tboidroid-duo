@@ -74,6 +74,7 @@ public final class NativeBridge {
     /** Playing together (duo_net.h): where the player's number is kept and their name; what is going on; and, for friends who
      *  are far, who tells us our address outside, where they are and who wants to come in ("a.b.c.d:port ..."). */
     public static native void netSetup(String dir, String name);
+    public static native void netVersion(int number);
     public static native String netStatus();
     public static native void netStun(String servers);
     public static native void netFar(String places);

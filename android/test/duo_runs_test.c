@@ -17,5 +17,12 @@ int main(void) {
     is("[odsa] [ERROR] - Failed to read player data from gamestate ", 3);
     is("[odsa] [INFO] - Loading GameState 9", 0); is("Failed to read player data from gamestate", 0);
     is("Loading GameState ", 0); is("Failed to read player data from gamestate", 0); is("", 0);
+    /* damaged: 4 to 6, the copy made on opening is of the same damaged file */
+    is("[odsa] [INFO] - Loading GameState 1 from local folder!", 0);
+    is("[odsa] [WARN] - GameState header is incorrect (0 != 171).", 4);
+    is("[odsa] [INFO] - Loading GameState 3 from local folder!", 0);
+    is("[odsa] [INFO] - [warn] GameState File ./Documents/My Games/Binding of Isaac Repentance+/gamestate3.dat: Checksum invalid!", 6);
+    is("[odsa] [INFO] - [warn] PersistentGameData checksum invalid!", 0);
+    is("[odsa] [INFO] - Loading GameState 9", 0); is("GameState header is incorrect", 0);
     puts(bad ? "duo_runs_test: BAD" : "duo_runs_test: ok"); return bad != 0;
 }

@@ -28,8 +28,8 @@ Android. Without that work, and the projects behind it, this one would not exist
 
 ## What TboiDroid Duo adds
 
-- **A second screen that belongs to the game.** The floor's map as big as it fits, coins, bombs and keys, every item, every
-  stat and the time left for the Boss Rush and Hush. What it shows is no longer drawn over the top screen.
+- **A second screen that belongs to the game.** The floor's map as big as it fits, with what you left in each room, coins, bombs and
+  keys, every item, every stat and the time left for the Boss Rush and Hush. What it shows is no longer drawn over the top screen.
 - **What every item does, before you take it.** Walk up to an item, trinket, card or pill and its card comes up below:
   quality, price, what it does and which transformation it counts towards.
 - **The boss, face to face.** Its portrait and its health, each boss with its own bar.
@@ -50,8 +50,8 @@ Android. Without that work, and the projects behind it, this one would not exist
 - **Your run is saved when you leave the app**, not only at the start of each floor.
 - **Five languages:** English, Spanish, French, German and Russian, in the start menu, on the second screen and in the
   descriptions. The game brings its own translation, and the Japanese, Korean and Chinese ones too.
-- **Your accept button:** the one on the right or the one at the bottom, chosen in the main menu.
-- **Any shape of screen:** on the ones that are not 16:9, *Fill the screen* uses the whole width in the menus and in big rooms.
+- **Your accept button:** the one on the right or the one at the bottom, chosen in *Controls*.
+- **Any shape of screen:** on the ones that are not 16:9, *Fill the screen*, in *Picture*, uses the whole width in the menus and in big rooms.
 - **A start menu** with the language, mods, save files, picture, touch buttons and a switch for the second screen.
 
 **Nothing from the game is distributed here.** The APK (10 MB) contains no game code and no game files: a small translator
@@ -78,7 +78,7 @@ Taken on an AYN Thor.
   </tr>
 </table>
 
-<img src="docs/duo/menu.webp" alt="The start menu: language, second screen, mods, open the game directly" width="620">
+<img src="docs/duo/menu.webp" alt="The start menu: play together, saves, mods, picture, controls and second screen" width="620">
 
 ## Status
 
@@ -89,8 +89,9 @@ saving on leaving and Continue, playing with touch only and with one screen.
 |---|---|---|
 | AYN Thor (Android 13), with two screens and with one | Adreno 740 | 60 fps, also with some sixty enemies in the room |
 | Samsung Galaxy S24 Ultra (Android 17), with a finger and with a controller | Adreno 750 | 60 fps |
+| Samsung Galaxy A52s 5G (Android 14, 6 GB of memory), no mods | Adreno 642L | 60 fps, also with some sixty enemies in the room and with bosses; a short dip when you enter some rooms |
 
-Other phones and handheld consoles have not been tried yet: if you play on one, tell how it went in an issue: *More options*, *Export the log*.
+Other phones and handheld consoles have not been tried yet: if you play on one, tell how it went in an issue: *Help*, *Export the log*.
 
 Requirements: any arm64 device with Android 11 or later, one screen or two, 1.2 GB free, and Repentance+ **v1.9.7.22** (the one Steam has now) or **v1.9.7.20**.
 
@@ -118,24 +119,27 @@ Good to know:
 3. Open TboiDroid Duo, tap **Import files** and pick the folder. You can delete the copy afterwards.
 4. Tap **Play**. The first time it prepares the game from your copy (a progress bar; about 12 seconds on an AYN Thor).
 
-To have the same saves as on your PC, sign in under **Steam account** and turn on **Saves in Steam Cloud**. A run goes on only with the same mods, and one of
+To have the same saves as on your PC, sign in under **Steam** and turn on **Saves in Steam Cloud**. A run goes on only with the same mods, and one of
 v1.9.7.22 needs that version here. It is new: export your saves first.
 
 To bring your progress without an account, copy `rep+persistentgamedata1.dat` from *Steam\userdata\\<a number>\250900\remote* (or, if you do not use
-Steam Cloud, from *Documents\My Games\Binding of Isaac Repentance+*) and import it in **More options**. A save of Rebirth,
+Steam Cloud, from *Documents\My Games\Binding of Isaac Repentance+*) and import it in **Saves**. A save of Rebirth,
 Afterbirth, Afterbirth+ or Repentance works too: the game converts it. The app keeps copies of your progress as you play; **Earlier progress**, there too, puts one back.
-Turn on **Open the game directly** to skip the start menu; tap the screen or press a button while it
+Turn on **Open the game directly**, in **App**, to skip the start menu; tap the screen or press a button while it
 opens to get it back.
 
 ### Play together
 
 - **Nearby:** join the same wifi, or the hotspot of one of you. One goes to *Online*, *Public match* and creates a room; the others
   see it in the list.
-- **Far away:** in the start menu, *Play together*, turn on *Play with far friends* and send your code to your friend; add theirs
+- **Far away:** in the start menu, *Play together*, turn on *Friends far away* and send your code to your friend; add theirs
   too. Then the same as nearby. If the room is not in the list yet, wait a few seconds and refresh it.
 
 To find each other, both devices tell a small server ([`meet/`](meet/worker.js)) their internet address. It keeps it for a few
 seconds, in memory; after that they play directly, and each one can see the other's address. It is off until you turn it on.
+
+**Everybody on Android needs the same version of the app.** When you open the game's *Online* menu, the app asks GitHub which is the
+latest one and tells you if yours is older. It sends nothing about you or your game, and without a connection it says nothing.
 
 - **With a friend on a PC:** they put one file next to their game, once, and use the same menu. [Step by step](pc-link/README.md#step-by-step).
 - **Seeds, room passwords and the chat** are written with Android's keyboard, which comes up by itself. Seeds can be pasted.

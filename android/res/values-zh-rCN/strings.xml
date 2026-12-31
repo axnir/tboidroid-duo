@@ -16,21 +16,22 @@
     <string name="btn_restore_run">回到之前的局</string>
     <string name="cancel">取消</string>
     <string name="close_game">游戏正在运行</string>
+    <string name="close_game_mod">游戏打开时会读取其中的 Mod，因此必须先关闭游戏。尚未保存的进度将丢失。</string>
     <string name="close_game_more">需要先关闭游戏，否则会覆盖存档。尚未保存的进度将丢失。</string>
     <string name="close_game_yes">关闭游戏</string>
     <string name="code_failed">游戏无法准备完成。请重新导入，并选择 Steam 中游戏所在的文件夹。</string>
-    <string name="copies_help">恢复到存档的某个历史副本。</string>
+    <string name="copies_help">恢复到解锁内容的某个历史副本。</string>
     <string name="copies_none">还没有副本。下次打开游戏时会创建第一份。</string>
     <string name="copies_note">每次打开游戏时，若有新解锁内容，应用都会为每个存档保留一份副本。选择其中一份即可恢复。</string>
     <string name="copies_slot">存档 %1$d</string>
     <string name="copies_title">历史进度</string>
     <string name="copy_ask">将存档 %1$d 恢复到 %2$s 时的状态？</string>
-    <string name="copy_ask_more">存档当前的内容会保留在此列表中，方便你反悔。进行中的局不受影响。</string>
+    <string name="copy_ask_more">存档当前的内容会保留在此列表中，方便你反悔。进行中的局只能与其配合，因此会被暂时搁置：「回到之前的局」会把两者一起恢复。</string>
     <string name="copy_bad">无法读取</string>
     <string name="copy_done">存档 %1$d 已恢复到当时的状态。</string>
     <string name="copy_what">解锁秘密 %1$d · 死亡 %2$d 次</string>
     <string name="copy_yes">恢复</string>
-    <string name="crash">上次游戏异常关闭。更多选项中的日志说明了原因。</string>
+    <string name="crash">上次游戏异常关闭。「帮助」中的日志说明了原因。</string>
     <string name="dlg_export">要导出哪个存档？</string>
     <string name="dlg_import">将“%1$s”导入到……</string>
     <string name="dlg_restore">要恢复哪一局？</string>
@@ -43,6 +44,12 @@
     <string name="hdr_problem">出现问题怎么办</string>
     <string name="hdr_saves">存档</string>
     <string name="hdr_touch">触屏按键</string>
+    <string name="how_far">开启「远程好友」，把你的配对码发给好友并添加对方的；对方也这样做。之后与近距离相同。若好友房间还没出现在列表中，稍等几秒并刷新。</string>
+    <string name="how_help">近距离或远程联机，需要什么、双方各能看到什么。</string>
+    <string name="how_near">近距离</string>
+    <string name="how_need">需要什么</string>
+    <string name="how_see">双方各能看到什么</string>
+    <string name="how_title">怎么玩</string>
     <string name="imp_changed">这是 %1$s，但其中的 isaac-ng.exe 已被其他程序修改（某些启动器会这样做以便打开游戏）。请使用“验证游戏文件完整性”或重新下载，并在用它启动之前先导入。</string>
     <string name="imp_copying">正在复制 %1$s…… %2$d %%</string>
     <string name="imp_done">导入完成，现在可以开始游戏了。</string>
@@ -55,8 +62,9 @@
     <string name="imp_version">这是其他版本的游戏。TboiDroid Duo 需要 Steam 版 Repentance+ v%1$s。</string>
     <string name="imp_version_is">此文件夹是 %1$s。TboiDroid Duo 需要 Steam 版 Repentance+ v%2$s。</string>
     <string name="imp_whole_folder">这只是游戏的一部分。请选择整个文件夹，即含有 isaac-ng.exe 的那个。</string>
-    <string name="lang_help">要添加语言，请在“更多选项”里点“导入文件”，选择游戏的 Steam 文件夹。</string>
+    <string name="lang_help">要添加语言，请在「App」里点「导入文件」，选择游戏的 Steam 文件夹。</string>
     <string name="lang_missing">你的游戏文件中没有</string>
+    <string name="lang_what">用于应用和游戏。</string>
     <string name="lib_again">重试</string>
     <string name="lib_by">作者：%1$s</string>
     <string name="lib_empty">目前这里没有内容。</string>
@@ -96,7 +104,7 @@
     <string name="mods_ours">TboiDroid Duo 自带</string>
     <string name="mods_own">你添加的</string>
     <string name="mods_remove">移除 Mod</string>
-    <string name="mods_remove_help">仅可移除你添加的 Mod。若想以后再用，请改为关闭它。</string>
+    <string name="mods_remove_help">仅可移除你添加的 Mod。</string>
     <string name="mods_remove_sure">将从本机游戏目录中删除该 Mod 的文件夹及其中的所有内容。</string>
     <string name="mods_remove_yes">移除</string>
     <string name="mods_run">进行中的局只能沿用开局时的同一组 Mod 继续。</string>
@@ -108,31 +116,38 @@
     <string name="origin_ours">这是由 espi0207 发布并签名的原版。</string>
     <string name="pad_accept">确认键</string>
     <string name="pad_bottom">下方</string>
-    <string name="pad_bottom_help">仅影响菜单。右侧按键%s用于返回，射击方向不变。</string>
+    <string name="pad_bottom_help">仅影响菜单。右侧按键%s用于返回。</string>
     <string name="pad_right">右侧</string>
-    <string name="pad_right_help">仅影响菜单。下方按键%s用于返回，射击方向不变。</string>
+    <string name="pad_right_help">仅影响菜单。下方按键%s用于返回。</string>
     <string name="pic_fill">铺满屏幕</string>
-    <string name="pic_fill_help">在非 16:9 的屏幕上，菜单和大房间会铺满整屏而不拉伸；普通房间两侧仍保持黑边。下次打开游戏时生效。</string>
+    <string name="pic_fill_help">菜单和大房间铺满整屏而不拉伸。下次打开游戏时生效。</string>
+    <string name="pic_pixels">像素</string>
     <string name="pic_sharp">锐利</string>
     <string name="pic_sharp_help">保留每个像素的清晰边缘，1080p 屏幕上效果最佳。</string>
     <string name="pic_soft">柔和</string>
     <string name="pic_soft_help">画面放大时平滑边缘。</string>
     <string name="prepared">游戏已就绪。</string>
     <string name="preparing">正在为本机准备游戏…… %1$d %%</string>
+    <string name="restore_help">恢复进行中的局的较早副本。</string>
+    <string name="row_app">App</string>
+    <string name="row_controls">控制</string>
     <string name="row_direct">直接打开游戏</string>
-    <string name="row_direct_help">图标将跳过此菜单。要返回菜单，请在游戏打开时触摸屏幕或按任意按钮，或使用第二屏的“TboiDroid Duo 选项”。</string>
+    <string name="row_direct_help">图标将跳过此菜单。要返回菜单，请在游戏打开时触摸屏幕或按任意按钮。</string>
+    <string name="row_help">帮助</string>
+    <string name="row_help_help">出问题时查看，以及版本和许可</string>
     <string name="row_language">语言</string>
     <string name="row_mods">Mod</string>
-    <string name="row_more">更多选项</string>
-    <string name="row_more_help">画面、触屏按键、存档和游戏文件。</string>
+
+
     <string name="row_panel">第二屏</string>
     <string name="row_panel_help">在另一块屏幕上显示地图、道具和 Boss。</string>
-    <string name="row_panel_none">本机未连接第二块屏幕。</string>
-    <string name="row_steam">Steam 账号</string>
-    <string name="row_steam_help">仅当你拥有 Steam 版游戏时可用：将成就同步到你的账号，并可选择同步存档。</string>
-    <string name="row_steam_in">你的成就将同步到账号。</string>
+
+    <string name="row_steam">Steam</string>
+    <string name="row_steam_help">未登录：无需账号也能游玩</string>
+    <string name="row_steam_in">已登录：成就同步到你的账号</string>
     <string name="row_together">一起玩</string>
-    <string name="row_together_help">最多四人，支持近距离或远程联机。</string>
+
+    <string name="run_ask_more">进度会一起恢复：游戏只能继续与其保存时进度一致的局。存档当前的内容会保留，你也可以在此处回到它。</string>
     <string name="run_done">存档 %1$d 已恢复之前的局。</string>
     <string name="run_from">存档 %1$d：%2$s 的局</string>
     <string name="run_none">没有可恢复的之前的局。</string>
@@ -147,7 +162,7 @@
     <string name="save_info">存档 %1$d：%2$s</string>
     <string name="save_info_run">存档 %1$d：%2$s，正在进行一局游戏</string>
     <string name="save_leave">离开应用时保存</string>
-    <string name="save_leave_help">切换到其他应用时也会保存进度，而不只在每层的开头保存。</string>
+    <string name="save_leave_help">切换到其他应用时也会保存，而不只在每层的开头保存。</string>
     <string name="save_none">存档 %1$d 为空。</string>
     <string name="save_waiting">存档 %1$d：来自旧版，游戏打开时会自动转换</string>
     <string name="saves_ask">存档 %1$d 在本机与 Steam 上不一致</string>
@@ -155,22 +170,44 @@
     <string name="saves_ask_more">你想保留哪一份？另一份的进度会保存到「%1$s」中。</string>
     <string name="saves_ask_there">Steam：%1$s</string>
     <string name="saves_broken">有存档已损坏或来自更新版本，已保持原样未动。</string>
-    <string name="saves_help">本机与电脑使用相同的存档：开始游玩时会取来最新的一份，退出时把你的上传上去。</string>
+    <string name="saves_help">本机与电脑使用相同的存档。</string>
     <string name="saves_later">仍有一个存档在本机与 Steam 上不一致。下次游玩时会再次询问。</string>
     <string name="saves_moved">从 Steam 取来的存档：%1$d 个。发往 Steam 的：%2$d 个。</string>
     <string name="saves_newer">Steam 上有一个来自更新版本游戏的进行中的局，此版本无法打开。该存档未被移动：请在电脑上打完这一局，或在此导入新版本。</string>
     <string name="saves_no_net">Steam 无响应。本机存档保持原样。</string>
-    <string name="saves_note">在电脑上请先关闭游戏并等 Steam 同步完成后再在这里游玩。被替换的存档会保留在「历史进度」中。进行中的局只有两端启用的 Mod 完全相同时才能继续。</string>
+    <string name="saves_note">开始游玩时从 Steam 取来最新的一份，退出时把你的上传上去。在电脑上请先关闭游戏并等 Steam 同步完成后再在这里游玩。被替换的存档会保留在「历史进度」中。进行中的局只有两端启用的 Mod 完全相同时才能继续。</string>
     <string name="saves_row">Steam 云存档</string>
     <string name="saves_run">进行中的局</string>
     <string name="saves_same">本机与 Steam 上的存档相同。</string>
     <string name="saves_skip">再按一次开始游戏即可不等待直接启动。</string>
+    <string name="saves_unsure">本机新增的内容会在游戏下次保存时上传到 Steam。Steam 上的内容尚未改动。</string>
     <string name="saves_use_here">用本机的</string>
     <string name="saves_use_later">稍后</string>
     <string name="saves_use_there">用 Steam 的</string>
     <string name="saves_wait">正在检查 Steam 上的存档……</string>
     <string name="shortcut_options">选项</string>
     <string name="shortcut_options_long">TboiDroid Duo 选项</string>
+    <string name="state_cloud">Steam 云已开启</string>
+    <string name="state_controls">触控：%1$s · 确认键：%2$s</string>
+    <plurals name="state_far">
+            <item quantity="one">近距离 · %d 位远程好友</item>
+            <item quantity="other">近距离 · %d 位远程好友</item>
+        </plurals>
+    <string name="state_far_none">近距离 · 尚未添加远程好友</string>
+    <string name="state_files">游戏文件：已就绪</string>
+    <string name="state_fill">铺满屏幕</string>
+    <string name="state_near">近距离，同一 WiFi</string>
+    <string name="state_no_files">游戏文件：缺失</string>
+    <string name="state_no_saves">暂无存档</string>
+    <string name="state_pixels">像素：%1$s</string>
+    <plurals name="state_runs">
+            <item quantity="one">存档 %s 有进行中的局</item>
+            <item quantity="other">存档 %s 有进行中的局</item>
+        </plurals>
+    <plurals name="state_saves">
+            <item quantity="one">%d 个存档</item>
+            <item quantity="other">%d 个存档</item>
+        </plurals>
     <string name="steam_again">Steam 已不再接受此登录会话。请退出后重新登录，已获得的成就不会丢失。</string>
     <string name="steam_asking">正在向 Steam 请求验证码……</string>
     <string name="steam_cannot_keep">本机无法安全保存登录会话，因此未保存。</string>
@@ -216,17 +253,17 @@
     <string name="tog_code_own">这是你自己的配对码。</string>
     <string name="tog_far">远程好友</string>
     <string name="tog_far_help">通过互联网用配对码联机。知道你配对码的人可以看到并加入你的房间。</string>
-    <string name="tog_far_on">与远程好友一起玩</string>
+
     <string name="tog_forget">移除</string>
     <string name="tog_forget_sure">移除这位好友？配对码 %1$s。</string>
     <string name="tog_friend_code">对方的配对码</string>
     <string name="tog_friend_name">对方的名字</string>
     <string name="tog_late">此版本过旧，无法与远程好友联机。请更新 TboiDroid Duo。</string>
     <string name="tog_name">你的名字</string>
-    <string name="tog_near">近距离：连接同一 WiFi，或其中一方的热点。进入游戏后，一人到 Online → Public match 创建房间，其他人即可在列表中看到。</string>
+    <string name="tog_near">连接同一 WiFi，或其中一方的热点。进入游戏后，一人到 Online → Public match 创建房间，其他人即可在列表中看到。</string>
     <string name="tog_other">附近有好友使用了不同版本的 TboiDroid Duo，请更新。</string>
     <string name="tog_private">为了互相找到，双方设备会向一台小型服务器报告自己的网络地址，仅保留几秒；随后直连，双方都能看到对方地址。有些网络（尤其是移动数据）不允许这样做。</string>
-    <string name="tog_refresh">如果好友的房间还没出现在列表中，请稍等几秒后刷新。</string>
+
     <string name="tog_same">所有人需要相同版本的游戏，且不能启用 Mod，Enhanced Boss Bars 和 External Item Descriptions 除外：游戏联机时不允许其他 Mod。电脑上的好友可通过 TboiDroid Link 加入，那是一个放在游戏目录旁的小文件，可在 TboiDroid Duo 的项目页面获取。</string>
     <string name="tog_share">在 TboiDroid Duo 中加我：%1$s</string>
     <string name="touch_always">始终显示</string>
@@ -234,13 +271,13 @@
     <string name="touch_auto">自动</string>
     <string name="touch_auto_help">用手柄游玩时隐藏；触摸屏幕即可唤回。</string>
     <string name="touch_buzz">振动</string>
-    <string name="touch_buzz_help">按下按键或改变方向时轻微振动。</string>
+    <string name="touch_buzz_help">按下按键时轻微振动。</string>
     <string name="touch_follow">摇杆跟随拇指</string>
-    <string name="touch_follow_help">摇杆会出现在拇指按下的位置，无需抬起手指。关闭时摇杆位置固定。</string>
+    <string name="touch_follow_help">摇杆会出现在拇指按下的位置。</string>
     <string name="touch_never">从不显示</string>
     <string name="touch_never_help">仅使用手柄。</string>
     <string name="touch_place">调整按键位置</string>
-    <string name="touch_place_help">可移动、缩放或隐藏不用的按键，也支持左手布局。</string>
+    <string name="touch_place_help">可移动、缩放或隐藏不用的按键。</string>
     <string name="type_chat">消息</string>
     <string name="type_done">完成</string>
     <string name="type_open">在聊天中输入</string>
@@ -251,4 +288,12 @@
         <item quantity="one">%d 个成就等待上传至 Steam。</item>
         <item quantity="other">%d 个成就等待上传至 Steam。</item>
     </plurals>
+    <string name="ver_later">暂不</string>
+    <string name="ver_newer">TboiDroid Duo 有新版本。请安装以继续联机。</string>
+    <string name="ver_ok">确定</string>
+    <string name="ver_older">有好友的 TboiDroid Duo 版本过旧。他需要安装最新版才能与你联机。</string>
+    <string name="ver_older_of">%s 的 TboiDroid Duo 版本过旧。他需要安装最新版才能与你联机。</string>
+    <string name="ver_see">查看新版本</string>
+    <string name="where_help">需要带来的文件夹和文件。</string>
+    <string name="where_title">它们在电脑上的哪里？</string>
 </resources>

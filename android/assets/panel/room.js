@@ -65,11 +65,10 @@ function drawStatsAll(x, y, step) {
   if (!A.stats) return;
   const now = performance.now();
   const rows = snap.stats.map((v, i) => [i, fmtStat(v, i)]);
-  const [dv, an, pl] = snap.deals;
+  const pl = snap.deals[2];
   // the game's own value can pass 1 (no damage on the boss, etc.); its HUD never shows more than 100%
   const pct = v => Math.round(Math.min(1, Math.max(0, v)) * 100) + '%';
-  rows.push([6, pct(dv)]);
-  rows.push([7, pct(an)]);
+  for (const [i, v] of Deals.rows(snap.deals)) rows.push([i, pct(v)]);
   if (pl > 0 && snap.players < 2) rows.push([8, pct(pl)]);            // the planetarium's, when there is one
   rows.forEach(([i, label], k) => {
     const sy = y + k * step;
@@ -191,7 +190,7 @@ const SHAPE_CELLS = {
   12: [[0, 0], [1, 0], [0, 1]],
 };
 function isCurrent(r) { return (r.grid === snap.map.cur || r.safe === snap.map.curSafe) && snap.map.cur >= 0; }
-function mapRooms() { return snap.map.rooms.filter(r => r.grid >= 0 && (r.flags & 3 || r.visited > 0 || isCurrent(r))); }
+function mapRooms() { return snap.map.rooms.filter(r => r.grid >= 0 && Rooms.shown(r, isCurrent(r))); }
 function showRoomTip(r, x, y) {
   const here = isCurrent(r), lines = [here ? ui('current') : roomName(r.type)];
   if (!here) lines.push(r.visited > 0 ? (r.clear ? ui('cleared') : '') : ui('unexplored'));
@@ -268,12 +267,12 @@ const Doodle = (() => {
  * doubled when the rooms are big enough to hold them. */
 const ROOM_COL = { cur: [212, 212, 212], vis: [100, 100, 100], new: [64, 64, 64] };
 // where an icon's drawing really is inside its 16 x 16 frame (the sheet keeps them near the top left corner)
-function iconBox(name) {
-  const key = 'icon:' + name;
+function iconBox(name, frame = 0) {
+  const key = 'icon:' + name + frame;
   if (bboxCache.has(key)) return bboxCache.get(key);
   if (!Res.image('gfx/ui/minimap_icons.png')) return null;
   const c = document.createElement('canvas'); c.width = c.height = 16;
-  A.icons.draw(c.getContext('2d'), name, 0, 0, 0, {});
+  A.icons.draw(c.getContext('2d'), name, frame, 0, 0, { still: true });
   const b = bbox(key, c, 0, 0, 16, 16);
   bboxCache.set(key, b);
   return b;
@@ -281,7 +280,7 @@ function iconBox(name) {
 function drawMapFit(x0, y0, w, h) {
   const rooms = mapRooms();
   if (!rooms.length) { Doodle.off(); return; }
-  const cellsOf = r => (SHAPE_CELLS[r.shape] || [[0, 0]]).map(([dx, dy]) => [r.grid % 13 + dx, Math.floor(r.grid / 13) + dy]);
+  const cellsOf = r => Rooms.cells(r.grid, SHAPE_CELLS[r.shape] || [[0, 0]], snap.floor.mirror);
   let minC = 99, minR = 99, maxC = -1, maxR = -1;
   for (const r of rooms) for (const [c, rr] of cellsOf(r)) { minC = Math.min(minC, c); maxC = Math.max(maxC, c); minR = Math.min(minR, rr); maxR = Math.max(maxR, rr); }
   const cols = maxC - minC + 1, rows = maxR - minR + 1;
@@ -291,7 +290,7 @@ function drawMapFit(x0, y0, w, h) {
   const ch = Math.max(8, Math.round(cw * 8 / 9));
   const gap = cw >= 20 ? 2 : 1, line = cw >= 20 ? 2 : 1;
   const ox = Math.round(x0 + (w - cols * cw) / 2 - minC * cw), oy = Math.round(y0 + (h - rows * ch) / 2 - minR * ch);
-  const owner = new Map();
+  const owner = new Map(), boxed = r => Rooms.boxed(r, isCurrent(r));
   rooms.forEach((r, i) => cellsOf(r).forEach(([c, rr]) => owner.set(c + ',' + rr, i)));
   const rect = (c, rr, i, pad) => {
     const same = (dc, dr) => owner.get((c + dc) + ',' + (rr + dr)) === i;
@@ -300,20 +299,24 @@ function drawMapFit(x0, y0, w, h) {
   };
   // shadow on the paper, outline, then the room itself with a lighter top edge
   rooms.forEach((r, i) => {
+    if (!boxed(r)) return;
     ctx.fillStyle = 'rgba(42,41,35,0.55)';
     for (const [c, rr] of cellsOf(r)) { const [x, y, ww, hh] = rect(c, rr, i, gap - line); ctx.fillRect(x + 1, y + 1, ww, hh); }
   });
   rooms.forEach((r, i) => {
+    if (!boxed(r)) return;
     ctx.fillStyle = 'rgb(5,5,4)';
     for (const [c, rr] of cellsOf(r)) { const [x, y, ww, hh] = rect(c, rr, i, gap - line); ctx.fillRect(x, y, ww, hh); }
   });
   rooms.forEach((r, i) => {
-    const col = isCurrent(r) ? ROOM_COL.cur : r.visited > 0 ? ROOM_COL.vis : ROOM_COL.new;
+    const col = isCurrent(r) ? ROOM_COL.cur : r.visited > 0 && r.clear ? ROOM_COL.vis : ROOM_COL.new;
     let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
     for (const [c, rr] of cellsOf(r)) {
       const [x, y, ww, hh] = rect(c, rr, i, gap);
-      ctx.fillStyle = `rgb(${col.join(',')})`; ctx.fillRect(x, y, ww, hh);
-      if (owner.get(c + ',' + (rr - 1)) !== i) { ctx.fillStyle = `rgb(${col.map(v => Math.min(255, v + 28)).join(',')})`; ctx.fillRect(x, y, ww, 1); }
+      if (boxed(r)) {
+        ctx.fillStyle = `rgb(${col.join(',')})`; ctx.fillRect(x, y, ww, hh);
+        if (owner.get(c + ',' + (rr - 1)) !== i) { ctx.fillStyle = `rgb(${col.map(v => Math.min(255, v + 28)).join(',')})`; ctx.fillRect(x, y, ww, 1); }
+      }
       bx0 = Math.min(bx0, x); by0 = Math.min(by0, y); bx1 = Math.max(bx1, x + ww); by1 = Math.max(by1, y + hh);
     }
     hits.push({ x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0, fn: () => showRoomTip(r, (bx0 + bx1) / 2, by0) });
@@ -323,16 +326,25 @@ function drawMapFit(x0, y0, w, h) {
     // the biggest whole scale that leaves the room's own colour around the icon (they are up to 9 x 8 pixels)
     const is = cw - 6 >= 27 && ch - 6 >= 24 ? 3 : cw - 4 >= 18 && ch - 4 >= 16 ? 2 : 1;
     for (const r of rooms) {
-      const icon = r.type === 11 && r.variant >= 1 ? 'IconBossAmbushRoom' : ROOM_ICON[r.type];
-      if (!icon || !(r.flags & 4 || r.visited > 0) || !r._box) continue;
-      const [bx0, by0, bx1, by1] = r._box, ib = iconBox(icon);
-      if (!ib) continue;
+      // its kind, and what was left in it: up to four, as on the game's big map; the first in rooms as small as on its little one
+      const kind = Rooms.icon(r.type, r.subtype, ROOM_ICON);
+      const all = [...(kind && (r.flags & 4 || r.visited > 0) ? [[kind, 0]] : []), ...r.left].filter(([k]) => A.icons.has(k)).slice(0, cw >= 14 ? 4 : 1);
+      const boxes = all.map(([k, f]) => iconBox(k, f));
+      if (!all.length || !r._box || boxes.some(b => !b)) continue;
+      const [bx0, by0, bx1, by1] = r._box;
       let ix = (bx0 + bx1) / 2, iy = (by0 + by1) / 2;
       if (r.shape >= 9 && r.shape <= 12) {       // an L: in the middle of one of its rooms, not on the bend
         const [c, rr] = cellsOf(r)[0], i = rooms.indexOf(r), [x, y, ww, hh] = rect(c, rr, i, gap);
         ix = x + ww / 2; iy = y + hh / 2;
       }
-      A.icons.draw(ctx, icon, 0, Math.round(ix - (ib.x + ib.w / 2) * is), Math.round(iy - (ib.y + ib.h / 2) * is), { scale: is });
+      const n = all.length, iw = cw - 2 * gap, ih = ch - 2 * gap;
+      const s = n === 1 ? is : Math.max(1, Math.min(2, ...boxes.map(b => Math.floor(Math.min(iw / 2 / b.w, ih / (n > 2 ? 2 : 1) / b.h)))));
+      Left.places(n).forEach(([px, py], k) => {
+        // each in its part of the room; where that is smaller than the icon, against the edge rather than over it
+        const b = boxes[k], hold = (p, size, len) => { const m = Math.max(0, (len - size) / 2); return Math.max(-m, Math.min(m, (p - .5) * len)); };
+        const dx = hold(px, b.w * s, iw), dy = hold(py, b.h * s, ih);
+        A.icons.draw(ctx, all[k][0], all[k][1], Math.round(ix + dx - (b.x + b.w / 2) * s), Math.round(iy + dy - (b.y + b.h / 2) * s), { scale: s, still: true });
+      });
     }
   }
   Doodle.draw(x0, y0, w, h, { ox, oy, cw, ch });

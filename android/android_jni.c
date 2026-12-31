@@ -462,9 +462,10 @@ JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_netSetup(JNIEnv *env, j
     (*env)->ReleaseStringUTFChars(env, dir, d); (*env)->ReleaseStringUTFChars(env, who, n);
 }
 JNIEXPORT jstring JNICALL Java_org_tboi_recomp_NativeBridge_netStatus(JNIEnv *env, jclass cls) {
-    (void)cls; char b[256]; duo_net_status(b, sizeof b); return (*env)->NewStringUTF(env, b);
+    (void)cls; char b[320]; duo_net_status(b, sizeof b); return (*env)->NewStringUTF(env, b);
 }
 #define NET_PLACES(java, native) JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_##java(JNIEnv *env, jclass cls, jstring s) { (void)cls; NET_TEXT(t, s); native(t); (*env)->ReleaseStringUTFChars(env, s, t); }
+JNIEXPORT void JNICALL Java_org_tboi_recomp_NativeBridge_netVersion(JNIEnv *env, jclass cls, jint v) { (void)env; (void)cls; duo_net_version((uint32_t)v); }
 NET_PLACES(netStun, duo_net_stun)
 NET_PLACES(netFar, duo_net_far)
 NET_PLACES(netPunch, duo_net_punch)
@@ -542,7 +543,11 @@ Java_org_tboi_recomp_NativeBridge_start(JNIEnv *env, jclass cls,
     fprintf(stderr, "[android] binary: %s (%s), payload: %s\n",
             "libisaac.so", "aarch64", segs);
 
-    snprintf(g_thrown_file, sizeof g_thrown_file, "%s/isaacduo-copias/no-leidas.txt", root);
+    char copies[1100];
+    snprintf(copies, sizeof copies, "%s/isaacduo-copias", root);
+    snprintf(g_thrown_file, sizeof g_thrown_file, "%s/no-leidas.txt", copies);
+    extern void duo_saves_copies(const char *);
+    duo_saves_copies(copies);
     mkdir(saves, 0755);
     mkdir(mods, 0755);
     setenv("HOME", root, 1);

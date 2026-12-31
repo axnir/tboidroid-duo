@@ -45,7 +45,7 @@ Los demás ven el nombre que tienes en Steam. Si quieres otro, escríbelo detrá
 ### Si tu amigo no está en casa
 
 1. Abre el juego una vez con el archivo puesto y ciérralo. Ahora hay un `tboidroid-link.ini` en la misma carpeta. Ábrelo con el Bloc de notas.
-2. `your_code=` es tu código: mándaselo a tu amigo, que lo añade en TboiDroid Duo: *Jugar con otros*, *Jugar con amigos lejanos*, *Añadir a un amigo*.
+2. `your_code=` es tu código: mándaselo a tu amigo, que lo añade en TboiDroid Duo: *Jugar con otros*, *Amigos lejanos*, *Añadir a un amigo*.
 3. Escribe el suyo en `friends=`, con espacios entre ellos si son varios, y guarda.
 4. Vuelve a abrir el juego. A partir de ahí, igual que en casa. Si la sala no sale en la lista, espera unos segundos y actualízala.
 

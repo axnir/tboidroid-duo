@@ -67,6 +67,7 @@ public class ControlsView extends View {
 
     /* Read-only run state from NativeBridge.readGameState. */
     private final int[] stateBuf = new int[23], stateWas = new int[23];
+    private static final int ONLINE = 19;       // the game's Online menu
     private int stInRun, stScreen = -1, stPause;
     private static final int OVER = 100;          /* for stPause: the page Isaac leaves behind, with Exit and Restart */
     private final TouchSkin.Held has = new TouchSkin.Held();
@@ -105,8 +106,8 @@ public class ControlsView extends View {
     private boolean quitSent;
 
     /* gamepad state (source 1) */
-    private final java.util.HashMap<Integer, Integer> held = new java.util.HashMap<Integer, Integer>();
-    private int padLx, padLy, padRx, padRy, padButtons, padLt, padRt;
+    private final PadHeld held = new PadHeld();
+    private int padLx, padLy, padRx, padRy;
 
     /* menu key sequence queue (direct tap -> key steps) */
     private final java.util.ArrayDeque<Integer> keyQueue = new java.util.ArrayDeque<Integer>();
@@ -192,6 +193,7 @@ public class ControlsView extends View {
         has.pocketKind = v[7]; has.pocket = v[7] == 2 ? v[19] : v[6]; has.pocketCharge = v[20];
         has.bombs = v[12]; has.golden = v[13] != 0;
         if (run || screen) Log.i("IsaacRecomp", "[touch] run=" + stInRun + " screen=" + stScreen);
+        if (screen && stScreen == ONLINE) Together.askLatest(getContext());
         if (run || pause) { clearTouch(); pushTouch(); }
         invalidate();
     }
@@ -207,6 +209,8 @@ public class ControlsView extends View {
     /* ---------------- touch ---------------- */
 
     private boolean playing() { return stInRun != 0 && stPause == 0; }
+    /** In a run, paused or not: with others the pause stops nothing. */
+    boolean inRun() { return stInRun != 0; }
 
     private int slotOf(int id) {
         for (int i = 0; i < MAXP; i++) if (pId[i] == id) return i;
@@ -694,8 +698,8 @@ public class ControlsView extends View {
             case KeyEvent.KEYCODE_BUTTON_SELECT: return BTN_SELECT;
             case KeyEvent.KEYCODE_BUTTON_THUMBL: return 0x0040;
             case KeyEvent.KEYCODE_BUTTON_THUMBR: return 0x0080;
-            case KeyEvent.KEYCODE_BUTTON_L2: return -1;
-            case KeyEvent.KEYCODE_BUTTON_R2: return -2;
+            case KeyEvent.KEYCODE_BUTTON_L2: return PadHeld.LT;
+            case KeyEvent.KEYCODE_BUTTON_R2: return PadHeld.RT;
             case KeyEvent.KEYCODE_DPAD_UP: return DP_UP;
             case KeyEvent.KEYCODE_DPAD_DOWN: return DP_DOWN;
             case KeyEvent.KEYCODE_DPAD_LEFT: return DP_LEFT;
@@ -704,22 +708,10 @@ public class ControlsView extends View {
         }
     }
 
-    private void refreshPadButtons() {
-        int bits = 0, lt = 0, rt = 0;
-        for (Integer v : held.values()) {
-            int b = v;
-            if (b > 0) bits |= b;
-            else if (b == -1) lt = 255;
-            else if (b == -2) rt = 255;
-        }
-        padButtons = bits;
-        padLt = lt;
-        padRt = rt;
-    }
-
     private void pushPad() {
-        NativeBridge.setPad(padLx, padLy, padRx, padRy, padButtons, padLt, padRt);
-        checkQuit(padButtons);
+        int buttons = held.buttons();
+        NativeBridge.setPad(padLx, padLy, padRx, padRy, buttons, held.lt(), held.rt());
+        checkQuit(buttons);
     }
 
     public boolean handleKey(KeyEvent e) {
@@ -730,16 +722,13 @@ public class ControlsView extends View {
             return false;
         boolean down = action == KeyEvent.ACTION_DOWN;
         if (down && code >= KeyEvent.KEYCODE_BUTTON_A && code <= KeyEvent.KEYCODE_BUTTON_Z && e.getRepeatCount() == 0) pollState();     /* playing or in a menu: as of now */
-        int b = padKeyBit(MenuPad.key(e, playing()));
+        InputDevice from = e.getDevice();
+        boolean letters = from != null && !from.isVirtual() && from.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+        int b = letters && PadButtons.arrow(code, true, from.getSources()) ? 0 : padKeyBit(MenuPad.key(e, playing()));
         if (down && (e.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) usePad();
-        if (down) keyboard = b == 0 && e.getDevice() != null && !e.getDevice().isVirtual() && e.getDevice().getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+        if (down) keyboard = b == 0 && letters;
         if (b != 0) {
-            if (down) {
-                if (e.getRepeatCount() == 0) held.put(code, b);
-            } else {
-                held.remove(code);
-            }
-            refreshPadButtons();
+            if (!down || e.getRepeatCount() == 0) held.key(code, b, down);
             pushPad();
             return true;
         }
@@ -765,20 +754,8 @@ public class ControlsView extends View {
         padLy = (int) (-clamp(y) * 32767f);
         padRx = (int) (clamp(ax) * 32767f);
         padRy = (int) (-clamp(ay) * 32767f);
-        float lt = e.getAxisValue(MotionEvent.AXIS_LTRIGGER);
-        float rt = e.getAxisValue(MotionEvent.AXIS_RTRIGGER);
-        if (lt > 0f) padLt = (int) (clamp(lt) * 255f);
-        if (rt > 0f) padRt = (int) (clamp(rt) * 255f);
-        float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X);
-        float hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
-        int hat = 0;
-        if (hy < -0.5f) hat |= DP_UP;
-        if (hy > 0.5f) hat |= DP_DOWN;
-        if (hx < -0.5f) hat |= DP_LEFT;
-        if (hx > 0.5f) hat |= DP_RIGHT;
-        int bits = 0;
-        for (Integer v : held.values()) if (v > 0) bits |= v;
-        padButtons = bits | hat;
+        held.axes(e.getAxisValue(MotionEvent.AXIS_HAT_X), e.getAxisValue(MotionEvent.AXIS_HAT_Y),
+                e.getAxisValue(MotionEvent.AXIS_LTRIGGER), e.getAxisValue(MotionEvent.AXIS_RTRIGGER));
         pushPad();
         return true;
     }
@@ -793,7 +770,6 @@ public class ControlsView extends View {
         tapBits = tapLt = tapRt = 0;
         held.clear();
         padLx = padLy = padRx = padRy = 0;
-        padButtons = 0; padLt = padRt = 0;
         NativeBridge.setTouch(0, 0, 0, 0, 0, 0, 0);
         NativeBridge.setPad(0, 0, 0, 0, 0, 0, 0);
         invalidate();

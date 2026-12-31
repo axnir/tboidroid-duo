@@ -75,7 +75,7 @@ Hechas en una AYN Thor.
   </tr>
 </table>
 
-<img src="docs/duo/menu.webp" alt="El menú de inicio: idioma, segunda pantalla, mods, abrir el juego directamente" width="620">
+<img src="docs/duo/menu.webp" alt="El menú de inicio, en inglés: jugar con otros, partidas, mods, imagen, controles y segunda pantalla" width="620">
 
 ## Estado
 
@@ -86,8 +86,9 @@ logros, mods, guardar al salir y Continuar, jugar solo con la pantalla táctil y
 |---|---|---|
 | AYN Thor (Android 13), con dos pantallas y con una | Adreno 740 | 60 fps, también con unos sesenta enemigos en la sala |
 | Samsung Galaxy S24 Ultra (Android 17), con el dedo y con mando | Adreno 750 | 60 fps |
+| Samsung Galaxy A52s 5G (Android 14, 6 GB de memoria), sin mods | Adreno 642L | 60 fps, también con unos sesenta enemigos en la sala y con jefes; un bajón corto al entrar en algunas salas |
 
-Aún no se ha probado en otros móviles ni consolas: si juegas en uno, cuenta cómo ha ido en un aviso: *Más opciones*, *Exportar el registro*.
+Aún no se ha probado en otros móviles ni consolas: si juegas en uno, cuenta cómo ha ido en un aviso: *Ayuda*, *Exportar el registro*.
 
 Requisitos: cualquier aparato arm64 con Android 11 o posterior, con una pantalla o dos, 1,2 GB libres y Repentance+ **v1.9.7.22** (la que hay ahora en Steam) o **v1.9.7.20**.
 
@@ -113,16 +114,16 @@ Conviene saber:
    Thor).
 
 Para traer tu progreso, copia `rep+persistentgamedata1.dat` de *Steam\userdata\\<un número>\250900\remote* (o, si no usas la nube
-de Steam, de *Documentos\My Games\Binding of Isaac Repentance+*) e impórtalo en **Más opciones**. También vale una partida de
+de Steam, de *Documentos\My Games\Binding of Isaac Repentance+*) e impórtalo en **Partidas**. También vale una partida de
 Rebirth, Afterbirth, Afterbirth+ o Repentance: el juego la convierte. La aplicación guarda copias de tu progreso mientras juegas; **Progreso anterior**, ahí mismo, recupera una.
-Activa **Abrir el juego directamente** para saltarte el menú de inicio; toca la pantalla o pulsa un botón mientras
+Activa **Abrir el juego directamente**, en **Aplicación**, para saltarte el menú de inicio; toca la pantalla o pulsa un botón mientras
 se abre para volver a él.
 
 ### Jugar con otros
 
 - **Cerca:** conectaos a la misma wifi, o a la que comparta uno de vosotros. Uno entra en *Online*, *Public match* y crea una sala; a
   los demás les sale en la lista.
-- **Lejos:** en el menú de inicio, *Jugar con otros*, activa *Jugar con amigos lejanos* y mándale tu código a tu amigo; añade también
+- **Lejos:** en el menú de inicio, *Jugar con otros*, activa *Amigos lejanos* y mándale tu código a tu amigo; añade también
   el suyo. Después, igual que cerca. Si la sala aún no sale, espera unos segundos y actualiza la lista.
 - **Con un amigo en PC:** pone un archivo junto a su juego, una sola vez, y usa el mismo menú. [Paso a paso](pc-link/README.es.md#paso-a-paso).
 - **Las semillas, las contraseñas de las salas y el chat** se escriben con el teclado de Android, que sale solo. Las semillas se pueden pegar.
@@ -131,6 +132,9 @@ se abre para volver a él.
 
 Para encontrarse, los dos aparatos dicen su dirección de internet a un pequeño servidor ([`meet/`](meet/worker.js)), que la guarda unos
 segundos en memoria; después jugáis directamente, y cada uno puede ver la dirección del otro. Está apagado hasta que lo actives.
+
+**Todos los de Android necesitan la misma versión de la app.** Al abrir el menú *Online* del juego, la app pregunta a GitHub cuál es la
+última y te avisa si la tuya es más antigua. No envía nada tuyo ni de tu partida, y sin conexión no dice nada.
 
 External Item Descriptions no hace falta: lo que hace cada cosa ya viene escrito en la app. Si estás suscrito a
 [él](https://steamcommunity.com/sharedfiles/filedetails/?id=836319872), la importación lo trae de la carpeta del juego, para tener

@@ -115,12 +115,16 @@ final class ModZip {
 
     private static final java.util.regex.Pattern
         GIVES_UP = java.util.regex.Pattern.compile("\\bif\\s*\\(?\\s*(?:not\\s+(?:_G\\.)?REPENTOGON|(?:_G\\.)?REPENTOGON\\s*==\\s*nil)\\s*\\)?\\s*then\\b(?:(?!\\bend\\b)[\\s\\S]){0,600}?\\breturn\\b"),
-        ASKS = java.util.regex.Pattern.compile("(?i)\\b(?:requires?|needs?|required:?)\\W{1,12}(?:the\\W+)?(?:\\w+\\W+)?repentogon");
+        /* the first thing it does is look whether it is there, to say so and stop */
+        FIRST = java.util.regex.Pattern.compile("\\A\\s*if\\b(?:(?!\\b(?:and|then)\\b)[^\\n])*(?:\\bnot\\s+(?:_G\\.)?REPENTOGON|\\bREPENTOGON\\s*==\\s*nil)\\b(?:(?!\\b(?:and|then)\\b)[^\\n])*\\bthen\\b[\\s\\S]{0,6000}?\\n[ \\t]{0,4}return[ \\t]*\\r?\\nend\\b"),
+        /* the mod itself is what needs it: "No REPENTOGON required" and "the detailed descriptions require REPENTOGON" are of mods that go on without it */
+        ASKS = java.util.regex.Pattern.compile("(?im)(?:^|[>.!?;:\\]]|\\b(?:mod|this|it|you|and|also))\\s*\\b(?:requires?|needs?|required)[ \\t*_:\"'(\\[\\]]{1,12}(?:the\\s+)?(?:url=[^\\]\\n]{0,200}\\]\\s*|\\w+[ \\t\\]]+)?(?:\\[\\w+\\])?repentogon");
 
-    /** Whether the mod in `d` is for REPENTOGON, which adds itself to the Windows program: without it such a mod stops at its
-     *  first lines and says nothing, so the menu has to. */
-    static boolean needsMore(File d) {
-        return GIVES_UP.matcher(start(new File(d, "main.lua"))).find() || ASKS.matcher(start(new File(d, "metadata.xml"))).find();
+    /** Whether the mod in `d` is for REPENTOGON, which adds itself to the Windows program. 2: without it, it stops at its first lines
+     *  and says nothing, so the menu has to. 1: its page asks for it, but it goes on without, with what it can. 0: it does not need it. */
+    static int needsMore(File d) {
+        String lua = start(new File(d, "main.lua"));
+        return GIVES_UP.matcher(lua).find() || FIRST.matcher(lua).find() ? 2 : ASKS.matcher(start(new File(d, "metadata.xml"))).find() ? 1 : 0;
     }
 
     private static String start(File f) {

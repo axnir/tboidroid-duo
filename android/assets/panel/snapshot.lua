@@ -104,9 +104,10 @@ end
 
 -- panel: the lower screen is up; view: which player it shows, from 0, or -1, who holds this device (their controller: mine); open: only the port's own mods are on, and then
 -- achievements are not held back (isaac_duo_only_bundled_mods, android_jni.c); ask: something of Isaac's the player has
--- touched on the panel, to say all about: "c118" (collectible), "t5" (trinket), "k3" (card), "p2" (pill colour).
+-- touched on the panel, to say all about: "c118" (collectible), "t5" (trinket), "k3" (card), "p2" (pill colour);
+-- share: how much of the chance of a deal is the angels' (0 to 1); left: what was left in each room (duo_level.h).
 -- Returns the snapshot, and what the top screen leaves to the lower one: 1 the things in hand, 2 the boss's bar.
-return function(panel, view, open, ask, mine)
+return function(panel, view, open, ask, mine, share, left)
   local g = Game()
   -- the players there are to look at: Jacob and Esau, or people playing together. Not the ones that only follow
   -- (they have a parent), co-op babies, or the Tainted Forgotten's soul, who carries nothing of its own.
@@ -140,23 +141,31 @@ return function(panel, view, open, ask, mine)
   add('G', seed, num(g.TimeCounter), g:IsPaused() and '1' or '0', num(g.Difficulty),
       num(p:GetPlayerType()), str(p:GetName()), lang, num(#ps), num(vi), num(own))
   -- stats, as the pause screen shows them
+  -- the chances as the game's own HUD works them out: none where no deal can open, the rest shared between the devil and
+  -- the angels; with Duality both rooms open, and one chance is both's
   local room = g:GetRoom()
+  local deal = try(lv.CanSpawnDevilRoom, lv) and math.max(0, math.min(1, try(function() return room:GetDevilRoomChance() end) or 0)) or 0
+  local angel, both = deal * math.max(0, math.min(1, share or 0)), false
+  for i = 0, g:GetNumPlayers() - 1 do both = both or Isaac.GetPlayer(i):HasCollectible(498) end
   add('S', num(p.MoveSpeed), num(30 / (p.MaxFireDelay + 1)), num(p.Damage), num(p.TearRange / 40),
       num(p.ShotSpeed), num(p.Luck),
-      num(try(function() return room:GetDevilRoomChance() end) or -1),
-      num(try(function() return lv:GetAngelRoomChance() end) or -1),
-      num(try(function() return lv:GetPlanetariumChance() end) or -1))
+      num(both and deal or deal - angel), num(both and deal or angel),
+      num(try(function() return lv:GetPlanetariumChance() end) or -1), both and '1' or '0')
   add('H', num(p:GetHearts()), num(p:GetMaxHearts()), num(p:GetSoulHearts()), num(p:GetBlackHearts()),
       num(p:GetBoneHearts()), num(p:GetGoldenHearts()), num(p:GetEternalHearts()), num(p:GetBrokenHearts()),
       num(p:GetRottenHearts()), num(try(function() return p:GetHeartLimit() end) or 12), num(p:GetExtraLives()))
   add('C', num(p:GetNumCoins()), num(p:GetNumBombs()), num(p:GetNumKeys()), p:HasGoldenKey() and '1' or '0',
       p:HasGoldenBomb() and '1' or '0', num(try(function() return p:GetPoopMana() end) or 0))
-  -- floor
+  -- floor; the mirror's world, the mine's escape and the like are a floor of their own under the same numbers: which one it is
+  local here, at = lv:GetCurrentRoomDesc(), lv:GetCurrentRoomIndex()
+  if here and at >= 0 then
+    for i = 0, 2 do local d = try(lv.GetRoomByIdx, lv, at, i); if d and d.Data and d.ListIndex == here.ListIndex then last.dim = i break end end
+  end
   local curses = lv:GetCurses()
   add('F', num(lv:GetStage()), num(lv:GetStageType()), str(lv:GetName()), num(curses),
       str(try(function() return lv:GetCurseName() end) or ''), num(lv:GetCurrentRoomIndex()),
-      num(room:GetType()), room:IsClear() and '1' or '0', num(try(function() return lv:GetDimension() end) or 0),
-      num(try(function() return room:GetBackdropType() end) or 0))
+      num(room:GetType()), room:IsClear() and '1' or '0', num(last.dim or 0),
+      num(try(function() return room:GetBackdropType() end) or 0), try(function() return room:IsMirrorWorld() end) and '1' or '0')
   -- active items: slot, id, charge, battery charge, max, name, description, gfx, charge type
   local act = {}
   for s = 0, 3 do
@@ -342,12 +351,16 @@ return function(panel, view, open, ask, mine)
   last.tick = (last.tick or 0) + 1
   if cur ~= last.room or last.tick % 4 == 0 or not last.map then
     last.room = cur
-    local rooms, r = lv:GetRooms(), {}
+    local rooms, r, lef = lv:GetRooms(), {}, {}
+    for i, l in string.gmatch(left or '', '(%d+)=([^;]*);') do      -- the map tells runes from cards: 5.300r.33
+      lef[tonumber(i)] = l:gsub('5%.300%.(%d+)', function(c) return cardof(cfg, tonumber(c))[4] == '2' and '5.300r.' .. c or nil end)
+    end
     for i = 0, rooms.Size - 1 do
       local d = rooms:Get(i)
-      if d and d.Data then
+      local same = d and d.Data and d.SafeGridIndex >= 0 and try(lv.GetRoomByIdx, lv, d.SafeGridIndex, last.dim or 0)
+      if same and same.ListIndex == d.ListIndex then        -- those of this one
         r[#r + 1] = table.concat({ num(d.GridIndex), num(d.SafeGridIndex), num(d.Data.Type), num(d.Data.Shape),
-          num(d.DisplayFlags), d.Clear and '1' or '0', num(d.VisitedCount), num(d.Flags), num(d.Data.Variant) }, S)
+          num(d.DisplayFlags), d.Clear and '1' or '0', num(d.VisitedCount), num(d.Flags), num(d.Data.Subtype), lef[d.ListIndex] or '' }, S)
       end
     end
     local desc = lv:GetCurrentRoomDesc()
